@@ -1,0 +1,13 @@
+node_modules/
+out/
+dist/
+core/target/
+.remember/
+*.log
+.env
+server/google.json
+resources/ear/*.onnx
+resources/ear/*.part
+resources/ai/
+# No licence is known for this font, so it stays on this computer.
+resources/nepali/ARAP*
