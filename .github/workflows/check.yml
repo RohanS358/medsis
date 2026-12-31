@@ -1,8 +1,8 @@
-# On every push and pull request: quick, and without the AI. The installers are in release.yml.
+# On every pull request, and on main: quick, and without the AI. The installers are in release.yml.
 name: check
 on:
   push:
-    branches: ['**']
+    branches: [main]
   pull_request:
 permissions:
   contents: read

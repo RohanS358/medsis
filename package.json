@@ -13,6 +13,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "postinstall": "install-electron",
     "dev": "node server/local.ts electron-vite dev",
     "build": "tsc --noEmit && electron-vite build",
     "start": "node server/local.ts electron-vite preview",
