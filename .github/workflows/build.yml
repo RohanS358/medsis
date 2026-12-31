@@ -1,0 +1,26 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --manifest-path core/Cargo.toml
+  app:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest, macos-latest] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      # The macOS runner builds for both kinds of Mac, so it needs both speech engines.
+      - if: runner.os == 'macOS'
+        run: npm install --no-save --force sherpa-onnx-darwin-x64@1.13.8 sherpa-onnx-darwin-arm64@1.13.8
+      - run: npm test
+      - run: npm run ear
+      - run: npm run ai
+      - run: npm run dist -- --publish never
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      - uses: actions/upload-artifact@v4
+        with: { name: 'medsis-${{ matrix.os }}', path: "dist/*.*\ndist/ai-model" }
