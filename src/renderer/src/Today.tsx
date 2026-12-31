@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import type { Card } from '../../shared/types.ts'
 import { clock12, daysBetween, human, sign } from '../../shared/dates.ts'
 import { api } from './api.ts'
+import { Picture } from './Look.tsx'
 import { Help } from './Help.tsx'
 import { grow } from './motion.ts'
 import { Chip, Icon, Level, Mark, useShell } from './ui.tsx'
@@ -53,10 +54,10 @@ export function Today() {
 
 /** The day's tablets as four pictures: ticked, due, not yet, or not sure. */
 export function DayStrip() {
-  const { data: { reminders: r }, view, refresh } = useShell(), d = new Date(), now = d.getHours() * 60 + d.getMinutes()
+  const { data: { reminders: r, looks, medicines }, view, refresh } = useShell(), d = new Date(), now = d.getHours() * 60 + d.getMinutes()
   return <div className="strip-day" ref={grow} role="group" aria-label="Today's meds">{r.slots.map(s => {
     const done = r.taken.includes(s.id), wait = now - minutes(s.time), state = done ? 'done' : wait > 60 ? 'late' : wait >= 0 ? 'due' : 'later'
     return <button key={s.id} className={`slot is-${state}`} role="checkbox" aria-checked={done} aria-label={`${s.name}, ${s.medicines.join(', ')}, ${clock12(s.time)}`} title={s.medicines.join(', ')} onClick={async () => { await api.tookDose(s.id, !done); refresh() }}>
-      <span className="slot-icon"><Icon name={sign(s)} size={33} />{done && <i className="badge"><Check size={13} strokeWidth={4} /></i>}{state === 'late' && <i className="badge">?</i>}</span>{clock12(s.time)}{view === 'technical' && <small>{s.medicines.join(', ')}</small>}</button>
+      <span className="slot-icon"><Icon name={sign(s)} size={33} />{done && <i className="badge"><Check size={13} strokeWidth={4} /></i>}{state === 'late' && <i className="badge">?</i>}</span>{clock12(s.time)}<span className="slot-meds">{medicines.filter(m => s.medicines.some(x => x.startsWith(m.name + ' '))).slice(0, 3).map(m => <Picture key={m.name} name={m.name} look={looks[m.name]} size={30} />)}</span>{view === 'technical' && <small>{s.medicines.join(', ')}</small>}</button>
   })}</div>
 }

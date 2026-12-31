@@ -1,8 +1,9 @@
-import { CalendarPlus, Check, ChevronDown, X } from 'lucide-react'
+import { CalendarPlus, Check, ChevronDown, Pencil, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { Disagreement, MedEvent, Medicine, StripResult } from '../../shared/types.ts'
 import { human } from '../../shared/dates.ts'
 import { api } from './api.ts'
+import { LookBox, Picture } from './Look.tsx'
 import { grow } from './motion.ts'
 import { Chip, Fold, Icon, PageFrame, Takes, useShell } from './ui.tsx'
 
@@ -31,10 +32,12 @@ export function Medicines({ at }: { /** Opened to see what two papers disagree a
 }
 
 function Row({ m, clash, show }: { m: Medicine; clash: Disagreement[]; show: boolean }) {
-  const { view } = useShell(), [open, setOpen] = useState(view === 'technical' || show), box = useRef<HTMLElement>(null), waits = clash.find(d => !d.question?.done)
+  const { view, data } = useShell(), [open, setOpen] = useState(view === 'technical' || show), [look, setLook] = useState(false), box = useRef<HTMLElement>(null), waits = clash.find(d => !d.question?.done)
   useEffect(() => { if (show) box.current?.scrollIntoView({ block: 'center' }) }, [])
   return (
     <article className="med" ref={box}>
+      <button className="med-look" aria-label={`Choose how ${m.name} looks`} title={`Choose how ${m.name} looks`} onClick={() => setLook(true)}><Picture name={m.name} look={data.looks[m.name]} size={m.status === 'current' ? 48 : 34} /><i><Pencil size={12} strokeWidth={2.6} /></i></button>
+      {look && <LookBox name={m.name} close={() => setLook(false)} />}
       <button className="med-head" aria-expanded={open} onClick={() => setOpen(!open)}>
         <Takes name={m.name} />
         <span className="med-name">{m.name}{m.purpose && <small title="General meaning, not from your papers">{m.purpose}</small>}</span>
