@@ -447,7 +447,7 @@ $('.enlarge').onclick = grow; $('.close').onclick = shrink
 // ---------- 2: the pile ----------
 const PILE = [[-34, -22, -13], [30, -27, 9], [-6, -31, 4], [36, 6, -7], [-38, 12, 8], [12, 25, -5], [-16, 27, 12], [22, -4, 15], [-20, -3, -9], [4, 2, 3]], ORDER = ['01', '02', '03', '04', '09', '06', '08', '10', '05', '07']
 const pile = $('#pile'); let highest = 20
-for (const n of ORDER) { const d = document.createElement('div'); d.className = 'sheet grab'; d.dataset.n = n; d.innerHTML = `<img src="media/paper-${n}.webp" alt="" draggable="false">` + ({ '05': '<i class="line" style="left:10.5%;top:66.6%;width:79%;height:2%"></i><span class="tag yes">The doctor decided this</span>', '07': '<i class="line" style="left:9.6%;top:64.9%;width:20%;height:2%"></i><span class="tag">Copied from memory</span>' }[n] || ''); pile.append(d) }
+for (const n of ORDER) { const d = document.createElement('div'); d.className = 'sheet grab'; d.dataset.n = n; d.innerHTML = `<img src="media/paper-${n}.webp" alt="" decoding="async" draggable="false">` + ({ '05': '<i class="line" style="left:10.5%;top:66.6%;width:79%;height:2%"></i><span class="tag yes">The doctor decided this</span>', '07': '<i class="line" style="left:9.6%;top:64.9%;width:20%;height:2%"></i><span class="tag">Copied from memory</span>' }[n] || ''); pile.append(d) }
 const sheets = $$('.sheet')
 function scatter(from) {
   const w = pile.clientWidth, h = pile.clientHeight
