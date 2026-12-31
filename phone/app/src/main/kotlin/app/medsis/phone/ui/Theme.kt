@@ -25,7 +25,7 @@ class Colours(
     val coral: Color, val red: Color, val redWash: Color, val amber: Color, val amberWash: Color, val info: Color, val infoWash: Color, val cared: Color, val dark: Boolean = false,
 )
 internal val Light = Colours(
-    page = Color.White, side = Color(0xFFF3EDE6), raised = Color(0xFFF7F5F1), ink = Color(0xFF102E30), ink2 = Color(0xFF41595A), ink3 = Color(0xFF4E6364), line = Color(0x26195A5F), wash = Color(0x0F195A5F), main = Color(0xFF195A5F), onMain = Color.White, teal = Color(0xFF12B8B0),
+    page = Color(0xFFF5F2E9), side = Color(0xFFEDE7DA), raised = Color.White, ink = Color(0xFF102E30), ink2 = Color(0xFF41595A), ink3 = Color(0xFF4E6364), line = Color(0x26195A5F), wash = Color(0x0F195A5F), main = Color(0xFF195A5F), onMain = Color.White, teal = Color(0xFF12B8B0),
     coral = Color(0xFF9A4633), red = Color(0xFFA42528), redWash = Color(0x17DC3C3D), amber = Color(0xFF7D5202), amberWash = Color(0x21FBB315), info = Color(0xFF2B6CA8), infoWash = Color(0x142B6CA8), cared = Color(0xFF23853A),
 )
 internal val Dark = Colours(

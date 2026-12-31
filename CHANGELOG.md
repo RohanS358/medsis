@@ -10,7 +10,7 @@ The newest first. Versions follow [semantic versioning](https://semver.org).
 - Sounds: a medicine that is due rings until it is answered, for two minutes at most. Pop-ups, notices, presses and a finished day have their own. Never over the voice or the microphone, and one switch in Settings turns them off.
 - All of this on the phone too. There the goodbye comes with Back, the medicine rings together with the heartbeat, and a silent phone stays silent.
 - The phone's widgets have one margin, grow with the size they are given, and spread evenly over it. Longer words shrink before they are cut.
-
+- The phone app has a warm background in the light theme, with white tiles on it.
 - The phone reads photos of papers, and scans, with a small AI of its own. Nothing leaves the phone, and nothing counts until the person has compared it with the photo.
 - An invitation to family is also a QR code, on the laptop and the phone. The phone scans it itself, and any other scanner there offers to open Medsis, which asks before it connects.
 - Papers are read more carefully, on the laptop and the phone:
