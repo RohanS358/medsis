@@ -1,0 +1,120 @@
+package app.medsis.phone
+
+import android.app.PendingIntent
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.view.View
+import android.widget.RemoteViews
+import androidx.compose.ui.graphics.drawscope.withTransform
+import app.medsis.phone.ui.*
+import app.medsis.rules.*
+
+/** Every widget. Medicines are called by their name, and pictured as she chose. All of them follow each change in the app. */
+open class MedsisWidget : AppWidgetProvider() { override fun onUpdate(c: Context, m: AppWidgetManager, ids: IntArray) = Widgets.later(this, c) }
+class SmallWidget : MedsisWidget(); class LargeWidget : MedsisWidget(); class DayWidget : MedsisWidget()
+class NowWidget : MedsisWidget(); class FeelWidget : MedsisWidget(); class NextWidget : MedsisWidget(); class ListWidget : MedsisWidget(); class HabitsWidget : MedsisWidget()
+class BodyWidget : MedsisWidget(); class OrgansWidget : MedsisWidget(); class RingWidget : MedsisWidget(); class StreakWidget : MedsisWidget(); class MonthWidget : MedsisWidget()
+class StepsWidget : MedsisWidget(); class NumbersWidget : MedsisWidget(); class VisitWidget : MedsisWidget(); class HelpWidget : MedsisWidget()
+/** What the large one shows on top. */
+sealed interface Top { class Tablets(val slot: DoseSlot) : Top; class Habit(val goal: Goal) : Top; data object Feel : Top; class Rest(val title: String, val more: String, val done: Boolean) : Top }
+object Widgets {
+    fun later(p: AppWidgetProvider, c: Context) { val done = p.goAsync(); Thread { try { draw(c, Home.get(c)) } catch (_: Exception) {} finally { done.finish() } }.start() }
+    /** It changes with the day: a tablet that is due comes first; around noon and in the evening it asks how she is, once; otherwise the next habit. */
+    fun top(now: Now): Top {
+        now.open.find { it.second == Offer.TAKE }?.let { return Top.Tablets(it.first) }
+        if (now.resting) return Top.Rest("Rest today", "Your streak is safe", false)
+        val habit = now.habits.firstOrNull()
+        val hour = now.at.substring(11, 13).toInt()
+        if (now.reminding.checkins && "feel" !in now.day.answers && (habit == null || hour in 11..12 || hour >= 17)) return Top.Feel
+        if (habit != null) return Top.Habit(habit)
+        val next = now.open.find { it.second == Offer.WAIT || it.second == Offer.SOON }?.first
+        return if (next != null) Top.Rest("All good", "${next.called} at ${clock12(next.time)}", true) else if (now.goals.isNotEmpty() && now.done == now.goals.size) Top.Rest("All looked after", "See you tomorrow", true) else Top.Rest("That's today", "See you tomorrow", false)
+    }
+    /** The organs with something to do today, those out of range first. */
+    fun rings(now: Now, most: Int = 4) = now.organs().map(now::look).filter { it.of > 0 && it.id != "eyes" }.sortedByDescending { it.odd }.take(most)
+
+    private const val K = 3
+    private fun art(f: androidx.compose.ui.graphics.drawscope.DrawScope.() -> Unit) = drawn(52 * K, 52 * K) { on100(f) }
+    fun draw(c: Context, m: Medsis) {
+        val w = AppWidgetManager.getInstance(c)
+        val now = m.now
+        fun open(to: String, n: Int) = PendingIntent.getActivity(c, n, Intent(c, MainActivity::class.java).putExtra("open", to).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        fun tell(action: String, n: Int, key: String, what: String) = PendingIntent.getBroadcast(c, n, Intent(c, Bell::class.java).setAction(action).putExtra("key", key).putExtra("what", what).putExtra("day", now.today), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        fun ids(k: Class<*>) = w.getAppWidgetIds(ComponentName(c, k))
+        val empty = m.fresh || m.family || now.goals.isEmpty()
+        for (k in ALL) ids(k).let { if (it.isNotEmpty()) w.updateAppWidget(it, make(c, k, now, m.fresh, empty, ::open, ::tell)) }
+    }
+    val ALL = listOf(SmallWidget::class.java, LargeWidget::class.java, DayWidget::class.java, NowWidget::class.java, FeelWidget::class.java, NextWidget::class.java, ListWidget::class.java, HabitsWidget::class.java, BodyWidget::class.java, OrgansWidget::class.java, RingWidget::class.java, StreakWidget::class.java, MonthWidget::class.java, StepsWidget::class.java, NumbersWidget::class.java, VisitWidget::class.java, HelpWidget::class.java)
+    internal fun make(c: Context, k: Class<*>, now: Now, fresh: Boolean, empty: Boolean, open: (String, Int) -> PendingIntent, tell: (String, Int, String, String) -> PendingIntent): RemoteViews {
+        val days = "${now.streak} ${if (now.streak == 1) "day" else "days"}"
+        val art by lazy { WidgetArt(c, now) }
+        fun picture(b: Bitmap, says: String, to: String = "today", n: Int = 5) = RemoteViews(c.packageName, R.layout.widget_picture).apply { setImageViewBitmap(R.id.body, b); setContentDescription(R.id.body, tr(says)); setOnClickPendingIntent(R.id.all, open(to, n)) }
+        // Always there, also before the first start.
+        if (k == HelpWidget::class.java) return RemoteViews(c.packageName, R.layout.widget_help).apply { setTextViewText(R.id.title, tr("Help")); setContentDescription(R.id.all, tr("Ambulance, ${now.local.ambulance}")); setOnClickPendingIntent(R.id.all, PendingIntent.getActivity(c, 12, Intent(Intent.ACTION_DIAL, android.net.Uri.fromParts("tel", now.local.ambulance, null)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)) }
+        if (k == SmallWidget::class.java || (empty && k != LargeWidget::class.java)) return RemoteViews(c.packageName, R.layout.widget_small).apply {
+            val dose = now.open.find { x -> x.second == Offer.TAKE }?.first
+            val next = if (fresh || empty) "Tap to start" else if (now.resting) "Rest today" else if (dose != null) "Time for ${dose.called}" else now.habits.firstOrNull()?.title ?: now.open.find { x -> x.second == Offer.WAIT }?.let { x -> "${x.first.called} at ${clock12(x.first.time)}" } ?: "All looked after"
+            setTextViewText(R.id.title, tr(if (empty) "Medsis" else if (now.streak > 0) days else "${now.done} of ${now.goals.size}")); setTextViewText(R.id.next, tr(next)); setProgressBar(R.id.bar, now.goals.size.coerceAtLeast(1), now.done, false); setOnClickPendingIntent(R.id.all, open("today", 5))
+        }
+        return when (k) {
+            LargeWidget::class.java -> large(c, now, empty, open, tell)
+            NowWidget::class.java -> large(c, now, false, open, tell).apply { setViewVisibility(R.id.below, View.GONE) }
+            FeelWidget::class.java -> large(c, now, false, open, tell, Top.Feel).apply { setViewVisibility(R.id.below, View.GONE); now.day.answers["feel"]?.let { f -> setTextViewText(R.id.title, tr(when (f) { "good" -> "You feel good"; "okay" -> "You feel so-so"; else -> "Rest today" })) } }
+            DayWidget::class.java -> RemoteViews(c.packageName, R.layout.widget_day).apply { setImageViewBitmap(R.id.body, dayPicture(c, now)); setContentDescription(R.id.body, tr("Medicines today")); setOnClickPendingIntent(R.id.all, open("today", 5)) }
+            NextWidget::class.java -> picture(art.next(), now.doses().find { it.state == "now" || it.state == "later" }?.let { "${called(it.names)}, ${clock12(it.time)}" } ?: "All taken")
+            BodyWidget::class.java -> picture(art.body(), "${now.done} of ${now.goals.size} done today")
+            OrgansWidget::class.java -> rings(now, 5).let { l -> picture(ringsPicture(c, l, 5), l.joinToString(". ") { "${it.organ!!.label}, ${it.done} of ${it.of} done today" }) }
+            RingWidget::class.java -> picture(art.ring(), "${now.done} of ${now.goals.size} done today")
+            StreakWidget::class.java -> picture(art.streak(), "$days in a row")
+            MonthWidget::class.java -> picture(art.month(), "$days in a row")
+            StepsWidget::class.java -> picture(art.steps(), "${now.steps ?: 0} steps", "health:numbers", 13)
+            NumbersWidget::class.java -> picture(art.numbers(), now.organs().map(now::look).filter { it.number.isNotEmpty() }.joinToString(". ") { "${it.label}: ${it.value}" }, "health:numbers", 13)
+            VisitWidget::class.java -> picture(art.visit(), now.record.upcoming.find { it.id == "visit" }?.let { "${it.title}, ${human(it.date)}" } ?: "No visit planned", "calendar", 14)
+            else -> list(c, now, k == ListWidget::class.java, open, tell)
+        }
+    }
+    /** Medicines or habits, one below the other, each with its own tick. A medicine can be ticked here only within its hour, like in a notification. */
+    private fun list(c: Context, now: Now, medicines: Boolean, open: (String, Int) -> PendingIntent, tell: (String, Int, String, String) -> PendingIntent) = RemoteViews(c.packageName, R.layout.widget_list).apply {
+        setOnClickPendingIntent(R.id.all, open("today", 5)); setTextViewText(R.id.title, tr(if (medicines) "Medicines today" else "Every day")); removeAllViews(R.id.rows)
+        fun on(f: androidx.compose.ui.graphics.drawscope.DrawScope.() -> Unit) = art { drawCircle(androidx.compose.ui.graphics.Color(0xFF12B8B0).copy(alpha = .16f), 50f, androidx.compose.ui.geometry.Offset(50f, 50f)); withTransform({ scale(.74f, .74f, androidx.compose.ui.geometry.Offset(50f, 50f)) }) { f() } }
+        fun row(art: Bitmap, title: String, more: String, done: Boolean, go: PendingIntent?) = addView(R.id.rows, RemoteViews(c.packageName, R.layout.widget_row).apply {
+            setImageViewBitmap(R.id.art, art); setTextViewText(R.id.title, tr(title)); setTextViewText(R.id.next, tr(more)); setViewVisibility(R.id.next, if (more.isEmpty()) View.GONE else View.VISIBLE)
+            setImageViewResource(R.id.tick, if (done) R.drawable.tick_on else if (go != null) R.drawable.tick_off else android.R.color.transparent); setContentDescription(R.id.tick, tr(if (done) "Done" else if (go != null) "I did it: $title" else "Later"))
+            if (go != null) setOnClickPendingIntent(R.id.tick, go)
+        })
+        if (medicines) now.doses().take(5).forEachIndexed { i, x -> val s = x.slot!!; val may = offer(s, now.day, now.at) in listOf(Offer.TAKE, Offer.SOON); row(on { medicine(x.names[0]) }, called(x.names), if (x.state == "missed") "Missed at ${clock12(x.time)}" else s.small, x.state == "taken", if (may) tell("done", 20 + i, "dose:${now.today}:${s.id}", s.id) else null) }
+        else now.goals.filter { it.slots.isEmpty() }.sortedBy { isDone(it, now.day) }.take(5).forEachIndexed { i, g -> val done = isDone(g, now.day); val counts = g.id == "habit:walk" && counted(now.day); row(on { goal(g.id) }, g.title, if (counts) "%,d of %,d steps".format(java.util.Locale.ROOT, now.steps ?: 0, now.stepGoal ?: 0) else "", done, if (done || counts) null else tell("done", 30 + i, "bar:${now.today}:${g.id}", g.id)) }
+    }
+    internal fun large(c: Context, now: Now, empty: Boolean, open: (String, Int) -> PendingIntent, tell: (String, Int, String, String) -> PendingIntent, show: Top? = null) = RemoteViews(c.packageName, R.layout.widget_large).apply {
+        fun see(id: Int, yes: Boolean) = setViewVisibility(id, if (yes) View.VISIBLE else View.GONE)
+        fun say(title: String, more: String) { setTextViewText(R.id.title, tr(title)); setTextViewText(R.id.next, tr(more)); see(R.id.next, more.isNotEmpty()) }
+        fun picture(b: Bitmap?) { see(R.id.art, b != null); if (b != null) setImageViewBitmap(R.id.art, b) }
+        fun tick(go: PendingIntent?, says: String = "Done") { see(R.id.tick, go != null); if (go != null) { setOnClickPendingIntent(R.id.tick, go); setContentDescription(R.id.tick, tr(says)) } }
+        setOnClickPendingIntent(R.id.all, open("today", 5))
+        see(R.id.faces, false)
+        if (empty) { say("Medsis", "Tap to start"); picture(null); tick(null); see(R.id.below, false); return@apply }
+        see(R.id.below, true)
+        when (val t = show ?: top(now)) {
+            is Top.Tablets -> { say("Time for ${t.slot.called}", t.slot.small); picture(art { medicine(t.slot.medicines[0]) }); tick(tell("done", 6, "dose:${now.today}:${t.slot.id}", t.slot.id), "I took it") }
+            is Top.Habit -> { say(t.goal.title, "Done today?"); picture(art { goal(t.goal.id) }); tick(tell("done", 7, "bar:${now.today}:${t.goal.id}", t.goal.id)) }
+            Top.Feel -> {
+                say("How are you?", ""); picture(null); tick(null); see(R.id.faces, true)
+                for ((n, x) in listOf(Triple(R.id.good, "good", "Good"), Triple(R.id.okay, "okay", "So-so"), Triple(R.id.bad, "bad", "Not well")).withIndex()) {
+                    val (id, mood, label) = x
+                    setImageViewBitmap(id, art { face(mood) }); setContentDescription(id, tr(label))
+                    // Not well: the app opens and asks what is wrong.
+                    setOnClickPendingIntent(id, if (mood == "bad") open("sheet:unwell", 11) else tell("feel", 8 + n, "feel:${now.today}", mood))
+                }
+            }
+            is Top.Rest -> { say(t.title, t.more); picture(if (t.done) art { check() } else null); tick(null) }
+        }
+        val list = rings(now)
+        setImageViewBitmap(R.id.rings, ringsPicture(c, list))
+        setContentDescription(R.id.rings, tr(list.joinToString(". ") { "${it.organ!!.label}, ${it.done} of ${it.of} done today" }))
+        setTextViewText(R.id.streak, "${now.streak}"); setContentDescription(R.id.streak, tr("${now.streak} ${if (now.streak == 1) "day" else "days"} in a row"))
+    }
+}
