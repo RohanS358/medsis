@@ -1,7 +1,7 @@
 /** Everything behind the interface. Plain Node, so it can be tested without opening a window. */
 import { createHash } from 'node:crypto'
 import { randomBytes } from 'node:crypto'
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import type { Alert, Api, CareView, Category, Contact, Doc, Done, Message, Overview, Ref, ReminderSettings, Shares, Stream, Told, Update } from '../shared/types.ts'
 import { addDays, human, localMinute, sign } from '../shared/dates.ts'
@@ -16,7 +16,7 @@ import { openDb } from './db.ts'
 import { buildFacts, changedSince } from './facts.ts'
 import { findAlerts, judgeStrip, suggest, summary } from './history.ts'
 import { openAccount, plainCode, readable } from './account.ts'
-import { addressee, buildUpdate, CODE_LENGTH, fetchUpdate, homeAddress, openUpdate, PORT, REPLIES, sealUpdate, sendReply, startSharing } from './family.ts'
+import { addressee, buildUpdate, CODE_LENGTH, fetchUpdate, homeAddress, openUpdate, PORT, REPLIES, sealUpdate, sendReply, sendSeen, startSharing } from './family.ts'
 import { Answer, createOnline, unwrapKey, wrapKey, type Login } from './online.ts'
 import { readPaper } from './pdf.ts'
 import { COPY_PROMPT, readPhotoText, tidy } from './photo.ts'
@@ -34,6 +34,7 @@ export interface Setup { dataDir: string; resourcesDir: string; ai: Ai; today: (
 /** Everything except deleting the account, which is the job of people.ts. */
 export type Own = Omit<Api, 'deleteAccount'>
 
+const MAX_PAPER = 30e6, TOO_LARGE = 'This file is too large or empty'
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/
 const CATEGORIES: Category[] = ['illness', 'allergy', 'medicine', 'family', 'symptom', 'habit', 'reading']
 const text = (v: unknown, max = 2000) => { if (typeof v !== 'string') throw new Error('Expected text'); return v.trim().slice(0, max) }
@@ -155,17 +156,20 @@ export async function createBackend(o: Setup) {
     return buildUpdate(all, c, account.state().name, now, new Map([...db.told()].filter(([k]) => k.startsWith(`${id}:`)).map(([k, v]) => [k.slice(`${id}:`.length), v.reply])), missed)
   }
   let stopSharing: (() => void) | null = null
+  /** Updates given out over the Wi-Fi and not confirmed yet. Each is confirmed once, so a repeated receipt does nothing. */
+  const out = new Map<string, { to: number; items: string[] }>()
   async function share(on: boolean) {
     if (!on) { stopSharing?.(); stopSharing = null; return }
     stopSharing ??= await startSharing({
       update(id) {
         const c = contactAsked(id)
         if (!c) return null
-        const u = updateFor(c.id), sealed = sealUpdate(u, c.code)
-        arrived(c.id, itemsOf(u))
-        return sealed
+        // Handed out is not arrived: anyone on the Wi-Fi can ask, and the connection may break. It counts once their app confirms it.
+        const u = updateFor(c.id), version = randomBytes(16).toString('hex')
+        out.set(version, { to: c.id, items: itemsOf(u) }); if (out.size > 200) out.delete(out.keys().next().value!)
+        return sealUpdate({ ...u, version }, c.code)
       },
-      reply: takeReply,
+      reply: takeReply, seen: takeSeen,
     }, o.port ?? PORT)
   }
   const itemsOf = (u: Update) => [...u.episodes.map(e => `e${e.id}`), ...u.notes.map(n => `n${n.id}`)]
@@ -174,12 +178,21 @@ export async function createBackend(o: Setup) {
     db.contactSeen(contactId)
     if (items.map(item => db.markTold(item, contactId, clock())).some(Boolean)) o.send({ type: 'changed' })
   }
+  function takeSeen(id: string, sealed: Buffer): boolean {
+    const c = contactAsked(id)
+    if (!c) return false
+    const { version } = openUpdate<{ version: string }>(sealed, c.code, 'seen'), given = out.get(version)
+    if (given?.to !== c.id) return false
+    out.delete(version); arrived(c.id, given.items)
+    return true
+  }
   function takeReply(id: string, sealed: Buffer): boolean {
     const c = contactAsked(id)
     if (!c) return false
-    const { item, words } = openUpdate<{ item: string; words: string }>(sealed, c.code, 'reply'), was = db.told().get(`${c.id}:${item}`)
-    if (!was || !REPLIES.includes(words)) return false
-    if (was.reply !== words) { db.saveReply(item, c.id, words); o.notify?.({ key: `reply:${item}`, title: `${c.name} answered`, body: words, page: 'home' }); o.send({ type: 'nudge', title: `${c.name} answered`, body: words, page: 'home' }); o.send({ type: 'changed' }) }
+    const { item, words } = openUpdate<{ item: string; words: string }>(sealed, c.code, 'reply'), known = db.told().get(`${c.id}:${item}`)
+    if (!REPLIES.includes(words) || (!known && !itemsOf(updateFor(c.id)).includes(item))) return false
+    if (!known) arrived(c.id, [item]) // an answer proves that they have it, also from an update sent as a file
+    if (known?.reply !== words) { db.saveReply(item, c.id, words); o.notify?.({ key: `reply:${item}`, title: `${c.name} answered`, body: words, page: 'home' }); o.send({ type: 'nudge', title: `${c.name} answered`, body: words, page: 'home' }); o.send({ type: 'changed' }) }
     return true
   }
 
@@ -306,11 +319,13 @@ export async function createBackend(o: Setup) {
     for (const a of u.alerts) tell(`alert:${a.title}`, `Something to check with ${u.from}`, 'Open Medsis to see what it is.')
     for (const d of u.doses ?? []) if (d.state === 'missed') tell(`missed:${day}:${d.name}`, `${u.from}: tablets not ticked`, `${d.name}, ${d.time}. It may only be the tick that was forgotten.`)
   }
+  /** Kept here first, confirmed after. */
+  const keep = (p: { id: number; address: string; code: string }, u: Update) => { receive(p.id, u); return u.version && p.address ? sendSeen(p.address, p.code, u.version) : undefined }
   let checking = false, lastCheck = 0
   async function checkPeople() {
     if (checking) return
     checking = true
-    try { for (const p of db.people()) if (p.address || online.live()) await newest(p.address, p.code).then(u => p.update && u.at < p.update.at ? db.receive(p.id, null, '') : receive(p.id, u)).catch(e => db.receive(p.id, null, (e as Error).message)) }
+    try { for (const p of db.people()) if (p.address || online.live()) await newest(p.address, p.code).then(u => p.update && u.at < p.update.at ? db.receive(p.id, null, '') : keep(p, u)).catch(e => db.receive(p.id, null, (e as Error).message)) }
     finally { checking = false; o.send({ type: 'changed' }) }
   }
 
@@ -462,13 +477,13 @@ export async function createBackend(o: Setup) {
       let added = 0
       const problems: string[] = []
       for (const path of await (o.pickFiles?.() ?? [])) {
-        const r = await addPdf(basename(path), () => readFileSync(path))
+        const r = await addPdf(basename(path), () => { if (statSync(path).size > MAX_PAPER) throw new Error(TOO_LARGE); return readFileSync(path) })
         added += r.added; problems.push(...r.problems)
       }
       return { added, problems }
     },
     async addFile(name, bytes) {
-      if (!(bytes instanceof Uint8Array) || !bytes.length || bytes.length > 30e6) throw new Error('This file is too large or empty')
+      if (!(bytes instanceof Uint8Array) || !bytes.length || bytes.length > MAX_PAPER) throw new Error(TOO_LARGE)
       return addPdf(basename(text(name, 200)) || 'paper', () => Buffer.from(bytes))
     },
     removePaper(docId) { if (files.has(docId)) { dropPaper(docId); db.mark('paper', paperKey(docId)) } },
@@ -603,7 +618,7 @@ export async function createBackend(o: Setup) {
       if (code.length !== CODE_LENGTH) throw new Error(`The code has ${CODE_LENGTH} letters and numbers. This one has ${code.length}.`)
       const first = at || online.live() ? await newest(at, code).catch(e => { if (at) throw e; return null }) : null // refuse a wrong code or address now, not later
       db.addPerson(code, at)
-      if (first) receive(db.people().find(p => p.code === code)!.id, first)
+      if (first) await keep(db.people().find(p => p.code === code)!, first)
     },
     removePerson: id => db.removePerson(id),
     checkPeople,
