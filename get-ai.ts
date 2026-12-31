@@ -51,7 +51,7 @@ else {
     await pipeline(createReadStream(archive), createZstdDecompress(), tar.stdin)
     if (await ended) throw new Error('The engine could not be unpacked')
   } else if (file.endsWith('.zip') && process.platform !== 'win32') execFileSync('unzip', ['-q', archive, '-d', dir]) // only the tar of Windows and macOS opens a zip
-  else execFileSync('tar', ['-xf', archive, '-C', dir])
+  else execFileSync(process.platform === 'win32' ? join(process.env.SystemRoot!, 'System32', 'tar.exe') : 'tar', ['-xf', archive, '-C', dir]) // in Git's shell, "tar" is another one
   const lib = join(dir, 'lib', 'ollama')
   if (existsSync(lib)) for (const d of readdirSync(lib, { withFileTypes: true })) if (d.isDirectory()) rmSync(join(lib, d.name), { recursive: true }) // one folder for each kind of card
   renameSync(dir, done); rmSync(archive)

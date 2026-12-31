@@ -28,7 +28,7 @@ async function filled(d: string, k: Keychain | null = keychain) {
 
 test('a copied disk says nothing', async () => {
   const d = dir(), { b, code } = await filled(d); b.close()
-  for (const f of every(d)) { const t = readFileSync(f).toString('latin1'); assert.doesNotMatch(t, /Secret-|9812345678|SQLite format|%PDF-|JFIF|Metformin/i, f); assert.ok(!t.includes(code) && !t.includes(PASS)); assert.match(f, /account\.json$|\.sealed(\.old)?$/); assert.equal(statSync(f).mode & 0o077, 0) }
+  for (const f of every(d)) { const t = readFileSync(f).toString('latin1'); assert.doesNotMatch(t, /Secret-|9812345678|SQLite format|%PDF-|JFIF|Metformin/i, f); assert.ok(!t.includes(code) && !t.includes(PASS)); assert.match(f, /account\.json$|\.sealed(\.old)?$/); if (process.platform !== 'win32') assert.equal(statSync(f).mode & 0o077, 0) } // Windows has no such bits: there her own folder keeps others out
   const thief = await start(d, makeKeychain()); assert.equal(thief.account.state().state, 'locked', 'the mark "stay signed in" is worth nothing on another computer'); assert.equal(thief.account.key(), null)
   await assert.rejects(thief.call('overview', []), /sign in/); await assert.rejects(thief.call('signIn', ['a wrong guess']), /not right/); thief.tick(); thief.close()
 })
