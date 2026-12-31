@@ -9,7 +9,7 @@ data class Card(val key: String, /** urgent, check, note or "" */ val level: Str
 private val OK = "ok" to "OK"
 private val TEST_TIMES = listOf("08:00", "09:00", "10:00", "11:00")
 /** `now` is local time, "2026-12-29T10:00". `closed`: disagreements the doctor has already heard about. */
-fun cards(r: Record, alerts: List<Alert>, episodes: List<Episode>, own: List<Reminder>, advice: List<Advice>, answers: Map<String, Answer>, closed: Set<String>, checkins: Boolean, now: String): List<Card> {
+fun cards(r: Record, alerts: List<Alert>, episodes: List<Episode>, own: List<Reminder>, advice: List<Advice>, answers: Map<String, Answer>, closed: Set<String>, checkins: Boolean, now: String, entries: List<Entry> = emptyList()): List<Card> {
     val day = now.take(10)
     val clock = minutes(now.substring(11, 16))
     val out = mutableListOf<Card>()
@@ -23,7 +23,9 @@ fun cards(r: Record, alerts: List<Alert>, episodes: List<Episode>, own: List<Rem
     for (g in forDoctor(episodes, day)) { val n = g.episodes.count { daysBetween(it.at.take(10), day) < 7 }; if (!g.urgent && n >= 3) add(Card("often:${g.what}:${g.episodes.size}", "check", "${g.what}: $n times this week", "Please phone the clinic instead of waiting for your visit.", listOf(OK))) }
     // While a check is waiting, its warning does not say the same thing twice.
     val followed = due.mapNotNull { it.entryId }.toSet()
-    fun warn(level: String) { for (a in alerts) if (a.level == level && a.refs.none { it.kind == "you" && it.entryId in followed }) add(Card("alert:${a.title}${if (level == "urgent") ":$day" else ""}", level, a.title, a.body, listOf(OK), a.refs, a.emergency == true)) }
+    // "Take something sugary" is for the day it was measured, not for the days after. It stays on "About me".
+    val old = entries.filter { it.category == "reading" && (it.data["when"] ?: "").let { w -> w.isNotEmpty() && w < day } }.map { it.id }.toSet()
+    fun warn(level: String) { for (a in alerts) if (a.level == level && a.refs.none { it.kind == "you" && (it.entryId in followed || (level == "urgent" && it.entryId in old)) }) add(Card("alert:${a.title}${if (level == "urgent") ":$day" else ""}", level, a.title, a.body, listOf(OK), a.refs, a.emergency == true)) }
     warn("urgent"); lookIn(false); warn("check")
     for (o in own) if (if (o.date == "daily") clock >= minutes(o.time) else "${o.date}T${o.time}" <= now) add(Card("own:${o.id}:${if (o.date == "daily") day else o.date}", "", o.text, "You asked me to remind you", listOf("done" to "Done", "later" to "Later")))
     for (u in r.upcoming) {

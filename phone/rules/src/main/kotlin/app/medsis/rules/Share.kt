@@ -19,7 +19,10 @@ import kotlinx.serialization.Serializable
     val from: String, val at: String, val shares: Shares, val episodes: List<UEpisode> = emptyList(), val notes: List<UNote> = emptyList(), val alerts: List<UAlert> = emptyList(), val disagreements: List<UClash> = emptyList(), val medicines: List<UMed> = emptyList(), val allergies: List<String> = emptyList(),
     val doses: List<UDose>? = null, val reminders: List<UReminder> = emptyList(), val results: List<UResult> = emptyList(), val upcoming: List<UComing> = emptyList(), val questions: List<String> = emptyList(), val history: List<UEntry> = emptyList(),
     /** Only from a phone. A laptop's update comes without it. */ val about: UAbout? = null,
+    /** Names this one copy, so that the family's app can confirm it. Only over the Wi-Fi, and missing from an older Medsis. */ val version: String? = null,
 )
+/** What an update carries that she may be told about once it has arrived. */
+fun Update.items() = episodes.map { "e${it.id}" } + notes.map { "n${it.id}" }
 /** An organ as the picture of the body shows it: the last result, and today's care from 0 to 1. */
 @Serializable data class UOrgan(val id: String, val label: String = "", val value: String = "", val more: String = "", val mark: String? = null, val critical: Boolean = false, /** "126/78" and "mmHg", where it is a number. */ val number: String = "", val unit: String = "", val done: Int = 0, val of: Int = 0, val care: Float = 0f) { val odd get() = mark != null && mark != "Inside" }
 @Serializable data class UFact(val text: String, val more: String = "")

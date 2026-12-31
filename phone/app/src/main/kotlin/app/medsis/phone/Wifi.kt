@@ -44,25 +44,31 @@ object Wifi {
     fun address(): String? = try { NetworkInterface.getNetworkInterfaces().toList().filter { it.isUp && Regex("^(wlan|swlan|ap|eth)").containsMatchIn(it.name) }.flatMap { it.inetAddresses.toList() }.filterIsInstance<Inet4Address>().mapNotNull { it.hostAddress }.firstOrNull { isHome(it) && !it.startsWith("169.254") && !it.startsWith("127.") } } catch (_: IOException) { null }
 
     // ---------- her side ----------
+    /** Updates given out and not confirmed yet: which contact, and what was in them. Each is confirmed once, so a repeated receipt does nothing. */
+    private val out = object : LinkedHashMap<String, Pair<Long, List<String>>>() { override fun removeEldestEntry(e: Map.Entry<String, Pair<Long, List<String>>>) = size > 200 }
     /** What is answered to someone on the network. null: nothing, whatever the reason. Without the code nobody learns whether a contact exists. */
     fun answer(c: Context, m: Medsis, method: String, path: String, body: ByteArray): ByteArray? {
-        val (kind, id) = Regex("^/(update|reply)/([0-9a-f]{32})$").find(path)?.destructured ?: return null
+        val (kind, id) = Regex("^/(update|reply|seen)/([0-9a-f]{32})$").find(path)?.destructured ?: return null
         val who = m.now.contacts.find { Seal.addressee(it.code) == id } ?: return null
         val told = m.store.told(who.id)
         if (kind == "update" && method == "GET") {
-            val u = m.updateFor(who)
-            val box = Seal.update(json.encodeToString(Update.serializer(), u), who.code)
-            // It is there now, so she may be told that it has reached them.
-            val new = (u.episodes.map { "e${it.id}" } + u.notes.map { "n${it.id}" }).filter { it !in told }
-            for (x in new) m.store.tell(x, who.id, m.at())
-            if (new.isNotEmpty()) m.refresh()
-            return box
+            // Handed out is not arrived: anyone on the Wi-Fi can ask, and the connection may break. It counts once their app confirms it.
+            val u = m.updateFor(who).copy(version = Seal.hex(Seal.random(16)))
+            synchronized(out) { out[u.version!!] = who.id to u.items() }
+            return Seal.update(json.encodeToString(Update.serializer(), u), who.code)
+        }
+        if (kind == "seen" && method == "POST") {
+            val version = Json.parseToJsonElement(Seal.openUpdate(body, who.code, "seen")).jsonObject["version"]?.jsonPrimitive?.contentOrNull ?: return null
+            val items = synchronized(out) { out[version]?.takeIf { it.first == who.id }?.also { out.remove(version) } }?.second ?: return null
+            m.arrived(who.id, items)
+            return "ok".toByteArray()
         }
         if (kind == "reply" && method == "POST") {
             val o = Json.parseToJsonElement(Seal.openUpdate(body, who.code, "reply")).jsonObject
             val item = o["item"]?.jsonPrimitive?.contentOrNull ?: return null
             val words = o["words"]?.jsonPrimitive?.contentOrNull ?: return null
-            if (item !in told || words !in REPLIES) return null
+            // An answer proves that they have it, but only of something this person was shown.
+            if (words !in REPLIES || (item !in told && item !in m.updateFor(who).items())) return null
             if (told[item] != words) { m.store.tell(item, who.id, m.at(), words); Alerts.show(c, "reply:$item", "${who.name} answered", words); m.refresh() }
             return "ok".toByteArray()
         }
@@ -131,12 +137,14 @@ object Wifi {
             if (everyone) looked = System.currentTimeMillis()
             for (p in people) {
                 val got = find(p, m.store.kept.local.found[p], everyone)
-                if (got != null) { m.store.local { it.copy(found = it.found + (p to got.first)) }; receive(c, m.store, p, got.second) }
+                if (got != null) { m.store.local { it.copy(found = it.found + (p to got.first)) }; if (receive(c, m.store, p, got.second)) got.second.version?.let { v -> seen(got.first, PORT, p, v) } }
                 else m.store.local { it.copy(problems = it.problems + (p to if (address() == null) "This phone is not on Wi-Fi" else "They are not on this Wi-Fi now")) }
             }
         } }
         m.refresh()
     }
+    /** Tells her Medsis that this update was opened and kept here. If it gets lost, the next one is confirmed instead. */
+    fun seen(host: String, port: Int, code: String, version: String) = runCatching { ask(host, port, "POST", "/seen/${Seal.addressee(code)}", Seal.update(buildJsonObject { put("version", version) }.toString(), code, "seen"), 3000) }.getOrNull() != null
     suspend fun reply(m: Medsis, person: String, item: String, words: String) = withContext(Dispatchers.IO) {
         val host = m.store.kept.local.found[person]
         val box = Seal.update(buildJsonObject { put("item", item); put("words", words) }.toString(), person, "reply")
@@ -144,10 +152,13 @@ object Wifi {
         if (!ok) throw IOException("I can't reach them on this Wi-Fi. Please call instead.")
     }
 }
-/** One update for the family's side, from the Wi-Fi or from the online copy. An older one never replaces a newer one. */
-fun receive(c: Context, store: Store, p: String, u: Update) {
+/** One update for the family's side, from the Wi-Fi or from the online copy. An older one never replaces a newer one: then it returns false. */
+fun receive(c: Context, store: Store, p: String, u: Update): Boolean {
     val old = store.kept.local.received[p]
-    if (old == null || u.at >= old.at) { store.local { it.copy(received = it.received + (p to u), problems = it.problems - p) }; Alerts.family(c, store, p, u) }
+    if (old != null && u.at < old.at) return false
+    store.local { it.copy(received = it.received + (p to u), problems = it.problems - p) }
+    Alerts.family(c, store, p, u)
+    return true
 }
 
 /** Keeps the door open while the app is closed. It uses the notification of today's bar, so there is still only one. */

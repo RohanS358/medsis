@@ -24,6 +24,8 @@ class TypedTest {
 
     @Test fun `warnings and offers`() { assertEquals(t.alerts, alerts); assertEquals(t.suggestions, suggest(t.entries, r, docs)) }
     @Test fun `danger signs in hundreds of sentences`() = t.signs.forEach { h -> assertEquals(h.found, symptomsIn(h.text, r.watches, docs.passages()).map { Found1(it.name, it.urgent, it.watch?.text ?: "") }, h.text) }
+    @Serializable data class Harm(val text: String, val many: Boolean, val dark: Boolean)
+    @Test fun `too many tablets, and not wanting to live`() { val all = read<List<Harm>>("harm"); all.forEach { assertEquals(it, Harm(it.text, tooMany(it.text), dark(it.text))) }; assertEquals(15, all.count { it.many }); assertEquals(13, all.count { it.dark }) }
     @Test fun `old strips`() = t.strips.forEach { assertEquals(it, judgeStrip(it.typed, r)) }
     @Test fun stories() = assertEquals(t.stories, t.episodes.map(::story))
     @Test fun questions() = assertEquals(t.questions, questionsFor(r, docs, alerts, Golden.slots("maya").slots, Golden.TODAY).map { Q(it.id, it.text, it.why) }.sortedBy { it.key })

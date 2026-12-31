@@ -88,10 +88,11 @@ fun findAlerts(entries: List<Entry>, r: Record, docs: List<Doc>): List<Alert> {
             }
             "symptom" -> if (g("ongoing") != "No") {
                 val said = what + if (g("when").isNotEmpty()) ", since ${g("when").replaceFirst(Regex("^since ", I), "")}" else ""
-                val watch = symptomsIn("$what ${g("note")}", r.watches, passages).firstNotNullOfOrNull { it.watch }
+                val signs = symptomsIn("$what ${g("note")}", r.watches, passages)
+                val watch = signs.firstNotNullOfOrNull { it.watch }
                 val report = watch != null && watch.text.has("""\b(report|tell the clinic|contact the clinic|see the clinic)\b""")
                 val ask = "Something I feel: ${small(said)}. What could it be?"
-                if (watch == null && isDanger(what)) add("urgent", "Get help about: $what", "This can be serious. If it is happening now, please get medical help. This is general safety advice, not from your papers.", ask = ask, emergency = true)
+                if (watch == null && (isDanger(what) || signs.firstOrNull()?.urgent == true)) add("urgent", "Get help about: $what", "This can be serious. If it is happening now, please get medical help. This is general safety advice, not from your papers.", ask = ask, emergency = true)
                 else if (watch != null) add(if (watch.urgent) "urgent" else "check", if (watch.urgent) "Get help about: $what" else if (report) "$what: your papers say to report this" else "$what: your papers mention this", "\"${watch.text}\"${if (watch.urgent) " If this is happening now, please get medical help. Don't wait for your next visit." else if (report) " Please phone the clinic rather than waiting for your visit." else ""}", listOf(watch.ref), ask, watch.urgent)
                 else if (what.isNotEmpty()) add("note", "New for your doctor", "Your papers don't say anything about this, so I can't tell you what it means. I've added it to your questions.", ask = ask)
             }
@@ -112,14 +113,57 @@ fun findAlerts(entries: List<Entry>, r: Record, docs: List<Doc>): List<Alert> {
                 val lines = passages.filter { it.section.has("family history") }
                 if (lines.isNotEmpty() && lines.none { overlap(what, it.text) && overlap(g("who"), it.text) }) add("note", "${g("who").ifEmpty { "Family" }}: $what is not in your papers", "Family illnesses can matter to your doctor. I've added it to your questions.", ask = "Family illness to tell you about: ${if (g("who").isEmpty()) "" else "my ${g("who").lowercase()}, "}${small(what)}. Does it matter for me?")
             }
-            "reading" -> if (g("kind") == "Blood pressure") {
-                val n = g("value").split('/').map { it.toDoubleOrNull() ?: 0.0 }
-                val top = r.series.find { it.key == "bp" }?.points?.maxByOrNull { it.value }
-                if (top != null && n.size > 1 && n[1] != 0.0 && (n[0] > top.value || n[1] > (top.value2 ?: 999.0))) add("check", "${g("value")} is higher than any reading in your papers", "The highest there is ${shown(top)} on ${human(top.date)}. Your papers don't say at what number to call, so please phone the clinic and ask.", listOf(top.ref), "I measured ${g("value")} at home. At what reading should I call you?")
-            }
+            "reading" -> readingAlert(e.data, r, docs)?.let { add(it.level, it.title, it.body, it.refs, it.ask, it.emergency) }
         }
     }
     return out.sortedBy { listOf("urgent", "check", "note").indexOf(it.level) }
+}
+/** A meter may show either unit, and it may not be said which. No one measures 34 mmol/L, or less than 34 mg/dL, and can still write it down. */
+private fun inMg(value: Double, unit: String = "") = if (unit.has("mmol") || (!unit.has("mg") && value < 34)) value * 18 else value
+/** A number measured at home, beside the ones in the papers. Where a common limit is used instead, it says that it is general. */
+fun readingAlert(d: Map<String, String>, r: Record, docs: List<Doc>): Alert? {
+    val passages = docs.filter { it.personal }.passages()
+    val silent = "Your papers don't say at what number to call"
+    val general = "That is general safety advice, not from your papers."
+    val said = d["value"] ?: ""
+    fun alert(level: String, title: String, body: String, refs: List<Ref>, ask: String, emergency: Boolean? = null) = Alert("", level, title, body, refs, ask, emergency)
+    if (d["kind"] == "Blood pressure") {
+        val (hi, lo) = said.split('/').map { it.toDoubleOrNull() ?: 0.0 }.let { it[0] to (it.getOrNull(1) ?: 0.0) }
+        if (hi == 0.0 || lo == 0.0) return null
+        val top = r.series.find { it.key == "bp" }?.points?.maxByOrNull { it.value }
+        val ask = "I measured $said at home. At what reading should I call you?"
+        if (hi >= 180 || lo >= 120) return alert("urgent", "$said is very high", "Please phone the clinic now. If your chest hurts, your head hurts badly, or it is hard to see or speak, call the ambulance. $general${if (top != null) " The highest in your papers is ${shown(top)}, on ${human(top.date)}, and they don't say at what number to call." else ""}", listOfNotNull(top?.ref), ask, true)
+        if (hi < 90 || lo < 60) {
+            val low = passages.filter { it.text.has("""blood pressure|\bbp\b""") }.flatMap { p -> Regex("""\b(\d{2,3})/(\d{2,3})\b""").findAll(p.text).map { it to ref(p) } }.minByOrNull { it.first.groupValues[1].toInt() }
+            val now = if (hi < 90) "now" else "today"
+            return alert(if (hi < 90) "urgent" else "check", "$said is low", "Please sit or lie down, and phone the clinic $now. Below 90/60 is often called low. $general${if (low != null) " The lowest in your papers is ${low.first.value}, and they don't say at what number to call." else ""}", listOfNotNull(low?.second), ask)
+        }
+        if (top != null && (hi > top.value || lo > (top.value2 ?: 999.0))) return alert("check", "$said is higher than any reading in your papers", "The highest there is ${shown(top)} on ${human(top.date)}. $silent, so please phone the clinic and ask.", listOf(top.ref), ask)
+    }
+    val value = said.toDoubleOrNull()?.takeIf { it > 0 && d["kind"] == "Blood sugar" } ?: return null
+    val note = d["note"] ?: ""
+    val mg = inMg(value, note)
+    val mmol = mg != value
+    val shown = "$said ${if (mmol) "mmol/L" else "mg/dL"}"
+    fun both(n: Double) = Math.round(n).let { "$it mg/dL${if (mmol) ", about ${"%.1f".format(java.util.Locale.ROOT, it / 18.0)} mmol/L" else ""}" }
+    val lab = r.series.filter { Regex("""^glucose\b""").containsMatchIn(it.key) }
+    val ranged = lab.find { Regex("""^\d""").containsMatchIn(it.range) }
+    val least = ranged?.let { inMg(it.range.substringBefore(' ').toDouble(), it.unit) } ?: 70.0
+    val ask = "I measured a blood sugar of $shown at home. At what number should I call you?"
+    if (mg < least) {
+        val leaflet = r.watches.find { it.text.contains("something sugary", true) }
+        val first = if (leaflet != null) "Your papers say: ${small(leaflet.text)}" else "Take something sugary now, such as juice or sweets, and get medical help if you do not feel better. $general"
+        val range = if (ranged != null) "The laboratory's range for fasting sugar is ${ranged.range} ${ranged.unit}." else "Below 70 mg/dL is often called low."
+        return alert("urgent", "Blood sugar $shown is low", "$first $range $silent, so phone the clinic ${if (mg < 54) "now" else "today"}.", listOfNotNull(leaflet?.ref, ranged?.points?.last()?.ref), ask, if (mg < 54) true else null)
+    }
+    val seen = lab.flatMap { s -> s.points.map { inMg(it.value, s.unit) to it.ref } } + passages.filter { it.text.has("blood sugar|glucose") }.flatMap { p -> Regex("""\b(?:(\d{2,3}) (?:and|to|-) )?(\d{2,3}) ?mg/dL""", I).findAll(p.text).map { it.groupValues[2].toDouble() to ref(p) } }
+    val top = seen.maxByOrNull { it.first }
+    val far = mg > (top?.let { it.first * 1.5 } ?: 300.0)
+    if (!far && !(top != null && mg > top.first)) return null
+    if (top == null) return alert("urgent", "Blood sugar $shown is very high", "Please phone the clinic now, and tell them this number. $general", emptyList(), ask)
+    // 25 is very high on one meter and dangerously low on the other.
+    val either = if (mmol && value > 19 && note.isEmpty()) " I took mmol/L to be the unit. If your meter shows mg/dL, it is far too low instead: take something sugary first." else ""
+    return alert(if (far) "urgent" else "check", "Blood sugar $shown is ${if (far) "much " else ""}higher than any in your papers", "Please phone the clinic ${if (far) "now" else "today"}, and tell them this number.$either The highest in your papers is ${both(top.first)}, and they don't say at what number to call.", listOf(top.second), ask)
 }
 private fun overlap(a: String, b: String) = a.lowercase().split(Regex("""\W+""")).any { it.length > 3 && it !in listOf("type", "high", "blood", "with", "from") && it.take(7) in b.lowercase() }
 

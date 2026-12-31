@@ -183,7 +183,7 @@ class Online(private val app: Context, private val server: String, private val m
         for (r in there["replies"]!!.jsonArray.map { it.jsonObject }) {
             val c = people.find { Seal.addressee(it.code) == r.s("addr") } ?: continue
             val o = try { Json.parseToJsonElement(Seal.openUpdate(Seal.un64(r.s("data")!!), c.code, "reply")).jsonObject } catch (_: Exception) { continue }
-            if (o.s("words") in REPLIES && o.s("item") in store.told(c.id).keys) { store.tell(o.s("item")!!, c.id, m.at(), o.s("words")); Alerts.show(app, "reply:${o.s("item")}", "${c.name} answered", o.s("words")!!); ask("DELETE", "/replies/${r.s("id")}") }
+            if (o.s("words") in REPLIES && (o.s("item") in store.told(c.id).keys || o.s("item") in m.updateFor(c).items())) { store.tell(o.s("item")!!, c.id, m.at(), o.s("words")); Alerts.show(app, "reply:${o.s("item")}", "${c.name} answered", o.s("words")!!); ask("DELETE", "/replies/${r.s("id")}") }
         }
         for (x in updates) if (people.none { Seal.addressee(it.code) == x.s("addr") }) ask("DELETE", "/relay/${x.s("addr")}")
         for (c in people) {
@@ -194,7 +194,7 @@ class Online(private val app: Context, private val server: String, private val m
             if (was?.first == same && System.currentTimeMillis() - was.second < 15 * 60000 && updates.any { it.s("addr") == addr }) continue
             val version = Seal.hex(Seal.random(16))
             ask("PUT", "/relay/$addr", buildJsonObject { put("version", version); put("data", Seal.b64(Seal.update(json.encodeToString(Update.serializer(), u), c.code))) })
-            left[addr] = same to System.currentTimeMillis(); holds[version] = u.episodes.map { "e${it.id}" } + u.notes.map { "n${it.id}" }
+            left[addr] = same to System.currentTimeMillis(); holds[version] = u.items()
         }
     }
     /** On the family side. The server is told it arrived only after it could be opened. */

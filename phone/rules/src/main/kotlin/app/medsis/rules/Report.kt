@@ -41,7 +41,7 @@ fun report(r: Record, docs: List<Doc>, entries: List<Entry>, alerts: List<Alert>
     }
     val judged = papers.lastOrNull { d -> d.sections.any { it.title.has("^(assessment|diagnosis|impression)") } }
     val smoking = passages.find { it.third.text.has("""\b(smok|tobacco)""") }?.third
-    val home = listOf("Blood pressure", "Blood sugar", "Weight").mapNotNull { kind -> entries.filter { it.category == "reading" && it.data["kind"] == kind }.maxByOrNull { it.data["when"] ?: it.createdAt }?.let { e -> Fact("$kind ${e.data["value"]}", join(ago((e.data["when"] ?: e.createdAt).take(10)), e.data["note"]), listOf(Ref("you", "$kind ${e.data["value"]}", entryId = e.id)), true) } }
+    val home = listOf("Blood pressure", "Blood sugar", "Weight").mapNotNull { kind -> entries.filter { it.category == "reading" && it.data["kind"] == kind }.sortedBy { it.data["when"] ?: it.createdAt }.lastOrNull()?.let { e -> Fact("$kind ${e.data["value"]}", join(ago((e.data["when"] ?: e.createdAt).take(10)), e.data["note"]), listOf(Ref("you", "$kind ${e.data["value"]}", entryId = e.id)), true) } }
     return Report(
         about = listOf(if (who.age.isEmpty()) "" else "${who.age} years", who.sex, if (who.number.isEmpty()) "" else "Patient no. ${who.number}").filter { it.isNotEmpty() },
         papers = if (papers.isEmpty()) "" else "${papers.size} ${if (papers.size == 1) "paper" else "papers"}, ${human(papers[0].date)}${if (papers.size > 1) " to ${human(papers.last().date)}" else ""}",

@@ -112,22 +112,6 @@
   "ne": "ठीक छ"
  },
  {
-  "en": "Higher",
-  "ne": "बढी"
- },
- {
-  "en": "Lower",
-  "ne": "कम"
- },
- {
-  "en": "Critical, higher",
-  "ne": "धेरै बढी"
- },
- {
-  "en": "Critical, lower",
-  "ne": "धेरै कम"
- },
- {
   "en": "It has reached Dr. A. Sample",
   "ne": "Dr. A. Sample लाई खबर पुग्यो"
  },
@@ -2450,10 +2434,6 @@
  {
   "en": "Latest numbers",
   "ne": "पछिल्ला नतिजा"
- },
- {
-  "en": "from 12.5",
-  "ne": "12.5 बाट"
  },
  {
   "en": "Urgent",
@@ -4884,10 +4864,6 @@
   "ne": "प्रेसर भेटिएको"
  },
  {
-  "en": "was 12.5, blood pressure",
-  "ne": "पहिले 12.5 थियो; यो प्रेसर को हो"
- },
- {
   "en": "Next week",
   "ne": "अर्को हप्ता"
  },
@@ -5316,18 +5292,6 @@
   "ne": "प्रेसर: प्रेसर"
  },
  {
-  "en": "was 12.5, 12.5 weeks ago",
-  "ne": "पहिले 12.5 थियो; यो 12.5 हप्ताअघिको हो"
- },
- {
-  "en": "was 12.5, 12.5 months ago",
-  "ne": "पहिले 12.5 थियो; यो 12.5 महिनाअघिको हो"
- },
- {
-  "en": "was 12.5, 12.5 days ago",
-  "ne": "पहिले 12.5 थियो; यो 12.5 दिनअघिको हो"
- },
- {
   "en": "‹ Back",
   "ne": "‹ पछाडि"
  },
@@ -5714,14 +5678,6 @@
  {
   "en": "✓ In the range on the paper",
   "ne": "✓ रिपोर्टको दायराभित्र"
- },
- {
-  "en": "↑ Higher",
-  "ne": "↑ बढी"
- },
- {
-  "en": "↓ Lower",
-  "ne": "↓ कम"
  },
  {
   "en": "At home",
@@ -7046,6 +7002,1134 @@
  {
   "en": "Everything stays on this phone.",
   "ne": "सबै कुरा यही फोनमा बस्छ, बाहिर जाँदैन।"
+ },
+ {
+  "en": "12.5 h",
+  "ne": "12.5 घण्टा"
+ },
+ {
+  "en": "Go to bed half an hour earlier tonight",
+  "ne": "आज आधा घण्टा चाँडै सुत्नुहोस्"
+ },
+ {
+  "en": "Put the phone away an hour before bed",
+  "ne": "सुत्नुभन्दा एक घण्टा अगाडि फोन पर राख्नुहोस्"
+ },
+ {
+  "en": "Stand up and walk a little each hour",
+  "ne": "हरेक घण्टा एकचोटि उठेर अलिअलि हिँड्नुहोस्"
+ },
+ {
+  "en": "Take a break from the phone each hour",
+  "ne": "हरेक घण्टा फोनबाट एकछिन आराम लिनुहोस्"
+ },
+ {
+  "en": "Walk 10 minutes after dinner",
+  "ne": "बेलुकाको खानापछि १० मिनेट हिँड्नुहोस्"
+ },
+ {
+  "en": "Show your home blood pressure to your clinic",
+  "ne": "घरमा नापेको प्रेसर डाक्टरलाई देखाउनुहोस्"
+ },
+ {
+  "en": "Show your sugar readings to your clinic",
+  "ne": "घरमा नापेको सुगर डाक्टरलाई देखाउनुहोस्"
+ },
+ {
+  "en": "Tell your clinic about your weight today",
+  "ne": "तौल बढेको कुरा आजै क्लिनिकमा भन्नुहोस्"
+ },
+ {
+  "en": "Tell your clinic about your pulse",
+  "ne": "मुटुको चाल बढेको कुरा क्लिनिकमा भन्नुहोस्"
+ },
+ {
+  "en": "Your last 12.5 readings at home are about Dr. A. Sample",
+  "ne": "घरमा पछिल्लो 12.5 पटक नाप्दा Dr. A. Sample जति आयो"
+ },
+ {
+  "en": "At home, the usual aim is below 135/85. Your doctor may have set another one for you.",
+  "ne": "घरमा नाप्दा प्रायः 135/85 भन्दा कम हुनुपर्छ। तपाईंको डाक्टरले अर्कै भन्नुभएको पनि हुन सक्छ।"
+ },
+ {
+  "en": "Your sugar readings are higher this week than in the weeks before",
+  "ne": "यो हप्ता सुगर अघिल्ला हप्ताभन्दा बढी आएको छ"
+ },
+ {
+  "en": "12.5 kg more within a week",
+  "ne": "एक हप्तामै 12.5 kg बढ्यो"
+ },
+ {
+  "en": "At rest your pulse is about 12.5 this week. Usually it is 12.5.",
+  "ne": "यो हप्ता आराम गर्दा मुटुको चाल 12.5 जति छ। अरू बेला 12.5 हुन्छ।"
+ },
+ {
+  "en": "You slept about blood pressure a night this week",
+  "ne": "यो हप्ता रातमा प्रेसर जति सुत्नुभयो"
+ },
+ {
+  "en": "The phone was on for about blood pressure after 11 at night",
+  "ne": "राति ११ बजेपछि पनि प्रेसर जति फोन चल्यो"
+ },
+ {
+  "en": "The phone was on for about blood pressure after 11 at night, more than usual for you",
+  "ne": "राति ११ बजेपछि प्रेसर जति फोन चल्यो, अरू बेलाभन्दा बढी"
+ },
+ {
+  "en": "Most adults need 7 hours or more. Good sleep helps the heart and blood sugar.",
+  "ne": "ठूलो मान्छेलाई कम्तीमा ७ घण्टा निद्रा चाहिन्छ। राम्रोसँग सुत्दा मुटु र सुगरलाई फाइदा हुन्छ।"
+ },
+ {
+  "en": "Most adults need 7 hours or more",
+  "ne": "ठूलो मान्छेलाई कम्तीमा ७ घण्टा निद्रा चाहिन्छ"
+ },
+ {
+  "en": "The sleep is an estimate, from when the phone was quiet",
+  "ne": "फोन नचलेको समय हेरेर निद्राको अन्दाज गरिएको हो"
+ },
+ {
+  "en": "About blood pressure on the phone each day this week. Usually it is blood pressure.",
+  "ne": "यो हप्ता दिनको प्रेसर जति फोन चलाउनुभयो। अरू बेला प्रेसर हुन्छ।"
+ },
+ {
+  "en": "You walked about 12.5 steps a day this week. Your goal is 12.5.",
+  "ne": "यो हप्ता दिनको 12.5 पाइला जति हिँड्नुभयो। लक्ष्य 12.5 हो।"
+ },
+ {
+  "en": "Ticked on 12.5 of the last 7 days",
+  "ne": "पछिल्लो ७ दिनमा 12.5 दिन मात्र टिक लाग्यो"
+ },
+ {
+  "en": "A suggestion from Medsis, not from your doctor.",
+  "ne": "यो Medsis को सुझाव हो, डाक्टरको होइन।"
+ },
+ {
+  "en": "Tablets count most, then your doctor's advice, then leaflets.",
+  "ne": "सबैभन्दा धेरै औषधिको, त्यसपछि डाक्टरको सल्लाहको, अनि पर्चाको कुरा गनिन्छ।"
+ },
+ {
+  "en": "Your days",
+  "ne": "तपाईंको दिनचर्या"
+ },
+ {
+  "en": "Slept blood pressure",
+  "ne": "प्रेसर सुत्नुभयो"
+ },
+ {
+  "en": "Slept about blood pressure",
+  "ne": "प्रेसर जति सुत्नुभयो"
+ },
+ {
+  "en": "How did you sleep?",
+  "ne": "राति कति सुत्नुभयो?"
+ },
+ {
+  "en": "Estimated. Tap to correct it.",
+  "ne": "अन्दाज मात्र हो। मिलेन भने थिचेर मिलाउनुहोस्।"
+ },
+ {
+  "en": "From your watch",
+  "ne": "तपाईंको घडीबाट"
+ },
+ {
+  "en": "Tap to write it down",
+  "ne": "लेख्न यहाँ थिच्नुहोस्"
+ },
+ {
+  "en": "blood pressure on the phone today",
+  "ne": "आज प्रेसर फोन चल्यो"
+ },
+ {
+  "en": "blood pressure after 11 last night",
+  "ne": "हिजो राति ११ बजेपछि प्रेसर"
+ },
+ {
+  "en": "Phone time",
+  "ne": "फोन चलाएको समय"
+ },
+ {
+  "en": "Tap to switch it on in Settings",
+  "ne": "सेटिङमा गएर खोल्न यहाँ थिच्नुहोस्"
+ },
+ {
+  "en": "12.5 steps",
+  "ne": "12.5 पाइला"
+ },
+ {
+  "en": "Today's goal: 12.5",
+  "ne": "आजको लक्ष्य: 12.5"
+ },
+ {
+  "en": "Pulse at rest: 12.5",
+  "ne": "आराम गर्दा मुटुको चाल: 12.5"
+ },
+ {
+  "en": "Sleep, phone time and pulse stay on this phone.",
+  "ne": "निद्रा, फोन चलाएको समय र मुटुको चाल यही फोनमा बस्छ, बाहिर जाँदैन।"
+ },
+ {
+  "en": "Last night",
+  "ne": "हिजो राति"
+ },
+ {
+  "en": "Fell asleep",
+  "ne": "निदाएको समय"
+ },
+ {
+  "en": "Woke up",
+  "ne": "उठेको समय"
+ },
+ {
+  "en": "Please check the two times",
+  "ne": "दुवै समय फेरि हेर्नुहोस्"
+ },
+ {
+  "en": "That's right",
+  "ne": "ठीक छ"
+ },
+ {
+  "en": "Phone time and sleep",
+  "ne": "फोन चलाएको समय र निद्रा"
+ },
+ {
+  "en": "Only when the screen is on, never what you do. Stays on this phone.",
+  "ne": "स्क्रिन कहिले खुल्यो भन्ने मात्र हेर्छु, के चलाउनुभयो भन्ने हेर्दिनँ। यही फोनमा बस्छ।"
+ },
+ {
+  "en": "Time for blood pressure",
+  "ne": "प्रेसर खाने बेला भयो"
+ },
+ {
+  "en": "Time for your medicine",
+  "ne": "औषधि खाने बेला भयो"
+ },
+ {
+  "en": "Took blood pressure",
+  "ne": "प्रेसर खाएँ"
+ },
+ {
+  "en": "blood pressure is still waiting",
+  "ne": "प्रेसर खान बाँकी छ"
+ },
+ {
+  "en": "Until 8 November 2026.",
+  "ne": "8 नोभेम्बर 2026 सम्म।"
+ },
+ {
+  "en": "blood pressure missed",
+  "ne": "प्रेसर छुट्यो"
+ },
+ {
+  "en": "blood pressure. Took it? Tick it in Medsis. If not, don't take it now.",
+  "ne": "प्रेसर। खाइसक्नुभयो भने Medsis मा टिक लगाउनुहोस्। खानुभएको छैन भने अहिले नखानुहोस्।"
+ },
+ {
+  "en": "Morning blood pressure missed",
+  "ne": "बिहानको प्रेसर छुट्यो"
+ },
+ {
+  "en": "blood pressure with your first meal missed",
+  "ne": "पहिलो खानासँगको प्रेसर छुट्यो"
+ },
+ {
+  "en": "Afternoon blood pressure missed",
+  "ne": "दिउँसोको प्रेसर छुट्यो"
+ },
+ {
+  "en": "blood pressure with your second meal missed",
+  "ne": "दोस्रो खानासँगको प्रेसर छुट्यो"
+ },
+ {
+  "en": "Evening blood pressure missed",
+  "ne": "बेलुकाको प्रेसर छुट्यो"
+ },
+ {
+  "en": "Night blood pressure missed",
+  "ne": "रातिको प्रेसर छुट्यो"
+ },
+ {
+  "en": "Morning blood pressure missed 2 days in a row",
+  "ne": "बिहानको प्रेसर लगातार २ दिन छुट्यो"
+ },
+ {
+  "en": "blood pressure with your first meal missed 2 days in a row",
+  "ne": "पहिलो खानासँगको प्रेसर लगातार २ दिन छुट्यो"
+ },
+ {
+  "en": "Afternoon blood pressure missed 2 days in a row",
+  "ne": "दिउँसोको प्रेसर लगातार २ दिन छुट्यो"
+ },
+ {
+  "en": "blood pressure with your second meal missed 2 days in a row",
+  "ne": "दोस्रो खानासँगको प्रेसर लगातार २ दिन छुट्यो"
+ },
+ {
+  "en": "Evening blood pressure missed 2 days in a row",
+  "ne": "बेलुकाको प्रेसर लगातार २ दिन छुट्यो"
+ },
+ {
+  "en": "Night blood pressure missed 2 days in a row",
+  "ne": "रातिको प्रेसर लगातार २ दिन छुट्यो"
+ },
+ {
+  "en": "Next: blood pressure at 8 November 2026",
+  "ne": "अब: प्रेसर, 8 नोभेम्बर 2026"
+ },
+ {
+  "en": "blood pressure at 8 November 2026",
+  "ne": "प्रेसर, 8 नोभेम्बर 2026"
+ },
+ {
+  "en": "12.5 mg, 8 November 2026",
+  "ne": "12.5 mg, 8 नोभेम्बर 2026"
+ },
+ {
+  "en": "12.5 mg, 8 November 2026, with food",
+  "ne": "12.5 mg, 8 नोभेम्बर 2026, खानासँग"
+ },
+ {
+  "en": "Open Medsis to see it",
+  "ne": "हेर्न Medsis खोल्नुहोस्"
+ },
+ {
+  "en": "12.5 of 12.5 done today",
+  "ne": "आज 12.5 मध्ये 12.5 वटा सकियो"
+ },
+ {
+  "en": "Now, 8 November 2026",
+  "ne": "अहिले, 8 नोभेम्बर 2026"
+ },
+ {
+  "en": "Medicines today",
+  "ne": "आजका औषधि"
+ },
+ {
+  "en": "Everything of today",
+  "ne": "आजका सबै"
+ },
+ {
+  "en": "How are you?",
+  "ne": "कस्तो छ?"
+ },
+ {
+  "en": "How was today?",
+  "ne": "आजको दिन कस्तो रह्यो?"
+ },
+ {
+  "en": "Done today?",
+  "ne": "आज गर्नुभयो?"
+ },
+ {
+  "en": "Tomorrow is a new day",
+  "ne": "भोलि फेरि सुरु गरौँला"
+ },
+ {
+  "en": "All good",
+  "ne": "सब ठीक छ"
+ },
+ {
+  "en": "What does it look like?",
+  "ne": "यो कस्तो देखिन्छ?"
+ },
+ {
+  "en": "Its colour",
+  "ne": "रङ"
+ },
+ {
+  "en": "The other half",
+  "ne": "अर्को आधा"
+ },
+ {
+  "en": "Look at the medicine itself. This picture is only yours, it does not come from your papers.",
+  "ne": "औषधि हेरेर छान्नुहोस्। यो चित्र तपाईंले छानेको हो, रिपोर्टबाट आएको होइन।"
+ },
+ {
+  "en": "Choose how blood pressure looks",
+  "ne": "प्रेसर कस्तो देखिन्छ, छान्नुहोस्"
+ },
+ {
+  "en": "Round",
+  "ne": "गोलो"
+ },
+ {
+  "en": "Long",
+  "ne": "लाम्चो"
+ },
+ {
+  "en": "Capsule",
+  "ne": "क्याप्सुल"
+ },
+ {
+  "en": "Soft gel",
+  "ne": "नरम क्याप्सुल"
+ },
+ {
+  "en": "Syrup",
+  "ne": "झोल औषधि"
+ },
+ {
+  "en": "Drops",
+  "ne": "थोपा"
+ },
+ {
+  "en": "Inhaler",
+  "ne": "इन्हेलर"
+ },
+ {
+  "en": "Injection",
+  "ne": "सुई"
+ },
+ {
+  "en": "Cream",
+  "ne": "मलम"
+ },
+ {
+  "en": "Powder",
+  "ne": "धुलो"
+ },
+ {
+  "en": "Patch",
+  "ne": "टाँस्ने पट्टी"
+ },
+ {
+  "en": "Bottle",
+  "ne": "बट्टा"
+ },
+ {
+  "en": "white",
+  "ne": "सेतो"
+ },
+ {
+  "en": "yellow",
+  "ne": "पहेँलो"
+ },
+ {
+  "en": "orange",
+  "ne": "सुन्तला रङ"
+ },
+ {
+  "en": "red",
+  "ne": "रातो"
+ },
+ {
+  "en": "pink",
+  "ne": "गुलाबी"
+ },
+ {
+  "en": "purple",
+  "ne": "बैजनी"
+ },
+ {
+  "en": "blue",
+  "ne": "निलो"
+ },
+ {
+  "en": "teal",
+  "ne": "फिरोजी"
+ },
+ {
+  "en": "green",
+  "ne": "हरियो"
+ },
+ {
+  "en": "brown",
+  "ne": "खैरो"
+ },
+ {
+  "en": "Every day, 8 November 2026",
+  "ne": "हरेक दिन, 8 नोभेम्बर 2026"
+ },
+ {
+  "en": "Today, 8 November 2026",
+  "ne": "आज, 8 नोभेम्बर 2026"
+ },
+ {
+  "en": "Tomorrow, 8 November 2026",
+  "ne": "भोलि, 8 नोभेम्बर 2026"
+ },
+ {
+  "en": "Download report",
+  "ne": "रिपोर्ट डाउनलोड गर्ने"
+ },
+ {
+  "en": "Choose a picture of you",
+  "ne": "आफ्नो फोटो छान्नुहोस्"
+ },
+ {
+  "en": "Change your name",
+  "ne": "नाम फेर्ने"
+ },
+ {
+  "en": "Keep the name",
+  "ne": "नाम राख्ने"
+ },
+ {
+  "en": "Remove the picture",
+  "ne": "फोटो हटाउने"
+ },
+ {
+  "en": "Nothing goes over the internet",
+  "ne": "इन्टरनेटमा केही जाँदैन"
+ },
+ {
+  "en": "Everything stays on this phone. Family you added get their part over your home Wi-Fi.",
+  "ne": "सबै कुरा यही फोनमा रहन्छ। तपाईंले थपेको परिवारले घरको Wi-Fi बाट आफ्नो भाग मात्र पाउँछ।"
+ },
+ {
+  "en": "Everything stays on this phone. News comes over the home Wi-Fi.",
+  "ne": "सबै कुरा यही फोनमा रहन्छ। खबर घरको Wi-Fi बाट आउँछ।"
+ },
+ {
+  "en": "They get this over your home Wi-Fi, locked with their code. Nothing goes over the internet. Away from home, please call.",
+  "ne": "यो उहाँहरूले घरको Wi-Fi बाट, आफ्नो कोडले मात्र खुल्ने गरी पाउनुहुन्छ। इन्टरनेटमा केही जाँदैन। घर बाहिर हुँदा फोन गर्नुहोस्।"
+ },
+ {
+  "en": "Saved. They get it on your Wi-Fi.",
+  "ne": "राखियो। तपाईंको Wi-Fi मा आएपछि उहाँले पाउनुहुन्छ।"
+ },
+ {
+  "en": "Dr. A. Sample sees it when their phone is on your Wi-Fi. Until then, please call.",
+  "ne": "Dr. A. Sample को फोन तपाईंको Wi-Fi मा आएपछि देख्नुहुन्छ। त्यतिन्जेल फोन गर्नुहोस्।"
+ },
+ {
+  "en": "Has a warning sign",
+  "ne": "खतराको लक्षण छ"
+ },
+ {
+  "en": "Not well today",
+  "ne": "आज सन्चो छैन"
+ },
+ {
+  "en": "12.5 not ticked today",
+  "ne": "आज 12.5 वटामा टिक लागेको छैन"
+ },
+ {
+  "en": "Feels good today",
+  "ne": "आज सन्चै हुनुहुन्छ"
+ },
+ {
+  "en": "Feels so-so today",
+  "ne": "आज ठिकठिकै हुनुहुन्छ"
+ },
+ {
+  "en": "No trouble told today",
+  "ne": "आज केही समस्या भन्नुभएको छैन"
+ },
+ {
+  "en": "12.5 of 12.5 today",
+  "ne": "आज 12.5 मध्ये 12.5"
+ },
+ {
+  "en": "Reports",
+  "ne": "रिपोर्टहरू"
+ },
+ {
+  "en": "Their notes",
+  "ne": "उहाँले लेखेको"
+ },
+ {
+  "en": "Only the list. The papers themselves stay with them.",
+  "ne": "यो सूची मात्र हो। रिपोर्ट उहाँसँगै रहन्छ।"
+ },
+ {
+  "en": "The last result",
+  "ne": "पछिल्लो नतिजा"
+ },
+ {
+  "en": "No result shared.",
+  "ne": "नतिजा देखाइएको छैन।"
+ },
+ {
+  "en": "‹ Everyone",
+  "ne": "‹ सबै जना"
+ },
+ {
+  "en": "Looking…",
+  "ne": "खोज्दै…"
+ },
+ {
+  "en": "Look again",
+  "ne": "फेरि खोज्ने"
+ },
+ {
+  "en": "Remove this person",
+  "ne": "यो मान्छे हटाउने"
+ },
+ {
+  "en": "Both of you on the same Wi-Fi, with Medsis open. I find their phone or laptop by myself.",
+  "ne": "दुवै जना एउटै Wi-Fi मा बसेर Medsis खोल्नुहोस्। उहाँको फोन वा ल्यापटप म आफैँ खोज्छु।"
+ },
+ {
+  "en": "They are not on this Wi-Fi now",
+  "ne": "उहाँ अहिले यो Wi-Fi मा हुनुहुन्न"
+ },
+ {
+  "en": "This phone is not on Wi-Fi",
+  "ne": "यो फोन Wi-Fi मा छैन"
+ },
+ {
+  "en": "I can't reach them on this Wi-Fi. Please call instead.",
+  "ne": "यो Wi-Fi मा उहाँलाई भेटिनँ। फोन गर्नुहोस्।"
+ },
+ {
+  "en": "They are not on this Wi-Fi now. This is from 8 November 2026 at 8 November 2026.",
+  "ne": "उहाँ अहिले यो Wi-Fi मा हुनुहुन्न। यो 8 नोभेम्बर 2026, 8 नोभेम्बर 2026 को खबर हो।"
+ },
+ {
+  "en": "This phone is not on Wi-Fi. This is from 8 November 2026 at 8 November 2026.",
+  "ne": "यो फोन Wi-Fi मा छैन। यो 8 नोभेम्बर 2026, 8 नोभेम्बर 2026 को खबर हो।"
+ },
+ {
+  "en": "Your family can see how you are, on your Wi-Fi",
+  "ne": "तपाईंको Wi-Fi मा परिवारले तपाईंको हालखबर देख्न सक्छ"
+ },
+ {
+  "en": "Dr. A. Sample: blood pressure not ticked",
+  "ne": "Dr. A. Sample: प्रेसर मा टिक लागेको छैन"
+ },
+ {
+  "en": "Pinch, or press twice, to look closer.",
+  "ne": "ठूलो पार्न दुई औँलाले तन्काउनुहोस् वा दुईपटक छुनुहोस्।"
+ },
+ {
+  "en": "Look closer",
+  "ne": "नजिकबाट हेर्ने"
+ },
+ {
+  "en": "Whole page",
+  "ne": "पूरै पाना"
+ },
+ {
+  "en": "Put this away",
+  "ne": "हटाउने"
+ },
+ {
+  "en": "I could not open this picture",
+  "ne": "यो फोटो खोल्न सकिनँ"
+ },
+ {
+  "en": "Tap to see what to do.",
+  "ne": "के गर्ने, हेर्न छुनुहोस्।"
+ },
+ {
+  "en": "No visit planned",
+  "ne": "डाक्टरकहाँ जाने दिन तोकिएको छैन"
+ },
+ {
+  "en": "All taken",
+  "ne": "सबै खाइयो"
+ },
+ {
+  "en": "day in a row",
+  "ne": "दिन लगातार"
+ },
+ {
+  "en": "days in a row",
+  "ne": "दिन लगातार"
+ },
+ {
+  "en": "of 12.5",
+  "ne": "12.5 मध्ये"
+ },
+ {
+  "en": "You feel good",
+  "ne": "तपाईंलाई सन्चै छ"
+ },
+ {
+  "en": "You feel so-so",
+  "ne": "तपाईं ठिकठिकै हुनुहुन्छ"
+ },
+ {
+  "en": "I did it: blood pressure",
+  "ne": "गरेँ: प्रेसर"
+ },
+ {
+  "en": "Please call now, and don't take any more tablets. This can be serious. That is general safety advice, not from your papers. I am doing the rest.",
+  "ne": "अहिल्यै फोन गरिहाल्नुहोस्, र अब एउटै चक्की पनि नखानुहोस्। यो सानो कुरा नहुन सक्छ। यो सबैलाई भनिने सल्लाह हो, तपाईंको रिपोर्टमा लेखेको होइन। बाँकी म गर्छु।"
+ },
+ {
+  "en": "This can be serious.",
+  "ne": "यो सानो कुरा नहुन सक्छ।"
+ },
+ {
+  "en": "I am doing the rest.",
+  "ne": "बाँकी म गर्छु।"
+ },
+ {
+  "en": "Please call now. This is a warning sign in your papers.",
+  "ne": "अहिल्यै फोन गरिहाल्नुहोस्। यस्तो भए तुरुन्तै देखाउनू भनेर तपाईंको रिपोर्टमै लेखेको छ।"
+ },
+ {
+  "en": "Please call the ambulance now, and stay near someone you trust. You don't have to be alone with this. I have not written this down or told anyone.",
+  "ne": "अहिल्यै एम्बुलेन्सलाई फोन गर्नुहोस्, र आफ्नो मान्छेको छेउमै बस्नुहोस्। यो पीडा एक्लै बोक्नु पर्दैन। मैले यो कतै लेखेको छैन, कसैलाई भनेको पनि छैन।"
+ },
+ {
+  "en": "I want to be sure, so I have not ticked anything.",
+  "ne": "पक्का नभई टिक लगाउँदिनँ।"
+ },
+ {
+  "en": "Was that more than you usually take at one time?",
+  "ne": "एक पटकमा खाने गरेकोभन्दा बढी खानुभयो?"
+ },
+ {
+  "en": "Yes, more",
+  "ne": "हो, बढी खाएँ"
+ },
+ {
+  "en": "No, my usual",
+  "ne": "होइन, सधैँ जत्ति नै"
+ },
+ {
+  "en": "Thank you for telling me.",
+  "ne": "भन्नुभयो, राम्रो गर्नुभयो।"
+ },
+ {
+  "en": "It was too much",
+  "ne": "बढी भयो"
+ },
+ {
+  "en": "I feel unwell",
+  "ne": "मलाई सन्चो छैन"
+ },
+ {
+  "en": "Which one was it?",
+  "ne": "कुन चाहिँ खानुभयो?"
+ },
+ {
+  "en": "Please don't take any more blood pressure.",
+  "ne": "अब प्रेसर नखानुहोस्।"
+ },
+ {
+  "en": "It was stopped.",
+  "ne": "यो बन्द भइसकेको औषधि हो।"
+ },
+ {
+  "en": "It was only for a short time, and that is over.",
+  "ne": "यो केही दिनलाई मात्र दिएको थियो, त्यो सकियो।"
+ },
+ {
+  "en": "Call your pharmacist or the clinic today, and tell them you took it.",
+  "ne": "आजै औषधि पसल वा क्लिनिकमा फोन गरेर यो खाएको कुरा भन्नुहोस्।"
+ },
+ {
+  "en": "I took blood pressure after it was stopped. Does that matter?",
+  "ne": "प्रेसर बन्द भइसकेपछि पनि मैले खाएछु। केही हुन्छ कि?"
+ },
+ {
+  "en": "I took blood pressure after it was finished. Does that matter?",
+  "ne": "प्रेसर खाने दिन सकिएपछि पनि मैले खाएछु। केही हुन्छ कि?"
+ },
+ {
+  "en": "I took blood pressure 12.5 mg, but my papers say blood pressure. Does that matter?",
+  "ne": "मैले प्रेसर 12.5 mg खाएँ, तर रिपोर्टमा प्रेसर छ। केही हुन्छ कि?"
+ },
+ {
+  "en": "once daily, for 12.5 days, then stop",
+  "ne": "दिनमा एक पटक, 12.5 दिन खाएर छोड्ने"
+ },
+ {
+  "en": "The laboratory's range for fasting sugar is Dr. A. Sample mg/dL.",
+  "ne": "खाली पेटमा सुगर Dr. A. Sample mg/dL हुनुपर्छ भनेर ल्याबले मान्छ।"
+ },
+ {
+  "en": "The laboratory's range for fasting sugar is Dr. A. Sample mmol/L.",
+  "ne": "खाली पेटमा सुगर Dr. A. Sample mmol/L हुनुपर्छ भनेर ल्याबले मान्छ।"
+ },
+ {
+  "en": "Below 70 mg/dL is often called low.",
+  "ne": "70 mg/dL भन्दा कम भए सुगर घटेको मानिन्छ।"
+ },
+ {
+  "en": "Your papers don't say at what number to call, so phone the clinic now.",
+  "ne": "कति पुगेपछि फोन गर्ने भनेर रिपोर्टमा लेखेको छैन, त्यसैले अहिल्यै क्लिनिकमा फोन गर्नुहोस्।"
+ },
+ {
+  "en": "Your papers don't say at what number to call, so phone the clinic today.",
+  "ne": "कति पुगेपछि फोन गर्ने भनेर रिपोर्टमा लेखेको छैन, त्यसैले आजै क्लिनिकमा फोन गर्नुहोस्।"
+ },
+ {
+  "en": "Take something sugary now, such as juice or sweets, and get medical help if you do not feel better.",
+  "ne": "अहिल्यै जुस वा मिठाई जस्तो गुलियो केही खाइहाल्नुहोस्, र ठीक भएन भने अस्पताल जानुहोस्।"
+ },
+ {
+  "en": "I compared it with these papers.",
+  "ne": "मैले यी रिपोर्टसँग दाँजेर हेरेँ।"
+ },
+ {
+  "en": "Blood sugar 12.5 mg/dL is low",
+  "ne": "सुगर 12.5 mg/dL छ, यो कम हो"
+ },
+ {
+  "en": "Blood sugar 12.5 mmol/L is low",
+  "ne": "सुगर 12.5 mmol/L छ, यो कम हो"
+ },
+ {
+  "en": "Blood sugar 12.5 mg/dL is very high",
+  "ne": "सुगर 12.5 mg/dL छ, यो धेरै बढी हो"
+ },
+ {
+  "en": "Blood sugar 12.5 mmol/L is very high",
+  "ne": "सुगर 12.5 mmol/L छ, यो धेरै बढी हो"
+ },
+ {
+  "en": "Blood sugar 12.5 mg/dL is higher than any in your papers",
+  "ne": "सुगर 12.5 mg/dL छ, अहिलेसम्मकै बढी"
+ },
+ {
+  "en": "Blood sugar 12.5 mmol/L is higher than any in your papers",
+  "ne": "सुगर 12.5 mmol/L छ, अहिलेसम्मकै बढी"
+ },
+ {
+  "en": "Blood sugar 12.5 mg/dL is much higher than any in your papers",
+  "ne": "सुगर 12.5 mg/dL छ, अहिलेसम्मकोभन्दा निकै बढी"
+ },
+ {
+  "en": "Blood sugar 12.5 mmol/L is much higher than any in your papers",
+  "ne": "सुगर 12.5 mmol/L छ, अहिलेसम्मकोभन्दा निकै बढी"
+ },
+ {
+  "en": "I measured a blood sugar of 12.5 mg/dL at home. At what number should I call you?",
+  "ne": "घरमा नाप्दा सुगर 12.5 mg/dL आयो। कति पुग्यो भने फोन गर्ने?"
+ },
+ {
+  "en": "I measured a blood sugar of 12.5 mmol/L at home. At what number should I call you?",
+  "ne": "घरमा नाप्दा सुगर 12.5 mmol/L आयो। कति पुग्यो भने फोन गर्ने?"
+ },
+ {
+  "en": "Please phone the clinic now, and tell them this number.",
+  "ne": "अहिल्यै क्लिनिकमा फोन गरेर यो नम्बर भन्नुहोस्।"
+ },
+ {
+  "en": "Please phone the clinic today, and tell them this number.",
+  "ne": "आजै क्लिनिकमा फोन गरेर यो नम्बर भन्नुहोस्।"
+ },
+ {
+  "en": "Please phone the clinic now.",
+  "ne": "अहिल्यै क्लिनिकमा फोन गर्नुहोस्।"
+ },
+ {
+  "en": "The highest in your papers is 12.5 mg/dL, and they don't say at what number to call.",
+  "ne": "रिपोर्टमा सबैभन्दा बढी 12.5 mg/dL थियो। कति पुगेपछि फोन गर्ने भनेर लेखेको छैन।"
+ },
+ {
+  "en": "The highest in your papers is 12.5 mg/dL, about 12.5 mmol/L, and they don't say at what number to call.",
+  "ne": "रिपोर्टमा सबैभन्दा बढी 12.5 mg/dL थियो, मोटामोटी 12.5 mmol/L। कति पुगेपछि फोन गर्ने भनेर लेखेको छैन।"
+ },
+ {
+  "en": "The highest in your papers is 12.5, on 8 November 2026, and they don't say at what number to call.",
+  "ne": "रिपोर्टमा सबैभन्दा बढी 12.5 थियो, 8 नोभेम्बर 2026 मा। कति पुगेपछि फोन गर्ने भनेर लेखेको छैन।"
+ },
+ {
+  "en": "The lowest in your papers is 12.5, and they don't say at what number to call.",
+  "ne": "रिपोर्टमा सबैभन्दा कम 12.5 थियो। कति पुगेपछि फोन गर्ने भनेर लेखेको छैन।"
+ },
+ {
+  "en": "If your meter shows mg/dL, it is far too low instead: take something sugary first.",
+  "ne": "तपाईंको मेसिनमा mg/dL लेखेको छ भने चाहिँ सुगर धेरै घटेको हो: पहिला गुलियो केही खाइहाल्नुहोस्।"
+ },
+ {
+  "en": "12.5 is low",
+  "ne": "12.5 कम हो"
+ },
+ {
+  "en": "12.5 is very high",
+  "ne": "12.5 धेरै बढी हो"
+ },
+ {
+  "en": "Please sit or lie down, and phone the clinic now.",
+  "ne": "बस्नुहोस् वा पल्टिनुहोस्, र अहिल्यै क्लिनिकमा फोन गर्नुहोस्।"
+ },
+ {
+  "en": "Please sit or lie down, and phone the clinic today.",
+  "ne": "बस्नुहोस् वा पल्टिनुहोस्, र आजै क्लिनिकमा फोन गर्नुहोस्।"
+ },
+ {
+  "en": "Below 90/60 is often called low.",
+  "ne": "90/60 भन्दा कम भए प्रेसर घटेको मानिन्छ।"
+ },
+ {
+  "en": "If your chest hurts, your head hurts badly, or it is hard to see or speak, call the ambulance.",
+  "ne": "छाती दुख्यो, टाउको साह्रै दुख्यो, आँखा देखिएन वा बोल्न गाह्रो भयो भने एम्बुलेन्स बोलाउनुहोस्।"
+ },
+ {
+  "en": "That sounds very heavy.",
+  "ne": "तपाईंको मन साह्रै भारी रहेछ।"
+ },
+ {
+  "en": "Do you sometimes feel that you don't want to live?",
+  "ne": "कहिलेकाहीँ बाँच्न मन लाग्दैन जस्तो हुन्छ?"
+ },
+ {
+  "en": "No, only sad",
+  "ne": "होइन, मन दुखेको मात्र हो"
+ },
+ {
+  "en": "took too many tablets, since 8 November 2026",
+  "ne": "8 नोभेम्बर 2026 मा धेरै चक्की खाएको"
+ },
+ {
+  "en": "headache, since 8 November 2026",
+  "ne": "8 नोभेम्बर 2026 देखि टाउको दुखेको"
+ },
+ {
+  "en": "cough, since 8 November 2026",
+  "ne": "8 नोभेम्बर 2026 देखि खोकी"
+ },
+ {
+  "en": "Your papers say: take something sugary and get medical help if you do not feel better.",
+  "ne": "तपाईंको रिपोर्टमा लेखेको छ: गुलियो केही खाइहाल्नुहोस्, र ठीक भएन भने अस्पताल जानुहोस्।"
+ },
+ {
+  "en": "I took mmol/L to be the unit.",
+  "ne": "मैले यसलाई mmol/L मानेँ।"
+ },
+ {
+  "en": "The highest there is 12.5 on 8 November 2026.",
+  "ne": "रिपोर्टमा सबैभन्दा बढी 12.5 थियो, 8 नोभेम्बर 2026 मा।"
+ },
+ {
+  "en": "Your papers don't say at what number to call, so please phone the clinic and ask.",
+  "ne": "कति पुगेपछि फोन गर्ने भनेर लेखेको छैन, त्यसैले क्लिनिकमा फोन गरेर सोध्नुहोस्।"
+ },
+ {
+  "en": "Please call now.",
+  "ne": "अहिल्यै फोन गरिहाल्नुहोस्।"
+ },
+ {
+  "en": "This is a warning sign in your papers.",
+  "ne": "यस्तो भए तुरुन्तै देखाउनू भनेर तपाईंको रिपोर्टमै लेखेको छ।"
+ },
+ {
+  "en": "Dr. A. Sample, 8 November 2026 says blood pressure.",
+  "ne": "Dr. A. Sample, 8 नोभेम्बर 2026: प्रेसर।"
+ },
+ {
+  "en": "shaking or sweating, since 8 November 2026",
+  "ne": "8 नोभेम्बर 2026 देखि काम छुटेको वा पसिना आएको"
+ },
+ {
+  "en": "took too many tablets, since this morning",
+  "ne": "आज बिहान धेरै चक्की खाएको"
+ },
+ {
+  "en": "\"Dr. A. Sample\" If this is happening now, please get medical help. Don't wait for your next visit.",
+  "ne": "\"Dr. A. Sample\" अहिले यस्तै भइरहेको छ भने अस्पताल जानुहोस्। अर्को पटक देखाउने दिन नकुर्नुहोस्।"
+ },
+ {
+  "en": "\"Dr. A. Sample\" Please phone the clinic rather than waiting for your visit.",
+  "ne": "\"Dr. A. Sample\" देखाउने दिन नकुरी क्लिनिकमा फोन गर्नुहोस्।"
+ },
+ {
+  "en": "Someone who listens, 12.5",
+  "ne": "मनको कुरा सुनिदिने मान्छे, 12.5"
+ },
+ {
+  "en": "Above range",
+  "ne": "हुनुपर्नेभन्दा बढी"
+ },
+ {
+  "en": "Below range",
+  "ne": "हुनुपर्नेभन्दा कम"
+ },
+ {
+  "en": "Critical, above range",
+  "ne": "हुनुपर्नेभन्दा धेरै बढी"
+ },
+ {
+  "en": "Critical, below range",
+  "ne": "हुनुपर्नेभन्दा धेरै कम"
+ },
+ {
+  "en": "↑ Above range",
+  "ne": "↑ हुनुपर्नेभन्दा बढी"
+ },
+ {
+  "en": "↓ Below range",
+  "ne": "↓ हुनुपर्नेभन्दा कम"
+ },
+ {
+  "en": "↑↑ Critical, above range",
+  "ne": "↑↑ हुनुपर्नेभन्दा धेरै बढी"
+ },
+ {
+  "en": "↓↓ Critical, below range",
+  "ne": "↓↓ हुनुपर्नेभन्दा धेरै कम"
+ },
+ {
+  "en": "↑ Above the range on the paper",
+  "ne": "↑ हुनुपर्नेभन्दा बढी"
+ },
+ {
+  "en": "↓ Below the range on the paper",
+  "ne": "↓ हुनुपर्नेभन्दा कम"
+ },
+ {
+  "en": "down from 12.5",
+  "ne": "12.5 बाट घटेको"
+ },
+ {
+  "en": "down from 12.5, blood pressure",
+  "ne": "12.5 बाट घटेको; यो प्रेसर को हो"
+ },
+ {
+  "en": "down from 12.5, 12.5 weeks ago",
+  "ne": "12.5 बाट घटेको; यो 12.5 हप्ताअघिको हो"
+ },
+ {
+  "en": "down from 12.5, 12.5 months ago",
+  "ne": "12.5 बाट घटेको; यो 12.5 महिनाअघिको हो"
+ },
+ {
+  "en": "down from 12.5, 12.5 days ago",
+  "ne": "12.5 बाट घटेको; यो 12.5 दिनअघिको हो"
+ },
+ {
+  "en": "Down from 12.5",
+  "ne": "12.5 बाट घटेको"
+ },
+ {
+  "en": "Down from 12.5, blood pressure",
+  "ne": "12.5 बाट घटेको; यो प्रेसर को हो"
+ },
+ {
+  "en": "Down from 12.5, 12.5 weeks ago",
+  "ne": "12.5 बाट घटेको; यो 12.5 हप्ताअघिको हो"
+ },
+ {
+  "en": "Down from 12.5, 12.5 months ago",
+  "ne": "12.5 बाट घटेको; यो 12.5 महिनाअघिको हो"
+ },
+ {
+  "en": "Down from 12.5, 12.5 days ago",
+  "ne": "12.5 बाट घटेको; यो 12.5 दिनअघिको हो"
+ },
+ {
+  "en": "up from 12.5",
+  "ne": "12.5 बाट बढेको"
+ },
+ {
+  "en": "up from 12.5, blood pressure",
+  "ne": "12.5 बाट बढेको; यो प्रेसर को हो"
+ },
+ {
+  "en": "up from 12.5, 12.5 weeks ago",
+  "ne": "12.5 बाट बढेको; यो 12.5 हप्ताअघिको हो"
+ },
+ {
+  "en": "up from 12.5, 12.5 months ago",
+  "ne": "12.5 बाट बढेको; यो 12.5 महिनाअघिको हो"
+ },
+ {
+  "en": "up from 12.5, 12.5 days ago",
+  "ne": "12.5 बाट बढेको; यो 12.5 दिनअघिको हो"
+ },
+ {
+  "en": "Up from 12.5",
+  "ne": "12.5 बाट बढेको"
+ },
+ {
+  "en": "Up from 12.5, blood pressure",
+  "ne": "12.5 बाट बढेको; यो प्रेसर को हो"
+ },
+ {
+  "en": "Up from 12.5, 12.5 weeks ago",
+  "ne": "12.5 बाट बढेको; यो 12.5 हप्ताअघिको हो"
+ },
+ {
+  "en": "Up from 12.5, 12.5 months ago",
+  "ne": "12.5 बाट बढेको; यो 12.5 महिनाअघिको हो"
+ },
+ {
+  "en": "Up from 12.5, 12.5 days ago",
+  "ne": "12.5 बाट बढेको; यो 12.5 दिनअघिको हो"
+ },
+ {
+  "en": "the same as 12.5",
+  "ne": "12.5 जत्ति नै"
+ },
+ {
+  "en": "the same as 12.5, blood pressure",
+  "ne": "12.5 जत्ति नै; यो प्रेसर को हो"
+ },
+ {
+  "en": "the same as 12.5, 12.5 weeks ago",
+  "ne": "12.5 जत्ति नै; यो 12.5 हप्ताअघिको हो"
+ },
+ {
+  "en": "the same as 12.5, 12.5 months ago",
+  "ne": "12.5 जत्ति नै; यो 12.5 महिनाअघिको हो"
+ },
+ {
+  "en": "the same as 12.5, 12.5 days ago",
+  "ne": "12.5 जत्ति नै; यो 12.5 दिनअघिको हो"
+ },
+ {
+  "en": "The same as 12.5",
+  "ne": "12.5 जत्ति नै"
+ },
+ {
+  "en": "The same as 12.5, blood pressure",
+  "ne": "12.5 जत्ति नै; यो प्रेसर को हो"
+ },
+ {
+  "en": "The same as 12.5, 12.5 weeks ago",
+  "ne": "12.5 जत्ति नै; यो 12.5 हप्ताअघिको हो"
+ },
+ {
+  "en": "The same as 12.5, 12.5 months ago",
+  "ne": "12.5 जत्ति नै; यो 12.5 महिनाअघिको हो"
+ },
+ {
+  "en": "The same as 12.5, 12.5 days ago",
+  "ne": "12.5 जत्ति नै; यो 12.5 दिनअघिको हो"
+ },
+ {
+  "en": "The same from 12.5, blood pressure",
+  "ne": "12.5 जत्ति नै; यो प्रेसर को हो"
+ },
+ {
+  "en": "These records were saved by a newer Medsis. Please install the newest one. Your records are safe, and nothing was changed",
+  "ne": "यो विवरण नयाँ Medsis ले राखेको हो। नयाँ Medsis राख्नुहोस्। तपाईंको विवरण जस्ताको तस्तै छ, केही फेरिएको छैन"
+ },
+ {
+  "en": "I want to be sure. Did you take too many tablets? Then tap here, and I will get you help.",
+  "ne": "एकपटक पक्का गरौँ: धेरै चक्की खानुभएको हो? हो भने यहाँ थिच्नुहोस्, म मद्दत मिलाउँछु।"
+ },
+ {
+  "en": "I want to be sure. Did you faint? Then tap here, and I will get you help.",
+  "ne": "एकपटक पक्का गरौँ: बेहोस हुनुभएको हो? हो भने यहाँ थिच्नुहोस्, म मद्दत मिलाउँछु।"
+ },
+ {
+  "en": "A talk",
+  "ne": "कुराकानी"
+ },
+ {
+  "en": "Your blood pressure dose is 12.5 mg, and you said 12.5 mg.",
+  "ne": "तपाईंले खाने प्रेसर 12.5 mg हो, तर 12.5 mg भन्नुभयो।"
+ },
+ {
+  "en": "Don't take an extra one to make up for it.",
+  "ne": "नपुगेको मिलाउन भनेर थप चक्की नखानुहोस्।"
+ },
+ {
+  "en": "Ask your pharmacist today what to do about this dose.",
+  "ne": "यो छाकको के गर्ने, आजै औषधि पसलमा सोध्नुहोस्।"
+ },
+ {
+  "en": "That is more than your papers say.",
+  "ne": "यो रिपोर्टमा लेखेकोभन्दा बढी हो।"
+ },
+ {
+  "en": "Call your pharmacist or the clinic today, before you take the next one.",
+  "ne": "अर्को छाक खानुअघि आजै औषधि पसल वा क्लिनिकमा फोन गर्नुहोस्।"
+ },
+ {
+  "en": "Don't take an extra one to put it right.",
+  "ne": "मिलाउन भनेर थप चक्की नखानुहोस्।"
+ },
+ {
+  "en": "Call your pharmacist or the clinic today, before your next tablet, and tell them what you took and when.",
+  "ne": "अर्को छाक खानुअघि आजै औषधि पसल वा क्लिनिकमा फोन गरेर के खानुभयो, कति बेला खानुभयो, भन्नुहोस्।"
  },
  {
   "en": "Your Metformin now is 1000 mg twice daily with meals. Dr. A. Sample set this dose on 8 November 2026.",
