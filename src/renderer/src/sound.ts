@@ -1,6 +1,6 @@
 /** Medsis's five sounds. Only one at a time, never over the voice or the microphone, and all off with one switch in Settings. */
 import done from './sounds/all_task_complete.mp3'
-import click from './sounds/click_sound.mp3'
+import click from './sounds/click_sound.mp3?no-inline' // small enough to be put into the code, where the window's own rules would not let it play
 import medicine from './sounds/Medicine_alert_for_continuous_loop.mp3'
 import notice from './sounds/notification.mp3'
 import popup from './sounds/popup_screen_notification.mp3'
