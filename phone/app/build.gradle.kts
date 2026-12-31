@@ -2,9 +2,17 @@ plugins { id("com.android.application"); kotlin("plugin.serialization"); kotlin(
 android {
     namespace = "app.medsis.phone"
     compileSdk { version = release(37) { minorApiLevel = 2 } }
-    defaultConfig { applicationId = "app.medsis.phone"; minSdk = 28; targetSdk = 37; versionCode = 1; versionName = "1.0"
+    defaultConfig { applicationId = "app.medsis.phone"; minSdk = 28; targetSdk = 37
+        // One version for both apps, from the laptop's package.json: 1.2.3 is number 10203.
+        versionName = Regex("\"version\"\\s*:\\s*\"([^\"]*)\"").find(rootDir.resolve("../package.json").readText())!!.groupValues[1]
+        versionCode = versionName!!.split(".").fold(0) { all, n -> all * 100 + n.toInt() }
         // The same server as the laptop: resources/online.json.
         buildConfigField("String", "SERVER", "\"${Regex("\"server\"\\s*:\\s*\"([^\"]*)\"").find(rootDir.resolve("../resources/online.json").readText())?.groupValues?.get(1) ?: ""}\"")
+    }
+    // Only a release has the key. It comes from outside, never from this folder.
+    System.getenv("MEDSIS_KEYSTORE")?.let { file ->
+        signingConfigs.create("release") { storeFile = File(file); storePassword = System.getenv("MEDSIS_KEYSTORE_PASSWORD"); keyAlias = System.getenv("MEDSIS_KEY_ALIAS") ?: "medsis"; keyPassword = storePassword }
+        buildTypes.getByName("release") { signingConfig = signingConfigs.getByName("release") }
     }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     buildFeatures { compose = true; buildConfig = true }

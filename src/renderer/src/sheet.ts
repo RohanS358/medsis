@@ -1,10 +1,12 @@
+import font from './fonts/RethinkSans.ttf?inline'
+
 /** The summary as it stands on screen, on white paper: the same picture and lines, with everything unfolded. Opened charts and buttons stay behind. */
 export function onePage(sheet: HTMLElement) {
   const copy = sheet.cloneNode(true) as HTMLElement
   copy.querySelectorAll('.deeper, .on-screen, .to svg, summary svg').forEach(x => x.remove())
   copy.querySelectorAll('details').forEach(x => { x.open = true })
   return `<!doctype html><meta charset="utf-8"><title>Health summary</title><style>
-*{box-sizing:border-box;margin:0;padding:0}body{font:9.5pt/1.34 'Rethink Sans',system-ui,'Noto Sans Devanagari',sans-serif;color:#111}
+@font-face{font-family:'Rethink Sans';src:url(${font});font-weight:400 800}*{box-sizing:border-box;margin:0;padding:0}body{font:9.5pt/1.27 'Rethink Sans',system-ui,'Noto Sans Devanagari',sans-serif;color:#111}
 button{all:unset}ul{list-style:none}ol{padding-left:14pt;columns:2;column-gap:20pt}ol li{break-inside:avoid;padding:1pt 0}b{font-weight:600}em{font-style:normal;color:#333}small,.none{color:#444;font-size:8pt}
 header{display:flex;justify-content:space-between;gap:16pt;border-bottom:1.2pt solid #195a5f;padding-bottom:4pt}header h2{font-size:17pt;line-height:1.2;border:0;margin:0;color:#111}header>p{text-align:right;font-size:8.5pt}
 h2,summary{font-size:10.5pt;font-weight:600;color:#195a5f;border-bottom:.5pt solid #bbb;margin:7pt 0 2pt;list-style:none}h3{font-size:8.5pt;color:#444;margin-top:3pt}
