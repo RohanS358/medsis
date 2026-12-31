@@ -25,7 +25,7 @@ fun Set<String>.andSaid(key: String) = (this + key).partition { it.startsWith("f
 /** The linked Google account, as on the laptop. `key` encrypts what is sent; `wrapped` is that key, closed with the recovery code. */
 @Serializable data class Cloud(val user: String, val email: String, val token: String?, val key: String, val wrapped: String, val unsent: String? = null)
 /** Lines with positions, not what was made of them, so better rules also read old papers. */
-@Serializable class Paper(val id: String, val file: String, val lines: List<Line>, val pages: List<Page>, val pdf: String)
+@Serializable class Paper(val id: String, val file: String, val lines: List<Line>, val pages: List<Page>, val pdf: String, /** What the person checked on a photo. Then `pdf` names the photo. */ val text: String? = null)
 
 private val json = Json { ignoreUnknownKeys = true }
 private fun s(v: String?) = if (v == null) JsonNull else JsonPrimitive(v)
@@ -145,16 +145,16 @@ class Store(private val vault: Vault) {
         val bad = mutableListOf<String>()
         return vault.names().filter { it.startsWith("paper-") }.mapNotNull { n -> try { n to json.decodeFromString(Paper.serializer(), vault.read(n)!!.decodeToString()) } catch (_: IOException) { bad += n; null } }.toMap().also { broken = bad }
     }
-    fun papers(): List<Doc> = stored().values.map { buildDoc(it.lines, it.pages, it.id, it.file) }.sortedWith(compareBy({ it.date }, { it.file }))
+    fun papers(): List<Doc> = together(stored().values.map { if (it.text != null) readPhotoText(it.text, it.id, it.file, it.pages[0]) else buildDoc(it.lines, it.pages, it.id, it.file) })
     fun pdf(id: String): ByteArray? = stored().values.find { it.id == id }?.let { vault.read(it.pdf) }
-    fun addPaper(id: String, file: String, lines: List<Line>, pages: List<Page>, bytes: ByteArray) {
+    fun addPaper(id: String, file: String, lines: List<Line>, pages: List<Page>, bytes: ByteArray, text: String? = null) {
         val pdf = "pdf-" + Vault.newName()
         broken.firstOrNull()?.let { vault.setAside(it) } // the one she was asked to add again
         vault.write(pdf, bytes)
-        vault.write("paper-" + Vault.newName(), json.encodeToString(Paper.serializer(), Paper(id, file, lines, pages, pdf)).toByteArray())
+        vault.write("paper-" + Vault.newName(), json.encodeToString(Paper.serializer(), Paper(id, file, lines, pages, pdf, text)).toByteArray())
     }
     fun removePaper(id: String) { for ((n, p) in stored()) if (p.id == id) { vault.delete(n); vault.delete(p.pdf) } }
-    fun paperRow(id: String): Fields? = stored().values.find { it.id == id }?.let { mapOf("file" to s(it.file), "bytes" to s(Base64.getEncoder().encodeToString(vault.read(it.pdf)!!)), "text" to JsonNull) }
+    fun paperRow(id: String): Fields? = stored().values.find { it.id == id }?.let { mapOf("file" to s(it.file), "bytes" to s(Base64.getEncoder().encodeToString(vault.read(it.pdf)!!)), "text" to s(it.text)) }
     /** A picture of her, for this phone only. */
     var face: ByteArray?
         get() = try { vault.read("face") } catch (_: IOException) { null }

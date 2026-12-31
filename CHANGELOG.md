@@ -11,6 +11,18 @@ The newest first. Versions follow [semantic versioning](https://semver.org).
 - All of this on the phone too. There the goodbye comes with Back, the medicine rings together with the heartbeat, and a silent phone stays silent.
 - The phone's widgets have one margin, grow with the size they are given, and spread evenly over it. Longer words shrink before they are cut.
 
+- The phone reads photos of papers, and scans, with a small AI of its own. Nothing leaves the phone, and nothing counts until the person has compared it with the photo.
+- An invitation to family is also a QR code, on the laptop and the phone. The phone scans it itself, and any other scanner there offers to open Medsis, which asks before it connects.
+- Papers are read more carefully, on the laptop and the phone:
+  - An allergy such as "Penicillin (hives and throat swelling)" was lost, and "MD" after a doctor's name was taken for one.
+  - "Stop it if you vomit" no longer counts as stopped, and what was given once in hospital is no tablet to take at home.
+  - "74 U/L (H)" was shown as low, for the L in U/L.
+  - Tables with tight rows, results without headings, and doses such as 250 mg/5 ml are read whole.
+  - 02/07/2026 is read as February when the other papers write the month first. A slip with only a name on it belongs to the person whose name the others carry.
+  - "All TB medicines were stopped" stops them, and a tablet "until end of July" is over in August.
+  - Visits to two doctors are both kept.
+- The phone took ordinary print for headings in PDFs made by some programs.
+
 ## 1.1.0
 
 The first version on GitHub.

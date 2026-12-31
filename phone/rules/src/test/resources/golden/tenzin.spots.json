@@ -1,0 +1,40 @@
+[
+ {
+  "id": "kidneys",
+  "label": "Kidneys, creatinine",
+  "mark": null,
+  "more": "9 months ago",
+  "refs": [
+   {
+    "docId": "ffb4abf75e16",
+    "kind": "paper",
+    "lines": [
+     5
+    ],
+    "quote": "Creatinine; 0.8"
+   }
+  ],
+  "series": {
+   "key": "creatinine",
+   "label": "Creatinine (kidneys)",
+   "points": [
+    {
+     "date": "2026-03-18",
+     "ref": {
+      "docId": "ffb4abf75e16",
+      "kind": "paper",
+      "lines": [
+       5
+      ],
+      "quote": "Creatinine; 0.8"
+     },
+     "value": 0.8,
+     "where": "Lab"
+    }
+   ],
+   "range": "",
+   "unit": ""
+  },
+  "value": "0.8 "
+ }
+]

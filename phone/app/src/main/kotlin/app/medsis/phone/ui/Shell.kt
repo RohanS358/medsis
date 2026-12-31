@@ -132,7 +132,7 @@ val PLACES_TO_GO = listOf(Triple("today", "Today", Icons.home), Triple("meds", "
             if (d == null) { Small("This paper is no longer here."); continue }
             Head(d.title); Small(listOf(if (d.date.isEmpty()) "" else human(d.date), d.author.ifEmpty { d.org }).filter { it.isNotEmpty() }.joinToString(", "))
             val pages = if (r.lines.isEmpty()) d.pages.indices.toList() else r.lines.map { d.lines[it].page - 1 }.distinct()
-            for (p in pages) PageView(d, p, r.lines.map { d.lines[it] }.filter { it.page == p + 1 }.map { Offset(it.x.toFloat(), it.y.toFloat()) to Size(it.w.toFloat(), it.h.toFloat()) }) { sh.m.store.pdf(d.id)?.let { render(c.cacheDir, it, p) } }
+            for (p in pages) PageView(d, p, if (d.photo) emptyList() else r.lines.map { d.lines[it] }.filter { it.page == p + 1 }.map { Offset(it.x.toFloat(), it.y.toFloat()) to Size(it.w.toFloat(), it.h.toFloat()) }) { sh.m.store.pdf(d.id)?.let { if (d.photo) android.graphics.BitmapFactory.decodeByteArray(it, 0, it.size) else render(c.cacheDir, it, p) } }
         }
     }
 }

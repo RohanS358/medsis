@@ -9,6 +9,10 @@ Medsis's own code is under the MIT licence, in [LICENSE](LICENSE). These parts, 
 | eSpeak NG pronunciation data | `resources/voice/espeak-ng-data` | GPL-3.0 |
 | sherpa-onnx speech engine, which includes eSpeak NG code | `node_modules/sherpa-onnx-*` | Apache-2.0, with GPL-3.0 parts |
 | Rethink Sans font | `src/renderer/src/fonts` | SIL Open Font License 1.1 |
+| PP-OCRv5 mobile models (finding text, English, Devanagari) by PaddlePaddle, in the phone app | `resources/eye` (fetched by `npm run eye`) | Apache-2.0 |
+| ONNX Runtime by Microsoft, in the phone app | from Maven | MIT |
+| ZXing (QR codes) and CameraX by Google, in the phone app | from Maven | Apache-2.0 |
+| qrcode-generator by Kazuhiko Arase, in the laptop app | `node_modules/qrcode-generator` | MIT |
 | Mukta font by Ek Type | `resources/nepali` | SIL Open Font License 1.1 |
 | Five sounds: click, notification, pop-up, medicine alert, all done | `src/renderer/src/sounds`, and the same files in `phone/app/src/main/res/raw` | **Origin and licence not yet written down.** To be settled before the next release |
 

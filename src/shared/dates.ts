@@ -38,11 +38,11 @@ export function weeksOf(month: string): (string | null)[][] {
 
 const real = (y: number, m: number, d: number) => { const iso = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`; return y >= 1900 && y < 2070 && m >= 1 && m <= 12 && new Date(iso + 'T00:00:00Z').toISOString().slice(0, 10) === iso ? iso : '' }
 const DATE = /\b(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})\b|\b(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})\b|\b(\d{1,2})(?:st|nd|rd|th)?[-\s]+([A-Za-z]{3,9})\.?,?[-\s]+(\d{4})\b|\b([A-Za-z]{3,9})\.? (\d{1,2})(?:st|nd|rd|th)?,? (\d{4})\b/g
-/** Dates as papers write them. 3/4/2026 is read day first and marked unsure. A Nepali year such as 2083 is not turned into one of these, but left out. */
-export function datesIn(text: string): { iso: string; at: number; unsure: boolean }[] {
+/** Dates as papers write them. 3/4/2026 is read day first (unless the paper is known to put the month first) and marked unsure. A Nepali year such as 2083 is not turned into one of these, but left out. */
+export function datesIn(text: string, monthFirst = false): { iso: string; at: number; unsure: boolean }[] {
   const month = (s: string) => MONTHS.findIndex(m => m.slice(0, 3).toLowerCase() === s.slice(0, 3).toLowerCase() && m.toLowerCase().startsWith(s.toLowerCase().replace(/^sept$/, 'sep'))) + 1
   return [...text.matchAll(DATE)].flatMap(m => {
-    const n = m.map(Number), first = n[4] > 12 || n[5] <= 12
+    const n = m.map(Number), first = n[4] > 12 || (n[5] <= 12 && !monthFirst)
     const iso = m[1] ? real(n[1], n[2], n[3]) : m[4] ? (first ? real(n[6], n[5], n[4]) : real(n[6], n[4], n[5])) : m[7] ? real(n[9], month(m[8]), n[7]) : real(n[12], month(m[10]), n[11])
     return iso ? [{ iso, at: m.index, unsure: !!m[4] && n[4] <= 12 && n[5] <= 12 && n[4] !== n[5] }] : []
   })

@@ -1,0 +1,135 @@
+[
+ {
+  "by": "Dr. H. Nonesuch",
+  "date": "2026-12-01",
+  "icon": "doctor",
+  "id": "2b1a51cf0d70-12-0",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "2b1a51cf0d70",
+    "kind": "paper",
+    "lines": [
+     12
+    ],
+    "quote": "Keep the same inhalers through winter."
+   }
+  ],
+  "text": "Keep the same inhalers through winter."
+ },
+ {
+  "by": "Dr. H. Nonesuch",
+  "date": "2026-12-01",
+  "icon": "doctor",
+  "id": "2b1a51cf0d70-14-3",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "2b1a51cf0d70",
+    "kind": "paper",
+    "lines": [
+     14
+    ],
+    "quote": "Dr. H. Nonesuch"
+   }
+  ],
+  "text": "Dr. H. Nonesuch"
+ },
+ {
+  "by": "Dr. J. Fabricated",
+  "date": "2026-05-30",
+  "icon": "doctor",
+  "id": "cb17a2551bcc-18-0",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "cb17a2551bcc",
+    "kind": "paper",
+    "lines": [
+     18
+    ],
+    "quote": "Strictly no peanuts."
+   }
+  ],
+  "text": "Strictly no peanuts."
+ },
+ {
+  "by": "Dr. J. Fabricated",
+  "date": "2026-05-30",
+  "icon": "doctor",
+  "id": "cb17a2551bcc-18-1",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "cb17a2551bcc",
+    "kind": "paper",
+    "lines": [
+     18
+    ],
+    "quote": "Read every label."
+   }
+  ],
+  "text": "Read every label."
+ },
+ {
+  "by": "Dr. J. Fabricated",
+  "date": "2026-05-30",
+  "icon": "doctor",
+  "id": "cb17a2551bcc-19-2",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "cb17a2551bcc",
+    "kind": "paper",
+    "lines": [
+     19
+    ],
+    "quote": "Get two adrenaline pens: one for home, one for school."
+   }
+  ],
+  "text": "Get two adrenaline pens: one for home, one for school."
+ },
+ {
+  "by": "Dr. J. Fabricated",
+  "date": "2026-05-30",
+  "icon": "doctor",
+  "id": "cb17a2551bcc-20-3",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "cb17a2551bcc",
+    "kind": "paper",
+    "lines": [
+     20
+    ],
+    "quote": "After using a pen always call an ambulance, even if better."
+   }
+  ],
+  "text": "After using a pen always call an ambulance, even if better."
+ },
+ {
+  "by": "Dr. J. Fabricated",
+  "date": "2026-05-30",
+  "icon": "doctor",
+  "id": "cb17a2551bcc-21-4",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "cb17a2551bcc",
+    "kind": "paper",
+    "lines": [
+     21
+    ],
+    "quote": "Dr. J. Fabricated"
+   }
+  ],
+  "text": "Dr. J. Fabricated"
+ }
+]

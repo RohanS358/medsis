@@ -18,7 +18,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.medsis.phone.Seal
 import app.medsis.phone.Wifi
-import app.medsis.phone.plainCode
+import app.medsis.phone.inviteLink
 import app.medsis.rules.*
 
 private val SHARES = listOf<Triple<String, String, Pair<(Shares) -> Boolean, (Shares, Boolean) -> Shares>>>(
@@ -93,7 +93,7 @@ private val SHARES = listOf<Triple<String, String, Pair<(Shares) -> Boolean, (Sh
         Unfold(note.isNotBlank()) { Big("Send", Modifier.fillMaxWidth()) { sh.m.note(c.id, note); note = ""; sh.say(if (sh.now.linked) "On its way" else "Saved. They get it on your Wi-Fi.") } }
         for (n in sh.now.notes.filter { it.contactId == c.id }.takeLast(3)) { val t = sh.now.told[c.id]?.get("n${n.id}"); RowLine("“${n.text}”", if (t == null) "Has not arrived yet" else if (t.isEmpty()) "It has reached ${c.name}" else "${c.name} answered: $t") }
         Big("See what they see", Modifier.fillMaxWidth(), main = false) { sh.go("family:sees:${c.id}") }
-        Fold("Invitation code") { Small("${c.name} types this in their Medsis. Tell them in person or on a call."); SelectionContainer { Text(c.code, style = Type.title, color = colours.main) } }
+        Fold("Invitation code") { Small("${c.name} scans this with their phone, or types the code in their Medsis. Show it only to them."); QrCode(inviteLink(c.code), "QR code of the invitation for ${c.name}"); SelectionContainer { Text(c.code, style = Type.title, color = colours.main) } }
         Sure("Stop sharing with ${c.name}", "Stop sharing? What they already have can't be taken back.", "Stop") { sh.m.deleteContact(c.id) }
     }
 }
@@ -103,13 +103,12 @@ private val SHARES = listOf<Triple<String, String, Pair<(Shares) -> Boolean, (Sh
     var code by rememberSaveable { mutableStateOf("") }
     Panel {
         Head("I see how they are"); Small("Ask them for the invitation code. It is in their Medsis, under Family.")
+        Big("Scan their QR code", Modifier.fillMaxWidth(), Icons.camera) { close(); sh.sheet("scan") }
         Field("Invitation code", code, hint = "ABCD-EFGH-…") { code = it }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Big("Connect", Modifier.weight(1f)) {
-                val x = plainCode(code)
-                if (x.length != 32) sh.say("The code has 32 letters and numbers. This one has ${x.length}.")
-                else if (sh.now.contacts.any { plainCode(it.code) == x }) sh.say("This code is from your own Medsis. Ask them for theirs.")
-                else { sh.m.store.addPerson(x); sh.m.refresh(); close(); look() }
+                val wrong = sh.m.join(code)
+                if (wrong.isNotEmpty()) sh.say(wrong) else { close(); look() }
             }
             Big("Cancel", Modifier.weight(1f), main = false, onClick = close)
         }

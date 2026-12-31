@@ -11,7 +11,7 @@ export interface Section { title: string; lines: number[]; passages: Passage[]; 
 export interface Doc {
   id: string; file: string; title: string; org: string; date: string; author: string
   /** False for general leaflets that carry no patient name. */
-  personal: boolean; /** Its date could be read two ways, like 3/4/2026. */ unsure?: boolean
+  personal: boolean; /** Its date could be read two ways, like 3/4/2026. */ unsure?: boolean; /** This paper, or all her others, write 03/14/2026. */ monthFirst?: boolean
   /** Read from a photo by the AI and checked by Maya. */
   photo?: boolean
   pages: { w: number; h: number }[]

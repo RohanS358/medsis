@@ -1,0 +1,4537 @@
+[
+ {
+  "author": "",
+  "date": "2026-01-13",
+  "file": "01_mammogram_2026-01-13.pdf",
+  "id": "6cad977868e9",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Lakeshore Pretend Imaging, Ohio",
+      "w": 159.60271787488642,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Lakeshore Pretend Imaging, Ohio",
+    "w": 159.60271787488642,
+    "x": 47.999998,
+    "y": 48.254998139374955
+   },
+   {
+    "cells": [
+     {
+      "h": 14.999999375,
+      "text": "Diagnostic mammogram and ultrasound",
+      "w": 241.2011620499512,
+      "x": 47.999998
+     }
+    ],
+    "h": 14.999999375,
+    "page": 1,
+    "text": "Diagnostic mammogram and ultrasound",
+    "w": 241.20116204995117,
+    "x": 47.999998,
+    "y": 68.99999712499995
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Patient: Kamala Example",
+      "w": 112.32765957480349,
+      "x": 47.999998
+     },
+     {
+      "h": 10.994999391875005,
+      "text": "DOB: 04/22/1971",
+      "w": 79.08825967965564,
+      "x": 307.4999871875
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Patient: Kamala Example DOB: 04/22/1971",
+    "w": 338.5882488671556,
+    "x": 47.999998,
+    "y": 98.50499604562503
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Exam date: 01/13/2026",
+      "w": 102.57547185102189,
+      "x": 47.999998
+     },
+     {
+      "h": 10.994999391875005,
+      "text": "MRN: 000-55-EX",
+      "w": 80.30188960091253,
+      "x": 307.4999871875
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Exam date: 01/13/2026 MRN: 000-55-EX",
+    "w": 339.8018787884125,
+    "x": 47.999998,
+    "y": 117.254995264375
+   },
+   {
+    "cells": [
+     {
+      "h": 11.497499445937503,
+      "text": "Findings",
+      "w": 42.813413576520674,
+      "x": 47.999998
+     }
+    ],
+    "h": 11.497499445937503,
+    "page": 1,
+    "text": "Findings",
+    "w": 42.81341357652068,
+    "x": 47.999998,
+    "y": 142.25249414781248
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Left breast, 2 o'clock, 5 cm from the nipple: irregular mass with spiky edges, 2.3 x 1.9 cm. One enlarged lymph",
+      "w": 490.2003148249859,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Left breast, 2 o'clock, 5 cm from the nipple: irregular mass with spiky edges, 2.3 x 1.9 cm. One enlarged lymph",
+    "w": 490.20031482498587,
+    "x": 47.999998,
+    "y": 161.50499342062494
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "node in the left armpit, 1.4 cm. Right breast normal.",
+      "w": 228.64678113555024,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "node in the left armpit, 1.4 cm. Right breast normal.",
+    "w": 228.6467811355502,
+    "x": 47.999998,
+    "y": 177.25499276437495
+   },
+   {
+    "cells": [
+     {
+      "h": 11.497499445937503,
+      "text": "Impression",
+      "w": 53.02430675309237,
+      "x": 47.999998
+     }
+    ],
+    "h": 11.497499445937503,
+    "page": 1,
+    "text": "Impression",
+    "w": 53.02430675309237,
+    "x": 47.999998,
+    "y": 203.00249161656254
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "BI-RADS 5: highly suggestive of cancer. Needle biopsy of the mass and the lymph node is recommended.",
+      "w": 467.0718813761708,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "BI-RADS 5: highly suggestive of cancer. Needle biopsy of the mass and the lymph node is recommended.",
+    "w": 467.0718813761707,
+    "x": 47.999998,
+    "y": 222.254990889375
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Electronically signed by: E. Fictitious, MD",
+      "w": 189.59042097222357,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Electronically signed by: E. Fictitious, MD",
+    "w": 189.59042097222357,
+    "x": 47.999998,
+    "y": 257.50498942062495
+   }
+  ],
+  "monthFirst": true,
+  "org": "Lakeshore Pretend Imaging, Ohio",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2,
+     3
+    ],
+    "passages": [
+     {
+      "docId": "6cad977868e9",
+      "id": "6cad977868e9:0:0",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Patient: Kamala Example"
+     },
+     {
+      "docId": "6cad977868e9",
+      "id": "6cad977868e9:0:1",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "DOB: 04/22/1971"
+     },
+     {
+      "docId": "6cad977868e9",
+      "id": "6cad977868e9:0:2",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Exam date: 01/13/2026"
+     },
+     {
+      "docId": "6cad977868e9",
+      "id": "6cad977868e9:0:3",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "MRN: 000-55-EX"
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     5,
+     6
+    ],
+    "passages": [
+     {
+      "docId": "6cad977868e9",
+      "id": "6cad977868e9:1:0",
+      "lines": [
+       5
+      ],
+      "section": "Findings",
+      "text": "Left breast, 2 o'clock, 5 cm from the nipple: irregular mass with spiky edges, 2.3 x 1.9 cm."
+     },
+     {
+      "docId": "6cad977868e9",
+      "id": "6cad977868e9:1:1",
+      "lines": [
+       5,
+       6
+      ],
+      "section": "Findings",
+      "text": "One enlarged lymph node in the left armpit, 1.4 cm."
+     },
+     {
+      "docId": "6cad977868e9",
+      "id": "6cad977868e9:1:2",
+      "lines": [
+       6
+      ],
+      "section": "Findings",
+      "text": "Right breast normal."
+     }
+    ],
+    "tables": [],
+    "title": "Findings"
+   },
+   {
+    "lines": [
+     8,
+     9
+    ],
+    "passages": [
+     {
+      "docId": "6cad977868e9",
+      "id": "6cad977868e9:2:0",
+      "lines": [
+       8
+      ],
+      "section": "Impression",
+      "text": "BI-RADS 5: highly suggestive of cancer."
+     },
+     {
+      "docId": "6cad977868e9",
+      "id": "6cad977868e9:2:1",
+      "lines": [
+       8
+      ],
+      "section": "Impression",
+      "text": "Needle biopsy of the mass and the lymph node is recommended."
+     },
+     {
+      "docId": "6cad977868e9",
+      "id": "6cad977868e9:2:2",
+      "lines": [
+       9
+      ],
+      "section": "Impression",
+      "text": "Electronically signed by: E. Fictitious, MD"
+     }
+    ],
+    "tables": [],
+    "title": "Impression"
+   }
+  ],
+  "title": "Diagnostic mammogram and ultrasound"
+ },
+ {
+  "author": "",
+  "date": "2026-01-21",
+  "file": "02_biopsy_pathology_2026-01-21.pdf",
+  "id": "ae11141ced9b",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "LAKESHORE PRETEND PATHOLOGY",
+      "w": 161.96406146233983,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "LAKESHORE PRETEND PATHOLOGY",
+    "w": 161.96406146233983,
+    "x": 47.999998,
+    "y": 54.5024978040625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "SURGICAL PATHOLOGY REPORT",
+      "w": 149.96678566222636,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "SURGICAL PATHOLOGY REPORT",
+    "w": 149.96678566222636,
+    "x": 47.999998,
+    "y": 74.75249696031256
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "PATIENT: KAMALA EXAMPLE",
+      "w": 137.96950986211286,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "PATIENT: KAMALA EXAMPLE",
+    "w": 137.96950986211286,
+    "x": 47.999998,
+    "y": 91.25249627281255
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "REPORTED: 01/21/2026",
+      "w": 119.97359616194261,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "REPORTED: 01/21/2026",
+    "w": 119.9735961619426,
+    "x": 47.999998,
+    "y": 107.00249561656256
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "SPECIMEN: A. LEFT BREAST MASS, CORE BIOPSY. B. LEFT AXILLARY NODE, CORE BIOPSY.",
+      "w": 473.89325491528984,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "SPECIMEN: A. LEFT BREAST MASS, CORE BIOPSY. B. LEFT AXILLARY NODE, CORE BIOPSY.",
+    "w": 473.89325491528984,
+    "x": 47.999998,
+    "y": 122.75249496031256
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "FINAL DIAGNOSIS",
+      "w": 89.98040666165888,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "FINAL DIAGNOSIS",
+    "w": 89.98040666165886,
+    "x": 47.999998,
+    "y": 143.7524940853125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "A. Invasive ductal carcinoma, grade 2 of 3.",
+      "w": 257.94226786324776,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "A. Invasive ductal carcinoma, grade 2 of 3.",
+    "w": 257.94226786324776,
+    "x": 47.999998,
+    "y": 159.5024934290625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "B. Metastatic carcinoma in lymph node.",
+      "w": 227.9490668879645,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "B. Metastatic carcinoma in lymph node.",
+    "w": 227.94906688796448,
+    "x": 47.999998,
+    "y": 175.2524927728125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "RECEPTORS",
+      "w": 53.98857926131844,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "RECEPTORS",
+    "w": 53.98857926131844,
+    "x": 47.999998,
+    "y": 196.25249189781243
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Marker",
+      "w": 35.99266556114822,
+      "x": 47.999998
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Result",
+      "w": 35.99266556114824,
+      "x": 257.7656142597656
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Percent",
+      "w": 41.991303461205,
+      "x": 331.47654868847656
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Marker Result Percent",
+    "w": 325.46785414968156,
+    "x": 47.999998,
+    "y": 214.25249114781252
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Estrogen receptor (ER)",
+      "w": 131.97087196205612,
+      "x": 47.999998
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "POSITIVE",
+      "w": 47.98994136126175,
+      "x": 257.7656142597656
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "90 %",
+      "w": 23.99538976103473,
+      "x": 331.47654868847656
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Estrogen receptor (ER) POSITIVE 90 %",
+    "w": 307.4719404495113,
+    "x": 47.999998,
+    "y": 229.25249052281254
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Progesterone receptor (PR)",
+      "w": 155.9654235622831,
+      "x": 47.999998
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "POSITIVE",
+      "w": 47.98994136126175,
+      "x": 257.7656142597656
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "70 %",
+      "w": 23.99538976103473,
+      "x": 331.47654868847656
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Progesterone receptor (PR) POSITIVE 70 %",
+    "w": 307.4719404495113,
+    "x": 47.999998,
+    "y": 243.50248992906245
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "HER2 (IHC)",
+      "w": 59.98721716137517,
+      "x": 47.999998
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "NEGATIVE",
+      "w": 47.98994136126175,
+      "x": 257.7656142597656
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "1+",
+      "w": 11.998113960921245,
+      "x": 331.47654868847656
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "HER2 (IHC) NEGATIVE 1+",
+    "w": 295.4746646493978,
+    "x": 47.999998,
+    "y": 258.50248930406246
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Ki-67",
+      "w": 29.994027661091465,
+      "x": 47.999998
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "24 %",
+      "w": 23.99538976103473,
+      "x": 331.47654868847656
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Ki-67 24 %",
+    "w": 307.4719404495113,
+    "x": 47.999998,
+    "y": 272.7524887103125
+   }
+  ],
+  "monthFirst": true,
+  "org": "LAKESHORE PRETEND PATHOLOGY",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     3,
+     4
+    ],
+    "passages": [
+     {
+      "docId": "ae11141ced9b",
+      "id": "ae11141ced9b:0:0",
+      "lines": [
+       3
+      ],
+      "section": "PATIENT: KAMALA EXAMPLE",
+      "text": "REPORTED: 01/21/2026"
+     },
+     {
+      "docId": "ae11141ced9b",
+      "id": "ae11141ced9b:0:1",
+      "lines": [
+       4
+      ],
+      "section": "PATIENT: KAMALA EXAMPLE",
+      "text": "SPECIMEN: A. LEFT BREAST MASS, CORE BIOPSY."
+     },
+     {
+      "docId": "ae11141ced9b",
+      "id": "ae11141ced9b:0:2",
+      "lines": [
+       4
+      ],
+      "section": "PATIENT: KAMALA EXAMPLE",
+      "text": "B. LEFT AXILLARY NODE, CORE BIOPSY."
+     }
+    ],
+    "tables": [],
+    "title": "PATIENT: KAMALA EXAMPLE"
+   },
+   {
+    "lines": [
+     6,
+     7
+    ],
+    "passages": [
+     {
+      "docId": "ae11141ced9b",
+      "id": "ae11141ced9b:1:0",
+      "lines": [
+       6
+      ],
+      "section": "FINAL DIAGNOSIS",
+      "text": "A. Invasive ductal carcinoma, grade 2 of 3."
+     },
+     {
+      "docId": "ae11141ced9b",
+      "id": "ae11141ced9b:1:1",
+      "lines": [
+       7
+      ],
+      "section": "FINAL DIAGNOSIS",
+      "text": "B. Metastatic carcinoma in lymph node."
+     }
+    ],
+    "tables": [],
+    "title": "FINAL DIAGNOSIS"
+   },
+   {
+    "lines": [
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "passages": [
+     {
+      "docId": "ae11141ced9b",
+      "id": "ae11141ced9b:2:0",
+      "lines": [
+       10
+      ],
+      "section": "RECEPTORS",
+      "text": "Estrogen receptor (ER); Result: POSITIVE; Percent: 90 %"
+     },
+     {
+      "docId": "ae11141ced9b",
+      "id": "ae11141ced9b:2:1",
+      "lines": [
+       11
+      ],
+      "section": "RECEPTORS",
+      "text": "Progesterone receptor (PR); Result: POSITIVE; Percent: 70 %"
+     },
+     {
+      "docId": "ae11141ced9b",
+      "id": "ae11141ced9b:2:2",
+      "lines": [
+       12,
+       13
+      ],
+      "section": "RECEPTORS",
+      "text": "HER2 (IHC) Ki-67; Result: NEGATIVE; Percent: 1+ 24 %"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       47.999998,
+       257.7656142597656,
+       331.47654868847656
+      ],
+      "header": [
+       "Marker",
+       "Result",
+       "Percent"
+      ],
+      "mids": [
+       65.99633078057411,
+       275.7619470403397,
+       352.47220041907906
+      ],
+      "rows": [
+       {
+        "cells": [
+         "Estrogen receptor (ER)",
+         "POSITIVE",
+         "90 %"
+        ],
+        "lines": [
+         10
+        ]
+       },
+       {
+        "cells": [
+         "Progesterone receptor (PR)",
+         "POSITIVE",
+         "70 %"
+        ],
+        "lines": [
+         11
+        ]
+       },
+       {
+        "cells": [
+         "HER2 (IHC) Ki-67",
+         "NEGATIVE",
+         "1+ 24 %"
+        ],
+        "lines": [
+         12,
+         13
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "RECEPTORS"
+   }
+  ],
+  "title": "SURGICAL PATHOLOGY REPORT"
+ },
+ {
+  "author": "",
+  "date": "2026-02-07",
+  "file": "03_surgery_discharge_2026-02-07.pdf",
+  "id": "e182ecf75fda",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 17.99999925,
+      "text": "Lakeshore Pretend Medical Center",
+      "w": 309.32912183628616,
+      "x": 47.999998
+     }
+    ],
+    "h": 17.99999925,
+    "page": 1,
+    "text": "Lakeshore Pretend Medical Center",
+    "w": 309.32912183628616,
+    "x": 47.999998,
+    "y": 49.499997937499955
+   },
+   {
+    "cells": [
+     {
+      "h": 12.997499458437499,
+      "text": "After-visit and discharge summary",
+      "w": 224.63697684012556,
+      "x": 47.999998
+     }
+    ],
+    "h": 12.997499458437499,
+    "page": 1,
+    "text": "After-visit and discharge summary",
+    "w": 224.63697684012556,
+    "x": 47.999998,
+    "y": 78.50249672906246
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Patient: Kamala Example",
+      "w": 122.10406291233042,
+      "x": 47.999998
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Discharge date: 02/07/2026",
+      "w": 135.6279693488343,
+      "x": 307.4999871875
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Patient: Kamala Example Discharge date: 02/07/2026",
+    "w": 395.1279585363343,
+    "x": 47.999998,
+    "y": 103.49999568749999
+   },
+   {
+    "cells": [
+     {
+      "h": 11.497499445937503,
+      "text": "Procedure",
+      "w": 58.6424893372378,
+      "x": 56.249997656249995
+     }
+    ],
+    "h": 11.497499445937503,
+    "page": 1,
+    "text": "Procedure",
+    "w": 58.6424893372378,
+    "x": 56.249997656249995,
+    "y": 127.25249477281247
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Left lumpectomy with sentinel lymph node biopsy on 02/06/2026.",
+      "w": 322.6427070565535,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Left lumpectomy with sentinel lymph node biopsy on 02/06/2026.",
+    "w": 322.6427070565535,
+    "x": 47.999998,
+    "y": 151.4999936875
+   },
+   {
+    "cells": [
+     {
+      "h": 11.497499445937503,
+      "text": "Allergies",
+      "w": 50.13526444875558,
+      "x": 56.249997656249995
+     }
+    ],
+    "h": 11.497499445937503,
+    "page": 1,
+    "text": "Allergies",
+    "w": 50.135264448755585,
+    "x": 56.249997656249995,
+    "y": 175.25249277281247
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Penicillin (hives and throat swelling)",
+      "w": 176.09480198771615,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Penicillin (hives and throat swelling)",
+    "w": 176.09480198771615,
+    "x": 47.999998,
+    "y": 200.24999165625
+   },
+   {
+    "cells": [
+     {
+      "h": 11.497499445937503,
+      "text": "Medicines",
+      "w": 57.895170925426086,
+      "x": 56.249997656249995
+     }
+    ],
+    "h": 11.497499445937503,
+    "page": 1,
+    "text": "Medicines",
+    "w": 57.89517092542608,
+    "x": 56.249997656249995,
+    "y": 224.00249074156247
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Medication",
+      "w": 58.85230532282049,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Dose",
+      "w": 25.693425354440528,
+      "x": 147.83202509033202
+     },
+     {
+      "h": 10.4999995625,
+      "text": "How often",
+      "w": 54.263819839007446,
+      "x": 199.1132767036131
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Notes",
+      "w": 31.016903382628897,
+      "x": 329.27342378027345
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Medication Dose How often Notes",
+    "w": 304.79032947540236,
+    "x": 55.4999976875,
+    "y": 251.99998950000005
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Acetaminophen",
+      "w": 78.07771909676157,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "650 mg",
+      "w": 37.02287095738031,
+      "x": 147.83202509033202
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Every 6 hours if needed",
+      "w": 115.8985467458935,
+      "x": 199.1132767036131
+     },
+     {
+      "h": 10.4999995625,
+      "text": "For 5 days",
+      "w": 50.33682900263198,
+      "x": 329.27342378027345
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Acetaminophen 650 mg Every 6 hours if needed For 5 days",
+    "w": 324.1102550954054,
+    "x": 55.4999976875,
+    "y": 272.99998862499996
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Tramadol",
+      "w": 46.55684123513154,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "50 mg",
+      "w": 31.01689738262923,
+      "x": 147.83202509033202
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Every 6 hours if needed",
+      "w": 115.8985467458935,
+      "x": 199.1132767036131
+     },
+     {
+      "h": 10.4999995625,
+      "text": "For 3 days, for strong pain only",
+      "w": 153.06844117214789,
+      "x": 329.27342378027345
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Tramadol 50 mg Every 6 hours if needed For 3 days, for strong pain only",
+    "w": 426.84186726492135,
+    "x": 55.4999976875,
+    "y": 293.9999877499999
+   },
+   {
+    "cells": [
+     {
+      "h": 11.497499445937503,
+      "text": "Caring for your drain",
+      "w": 120.27332711433611,
+      "x": 56.249997656249995
+     }
+    ],
+    "h": 11.497499445937503,
+    "page": 1,
+    "text": "Caring for your drain",
+    "w": 120.2733271143361,
+    "x": 56.249997656249995,
+    "y": 321.50248667906254
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "1. Empty it morning and night and write down the amount.",
+      "w": 290.3343659777342,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "1. Empty it morning and night and write down the amount.",
+    "w": 290.3343659777342,
+    "x": 47.999998,
+    "y": 346.49998556249994
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "2. Call when it is under 30 mL a day for two days.",
+      "w": 239.7770484592892,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "2. Call when it is under 30 mL a day for two days.",
+    "w": 239.77704845928918,
+    "x": 47.999998,
+    "y": 363.74998484375
+   },
+   {
+    "cells": [
+     {
+      "h": 11.497499445937503,
+      "text": "Call us if",
+      "w": 48.47968932598786,
+      "x": 56.249997656249995
+     }
+    ],
+    "h": 11.497499445937503,
+    "page": 1,
+    "text": "Call us if",
+    "w": 48.47968932598787,
+    "x": 56.249997656249995,
+    "y": 386.75248396031253
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Temperature above 100.4 F.",
+      "w": 135.97447098439687,
+      "x": 62.999997375
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Temperature above 100.4 F.",
+    "w": 135.97447098439687,
+    "x": 62.999997375,
+    "y": 411.74998284375
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Redness that spreads, or pus.",
+      "w": 145.4664635388972,
+      "x": 62.999997375
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Redness that spreads, or pus.",
+    "w": 145.4664635388972,
+    "x": 62.999997375,
+    "y": 425.99998224999996
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Swelling of the left arm.",
+      "w": 116.99054325039381,
+      "x": 62.999997375
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Swelling of the left arm.",
+    "w": 116.99054325039381,
+    "x": 62.999997375,
+    "y": 440.24998165625
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "No blood pressure readings or needles in the left arm.",
+      "w": 266.84598650641686,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "No blood pressure readings or needles in the left arm.",
+    "w": 266.84598650641686,
+    "x": 47.999998,
+    "y": 457.49998093749997
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "A. Nobody, MD, Surgery",
+      "w": 117.20056454164288,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "A. Nobody, MD, Surgery",
+    "w": 117.20056454164288,
+    "x": 47.999998,
+    "y": 491.24997953124995
+   }
+  ],
+  "monthFirst": true,
+  "org": "Lakeshore Pretend Medical Center",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2
+    ],
+    "passages": [
+     {
+      "docId": "e182ecf75fda",
+      "id": "e182ecf75fda:0:0",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Patient: Kamala Example"
+     },
+     {
+      "docId": "e182ecf75fda",
+      "id": "e182ecf75fda:0:1",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Discharge date: 02/07/2026"
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     4
+    ],
+    "passages": [
+     {
+      "docId": "e182ecf75fda",
+      "id": "e182ecf75fda:1:0",
+      "lines": [
+       4
+      ],
+      "section": "Procedure",
+      "text": "Left lumpectomy with sentinel lymph node biopsy on 02/06/2026."
+     }
+    ],
+    "tables": [],
+    "title": "Procedure"
+   },
+   {
+    "lines": [
+     6
+    ],
+    "passages": [
+     {
+      "docId": "e182ecf75fda",
+      "id": "e182ecf75fda:2:0",
+      "lines": [
+       6
+      ],
+      "section": "Allergies",
+      "text": "Penicillin (hives and throat swelling)"
+     }
+    ],
+    "tables": [],
+    "title": "Allergies"
+   },
+   {
+    "lines": [
+     8,
+     9,
+     10
+    ],
+    "passages": [
+     {
+      "docId": "e182ecf75fda",
+      "id": "e182ecf75fda:3:0",
+      "lines": [
+       9
+      ],
+      "section": "Medicines",
+      "text": "Acetaminophen; Dose: 650 mg; How often: Every 6 hours if needed; Notes: For 5 days"
+     },
+     {
+      "docId": "e182ecf75fda",
+      "id": "e182ecf75fda:3:1",
+      "lines": [
+       10
+      ],
+      "section": "Medicines",
+      "text": "Tramadol; Dose: 50 mg; How often: Every 6 hours if needed; Notes: For 3 days, for strong pain only"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       55.4999976875,
+       147.83202509033202,
+       199.1132767036131,
+       329.27342378027345
+      ],
+      "header": [
+       "Medication",
+       "Dose",
+       "How often",
+       "Notes"
+      ],
+      "mids": [
+       84.92615034891024,
+       160.6787377675523,
+       226.24518662311684,
+       344.7818754715879
+      ],
+      "rows": [
+       {
+        "cells": [
+         "Acetaminophen",
+         "650 mg",
+         "Every 6 hours if needed",
+         "For 5 days"
+        ],
+        "lines": [
+         9
+        ]
+       },
+       {
+        "cells": [
+         "Tramadol",
+         "50 mg",
+         "Every 6 hours if needed",
+         "For 3 days, for strong pain only"
+        ],
+        "lines": [
+         10
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "Medicines"
+   },
+   {
+    "lines": [
+     12,
+     13
+    ],
+    "passages": [
+     {
+      "docId": "e182ecf75fda",
+      "id": "e182ecf75fda:4:0",
+      "lines": [
+       12
+      ],
+      "section": "Caring for your drain",
+      "text": "Empty it morning and night and write down the amount."
+     },
+     {
+      "docId": "e182ecf75fda",
+      "id": "e182ecf75fda:4:1",
+      "lines": [
+       13
+      ],
+      "section": "Caring for your drain",
+      "text": "Call when it is under 30 mL a day for two days."
+     }
+    ],
+    "tables": [],
+    "title": "Caring for your drain"
+   },
+   {
+    "lines": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "passages": [
+     {
+      "docId": "e182ecf75fda",
+      "id": "e182ecf75fda:5:0",
+      "lines": [
+       15
+      ],
+      "section": "Call us if",
+      "text": "Temperature above 100.4 F."
+     },
+     {
+      "docId": "e182ecf75fda",
+      "id": "e182ecf75fda:5:1",
+      "lines": [
+       16
+      ],
+      "section": "Call us if",
+      "text": "Redness that spreads, or pus."
+     },
+     {
+      "docId": "e182ecf75fda",
+      "id": "e182ecf75fda:5:2",
+      "lines": [
+       17
+      ],
+      "section": "Call us if",
+      "text": "Swelling of the left arm."
+     },
+     {
+      "docId": "e182ecf75fda",
+      "id": "e182ecf75fda:5:3",
+      "lines": [
+       18
+      ],
+      "section": "Call us if",
+      "text": "No blood pressure readings or needles in the left arm."
+     },
+     {
+      "docId": "e182ecf75fda",
+      "id": "e182ecf75fda:5:4",
+      "lines": [
+       19
+      ],
+      "section": "Call us if",
+      "text": "A. Nobody, MD, Surgery"
+     }
+    ],
+    "tables": [],
+    "title": "Call us if"
+   }
+  ],
+  "title": "After-visit and discharge summary",
+  "unsure": true
+ },
+ {
+  "author": "",
+  "date": "2026-02-16",
+  "file": "04_tumor_board_letter_2026-02-16.pdf",
+  "id": "174d84a2244c",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Lakeshore Pretend Cancer Center",
+      "w": 160.88529387656854,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Lakeshore Pretend Cancer Center",
+    "w": 160.88529387656854,
+    "x": 47.999998,
+    "y": 48.254998139374955
+   },
+   {
+    "cells": [
+     {
+      "h": 14.999999375,
+      "text": "Tumor board letter",
+      "w": 112.76366717651366,
+      "x": 47.999998
+     }
+    ],
+    "h": 14.999999375,
+    "page": 1,
+    "text": "Tumor board letter",
+    "w": 112.76366717651365,
+    "x": 47.999998,
+    "y": 68.99999712499995
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "February 16, 2026",
+      "w": 80.90240002906653,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "February 16, 2026",
+    "w": 80.90240002906651,
+    "x": 47.999998,
+    "y": 98.50499604562503
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Patient: Kamala Example",
+      "w": 112.32765957480349,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Patient: Kamala Example",
+    "w": 112.32765957480348,
+    "x": 47.999998,
+    "y": 118.00499523312499
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Dear Ms. Example,",
+      "w": 85.46925112628102,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Dear Ms. Example,",
+    "w": 85.46925112628102,
+    "x": 47.999998,
+    "y": 136.75499445187495
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Our team met today to talk about your results. The lump was 2.4 cm and was fully removed with clear edges.",
+      "w": 479.9749570385427,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Our team met today to talk about your results. The lump was 2.4 cm and was fully removed with clear edges.",
+    "w": 479.9749570385427,
+    "x": 47.999998,
+    "y": 155.50499367062503
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Two of the three lymph nodes we checked had cancer cells. This is stage pT2 N1. Scans of your chest, belly and",
+      "w": 492.9213078866115,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Two of the three lymph nodes we checked had cancer cells. This is stage pT2 N1. Scans of your chest, belly and",
+    "w": 492.92130788661143,
+    "x": 47.999998,
+    "y": 171.25499301437503
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "bones show no spread.",
+      "w": 99.52615434057675,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "bones show no spread.",
+    "w": 99.52615434057674,
+    "x": 47.999998,
+    "y": 187.75499232687503
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "We recommend chemotherapy first, then radiation, then a hormone-blocking tablet for at least five years. We",
+      "w": 478.45610469445126,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "We recommend chemotherapy first, then radiation, then a hormone-blocking tablet for at least five years. We",
+    "w": 478.45610469445126,
+    "x": 47.999998,
+    "y": 206.504991545625
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "expect this treatment to give you a good chance of cure, and we will go at your pace.",
+      "w": 372.6830758840378,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "expect this treatment to give you a good chance of cure, and we will go at your pace.",
+    "w": 372.6830758840378,
+    "x": 47.999998,
+    "y": 222.254990889375
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Please bring someone with you to the first visit, and write down your questions.",
+      "w": 350.7899341212521,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Please bring someone with you to the first visit, and write down your questions.",
+    "w": 350.7899341212521,
+    "x": 47.999998,
+    "y": 241.00499010812496
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "R. Placeholder, MD, Medical Oncology",
+      "w": 175.09266155447202,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "R. Placeholder, MD, Medical Oncology",
+    "w": 175.09266155447202,
+    "x": 47.999998,
+    "y": 277.004988608125
+   }
+  ],
+  "monthFirst": true,
+  "org": "Lakeshore Pretend Cancer Center",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "passages": [
+     {
+      "docId": "174d84a2244c",
+      "id": "174d84a2244c:0:0",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "February 16, 2026"
+     },
+     {
+      "docId": "174d84a2244c",
+      "id": "174d84a2244c:0:1",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Patient: Kamala Example"
+     },
+     {
+      "docId": "174d84a2244c",
+      "id": "174d84a2244c:0:2",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Dear Ms. Example,"
+     },
+     {
+      "docId": "174d84a2244c",
+      "id": "174d84a2244c:0:3",
+      "lines": [
+       5
+      ],
+      "section": "About this paper",
+      "text": "Our team met today to talk about your results."
+     },
+     {
+      "docId": "174d84a2244c",
+      "id": "174d84a2244c:0:4",
+      "lines": [
+       5
+      ],
+      "section": "About this paper",
+      "text": "The lump was 2.4 cm and was fully removed with clear edges."
+     },
+     {
+      "docId": "174d84a2244c",
+      "id": "174d84a2244c:0:5",
+      "lines": [
+       6
+      ],
+      "section": "About this paper",
+      "text": "Two of the three lymph nodes we checked had cancer cells."
+     },
+     {
+      "docId": "174d84a2244c",
+      "id": "174d84a2244c:0:6",
+      "lines": [
+       6
+      ],
+      "section": "About this paper",
+      "text": "This is stage pT2 N1."
+     },
+     {
+      "docId": "174d84a2244c",
+      "id": "174d84a2244c:0:7",
+      "lines": [
+       6,
+       7
+      ],
+      "section": "About this paper",
+      "text": "Scans of your chest, belly and bones show no spread."
+     },
+     {
+      "docId": "174d84a2244c",
+      "id": "174d84a2244c:0:8",
+      "lines": [
+       8
+      ],
+      "section": "About this paper",
+      "text": "We recommend chemotherapy first, then radiation, then a hormone-blocking tablet for at least five years."
+     },
+     {
+      "docId": "174d84a2244c",
+      "id": "174d84a2244c:0:9",
+      "lines": [
+       8,
+       9
+      ],
+      "section": "About this paper",
+      "text": "We expect this treatment to give you a good chance of cure, and we will go at your pace."
+     },
+     {
+      "docId": "174d84a2244c",
+      "id": "174d84a2244c:0:10",
+      "lines": [
+       10
+      ],
+      "section": "About this paper",
+      "text": "Please bring someone with you to the first visit, and write down your questions."
+     },
+     {
+      "docId": "174d84a2244c",
+      "id": "174d84a2244c:0:11",
+      "lines": [
+       11
+      ],
+      "section": "About this paper",
+      "text": "R. Placeholder, MD, Medical Oncology"
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   }
+  ],
+  "title": "Tumor board letter"
+ },
+ {
+  "author": "",
+  "date": "2026-03-09",
+  "file": "05_chemo_day_sheet_2026-03-09.pdf",
+  "id": "d6d2b8a203e9",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Lakeshore Pretend Cancer Center, Infusion",
+      "w": 168.0893317173043,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Lakeshore Pretend Cancer Center, Infusion",
+    "w": 168.0893317173043,
+    "x": 59.9999975,
+    "y": 58.25249764781256
+   },
+   {
+    "cells": [
+     {
+      "h": 13.994999416875,
+      "text": "CHEMOTHERAPY RECORD: CYCLE 1 OF 4",
+      "w": 234.3635466714019,
+      "x": 180.5624924765625
+     }
+    ],
+    "h": 13.994999416875,
+    "page": 1,
+    "text": "CHEMOTHERAPY RECORD: CYCLE 1 OF 4",
+    "w": 234.36354667140188,
+    "x": 180.5624924765625,
+    "y": 76.75499680187497
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Patient Name: Kamala Example",
+      "w": 116.18577181299676,
+      "x": 63.749997343749996
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Visit Date: 03/09/2026",
+      "w": 80.52584579882723,
+      "x": 311.24998703125
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Patient Name: Kamala Example Visit Date: 03/09/2026",
+    "w": 328.0258354863272,
+    "x": 63.749997343749996,
+    "y": 107.75249558531254
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Height: 157 cm",
+      "w": 55.13569168777144,
+      "x": 63.749997343749996
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Weight: 60.5 kg (133 lb)",
+      "w": 86.89518078584626,
+      "x": 311.24998703125
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Height: 157 cm Weight: 60.5 kg (133 lb)",
+    "w": 334.39517047334624,
+    "x": 63.749997343749996,
+    "y": 128.75249471031248
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Body surface: 1.62 m2",
+      "w": 82.02917596118839,
+      "x": 63.749997343749996
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "BP: 132/78 mmHg",
+      "w": 66.97645353838536,
+      "x": 311.24998703125
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Body surface: 1.62 m2 BP: 132/78 mmHg",
+    "w": 314.4764432258853,
+    "x": 63.749997343749996,
+    "y": 149.75249383531252
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "GIVEN TODAY BY DRIP",
+      "w": 99.8648189569344,
+      "x": 59.9999975
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "GIVEN TODAY BY DRIP",
+    "w": 99.86481895693439,
+    "x": 59.9999975,
+    "y": 178.75499270187493
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Agent",
+      "w": 23.218848589026717,
+      "x": 67.4999971875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Per m2",
+      "w": 27.338607114962226,
+      "x": 189.12890211962875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Amount given",
+      "w": 54.647338994054216,
+      "x": 249.38671210888654
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Time",
+      "w": 18.992236737727623,
+      "x": 349.2070204497069
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Agent Per m2 Amount given Time",
+    "w": 300.6992599999345,
+    "x": 67.4999971875,
+    "y": 203.75249158531255
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Doxorubicin",
+      "w": 43.2796427757524,
+      "x": 67.4999971875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "60 mg",
+      "w": 22.784717104707635,
+      "x": 189.12890211962875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "97 mg",
+      "w": 22.78471710470766,
+      "x": 249.38671210888654
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "10:15",
+      "w": 20.51509059927548,
+      "x": 349.2070204497069
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Doxorubicin 60 mg 97 mg 10:15",
+    "w": 302.22211386148234,
+    "x": 67.4999971875,
+    "y": 221.75249083531253
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Cyclophosphamide",
+      "w": 69.71462407429478,
+      "x": 67.4999971875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "600 mg",
+      "w": 27.343482339759028,
+      "x": 189.12890211962875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "972 mg",
+      "w": 27.343482339759113,
+      "x": 249.38671210888654
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "10:40",
+      "w": 20.51509059927548,
+      "x": 349.2070204497069
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Cyclophosphamide 600 mg 972 mg 10:40",
+    "w": 302.22211386148234,
+    "x": 67.4999971875,
+    "y": 239.7524900853125
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "LAB TODAY",
+      "w": 51.58621441854305,
+      "x": 59.9999975
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "LAB TODAY",
+    "w": 51.58621441854306,
+    "x": 59.9999975,
+    "y": 269.504988920625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Test",
+      "w": 16.25371152924081,
+      "x": 67.4999971875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Result",
+      "w": 25.049193737762344,
+      "x": 182.8828048798828
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Unit",
+      "w": 15.931663267659495,
+      "x": 239.03905254003905
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Reference Range",
+      "w": 66.96179336399618,
+      "x": 283.51171068701154
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Test Result Unit Reference Range",
+    "w": 282.9735068635077,
+    "x": 67.4999971875,
+    "y": 294.5024878040624
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "WBC",
+      "w": 19.119342666775935,
+      "x": 67.4999971875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "6.8",
+      "w": 11.397560129172494,
+      "x": 182.8828048798828
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "K/uL",
+      "w": 16.864173701396965,
+      "x": 239.03905254003905
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "4.0 - 11.0",
+      "w": 34.04001531073683,
+      "x": 283.51171068701154
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "WBC 6.8 K/uL 4.0 - 11.0",
+    "w": 250.05172881024833,
+    "x": 67.4999971875,
+    "y": 312.5024870540625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Neutrophils (ANC)",
+      "w": 66.49298638593753,
+      "x": 67.4999971875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "4.1",
+      "w": 11.397560129172494,
+      "x": 182.8828048798828
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "K/uL",
+      "w": 16.864173701396965,
+      "x": 239.03905254003905
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "1.8 - 7.7",
+      "w": 30.08168722566719,
+      "x": 283.51171068701154
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Neutrophils (ANC) 4.1 K/uL 1.8 - 7.7",
+    "w": 246.0934007251787,
+    "x": 67.4999971875,
+    "y": 330.5024863040625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Hemoglobin",
+      "w": 43.73844783163548,
+      "x": 67.4999971875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "12.4",
+      "w": 15.956325364223947,
+      "x": 182.8828048798828
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "g/dL",
+      "w": 15.956325364224005,
+      "x": 239.03905254003905
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "12.0 - 16.0",
+      "w": 39.19921769577015,
+      "x": 283.51171068701154
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Hemoglobin 12.4 g/dL 12.0 - 16.0",
+    "w": 255.21093119528166,
+    "x": 67.4999971875,
+    "y": 348.5024855540625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Platelets",
+      "w": 31.443389493472008,
+      "x": 67.4999971875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "262",
+      "w": 13.676937009198463,
+      "x": 182.8828048798828
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "K/uL",
+      "w": 16.864173701396965,
+      "x": 239.03905254003905
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "150 - 400",
+      "w": 34.640440985719245,
+      "x": 283.51171068701154
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Platelets 262 K/uL 150 - 400",
+    "w": 250.65215448523077,
+    "x": 67.4999971875,
+    "y": 366.5024848040625
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "HOME MEDICATIONS",
+      "w": 91.97505621067457,
+      "x": 59.9999975
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "HOME MEDICATIONS",
+    "w": 91.97505621067455,
+    "x": 59.9999975,
+    "y": 395.504983670625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Medication",
+      "w": 42.816025512025625,
+      "x": 67.4999971875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Dose",
+      "w": 20.04163699400266,
+      "x": 161.2031182832031
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "How often",
+      "w": 39.614151745437084,
+      "x": 204.6679639721678
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Duration",
+      "w": 33.693608342126346,
+      "x": 338.80077088330063
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Medication Dose How often Duration",
+    "w": 304.994382037927,
+    "x": 67.4999971875,
+    "y": 420.5024825540625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Ondansetron",
+      "w": 47.399126504107194,
+      "x": 67.4999971875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "8 mg",
+      "w": 18.22595186965621,
+      "x": 161.2031182832031
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Twice daily",
+      "w": 40.0922958331009,
+      "x": 204.6679639721678
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "3 days",
+      "w": 24.15618114710576,
+      "x": 338.80077088330063
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Ondansetron 8 mg Twice daily 3 days",
+    "w": 295.4569548429064,
+    "x": 67.4999971875,
+    "y": 438.5024818040625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Dexamethasone",
+      "w": 59.69412041681576,
+      "x": 67.4999971875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "4 mg",
+      "w": 18.22595186965621,
+      "x": 161.2031182832031
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Once daily with breakfast",
+      "w": 91.59055952327459,
+      "x": 204.6679639721678
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "3 days",
+      "w": 24.15618114710576,
+      "x": 338.80077088330063
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Dexamethasone 4 mg Once daily with breakfast 3 days",
+    "w": 295.4569548429064,
+    "x": 67.4999971875,
+    "y": 456.5024810540625
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "ADVICE",
+      "w": 34.04618752437756,
+      "x": 59.9999975
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "ADVICE",
+    "w": 34.046187524377565,
+    "x": 59.9999975,
+    "y": 485.504979920625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Urine may look red for a day. Hair loss starts in about 2 to 3 weeks. Next cycle: 03/30/2026.",
+      "w": 331.1356930672266,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Urine may look red for a day. Hair loss starts in about 2 to 3 weeks. Next cycle: 03/30/2026.",
+    "w": 331.1356930672266,
+    "x": 59.9999975,
+    "y": 506.7524789603125
+   }
+  ],
+  "monthFirst": true,
+  "org": "Lakeshore Pretend Cancer Center, Infusion",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2,
+     3,
+     4
+    ],
+    "passages": [
+     {
+      "docId": "d6d2b8a203e9",
+      "id": "d6d2b8a203e9:0:0",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Patient Name: Kamala Example"
+     },
+     {
+      "docId": "d6d2b8a203e9",
+      "id": "d6d2b8a203e9:0:1",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Visit Date: 03/09/2026"
+     },
+     {
+      "docId": "d6d2b8a203e9",
+      "id": "d6d2b8a203e9:0:2",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Height: 157 cm"
+     },
+     {
+      "docId": "d6d2b8a203e9",
+      "id": "d6d2b8a203e9:0:3",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Weight: 60.5 kg (133 lb)"
+     },
+     {
+      "docId": "d6d2b8a203e9",
+      "id": "d6d2b8a203e9:0:4",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Body surface: 1.62 m2"
+     },
+     {
+      "docId": "d6d2b8a203e9",
+      "id": "d6d2b8a203e9:0:5",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "BP: 132/78 mmHg"
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8
+    ],
+    "passages": [
+     {
+      "docId": "d6d2b8a203e9",
+      "id": "d6d2b8a203e9:1:0",
+      "lines": [
+       7
+      ],
+      "section": "GIVEN TODAY BY DRIP",
+      "text": "Doxorubicin; Per m2: 60 mg; Amount given: 97 mg; Time: 10:15"
+     },
+     {
+      "docId": "d6d2b8a203e9",
+      "id": "d6d2b8a203e9:1:1",
+      "lines": [
+       8
+      ],
+      "section": "GIVEN TODAY BY DRIP",
+      "text": "Cyclophosphamide; Per m2: 600 mg; Amount given: 972 mg; Time: 10:40"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       67.4999971875,
+       189.12890211962875,
+       249.38671210888654,
+       349.2070204497069
+      ],
+      "header": [
+       "Agent",
+       "Per m2",
+       "Amount given",
+       "Time"
+      ],
+      "mids": [
+       79.10942148201336,
+       202.79820567710985,
+       276.71038160591365,
+       358.70313881857066
+      ],
+      "rows": [
+       {
+        "cells": [
+         "Doxorubicin",
+         "60 mg",
+         "97 mg",
+         "10:15"
+        ],
+        "lines": [
+         7
+        ]
+       },
+       {
+        "cells": [
+         "Cyclophosphamide",
+         "600 mg",
+         "972 mg",
+         "10:40"
+        ],
+        "lines": [
+         8
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "GIVEN TODAY BY DRIP"
+   },
+   {
+    "lines": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "passages": [
+     {
+      "docId": "d6d2b8a203e9",
+      "id": "d6d2b8a203e9:2:0",
+      "lines": [
+       11
+      ],
+      "section": "LAB TODAY",
+      "text": "WBC; Result: 6.8; Unit: K/uL; Reference Range: 4.0 - 11.0"
+     },
+     {
+      "docId": "d6d2b8a203e9",
+      "id": "d6d2b8a203e9:2:1",
+      "lines": [
+       12
+      ],
+      "section": "LAB TODAY",
+      "text": "Neutrophils (ANC); Result: 4.1; Unit: K/uL; Reference Range: 1.8 - 7.7"
+     },
+     {
+      "docId": "d6d2b8a203e9",
+      "id": "d6d2b8a203e9:2:2",
+      "lines": [
+       13
+      ],
+      "section": "LAB TODAY",
+      "text": "Hemoglobin; Result: 12.4; Unit: g/dL; Reference Range: 12.0 - 16.0"
+     },
+     {
+      "docId": "d6d2b8a203e9",
+      "id": "d6d2b8a203e9:2:3",
+      "lines": [
+       14
+      ],
+      "section": "LAB TODAY",
+      "text": "Platelets; Result: 262; Unit: K/uL; Reference Range: 150 - 400"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       67.4999971875,
+       182.8828048798828,
+       239.03905254003905,
+       283.51171068701154
+      ],
+      "header": [
+       "Test",
+       "Result",
+       "Unit",
+       "Reference Range"
+      ],
+      "mids": [
+       75.6268529521204,
+       195.40740174876396,
+       247.0048841738688,
+       316.99260736900965
+      ],
+      "rows": [
+       {
+        "cells": [
+         "WBC",
+         "6.8",
+         "K/uL",
+         "4.0 - 11.0"
+        ],
+        "lines": [
+         11
+        ]
+       },
+       {
+        "cells": [
+         "Neutrophils (ANC)",
+         "4.1",
+         "K/uL",
+         "1.8 - 7.7"
+        ],
+        "lines": [
+         12
+        ]
+       },
+       {
+        "cells": [
+         "Hemoglobin",
+         "12.4",
+         "g/dL",
+         "12.0 - 16.0"
+        ],
+        "lines": [
+         13
+        ]
+       },
+       {
+        "cells": [
+         "Platelets",
+         "262",
+         "K/uL",
+         "150 - 400"
+        ],
+        "lines": [
+         14
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "LAB TODAY"
+   },
+   {
+    "lines": [
+     16,
+     17,
+     18
+    ],
+    "passages": [
+     {
+      "docId": "d6d2b8a203e9",
+      "id": "d6d2b8a203e9:3:0",
+      "lines": [
+       17
+      ],
+      "section": "HOME MEDICATIONS",
+      "text": "Ondansetron; Dose: 8 mg; How often: Twice daily; Duration: 3 days"
+     },
+     {
+      "docId": "d6d2b8a203e9",
+      "id": "d6d2b8a203e9:3:1",
+      "lines": [
+       18
+      ],
+      "section": "HOME MEDICATIONS",
+      "text": "Dexamethasone; Dose: 4 mg; How often: Once daily with breakfast; Duration: 3 days"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       67.4999971875,
+       161.2031182832031,
+       204.6679639721678,
+       338.80077088330063
+      ],
+      "header": [
+       "Medication",
+       "Dose",
+       "How often",
+       "Duration"
+      ],
+      "mids": [
+       88.90800994351281,
+       171.22393678020444,
+       224.47503984488634,
+       355.6475750543638
+      ],
+      "rows": [
+       {
+        "cells": [
+         "Ondansetron",
+         "8 mg",
+         "Twice daily",
+         "3 days"
+        ],
+        "lines": [
+         17
+        ]
+       },
+       {
+        "cells": [
+         "Dexamethasone",
+         "4 mg",
+         "Once daily with breakfast",
+         "3 days"
+        ],
+        "lines": [
+         18
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "HOME MEDICATIONS"
+   },
+   {
+    "lines": [
+     20
+    ],
+    "passages": [
+     {
+      "docId": "d6d2b8a203e9",
+      "id": "d6d2b8a203e9:4:0",
+      "lines": [
+       20
+      ],
+      "section": "ADVICE",
+      "text": "Urine may look red for a day."
+     },
+     {
+      "docId": "d6d2b8a203e9",
+      "id": "d6d2b8a203e9:4:1",
+      "lines": [
+       20
+      ],
+      "section": "ADVICE",
+      "text": "Hair loss starts in about 2 to 3 weeks."
+     },
+     {
+      "docId": "d6d2b8a203e9",
+      "id": "d6d2b8a203e9:4:2",
+      "lines": [
+       20
+      ],
+      "section": "ADVICE",
+      "text": "Next cycle: 03/30/2026."
+     }
+    ],
+    "tables": [],
+    "title": "ADVICE"
+   }
+  ],
+  "title": "CHEMOTHERAPY RECORD: CYCLE 1 OF 4",
+  "unsure": true
+ },
+ {
+  "author": "Dr. O. Mirage",
+  "date": "2026-03-26",
+  "file": "07_fever_hospital_stay_2026-03-26.pdf",
+  "id": "ddc9688c335a",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Riverbend Pretend Hospital",
+      "w": 137.6945738027258,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Riverbend Pretend Hospital",
+    "w": 137.6945738027258,
+    "x": 47.999998,
+    "y": 47.24999803124998
+   },
+   {
+    "cells": [
+     {
+      "h": 16.994999291875,
+      "text": "Discharge summary",
+      "w": 162.4478656496387,
+      "x": 47.999998
+     }
+    ],
+    "h": 16.994999291875,
+    "page": 1,
+    "text": "Discharge summary",
+    "w": 162.4478656496387,
+    "x": 47.999998,
+    "y": 63.254997364375
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Date: 2026-03-26",
+      "w": 81.72362893484866,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Date: 2026-03-26",
+    "w": 81.72362893484865,
+    "x": 47.999998,
+    "y": 91.49999618750005
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Patient: Kamala Example Age: 54 Sex: F",
+      "w": 189.68700333137443,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Patient: Kamala Example Age: 54 Sex: F",
+    "w": 189.68700333137443,
+    "x": 47.999998,
+    "y": 106.49999556250006
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Admitted 2026-03-22. Discharged 2026-03-26.",
+      "w": 216.55223594198966,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Admitted 2026-03-22. Discharged 2026-03-26.",
+    "w": 216.55223594198964,
+    "x": 47.999998,
+    "y": 121.49999493749996
+   },
+   {
+    "cells": [
+     {
+      "h": 12.494999329375007,
+      "text": "Diagnosis",
+      "w": 59.69933449240477,
+      "x": 47.999998
+     }
+    ],
+    "h": 12.494999329375007,
+    "page": 1,
+    "text": "Diagnosis",
+    "w": 59.69933449240478,
+    "x": 47.999998,
+    "y": 143.50499417062494
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Fever with a very low white cell count after chemotherapy.",
+      "w": 268.83690261346186,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Fever with a very low white cell count after chemotherapy.",
+    "w": 268.83690261346186,
+    "x": 47.999998,
+    "y": 161.99999324999996
+   },
+   {
+    "cells": [
+     {
+      "h": 12.494999329375007,
+      "text": "Allergies",
+      "w": 52.77007465612393,
+      "x": 47.999998
+     }
+    ],
+    "h": 12.494999329375007,
+    "page": 1,
+    "text": "Allergies",
+    "w": 52.77007465612393,
+    "x": 47.999998,
+    "y": 184.00499248312494
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "NKDA",
+      "w": 29.172362144484858,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "NKDA",
+    "w": 29.172362144484858,
+    "x": 47.999998,
+    "y": 202.49999156250007
+   },
+   {
+    "cells": [
+     {
+      "h": 12.494999329375007,
+      "text": "Hospital stay",
+      "w": 77.75444861510837,
+      "x": 47.999998
+     }
+    ],
+    "h": 12.494999329375007,
+    "page": 1,
+    "text": "Hospital stay",
+    "w": 77.75444861510837,
+    "x": 47.999998,
+    "y": 224.50499079562493
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Temperature 38.9 C at home. Given meropenem by drip for four days. Blood cultures grew nothing. No",
+      "w": 476.2426537065548,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Temperature 38.9 C at home. Given meropenem by drip for four days. Blood cultures grew nothing. No",
+    "w": 476.24265370655473,
+    "x": 47.999998,
+    "y": 242.99998987499995
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "fever for 48 hours before going home.",
+      "w": 175.69042136956534,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "fever for 48 hours before going home.",
+    "w": 175.69042136956534,
+    "x": 47.999998,
+    "y": 254.999989375
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Test",
+      "w": 20.810301752904053,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "On admission",
+      "w": 69.42919603711672,
+      "x": 161.27343078027343
+     },
+     {
+      "h": 10.4999995625,
+      "text": "At discharge",
+      "w": 63.59985059000614,
+      "x": 287.2031130332031
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Test On admission At discharge",
+    "w": 295.30296593570927,
+    "x": 55.4999976875,
+    "y": 275.2499885312499
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "WBC",
+      "w": 24.496581089309075,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "0.7 (L)",
+      "w": 30.34643408556518,
+      "x": 161.27343078027343
+     },
+     {
+      "h": 10.4999995625,
+      "text": "4.4",
+      "w": 14.596434846815187,
+      "x": 287.2031130332031
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "WBC 0.7 (L) 4.4",
+    "w": 246.29955019251832,
+    "x": 55.4999976875,
+    "y": 293.9999877499999
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Neutrophils",
+      "w": 53.11010501207887,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "0.2 (L)",
+      "w": 30.34643408556518,
+      "x": 161.27343078027343
+     },
+     {
+      "h": 10.4999995625,
+      "text": "2.6",
+      "w": 14.596434846815187,
+      "x": 287.2031130332031
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Neutrophils 0.2 (L) 2.6",
+    "w": 246.29955019251832,
+    "x": 55.4999976875,
+    "y": 312.74998696874997
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Hemoglobin",
+      "w": 56.03246814531373,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "9.1 (L)",
+      "w": 30.34643408556518,
+      "x": 161.27343078027343
+     },
+     {
+      "h": 10.4999995625,
+      "text": "9.3 (L)",
+      "w": 30.346434085565207,
+      "x": 287.2031130332031
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Hemoglobin 9.1 (L) 9.3 (L)",
+    "w": 262.0495494312683,
+    "x": 55.4999976875,
+    "y": 331.4999861875
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Platelets",
+      "w": 40.27221502699097,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "71 (L)",
+      "w": 27.429197892116694,
+      "x": 161.27343078027343
+     },
+     {
+      "h": 10.4999995625,
+      "text": "134 (L)",
+      "w": 33.268797218800074,
+      "x": 287.2031130332031
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Platelets 71 (L) 134 (L)",
+    "w": 264.9719125645032,
+    "x": 55.4999976875,
+    "y": 350.24998540624995
+   },
+   {
+    "cells": [
+     {
+      "h": 12.494999329375007,
+      "text": "Plan",
+      "w": 26.3829232848855,
+      "x": 47.999998
+     }
+    ],
+    "h": 12.494999329375007,
+    "page": 1,
+    "text": "Plan",
+    "w": 26.3829232848855,
+    "x": 47.999998,
+    "y": 376.004984483125
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Cycle 2 delayed by one week. Filgrastim injections after every later cycle.",
+      "w": 340.2297208787608,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Cycle 2 delayed by one week. Filgrastim injections after every later cycle.",
+    "w": 340.2297208787608,
+    "x": 47.999998,
+    "y": 394.49998356249995
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Discharged by: Dr. O. Mirage, Hospital Medicine",
+      "w": 224.08885757296378,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Discharged by: Dr. O. Mirage, Hospital Medicine",
+    "w": 224.08885757296378,
+    "x": 47.999998,
+    "y": 425.99998224999996
+   }
+  ],
+  "monthFirst": true,
+  "org": "Riverbend Pretend Hospital",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     4
+    ],
+    "passages": [
+     {
+      "docId": "ddc9688c335a",
+      "id": "ddc9688c335a:0:0",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Admitted 2026-03-22."
+     },
+     {
+      "docId": "ddc9688c335a",
+      "id": "ddc9688c335a:0:1",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Discharged 2026-03-26."
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     6
+    ],
+    "passages": [
+     {
+      "docId": "ddc9688c335a",
+      "id": "ddc9688c335a:1:0",
+      "lines": [
+       6
+      ],
+      "section": "Diagnosis",
+      "text": "Fever with a very low white cell count after chemotherapy."
+     }
+    ],
+    "tables": [],
+    "title": "Diagnosis"
+   },
+   {
+    "lines": [
+     8
+    ],
+    "passages": [
+     {
+      "docId": "ddc9688c335a",
+      "id": "ddc9688c335a:2:0",
+      "lines": [
+       8
+      ],
+      "section": "Allergies",
+      "text": "NKDA"
+     }
+    ],
+    "tables": [],
+    "title": "Allergies"
+   },
+   {
+    "lines": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "passages": [
+     {
+      "docId": "ddc9688c335a",
+      "id": "ddc9688c335a:3:0",
+      "lines": [
+       10
+      ],
+      "section": "Hospital stay",
+      "text": "Temperature 38.9 C at home."
+     },
+     {
+      "docId": "ddc9688c335a",
+      "id": "ddc9688c335a:3:1",
+      "lines": [
+       10
+      ],
+      "section": "Hospital stay",
+      "text": "Given meropenem by drip for four days."
+     },
+     {
+      "docId": "ddc9688c335a",
+      "id": "ddc9688c335a:3:2",
+      "lines": [
+       10
+      ],
+      "section": "Hospital stay",
+      "text": "Blood cultures grew nothing."
+     },
+     {
+      "docId": "ddc9688c335a",
+      "id": "ddc9688c335a:3:3",
+      "lines": [
+       10,
+       11
+      ],
+      "section": "Hospital stay",
+      "text": "No fever for 48 hours before going home."
+     },
+     {
+      "docId": "ddc9688c335a",
+      "id": "ddc9688c335a:3:4",
+      "lines": [
+       13
+      ],
+      "section": "Hospital stay",
+      "text": "WBC; On admission: 0.7 (L); At discharge: 4.4"
+     },
+     {
+      "docId": "ddc9688c335a",
+      "id": "ddc9688c335a:3:5",
+      "lines": [
+       14
+      ],
+      "section": "Hospital stay",
+      "text": "Neutrophils; On admission: 0.2 (L); At discharge: 2.6"
+     },
+     {
+      "docId": "ddc9688c335a",
+      "id": "ddc9688c335a:3:6",
+      "lines": [
+       15
+      ],
+      "section": "Hospital stay",
+      "text": "Hemoglobin; On admission: 9.1 (L); At discharge: 9.3 (L)"
+     },
+     {
+      "docId": "ddc9688c335a",
+      "id": "ddc9688c335a:3:7",
+      "lines": [
+       16
+      ],
+      "section": "Hospital stay",
+      "text": "Platelets; On admission: 71 (L); At discharge: 134 (L)"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       55.4999976875,
+       161.27343078027343,
+       287.2031130332031
+      ],
+      "header": [
+       "Test",
+       "On admission",
+       "At discharge"
+      ],
+      "mids": [
+       65.90514856395203,
+       195.9880287988318,
+       319.0030383282062
+      ],
+      "rows": [
+       {
+        "cells": [
+         "WBC",
+         "0.7 (L)",
+         "4.4"
+        ],
+        "lines": [
+         13
+        ]
+       },
+       {
+        "cells": [
+         "Neutrophils",
+         "0.2 (L)",
+         "2.6"
+        ],
+        "lines": [
+         14
+        ]
+       },
+       {
+        "cells": [
+         "Hemoglobin",
+         "9.1 (L)",
+         "9.3 (L)"
+        ],
+        "lines": [
+         15
+        ]
+       },
+       {
+        "cells": [
+         "Platelets",
+         "71 (L)",
+         "134 (L)"
+        ],
+        "lines": [
+         16
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "Hospital stay"
+   },
+   {
+    "lines": [
+     18
+    ],
+    "passages": [
+     {
+      "docId": "ddc9688c335a",
+      "id": "ddc9688c335a:4:0",
+      "lines": [
+       18
+      ],
+      "section": "Plan",
+      "text": "Cycle 2 delayed by one week."
+     },
+     {
+      "docId": "ddc9688c335a",
+      "id": "ddc9688c335a:4:1",
+      "lines": [
+       18
+      ],
+      "section": "Plan",
+      "text": "Filgrastim injections after every later cycle."
+     }
+    ],
+    "tables": [],
+    "title": "Plan"
+   }
+  ],
+  "title": "Discharge summary"
+ },
+ {
+  "author": "",
+  "date": "2026-08-10",
+  "file": "08_radiation_complete_2026-08-10.pdf",
+  "id": "424e647ac39d",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Lakeshore Pretend Cancer Center",
+      "w": 160.88529387656854,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Lakeshore Pretend Cancer Center",
+    "w": 160.88529387656854,
+    "x": 47.999998,
+    "y": 48.254998139374955
+   },
+   {
+    "cells": [
+     {
+      "h": 14.999999375,
+      "text": "Radiation completion summary",
+      "w": 189.1332930694458,
+      "x": 47.999998
+     }
+    ],
+    "h": 14.999999375,
+    "page": 1,
+    "text": "Radiation completion summary",
+    "w": 189.1332930694458,
+    "x": 47.999998,
+    "y": 68.99999712499995
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Patient: Kamala Example",
+      "w": 112.32765957480349,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Patient: Kamala Example",
+    "w": 112.32765957480348,
+    "x": 47.999998,
+    "y": 98.50499604562503
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "August 10, 2026",
+      "w": 72.9802963841542,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "August 10, 2026",
+    "w": 72.9802963841542,
+    "x": 47.999998,
+    "y": 118.00499523312499
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Left breast and lymph node area, 40 Gy in 15 sessions, July 20 to August 7. All sessions completed. Skin is red",
+      "w": 488.1872992338619,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Left breast and lymph node area, 40 Gy in 15 sessions, July 20 to August 7. All sessions completed. Skin is red",
+    "w": 488.18729923386184,
+    "x": 47.999998,
+    "y": 136.75499445187495
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "and tender under the breast, with no open areas.",
+      "w": 209.99547591268814,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "and tender under the breast, with no open areas.",
+    "w": 209.9954759126881,
+    "x": 47.999998,
+    "y": 152.50499379562496
+   },
+   {
+    "cells": [
+     {
+      "h": 11.497499445937503,
+      "text": "Advice",
+      "w": 31.918017457643973,
+      "x": 47.999998
+     }
+    ],
+    "h": 11.497499445937503,
+    "page": 1,
+    "text": "Advice",
+    "w": 31.918017457643977,
+    "x": 47.999998,
+    "y": 177.50249267906244
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Plain moisturizer twice a day. No sun on the area for a year. Tiredness can last some weeks.",
+      "w": 402.22407540316283,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Plain moisturizer twice a day. No sun on the area for a year. Tiredness can last some weeks.",
+    "w": 402.22407540316283,
+    "x": 47.999998,
+    "y": 197.504991920625
+   }
+  ],
+  "monthFirst": true,
+  "org": "Lakeshore Pretend Cancer Center",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "passages": [
+     {
+      "docId": "424e647ac39d",
+      "id": "424e647ac39d:0:0",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Patient: Kamala Example"
+     },
+     {
+      "docId": "424e647ac39d",
+      "id": "424e647ac39d:0:1",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "August 10, 2026"
+     },
+     {
+      "docId": "424e647ac39d",
+      "id": "424e647ac39d:0:2",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Left breast and lymph node area, 40 Gy in 15 sessions, July 20 to August 7."
+     },
+     {
+      "docId": "424e647ac39d",
+      "id": "424e647ac39d:0:3",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "All sessions completed."
+     },
+     {
+      "docId": "424e647ac39d",
+      "id": "424e647ac39d:0:4",
+      "lines": [
+       4,
+       5
+      ],
+      "section": "About this paper",
+      "text": "Skin is red and tender under the breast, with no open areas."
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     7
+    ],
+    "passages": [
+     {
+      "docId": "424e647ac39d",
+      "id": "424e647ac39d:1:0",
+      "lines": [
+       7
+      ],
+      "section": "Advice",
+      "text": "Plain moisturizer twice a day."
+     },
+     {
+      "docId": "424e647ac39d",
+      "id": "424e647ac39d:1:1",
+      "lines": [
+       7
+      ],
+      "section": "Advice",
+      "text": "No sun on the area for a year."
+     },
+     {
+      "docId": "424e647ac39d",
+      "id": "424e647ac39d:1:2",
+      "lines": [
+       7
+      ],
+      "section": "Advice",
+      "text": "Tiredness can last some weeks."
+     }
+    ],
+    "tables": [],
+    "title": "Advice"
+   }
+  ],
+  "title": "Radiation completion summary"
+ },
+ {
+  "author": "",
+  "date": "2026-09-01",
+  "file": "09_hormone_tablet_start_2026-09-01.pdf",
+  "id": "5dc81df0078f",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Lakeshore Pretend Cancer Center",
+      "w": 169.23046106873045,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Lakeshore Pretend Cancer Center",
+    "w": 169.23046106873045,
+    "x": 47.999998,
+    "y": 47.24999803124998
+   },
+   {
+    "cells": [
+     {
+      "h": 16.994999291875,
+      "text": "Prescription and bone scan result",
+      "w": 273.8340092711993,
+      "x": 47.999998
+     }
+    ],
+    "h": 16.994999291875,
+    "page": 1,
+    "text": "Prescription and bone scan result",
+    "w": 273.8340092711993,
+    "x": 47.999998,
+    "y": 63.254997364375
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Patient: Kamala Example",
+      "w": 117.89428184273807,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Patient: Kamala Example",
+    "w": 117.89428184273805,
+    "x": 47.999998,
+    "y": 91.49999618750005
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Visit date: 09/01/2026",
+      "w": 101.38549329560428,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Visit date: 09/01/2026",
+    "w": 101.38549329560428,
+    "x": 47.999998,
+    "y": 106.49999556250006
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "BP 136/82 mmHg, weight 58 kg",
+      "w": 147.4716732803466,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "BP 136/82 mmHg, weight 58 kg",
+    "w": 147.4716732803466,
+    "x": 47.999998,
+    "y": 121.49999493749996
+   },
+   {
+    "cells": [
+     {
+      "h": 12.494999329375007,
+      "text": "Results",
+      "w": 45.127149649579174,
+      "x": 47.999998
+     }
+    ],
+    "h": 12.494999329375007,
+    "page": 1,
+    "text": "Results",
+    "w": 45.127149649579174,
+    "x": 47.999998,
+    "y": 143.50499417062494
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Test",
+      "w": 20.810301752904053,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Result",
+      "w": 32.08959812793336,
+      "x": 170.60155539160155
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Unit",
+      "w": 20.410399474566653,
+      "x": 225.9726505844725
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Reference Range",
+      "w": 85.78417574565921,
+      "x": 284.8359256318359
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Test Result Unit Reference Range",
+    "w": 315.12010368999506,
+    "x": 55.4999976875,
+    "y": 167.24999303125
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Vitamin D, 25-OH",
+      "w": 82.08251585989503,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "17 L",
+      "w": 20.43603417349853,
+      "x": 170.60155539160155
+     },
+     {
+      "h": 10.4999995625,
+      "text": "ng/mL",
+      "w": 29.18261581405762,
+      "x": 225.9726505844725
+     },
+     {
+      "h": 10.4999995625,
+      "text": "30 - 100",
+      "w": 38.529050879622844,
+      "x": 284.8359256318359
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Vitamin D, 25-OH 17 L ng/mL 30 - 100",
+    "w": 267.8649788239587,
+    "x": 55.4999976875,
+    "y": 185.99999224999996
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Calcium",
+      "w": 37.924070619830324,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "9.2",
+      "w": 14.596434846815187,
+      "x": 170.60155539160155
+     },
+     {
+      "h": 10.4999995625,
+      "text": "mg/dL",
+      "w": 29.18261581405762,
+      "x": 225.9726505844725
+     },
+     {
+      "h": 10.4999995625,
+      "text": "8.6 - 10.3",
+      "w": 44.36352326651982,
+      "x": 284.8359256318359
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Calcium 9.2 mg/dL 8.6 - 10.3",
+    "w": 273.6994512108557,
+    "x": 55.4999976875,
+    "y": 204.74999146875004
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Bone density, hip",
+      "w": 79.7753868810254,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "-2.1",
+      "w": 18.09301670612427,
+      "x": 170.60155539160155
+     },
+     {
+      "h": 10.4999995625,
+      "text": "T-score",
+      "w": 35.00683436638183,
+      "x": 225.9726505844725
+     },
+     {
+      "h": 10.4999995625,
+      "text": "above -1.0",
+      "w": 49.618649987556175,
+      "x": 284.8359256318359
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Bone density, hip -2.1 T-score above -1.0",
+    "w": 278.95457793189206,
+    "x": 55.4999976875,
+    "y": 223.4999906875
+   },
+   {
+    "cells": [
+     {
+      "h": 12.494999329375007,
+      "text": "Medicines",
+      "w": 60.40080016317703,
+      "x": 47.999998
+     }
+    ],
+    "h": 12.494999329375007,
+    "page": 1,
+    "text": "Medicines",
+    "w": 60.40080016317703,
+    "x": 47.999998,
+    "y": 249.25498976437504
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Medication",
+      "w": 54.8378880250879,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Dose",
+      "w": 25.675780075175787,
+      "x": 166.8163992993164
+     },
+     {
+      "h": 10.4999995625,
+      "text": "How often",
+      "w": 50.74145274077273,
+      "x": 220.69921330419905
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Duration",
+      "w": 43.16381641650757,
+      "x": 341.58983326708966
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Medication Dose How often Duration",
+    "w": 329.25365199609723,
+    "x": 55.4999976875,
+    "y": 272.99998862499996
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Letrozole",
+      "w": 43.19457805522584,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "2.5 mg",
+      "w": 32.099852007506094,
+      "x": 166.8163992993164
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Once daily",
+      "w": 49.60839621298343,
+      "x": 220.69921330419905
+     },
+     {
+      "h": 10.4999995625,
+      "text": "5 years",
+      "w": 34.43261559530764,
+      "x": 341.58983326708966
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Letrozole 2.5 mg Once daily 5 years",
+    "w": 320.5224511748973,
+    "x": 55.4999976875,
+    "y": 291.7499878437499
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Calcium carbonate",
+      "w": 87.5427206073865,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "500 mg",
+      "w": 35.02221514074096,
+      "x": 166.8163992993164
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Twice daily with food",
+      "w": 96.29442933773196,
+      "x": 220.69921330419905
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Calcium carbonate 500 mg Twice daily with food",
+    "w": 261.493644954431,
+    "x": 55.4999976875,
+    "y": 310.4999870625
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Vitamin D3",
+      "w": 51.16186294325561,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "50 mcg",
+      "w": 34.43261559530761,
+      "x": 166.8163992993164
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Once daily",
+      "w": 49.60839621298343,
+      "x": 220.69921330419905
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Vitamin D3 50 mcg Once daily",
+    "w": 214.80761182968246,
+    "x": 55.4999976875,
+    "y": 329.24998628124996
+   },
+   {
+    "cells": [
+     {
+      "h": 12.494999329375007,
+      "text": "Allergies",
+      "w": 52.77007465612393,
+      "x": 47.999998
+     }
+    ],
+    "h": 12.494999329375007,
+    "page": 1,
+    "text": "Allergies",
+    "w": 52.77007465612393,
+    "x": 47.999998,
+    "y": 355.004985358125
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Penicillin (hives and throat swelling)",
+      "w": 166.3286057996411,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Penicillin (hives and throat swelling)",
+    "w": 166.3286057996411,
+    "x": 47.999998,
+    "y": 373.49998443749996
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Bone density again in 2 years.",
+      "w": 140.67333337861078,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Bone density again in 2 years.",
+    "w": 140.67333337861078,
+    "x": 47.999998,
+    "y": 388.4999838125
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "R. Placeholder, MD",
+      "w": 90.45483055104856,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "R. Placeholder, MD",
+    "w": 90.45483055104856,
+    "x": 47.999998,
+    "y": 419.9999825
+   }
+  ],
+  "monthFirst": true,
+  "org": "Lakeshore Pretend Cancer Center",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2,
+     3,
+     4
+    ],
+    "passages": [
+     {
+      "docId": "5dc81df0078f",
+      "id": "5dc81df0078f:0:0",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Patient: Kamala Example"
+     },
+     {
+      "docId": "5dc81df0078f",
+      "id": "5dc81df0078f:0:1",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Visit date: 09/01/2026"
+     },
+     {
+      "docId": "5dc81df0078f",
+      "id": "5dc81df0078f:0:2",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "BP 136/82 mmHg, weight 58 kg"
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "passages": [
+     {
+      "docId": "5dc81df0078f",
+      "id": "5dc81df0078f:1:0",
+      "lines": [
+       7
+      ],
+      "section": "Results",
+      "text": "Vitamin D, 25-OH; Result: 17 L; Unit: ng/mL; Reference Range: 30 - 100"
+     },
+     {
+      "docId": "5dc81df0078f",
+      "id": "5dc81df0078f:1:1",
+      "lines": [
+       8
+      ],
+      "section": "Results",
+      "text": "Calcium; Result: 9.2; Unit: mg/dL; Reference Range: 8.6 - 10.3"
+     },
+     {
+      "docId": "5dc81df0078f",
+      "id": "5dc81df0078f:1:2",
+      "lines": [
+       9
+      ],
+      "section": "Results",
+      "text": "Bone density, hip; Result: -2.1; Unit: T-score; Reference Range: above -1.0"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       55.4999976875,
+       170.60155539160155,
+       225.9726505844725,
+       284.8359256318359
+      ],
+      "header": [
+       "Test",
+       "Result",
+       "Unit",
+       "Reference Range"
+      ],
+      "mids": [
+       65.90514856395203,
+       186.64635445556823,
+       236.1778503217558,
+       327.7280135046655
+      ],
+      "rows": [
+       {
+        "cells": [
+         "Vitamin D, 25-OH",
+         "17 L",
+         "ng/mL",
+         "30 - 100"
+        ],
+        "lines": [
+         7
+        ]
+       },
+       {
+        "cells": [
+         "Calcium",
+         "9.2",
+         "mg/dL",
+         "8.6 - 10.3"
+        ],
+        "lines": [
+         8
+        ]
+       },
+       {
+        "cells": [
+         "Bone density, hip",
+         "-2.1",
+         "T-score",
+         "above -1.0"
+        ],
+        "lines": [
+         9
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "Results"
+   },
+   {
+    "lines": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "passages": [
+     {
+      "docId": "5dc81df0078f",
+      "id": "5dc81df0078f:2:0",
+      "lines": [
+       12
+      ],
+      "section": "Medicines",
+      "text": "Letrozole; Dose: 2.5 mg; How often: Once daily; Duration: 5 years"
+     },
+     {
+      "docId": "5dc81df0078f",
+      "id": "5dc81df0078f:2:1",
+      "lines": [
+       13
+      ],
+      "section": "Medicines",
+      "text": "Calcium carbonate; Dose: 500 mg; How often: Twice daily with food"
+     },
+     {
+      "docId": "5dc81df0078f",
+      "id": "5dc81df0078f:2:2",
+      "lines": [
+       14
+      ],
+      "section": "Medicines",
+      "text": "Vitamin D3; Dose: 50 mcg; How often: Once daily"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       55.4999976875,
+       166.8163992993164,
+       220.69921330419905,
+       341.58983326708966
+      ],
+      "header": [
+       "Medication",
+       "Dose",
+       "How often",
+       "Duration"
+      ],
+      "mids": [
+       82.91894170004394,
+       179.6542893369043,
+       246.0699396745854,
+       363.1717414753434
+      ],
+      "rows": [
+       {
+        "cells": [
+         "Letrozole",
+         "2.5 mg",
+         "Once daily",
+         "5 years"
+        ],
+        "lines": [
+         12
+        ]
+       },
+       {
+        "cells": [
+         "Calcium carbonate",
+         "500 mg",
+         "Twice daily with food",
+         ""
+        ],
+        "lines": [
+         13
+        ]
+       },
+       {
+        "cells": [
+         "Vitamin D3",
+         "50 mcg",
+         "Once daily",
+         ""
+        ],
+        "lines": [
+         14
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "Medicines"
+   },
+   {
+    "lines": [
+     16,
+     17,
+     18
+    ],
+    "passages": [
+     {
+      "docId": "5dc81df0078f",
+      "id": "5dc81df0078f:3:0",
+      "lines": [
+       16
+      ],
+      "section": "Allergies",
+      "text": "Penicillin (hives and throat swelling)"
+     },
+     {
+      "docId": "5dc81df0078f",
+      "id": "5dc81df0078f:3:1",
+      "lines": [
+       17
+      ],
+      "section": "Allergies",
+      "text": "Bone density again in 2 years."
+     },
+     {
+      "docId": "5dc81df0078f",
+      "id": "5dc81df0078f:3:2",
+      "lines": [
+       18
+      ],
+      "section": "Allergies",
+      "text": "R. Placeholder, MD"
+     }
+    ],
+    "tables": [],
+    "title": "Allergies"
+   }
+  ],
+  "title": "Prescription and bone scan result",
+  "unsure": true
+ },
+ {
+  "author": "",
+  "date": "2026-12-08",
+  "file": "10_message_from_nurse_2026-12-08.pdf",
+  "id": "68928a98b143",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "From: Oncology nurse line",
+      "w": 123.13402753441528,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "From: Oncology nurse line",
+    "w": 123.13402753441528,
+    "x": 47.999998,
+    "y": 50.24999790625005
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "To: Kamala Example",
+      "w": 96.29442929273192,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "To: Kamala Example",
+    "w": 96.2944292927319,
+    "x": 47.999998,
+    "y": 65.24999728124996
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Sent: Dec 8, 2026",
+      "w": 84.05639262765017,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Sent: Dec 8, 2026",
+    "w": 84.05639262765015,
+    "x": 47.999998,
+    "y": 80.24999665624998
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Hi Kamala, thank you for calling. Stiff hands in the morning and hot flashes are both common with letrozole.",
+      "w": 498.2424121048984,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Hi Kamala, thank you for calling. Stiff hands in the morning and hot flashes are both common with letrozole.",
+    "w": 498.24241210489834,
+    "x": 47.999998,
+    "y": 95.24999603124999
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Please do not stop it on your own.",
+      "w": 158.1818774790881,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Please do not stop it on your own.",
+    "w": 158.1818774790881,
+    "x": 47.999998,
+    "y": 107.24999553125005
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Dr. Placeholder would like you to try venlafaxine 37.5 mg once daily for the hot flashes. The pharmacy has",
+      "w": 492.99241347864836,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Dr. Placeholder would like you to try venlafaxine 37.5 mg once daily for the hot flashes. The pharmacy has",
+    "w": 492.99241347864836,
+    "x": 47.999998,
+    "y": 122.24999490625007
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "it ready.",
+      "w": 36.570555291226796,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "it ready.",
+    "w": 36.57055529122679,
+    "x": 47.999998,
+    "y": 134.24999440625
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "If the stiffness is not better in 6 weeks we can talk about changing to another tablet.",
+      "w": 386.79270719363626,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "If the stiffness is not better in 6 weeks we can talk about changing to another tablet.",
+    "w": 386.79270719363626,
+    "x": 47.999998,
+    "y": 149.24999378125003
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Your next mammogram is due in January 2027.",
+      "w": 220.22826126382196,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Your next mammogram is due in January 2027.",
+    "w": 220.22826126382193,
+    "x": 47.999998,
+    "y": 164.24999315625004
+   }
+  ],
+  "monthFirst": true,
+  "org": "",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "passages": [
+     {
+      "docId": "68928a98b143",
+      "id": "68928a98b143:0:0",
+      "lines": [
+       1
+      ],
+      "section": "About this paper",
+      "text": "To: Kamala Example"
+     },
+     {
+      "docId": "68928a98b143",
+      "id": "68928a98b143:0:1",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Sent: Dec 8, 2026"
+     },
+     {
+      "docId": "68928a98b143",
+      "id": "68928a98b143:0:2",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Hi Kamala, thank you for calling."
+     },
+     {
+      "docId": "68928a98b143",
+      "id": "68928a98b143:0:3",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Stiff hands in the morning and hot flashes are both common with letrozole."
+     },
+     {
+      "docId": "68928a98b143",
+      "id": "68928a98b143:0:4",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Please do not stop it on your own."
+     },
+     {
+      "docId": "68928a98b143",
+      "id": "68928a98b143:0:5",
+      "lines": [
+       5
+      ],
+      "section": "About this paper",
+      "text": "Dr. Placeholder would like you to try venlafaxine 37.5 mg once daily for the hot flashes."
+     },
+     {
+      "docId": "68928a98b143",
+      "id": "68928a98b143:0:6",
+      "lines": [
+       5,
+       6
+      ],
+      "section": "About this paper",
+      "text": "The pharmacy has it ready."
+     },
+     {
+      "docId": "68928a98b143",
+      "id": "68928a98b143:0:7",
+      "lines": [
+       7
+      ],
+      "section": "About this paper",
+      "text": "If the stiffness is not better in 6 weeks we can talk about changing to another tablet."
+     },
+     {
+      "docId": "68928a98b143",
+      "id": "68928a98b143:0:8",
+      "lines": [
+       8
+      ],
+      "section": "About this paper",
+      "text": "Your next mammogram is due in January 2027."
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   }
+  ],
+  "title": "From: Oncology nurse line"
+ }
+]

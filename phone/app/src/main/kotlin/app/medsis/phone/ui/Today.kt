@@ -271,5 +271,5 @@ internal fun tickDose(sh: Shell, x: Dose) { val s = x.slot ?: return; val done =
 
 @Composable private fun NoGoals(now: Now, act: Actions) = Card {
     Told(Icons.paper, if (now.noPapers) "Papers from a doctor?" else "Nothing to do yet", "")
-    if (!act.busy) { Big("Add a PDF", Modifier.fillMaxWidth(), Icons.paper, onClick = act.upload); if (now.noPapers) Quiet("Just try it, with Maya's sample papers", Modifier.fillMaxWidth(), act.samples) }
+    if (!act.busy) { Big("Add a paper", Modifier.fillMaxWidth(), Icons.paper, onClick = act.upload); if (now.noPapers) Quiet("Just try it, with Maya's sample papers", Modifier.fillMaxWidth(), act.samples) }
 }

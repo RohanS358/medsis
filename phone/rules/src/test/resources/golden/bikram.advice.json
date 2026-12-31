@@ -1,0 +1,233 @@
+[
+ {
+  "by": "Dr. K. Notreal",
+  "date": "2026-12-09",
+  "icon": "doctor",
+  "id": "9a38c5a32ccc-21-0",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "9a38c5a32ccc",
+    "kind": "paper",
+    "lines": [
+     21
+    ],
+    "quote": "Blood count, thyroid and albumin for the weight loss."
+   }
+  ],
+  "text": "Blood count, thyroid and albumin for the weight loss."
+ },
+ {
+  "by": "Dr. K. Notreal",
+  "date": "2026-12-09",
+  "icon": "doctor",
+  "id": "9a38c5a32ccc-21-1",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "9a38c5a32ccc",
+    "kind": "paper",
+    "lines": [
+     21
+    ],
+    "quote": "Dietitian visit."
+   }
+  ],
+  "text": "Dietitian visit."
+ },
+ {
+  "by": "Dr. K. Notreal",
+  "date": "2026-12-09",
+  "icon": "doctor",
+  "id": "9a38c5a32ccc-23-3",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "9a38c5a32ccc",
+    "kind": "paper",
+    "lines": [
+     23
+    ],
+    "quote": "Dr. K. Notreal, Cardiology"
+   }
+  ],
+  "text": "Dr. K. Notreal, Cardiology"
+ },
+ {
+  "by": "Dr. N. Unreal",
+  "date": "2026-07-15",
+  "icon": "doctor",
+  "id": "23ccac0ad6a6-22-1",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "23ccac0ad6a6",
+    "kind": "paper",
+    "lines": [
+     22
+    ],
+    "quote": "No diclofenac or ibuprofen."
+   }
+  ],
+  "text": "No diclofenac or ibuprofen."
+ },
+ {
+  "by": "Dr. N. Unreal",
+  "date": "2026-07-15",
+  "icon": "doctor",
+  "id": "23ccac0ad6a6-23-2",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "23ccac0ad6a6",
+    "kind": "paper",
+    "lines": [
+     23
+    ],
+    "quote": "Less pickle, papad and instant noodles."
+   }
+  ],
+  "text": "Less pickle, papad and instant noodles."
+ },
+ {
+  "by": "Dr. L. Imaginary",
+  "date": "2026-04-24",
+  "icon": "doctor",
+  "id": "0acaae4fad7d-26-0",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "0acaae4fad7d",
+    "kind": "paper",
+    "lines": [
+     26
+    ],
+    "quote": "Never take painkillers such as diclofenac or ibuprofen."
+   }
+  ],
+  "text": "Never take painkillers such as diclofenac or ibuprofen."
+ },
+ {
+  "by": "Dr. K. Notreal",
+  "date": "2026-02-13",
+  "icon": "doctor",
+  "id": "260d93d0e202-7-2",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "260d93d0e202",
+    "kind": "paper",
+    "lines": [
+     7
+    ],
+    "quote": "Repeat potassium in one week."
+   }
+  ],
+  "text": "Repeat potassium in one week."
+ },
+ {
+  "by": "Dr. K. Notreal",
+  "date": "2026-02-13",
+  "icon": "doctor",
+  "id": "260d93d0e202-8-3",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "260d93d0e202",
+    "kind": "paper",
+    "lines": [
+     8
+    ],
+    "quote": "Dr. K. Notreal"
+   }
+  ],
+  "text": "Dr. K. Notreal"
+ },
+ {
+  "by": "Dr. K. Notreal",
+  "date": "2025-11-20",
+  "icon": "doctor",
+  "id": "ff886e976270-20-0",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "ff886e976270",
+    "kind": "paper",
+    "lines": [
+     20
+    ],
+    "quote": "INR target 2.0 to 3.0, first check in two weeks."
+   }
+  ],
+  "text": "INR target 2.0 to 3.0, first check in two weeks."
+ },
+ {
+  "by": "Dr. K. Notreal",
+  "date": "2025-11-20",
+  "icon": "doctor",
+  "id": "ff886e976270-20-1",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "ff886e976270",
+    "kind": "paper",
+    "lines": [
+     20
+    ],
+    "quote": "Weigh every morning and phone if up by 2 kg in 3 days."
+   }
+  ],
+  "text": "Weigh every morning and phone if up by 2 kg in 3 days."
+ },
+ {
+  "by": "Dr. K. Notreal",
+  "date": "2025-11-20",
+  "icon": "doctor",
+  "id": "ff886e976270-20-2",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "ff886e976270",
+    "kind": "paper",
+    "lines": [
+     20,
+     21
+    ],
+    "quote": "Kidney test in three months."
+   }
+  ],
+  "text": "Kidney test in three months."
+ },
+ {
+  "by": "Dr. K. Notreal",
+  "date": "2026-02-13",
+  "habit": "salt",
+  "icon": "meal2",
+  "id": "260d93d0e202-6-1",
+  "kind": "habit",
+  "more": "",
+  "own": false,
+  "refs": [
+   {
+    "docId": "260d93d0e202",
+    "kind": "paper",
+    "lines": [
+     6
+    ],
+    "quote": "Avoid salt substitutes and fruit juice."
+   }
+  ],
+  "text": "Avoid salt substitutes and fruit juice."
+ }
+]

@@ -127,7 +127,7 @@ All desktop films below are recorded from the real app by [`docs/record.ts`](doc
 Three buttons are always under the talk box:
 
 - **Not feeling well?** offers what she had lately first, then what her papers warn about. **Pain** opens the body, front and back: she presses the place, then the kind of pain. Rules decide what comes next. Chest pain, or sudden strong pain in the head, belly or back, goes straight to help. For places like the left arm it asks about the chest too, and says that this is general advice.
-- **Upload a document** opens the file manager at once, for a PDF or a photo. Medsis never uses the camera.
+- **Upload a document** opens the file manager at once, for a PDF or a photo. On the laptop Medsis never uses the camera.
 - **Call for help** shows the numbers and tells the family at once, with "That was a mistake" to take it back. A laptop can't place the call itself, so the number is shown to dial.
 
 It never claims that someone knows. "It has reached Asha" appears only after her copy of Medsis has opened the message and sent back a sealed receipt; until then it says to call. Asking for an update proves nothing, as anyone on the Wi-Fi can do that. An older copy sends no receipt, so there it stays at "not yet".
@@ -230,7 +230,7 @@ sequenceDiagram
 
 ### Laptop and phone never disagree
 
-The phone has no AI, and its rules are written again in Kotlin. Two versions of the same rules are a risk: they could name different doses. So the laptop writes down its results for all fourteen papers and more than 500 sentences ([`phone/golden.ts`](phone/golden.ts)), and the phone's tests must produce exactly the same. Change a rule on one side and the other side's tests fail until it matches.
+The phone's only AI copies photos of papers. Its rules are written again in Kotlin. Two versions of the same rules are a risk: they could name different doses. So the laptop writes down its results for all fourteen papers and more than 500 sentences ([`phone/golden.ts`](phone/golden.ts)), and the phone's tests must produce exactly the same. Change a rule on one side and the other side's tests fail until it matches.
 
 On the phone the day is a loop: goals come from what her doctors wrote, each organ turns green as its goals are done, and a cared-for day adds to a streak. The rules are strict where a game could do harm:
 

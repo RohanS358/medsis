@@ -31,6 +31,7 @@
     "server:local": "node server/local.ts",
     "server": "rolldown server/main.ts --format cjs --platform node --external pg-native --file server/dist/app.js",
     "ear": "node get-ear.ts",
+    "eye": "node get-eye.ts",
     "ai": "node get-ai.ts",
     "test:package": "node tests/package.ts",
     "gifs": "npm run build && node docs/record.ts",
@@ -41,6 +42,7 @@
   "dependencies": {
     "lucide-react": "^1.96.0",
     "pdfjs-dist": "^6.5.438",
+    "qrcode-generator": "2.0.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sherpa-onnx-node": "1.13.8"

@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -50,6 +51,30 @@ class ScreenTest {
         rule.runOnUiThread { b.time = b.time.withHour(21).withMinute(5); m.refresh() }; rule.onNodeWithContentDescription("I took it").performClick(); rule.waitForIdle()
         rule.onNodeWithText("All looked after").assertExists(); rule.onNodeWithText("1 day").assertExists(); shot("3-done"); rule.onNodeWithText("Good").performScrollTo().performClick(); rule.waitForIdle(); assertEquals("good", m.now.day.answers["feel"]); assertTrue(m.now.question!!.key.startsWith("q:job"), "what the doctor asked comes first"); shot("3-question"); rule.onRoot().performTouchInput { swipeUp(centerY, centerY - 300f) }; rule.waitForIdle(); rule.onNodeWithText("Yes, done").performClick(); rule.waitForIdle(); assertNull(m.now.question, "one a day"); rule.runOnUiThread { b.time = b.time.plusDays(1); m.refresh() }; assertNotNull(m.now.question)
     }
+    /** The AI itself is tried in EyeTest. Here: nothing is saved before it was compared, and what was corrected counts. */
+    @Test fun `a photo counts only once it was compared`() {
+        val m = Bench().open().apply { start("Sita", false) }
+        m.shot = Shot(File("../../tests/people/sita_pregnancy/03_handwritten_prescription_2026-02-27.jpg").readBytes())
+        val read = "# Marigold Women's Clinic\nName: Sita Example\n## Rx\n1. Tab. Levothyroxine 50 mcg OD empty stomach\n2. Tab. Ferrous sulphate 200 mg BD"
+        var said = ""
+        show { CompositionLocalProvider(LocalShell provides shell(m, m.now)) { PhotoSheet(m, {}, { read to listOf("2. Tab. Ferrous sulphate 200 mg BD") }) { said = it } } }
+        rule.waitForIdle(); shot("60-photo"); rule.onNodeWithText("Check these first").assertExists(); rule.onNodeWithText("Save this paper").assertDoesNotExist()
+        rule.onNodeWithText("The medicines and numbers match").performScrollTo().performClick(); rule.onNodeWithText("Save this paper").performScrollTo().performClick(); rule.waitForIdle()
+        assertEquals("", said); assertTrue(m.now.docs.isEmpty()); rule.onNodeWithText("I can't find the date", substring = true).assertExists()
+        rule.onNode(hasSetTextAction()).performTextReplacement(read.replace("## Rx", "Date: 27 Feb 2026\n## Rx")); rule.waitForIdle()
+        rule.onNodeWithText("Save this paper").assertDoesNotExist() // a correction has to be compared again
+        rule.onNodeWithText("The medicines and numbers match").performScrollTo().performClick(); rule.onNodeWithText("Save this paper").performScrollTo().performClick(); rule.waitForIdle()
+        assertEquals("Added: Marigold Women's Clinic, 27 February 2026.", said)
+        assertEquals(listOf("Ferrous sulphate", "Levothyroxine"), m.now.record.medicines.map { it.name }); assertTrue(m.now.docs.single().photo)
+        assertFailsWith<Unreadable> { m.addPhoto(m.shot!!, read) }
+    }
+    @Test fun `an invitation shown, scanned and agreed to`() {
+        val m = Bench().open().apply { start("Maya", false); contact(Contact(0, "Asha", "Daughter", "", Shares(), "", null)) }
+        page(m, "family"); rule.onNodeWithText("Invitation code").performScrollTo().performClick(); rule.waitForIdle()
+        rule.onNodeWithContentDescription("QR code of the invitation for Asha").performScrollTo().assertIsDisplayed(); shot("62-invite")
+    }
+    @Test fun `scanning asks for the camera first`() { show { Column { ScanSheet { "" }; JoinSheet({}, {}) } }; rule.onNodeWithText("Allow the camera").assertIsDisplayed(); rule.onNodeWithText("Connect").assertIsDisplayed(); shot("63-scan") }
+    @Test fun `three ways to add a paper`() { show { AddSheet({}, {}, {}) }; for (t in listOf("Take a photo", "Choose a picture", "Choose a PDF")) rule.onNodeWithText(t).assertIsDisplayed(); shot("61-add") }
     @Test fun nepali() {
         val (_, m) = maya()
         try {
@@ -176,7 +201,7 @@ class ScreenTest {
         val (b, m) = maya(8, 10); val p = { _: String, _: Int -> android.app.PendingIntent.getActivity(app, 1, android.content.Intent(), android.app.PendingIntent.FLAG_IMMUTABLE) }; val q = { _: String, _: Int, _: String, _: String -> p("", 0) }
         val views = mutableListOf<android.view.View>()
         fun add() = views.add(Widgets.large(app, m.now, false, p, q).apply(rule.activity, null))
-        add(); assertEquals("Time for Losartan", views[0].findViewById<android.widget.TextView>(R.id.title).text.toString())
+        add(); assertEquals("Time for Losartan", views[0].findViewById<android.view.View>(R.id.title).contentDescription)
         m.tablet(m.now.slots.first { it.id == "morning" }, true); m.tablet(m.now.slots.first { it.id == "meal1" }, true); b.time = b.time.withHour(10); m.refresh(); add(); assertTrue(Widgets.top(m.now) is Top.Habit); b.time = b.time.withHour(12); m.refresh(); add(); assertEquals(Top.Feel, Widgets.top(m.now)); m.feel("good"); for (g in m.now.habits) m.habit(g, true); add(); assertTrue(Widgets.top(m.now) is Top.Rest)
         rule.setContent { androidx.compose.foundation.layout.Column { for (v in views) androidx.compose.ui.viewinterop.AndroidView({ v }, Modifier.size(340.dp, 170.dp)) } }; shot("30-widgets")
     }
@@ -201,6 +226,12 @@ class ScreenTest {
         val wide = ((col * 8 + gap * 7 + pad * 3) * d).toInt(); var x = pad * d; var y = pad * d; var high = 0; val at = all.map { b -> if (x + b.width > wide) { x = pad * d; y += high + pad * d; high = 0 }; val p = x to y; x += b.width + pad * d; high = maxOf(high, b.height); p }
         val out = Bitmap.createBitmap(wide, (y + high + pad * d).toInt(), Bitmap.Config.ARGB_8888); val c = Canvas(out); c.drawColor(0xFF7F9AA0.toInt()); all.zip(at) { b, (px, py) -> c.drawBitmap(b, px, py, null) }
         File(System.getProperty("shots")!!).apply { mkdirs() }.resolve("$name.png").outputStream().use { out.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+    /** A home screen draws a TextView in its own font, whatever the layout asks for. */
+    @Test fun `no widget leaves its words to the home screen`() {
+        fun all(v: android.view.View): List<android.view.View> = listOf(v) + ((v as? android.view.ViewGroup)?.let { g -> (0 until g.childCount).flatMap { all(g.getChildAt(it)) } } ?: emptyList())
+        val now = someDays().now
+        for (k in Widgets.ALL) for (empty in listOf(false, true)) assertTrue(all(Widgets.make(app, k, now, empty, empty, press, tick).apply(rule.activity, null)).none { it is android.widget.TextView }, k.simpleName)
     }
     /** On a Samsung home screen, which has large cells, and on one with small cells. */
     @Test fun `widgets at every size`() { val now = someDays().now; sheet("60-samsung", now, 82, 93, 24); sheet("61-small-cells", now, 70, 74, 14); sheet("62-taller", now, 82, 93, 24, more = 1); sheet("63-empty", now, 82, 93, 24, empty = true) }

@@ -41,14 +41,16 @@ class PhoneTest {
     /** Another PDF reader than the laptop's: positions may differ a little, what the papers say may not. */
     @Test fun `every sample paper says the same as on the laptop`() {
         val json = Json { explicitNulls = false }
-        for ((who, files) in listOf("maya" to app.assets.list("samples")!!.sorted().map { it to app.assets.open("samples/$it").use { s -> s.readBytes() } }, "hari" to listOf("1_prescription", "2_lab", "3_letter", "4_leaflet").map { "$it.pdf" to resource("$it.pdf") })) {
-            val docs = files.map { (f, b) -> readLines(b).let { (l, p) -> buildDoc(l, p, paperId(b), f) } }.sortedWith(compareBy({ it.date }, { it.file }))
+        for ((who, files) in listOf("maya" to app.assets.list("samples")!!.sorted().map { it to app.assets.open("samples/$it").use { s -> s.readBytes() } }, "hari" to listOf("1_prescription", "2_lab", "3_letter", "4_leaflet").map { "$it.pdf" to resource("$it.pdf") }) + listOf("aarav_child_asthma", "bikram_heart_kidney", "kamala_breast_cancer", "sita_pregnancy", "tenzin_tb_remote").map { p -> p.substringBefore('_') to java.io.File("../../tests/people/$p").listFiles()!!.filter { it.extension == "pdf" && "scanned" !in it.name }.sorted().map { it.name to it.readBytes() } }) {
+            val docs = together(files.map { (f, b) -> readLines(b).let { (l, p) -> buildDoc(l, p, paperId(b), f) } })
             val laptop = json.decodeFromString<List<Doc>>(resource("golden/$who.docs.json").decodeToString())
             for ((a, b) in laptop.zip(docs)) {
                 assertEquals(listOf(a.id, a.title, a.org, a.date, a.author, a.personal, a.unsure), listOf(b.id, b.title, b.org, b.date, b.author, b.personal, b.unsure))
-                assertEquals(a.sections.map { s -> s.title to s.passages.map { it.text } }, b.sections.map { s -> s.title to s.passages.map { it.text } }, a.file)
+                // Where a wide gap ends one thing and begins the next, the two readers may differ. The words may not. A title in w i d e letters has its gaps elsewhere.
+                fun words(d: Doc) = d.sections.map { s -> (listOf(s.title) + s.passages.map { it.text }).joinToString("").replace(" ", "") }
+                assertEquals(words(a), words(b), a.file)
             }
-            assertEquals(json.decodeFromString<Record>(resource("golden/$who.record.json").decodeToString()), buildRecord(docs))
+            assertEquals(json.decodeFromString<Record>(resource("golden/$who.record.json").decodeToString()), buildRecord(docs, "2026-12-29"))
         }
     }
     @Test fun `a scan, a locked and a damaged file are refused in plain words`() {
@@ -57,6 +59,31 @@ class PhoneTest {
         assertContains(assertFailsWith<Unreadable> { readLines(pdf(false)) }.message!!, "photo or scan")
         assertContains(assertFailsWith<Unreadable> { readLines(pdf(true)) }.message!!, "password")
         for (b in listOf(ByteArray(0), "hello".toByteArray(), good.copyOf(300))) assertFailsWith<Unreadable> { readLines(b) }
+    }
+    @Test fun `an invitation as a QR code, read back as a camera sees it`() {
+        val code = "ABCD-EFGH-JKMN-PQRS-TVWX-YZ23-4567-8923"
+        val q = qr(inviteLink(code))
+        // Eleven points a square, grey on grey, turned, in rows that are longer than the picture.
+        for (turn in 0..3) for (night in listOf(false, true)) { val n = q.width * 11; val row = n + 37; val b = ByteArray(row * n) { 90 }
+            for (y in 0 until n) for (x in 0 until n) { val (u, v) = when (turn) { 0 -> x to y; 1 -> y to n - 1 - x; 2 -> n - 1 - x to n - 1 - y; else -> n - 1 - y to x }; b[y * row + x] = if (q[u / 11, v / 11] != night) 60 else 190.toByte() }
+            assertEquals("medsis://join/$code", readQr(b, row, n, n), "turned $turn, night $night") }
+        val laptop = Json.decodeFromString<List<String>>(resource("golden/qr.json").decodeToString()); val m0 = (laptop.size + 8) * 6
+        assertEquals("medsis://join/$code", readQr(ByteArray(m0 * m0) { i -> if (laptop.getOrNull(i / m0 / 6 - 4)?.getOrNull(i % m0 / 6 - 4) == '#') 20 else 235.toByte() }, m0, m0, m0), "drawn by the laptop")
+        assertNull(readQr(ByteArray(300 * 200) { (it * 31).toByte() }, 300, 300, 200))
+        for (t in listOf(code, code.lowercase(), " medsis://join/$code ", "MEDSIS://JOIN/$code", plainCode(code))) assertEquals(plainCode(code), inviteCode(t), t)
+        val m = Bench().open().apply { start("Asha", false) }
+        assertContains(m.join("https://example.com"), "32 letters"); assertEquals("", m.join(inviteLink(code))); assertEquals(listOf(plainCode(code)), m.now.people)
+        m.contact(Contact(0, "Ram", "", "", Shares(), "", null)); assertContains(m.join(inviteLink(m.now.contacts.single().code)), "your own Medsis")
+    }
+    /** A library may bring its own reporting along, as ONNX Runtime did. Only the parts named here start with the app. */
+    @Test fun `nothing that reports starts with the app`() {
+        val all = app.packageManager.getPackageInfo(app.packageName, android.content.pm.PackageManager.GET_PROVIDERS or android.content.pm.PackageManager.GET_SERVICES or android.content.pm.PackageManager.GET_RECEIVERS)
+        val names = (all.providers.orEmpty().map { it.name } + all.services.orEmpty().map { it.name } + all.receivers.orEmpty().map { it.name }).filterNot { it.startsWith("app.medsis.") || it.startsWith("androidx.") }
+        assertEquals(emptyList(), names)
+    }
+    @Test fun `other scanners find Medsis for an invitation`() {
+        val i = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(inviteLink("ABCD"))).addCategory(android.content.Intent.CATEGORY_BROWSABLE)
+        assertEquals(listOf("app.medsis.phone.MainActivity"), app.packageManager.queryIntentActivities(i.setPackage(app.packageName), 0).map { it.activityInfo.name })
     }
     @Test fun `nothing readable on the disk, and everything back after a restart`() {
         val b = Bench(); b.open().start("Maya", true)

@@ -1,0 +1,15 @@
+[
+ {
+  "id": "med:Calcium carbonate",
+  "slots": [
+   "meal1",
+   "meal2"
+  ],
+  "title": "Calcium carbonate 500 mg"
+ },
+ {
+  "id": "habit:own-424e647ac39d-7-0",
+  "slots": [],
+  "title": "Plain moisturizer twice a day"
+ }
+]

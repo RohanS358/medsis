@@ -164,7 +164,7 @@ class Online(private val app: Context, private val server: String, private val m
             val got = back["items"]!!.jsonArray.mapNotNull { x -> try { val o = x.jsonObject; Seal.open(key, o.s("id")!!, o.s("data")!!).let { In(it.s("tbl")!!, it.s("key")!!, o["at"]!!.jsonPrimitive.long, it["row"] as? JsonObject) } } catch (_: Exception) { null } }
             for (g in got) if (!store.newer(g.tbl, g.key, g.at)) when (g.tbl) {
                 "account" -> (g.row?.get("name") as? JsonPrimitive)?.contentOrNull?.let { n -> store.local { it.copy(name = n) } }
-                "paper" -> { papers = true; m.paperArrived(Json.parseToJsonElement(g.key).jsonArray[0].jsonPrimitive.content, (g.row?.get("file") as? JsonPrimitive)?.content?.replace(Regex("""[^\p{L}\p{N} ._()-]"""), "_") ?: "", (g.row?.get("bytes") as? JsonPrimitive)?.contentOrNull?.let(Seal::un64)) }
+                "paper" -> { papers = true; m.paperArrived(Json.parseToJsonElement(g.key).jsonArray[0].jsonPrimitive.content, (g.row?.get("file") as? JsonPrimitive)?.content?.replace(Regex("""[^\p{L}\p{N} ._()-]"""), "_") ?: "", (g.row?.get("bytes") as? JsonPrimitive)?.contentOrNull?.let(Seal::un64), (g.row?.get("text") as? JsonPrimitive)?.contentOrNull) }
             }
             store.arrive(got, back["seq"]!!.jsonPrimitive.long)
             if (back["more"]?.jsonPrimitive?.boolean != true && store.kept.outbox.isEmpty()) break

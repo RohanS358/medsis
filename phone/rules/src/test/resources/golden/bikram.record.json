@@ -1,0 +1,708 @@
+{
+ "allergies": [],
+ "disagreements": [
+  {
+   "a": {
+    "label": "Discharge summary, 24 April 2026",
+    "ref": {
+     "docId": "0acaae4fad7d",
+     "kind": "paper",
+     "lines": [
+      19,
+      20
+     ],
+     "quote": "Furosemide 40 mg once daily, bisoprolol 2.5 mg once daily, ramipril 2.5 mg once daily, warfarin 4 mg once daily."
+    },
+    "text": "2.5 mg once daily"
+   },
+   "ask": "The hospital paper from April 2026 still lists ramipril, but it was stopped. Can you confirm I should not take it, and correct the hospital record?",
+   "b": {
+    "label": "Dr. K. Notreal, 13 February 2026",
+    "ref": {
+     "docId": "260d93d0e202",
+     "kind": "paper",
+     "lines": [
+      5
+     ],
+     "quote": "Stop Ramipril."
+    },
+    "text": "Stopped"
+   },
+   "id": "dose-Ramipril-2026-04-24",
+   "medicine": "Ramipril",
+   "settled": "The hospital list was written down from what you told them, not decided there. Dr. K. Notreal stopped it.",
+   "settledBy": {
+    "docId": "260d93d0e202",
+    "kind": "paper",
+    "lines": [
+     5
+    ],
+    "quote": "Stop Ramipril."
+   },
+   "title": "Two papers disagree about ramipril"
+  }
+ ],
+ "listed": [],
+ "medicines": [
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. K. Notreal",
+     "date": "2026-12-09",
+     "how": "twice daily, start only when INR is below 2. Low dose because of weight and kidneys",
+     "mg": 2.5,
+     "ref": {
+      "docId": "9a38c5a32ccc",
+      "kind": "paper",
+      "lines": [
+       18,
+       19
+      ],
+      "quote": "Apixaban; Dose: 2.5 mg; How often: Twice daily; Notes: Start only when INR is below 2. Low dose because of weight and kidneys"
+     }
+    }
+   ],
+   "how": "twice daily, start only when INR is below 2. Low dose because of weight and kidneys",
+   "mg": 2.5,
+   "name": "Apixaban",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-12-09",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. K. Notreal",
+     "date": "2025-11-20",
+     "how": "once daily, morning",
+     "mg": 2.5,
+     "ref": {
+      "docId": "ff886e976270",
+      "kind": "paper",
+      "lines": [
+       16
+      ],
+      "quote": "Bisoprolol; Dose: 2.5 mg; How often: Once daily; Notes: Morning"
+     }
+    },
+    {
+     "action": "reported",
+     "by": "Dr. L. Imaginary",
+     "date": "2026-04-24",
+     "how": "once daily",
+     "mg": 2.5,
+     "ref": {
+      "docId": "0acaae4fad7d",
+      "kind": "paper",
+      "lines": [
+       19,
+       20
+      ],
+      "quote": "Furosemide 40 mg once daily, bisoprolol 2.5 mg once daily, ramipril 2.5 mg once daily, warfarin 4 mg once daily."
+     }
+    },
+    {
+     "action": "confirmed",
+     "by": "Dr. L. Imaginary",
+     "date": "2026-04-24",
+     "how": "once daily, morning",
+     "mg": 2.5,
+     "ref": {
+      "docId": "0acaae4fad7d",
+      "kind": "paper",
+      "lines": [
+       24
+      ],
+      "quote": "Continue all other regular medicines."
+     }
+    },
+    {
+     "action": "changed",
+     "by": "Dr. K. Notreal",
+     "date": "2026-12-09",
+     "how": "once daily, morning",
+     "mg": 5,
+     "ref": {
+      "docId": "9a38c5a32ccc",
+      "kind": "paper",
+      "lines": [
+       13
+      ],
+      "quote": "Bisoprolol increased to 5 mg once daily, morning."
+     }
+    }
+   ],
+   "how": "once daily, morning",
+   "mg": 5,
+   "name": "Bisoprolol",
+   "oldDoses": [
+    {
+     "mg": 2.5,
+     "ref": {
+      "docId": "ff886e976270",
+      "kind": "paper",
+      "lines": [
+       16
+      ],
+      "quote": "Bisoprolol; Dose: 2.5 mg; How often: Once daily; Notes: Morning"
+     },
+     "until": "2026-12-09"
+    }
+   ],
+   "purpose": "",
+   "since": "2026-12-09",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. N. Unreal",
+     "date": "2026-07-15",
+     "how": "once daily morning",
+     "mg": 10,
+     "ref": {
+      "docId": "23ccac0ad6a6",
+      "kind": "paper",
+      "lines": [
+       19
+      ],
+      "quote": "Tab. Dapagliflozin 10 mg OD morning"
+     }
+    }
+   ],
+   "how": "once daily morning",
+   "mg": 10,
+   "name": "Dapagliflozin",
+   "oldDoses": [],
+   "purpose": "for blood sugar",
+   "since": "2026-07-15",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. K. Notreal",
+     "date": "2025-11-20",
+     "how": "once daily, morning",
+     "mg": 40,
+     "ref": {
+      "docId": "ff886e976270",
+      "kind": "paper",
+      "lines": [
+       15
+      ],
+      "quote": "Furosemide; Dose: 40 mg; How often: Once daily; Notes: Morning"
+     }
+    },
+    {
+     "action": "reported",
+     "by": "Dr. L. Imaginary",
+     "date": "2026-04-24",
+     "how": "once daily",
+     "mg": 40,
+     "ref": {
+      "docId": "0acaae4fad7d",
+      "kind": "paper",
+      "lines": [
+       19,
+       20
+      ],
+      "quote": "Furosemide 40 mg once daily, bisoprolol 2.5 mg once daily, ramipril 2.5 mg once daily, warfarin 4 mg once daily."
+     }
+    },
+    {
+     "action": "confirmed",
+     "by": "Dr. L. Imaginary",
+     "date": "2026-04-24",
+     "how": "once daily, morning",
+     "mg": 40,
+     "ref": {
+      "docId": "0acaae4fad7d",
+      "kind": "paper",
+      "lines": [
+       24
+      ],
+      "quote": "Continue all other regular medicines."
+     }
+    }
+   ],
+   "how": "once daily, morning",
+   "mg": 40,
+   "name": "Furosemide",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2025-11-20",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. K. Notreal",
+     "date": "2025-11-20",
+     "how": "once daily, night",
+     "mg": 2.5,
+     "ref": {
+      "docId": "ff886e976270",
+      "kind": "paper",
+      "lines": [
+       17
+      ],
+      "quote": "Ramipril; Dose: 2.5 mg; How often: Once daily; Notes: Night"
+     }
+    },
+    {
+     "action": "stopped",
+     "by": "Dr. K. Notreal",
+     "date": "2026-02-13",
+     "how": "",
+     "mg": null,
+     "ref": {
+      "docId": "260d93d0e202",
+      "kind": "paper",
+      "lines": [
+       5
+      ],
+      "quote": "Stop Ramipril."
+     }
+    },
+    {
+     "action": "reported",
+     "by": "Dr. L. Imaginary",
+     "date": "2026-04-24",
+     "how": "once daily",
+     "mg": 2.5,
+     "ref": {
+      "docId": "0acaae4fad7d",
+      "kind": "paper",
+      "lines": [
+       19,
+       20
+      ],
+      "quote": "Furosemide 40 mg once daily, bisoprolol 2.5 mg once daily, ramipril 2.5 mg once daily, warfarin 4 mg once daily."
+     }
+    }
+   ],
+   "how": "once daily, night",
+   "mg": 2.5,
+   "name": "Ramipril",
+   "oldDoses": [],
+   "purpose": "for blood pressure",
+   "since": "2026-02-13",
+   "status": "stopped"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. K. Notreal",
+     "date": "2025-11-20",
+     "how": "once daily, 6 pm, same time every day",
+     "mg": 3,
+     "ref": {
+      "docId": "ff886e976270",
+      "kind": "paper",
+      "lines": [
+       18
+      ],
+      "quote": "Warfarin; Dose: 3 mg; How often: Once daily; Notes: 6 pm, same time every day"
+     }
+    },
+    {
+     "action": "reported",
+     "by": "Dr. L. Imaginary",
+     "date": "2026-04-24",
+     "how": "once daily",
+     "mg": 4,
+     "ref": {
+      "docId": "0acaae4fad7d",
+      "kind": "paper",
+      "lines": [
+       19,
+       20
+      ],
+      "quote": "Furosemide 40 mg once daily, bisoprolol 2.5 mg once daily, ramipril 2.5 mg once daily, warfarin 4 mg once daily."
+     }
+    },
+    {
+     "action": "changed",
+     "by": "Dr. L. Imaginary",
+     "date": "2026-04-24",
+     "how": "once daily",
+     "mg": 3,
+     "ref": {
+      "docId": "0acaae4fad7d",
+      "kind": "paper",
+      "lines": [
+       23
+      ],
+      "quote": "Warfarin reduced to 3 mg once daily."
+     }
+    },
+    {
+     "action": "stopped",
+     "by": "Dr. K. Notreal",
+     "date": "2026-12-09",
+     "how": "",
+     "mg": null,
+     "ref": {
+      "docId": "9a38c5a32ccc",
+      "kind": "paper",
+      "lines": [
+       12
+      ],
+      "quote": "Warfarin stopped."
+     }
+    }
+   ],
+   "how": "once daily",
+   "mg": 3,
+   "name": "Warfarin",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-12-09",
+   "status": "stopped"
+  }
+ ],
+ "series": [
+  {
+   "key": "bp",
+   "label": "Blood pressure",
+   "points": [
+    {
+     "date": "2025-11-20",
+     "ref": {
+      "docId": "ff886e976270",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "BP 148/86 mmHg, weight 66 kg."
+     },
+     "value": 148,
+     "value2": 86,
+     "where": "Consultation letter"
+    },
+    {
+     "date": "2026-04-24",
+     "ref": {
+      "docId": "0acaae4fad7d",
+      "kind": "paper",
+      "lines": [
+       14
+      ],
+      "quote": "Blood pressure; On admission: 162/94 mmHg; At discharge: 138/80 mmHg"
+     },
+     "value": 138,
+     "value2": 80,
+     "where": "Discharge summary"
+    },
+    {
+     "date": "2026-07-15",
+     "ref": {
+      "docId": "23ccac0ad6a6",
+      "kind": "paper",
+      "lines": [
+       15
+      ],
+      "quote": "BP 142/82 mmHg, weight 63 kg."
+     },
+     "value": 142,
+     "value2": 82,
+     "where": "Clinic letter"
+    },
+    {
+     "date": "2026-12-09",
+     "ref": {
+      "docId": "9a38c5a32ccc",
+      "kind": "paper",
+      "lines": [
+       4
+      ],
+      "quote": "BP 124/72 mmHg, weight 58 kg."
+     },
+     "value": 124,
+     "value2": 72,
+     "where": "Outpatient visit note"
+    }
+   ],
+   "range": "",
+   "unit": "mmHg"
+  },
+  {
+   "key": "weight",
+   "label": "Weight",
+   "points": [
+    {
+     "date": "2025-11-20",
+     "ref": {
+      "docId": "ff886e976270",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "BP 148/86 mmHg, weight 66 kg."
+     },
+     "value": 66,
+     "where": "Consultation letter"
+    },
+    {
+     "date": "2026-07-15",
+     "ref": {
+      "docId": "23ccac0ad6a6",
+      "kind": "paper",
+      "lines": [
+       15
+      ],
+      "quote": "BP 142/82 mmHg, weight 63 kg."
+     },
+     "value": 63,
+     "where": "Clinic letter"
+    },
+    {
+     "date": "2026-12-09",
+     "ref": {
+      "docId": "9a38c5a32ccc",
+      "kind": "paper",
+      "lines": [
+       4
+      ],
+      "quote": "BP 124/72 mmHg, weight 58 kg."
+     },
+     "value": 58,
+     "where": "Outpatient visit note"
+    }
+   ],
+   "range": "",
+   "unit": "kg"
+  },
+  {
+   "key": "creatinine",
+   "label": "Creatinine (kidneys)",
+   "points": [
+    {
+     "date": "2026-02-12",
+     "flag": "H",
+     "ref": {
+      "docId": "a872f92705d3",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "Creatinine; Result: 1.9 H; Unit: mg/dL; Reference: 0.7 - 1.3"
+     },
+     "value": 1.9,
+     "where": "LAB REPORT"
+    },
+    {
+     "date": "2026-04-24",
+     "ref": {
+      "docId": "0acaae4fad7d",
+      "kind": "paper",
+      "lines": [
+       17
+      ],
+      "quote": "Creatinine; On admission: 2.3 mg/dL; At discharge: 2.0 mg/dL"
+     },
+     "value": 2,
+     "where": "Discharge summary"
+    },
+    {
+     "date": "2026-07-15",
+     "flag": "H",
+     "ref": {
+      "docId": "23ccac0ad6a6",
+      "kind": "paper",
+      "lines": [
+       10
+      ],
+      "quote": "Creatinine; Result: 2.0 H; Unit: mg/dL; Normal range: 0.7 - 1.3"
+     },
+     "value": 2,
+     "where": "Clinic letter"
+    }
+   ],
+   "range": "0.7 - 1.3",
+   "unit": "mg/dL"
+  },
+  {
+   "key": "egfr",
+   "label": "eGFR (kidneys)",
+   "points": [
+    {
+     "date": "2026-02-12",
+     "flag": "L",
+     "ref": {
+      "docId": "a872f92705d3",
+      "kind": "paper",
+      "lines": [
+       9
+      ],
+      "quote": "eGFR; Result: 37 L; Unit: mL/min/1.73 m2; Reference: > 60"
+     },
+     "value": 37,
+     "where": "LAB REPORT"
+    },
+    {
+     "date": "2026-07-15",
+     "flag": "L",
+     "ref": {
+      "docId": "23ccac0ad6a6",
+      "kind": "paper",
+      "lines": [
+       11
+      ],
+      "quote": "eGFR; Result: 35 L; Unit: mL/min/1.73 m2; Normal range: above 60"
+     },
+     "value": 35,
+     "where": "Clinic letter"
+    }
+   ],
+   "range": "above 60",
+   "unit": "mL/min/1.73 m2"
+  },
+  {
+   "key": "potassium",
+   "label": "Potassium",
+   "points": [
+    {
+     "date": "2026-02-12",
+     "flag": "H",
+     "ref": {
+      "docId": "a872f92705d3",
+      "kind": "paper",
+      "lines": [
+       11
+      ],
+      "quote": "Potassium; Result: 5.6 H; Unit: mmol/L; Reference: 3.5 - 5.1"
+     },
+     "value": 5.6,
+     "where": "LAB REPORT"
+    },
+    {
+     "date": "2026-07-15",
+     "ref": {
+      "docId": "23ccac0ad6a6",
+      "kind": "paper",
+      "lines": [
+       12
+      ],
+      "quote": "Potassium; Result: 4.9; Unit: mmol/L; Normal range: 3.5 - 5.1"
+     },
+     "value": 4.9,
+     "where": "Clinic letter"
+    }
+   ],
+   "range": "3.5 - 5.1",
+   "unit": "mmol/L"
+  },
+  {
+   "key": "urine",
+   "label": "Urine albumin/creatinine (kidneys)",
+   "points": [
+    {
+     "date": "2026-07-15",
+     "flag": "H",
+     "ref": {
+      "docId": "23ccac0ad6a6",
+      "kind": "paper",
+      "lines": [
+       13
+      ],
+      "quote": "Urine albumin/creatinine; Result: 212 H; Unit: mg/g; Normal range: below 30"
+     },
+     "value": 212,
+     "where": "Clinic letter"
+    }
+   ],
+   "range": "below 30",
+   "unit": "mg/g"
+  },
+  {
+   "key": "hb",
+   "label": "Haemoglobin",
+   "points": [
+    {
+     "date": "2026-02-12",
+     "flag": "L",
+     "ref": {
+      "docId": "a872f92705d3",
+      "kind": "paper",
+      "lines": [
+       14
+      ],
+      "quote": "Hemoglobin; Result: 11.2 L; Unit: g/dL; Reference: 13.0 - 17.0"
+     },
+     "value": 11.2,
+     "where": "LAB REPORT"
+    },
+    {
+     "date": "2026-04-24",
+     "ref": {
+      "docId": "0acaae4fad7d",
+      "kind": "paper",
+      "lines": [
+       15
+      ],
+      "quote": "Haemoglobin; On admission: 10.1 g/dL; At discharge: 9.8 g/dL"
+     },
+     "value": 9.8,
+     "where": "Discharge summary"
+    }
+   ],
+   "range": "13.0 - 17.0",
+   "unit": "g/dL"
+  }
+ ],
+ "upcoming": [
+  {
+   "date": "2027-01-20",
+   "id": "visit",
+   "note": "",
+   "ref": {
+    "docId": "23ccac0ad6a6",
+    "kind": "paper",
+    "lines": [
+     25
+    ],
+    "quote": "Follow up on: 20 January 2027"
+   },
+   "title": "Visit to Dr. N. Unreal",
+   "when": "20 January 2027"
+  },
+  {
+   "date": "2027-03-10",
+   "id": "visit:2027-03-10",
+   "note": "",
+   "ref": {
+    "docId": "9a38c5a32ccc",
+    "kind": "paper",
+    "lines": [
+     22
+    ],
+    "quote": "Next appointment: 10 March 2027"
+   },
+   "title": "Visit to Dr. K. Notreal",
+   "when": "10 March 2027"
+  }
+ ],
+ "watches": [
+  {
+   "ref": {
+    "docId": "0acaae4fad7d",
+    "kind": "paper",
+    "lines": [
+     29
+    ],
+    "quote": "A nosebleed lasts more than 15 minutes, stools turn black, or you hit your head."
+   },
+   "text": "Come back urgently if A nosebleed lasts more than 15 minutes, stools turn black, or you hit your head.",
+   "urgent": true
+  }
+ ]
+}

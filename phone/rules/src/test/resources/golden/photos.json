@@ -1,0 +1,3907 @@
+[
+ {
+  "doc": {
+   "author": "Dr. A. Sample",
+   "date": "2026-05-12",
+   "file": "p0.jpg",
+   "id": "p0",
+   "lines": [
+    {
+     "cells": [
+      {
+       "text": " Sample Valley Clinic",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": " Sample Valley Clinic",
+     "w": 105,
+     "x": 62,
+     "y": 54.5
+    },
+    {
+     "cells": [
+      {
+       "text": "**Outpatient visit note**",
+       "x": 62
+      }
+     ],
+     "h": 18,
+     "page": 1,
+     "text": "**Outpatient visit note**",
+     "w": 125,
+     "x": 62,
+     "y": 69
+    },
+    {
+     "cells": [
+      {
+       "text": "Date: **2026-05-12**",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Date: **2026-05-12**",
+     "w": 100,
+     "x": 62,
+     "y": 99
+    },
+    {
+     "cells": [
+      {
+       "text": "Patient: Maya Example Age: 52 Sex: F Patient no: SV-0001",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Patient: Maya Example Age: 52 Sex: F Patient no: SV-0001",
+     "w": 280,
+     "x": 62,
+     "y": 113.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Reason for visit",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Reason for visit",
+     "w": 80,
+     "x": 62,
+     "y": 143.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Planned review. Swelling of both ankles since March.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Planned review. Swelling of both ankles since March.",
+     "w": 260,
+     "x": 62,
+     "y": 158
+    },
+    {
+     "cells": [
+      {
+       "text": "History",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "History",
+     "w": 35,
+     "x": 62,
+     "y": 188
+    },
+    {
+     "cells": [
+      {
+       "text": "Swelling is worse by evening after standing in the shop, and goes down overnight. No breathlessness or chest pain. Less thirsty and sleeping better. Has cut sweet tea to two cups a day and walks about 20 minutes most mornings.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Swelling is worse by evening after standing in the shop, and goes down overnight. No breathlessness or chest pain. Less thirsty and sleeping better. Has cut sweet tea to two cups a day and walks about 20 minutes most mornings.",
+     "w": 1130,
+     "x": 62,
+     "y": 202.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Allergies",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Allergies",
+     "w": 45,
+     "x": 62,
+     "y": 232.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Penicillin.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Penicillin.",
+     "w": 55,
+     "x": 62,
+     "y": 247
+    },
+    {
+     "cells": [
+      {
+       "text": "Findings",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Findings",
+     "w": 40,
+     "x": 62,
+     "y": 277
+    },
+    {
+     "cells": [
+      {
+       "text": "Measurement",
+       "x": 68
+      },
+      {
+       "text": "Today",
+       "x": 188
+      },
+      {
+       "text": "Last visit",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Measurement Today Last visit",
+     "w": 0,
+     "x": 68,
+     "y": 307
+    },
+    {
+     "cells": [
+      {
+       "text": "-------------",
+       "x": 68
+      },
+      {
+       "text": "-------",
+       "x": 188
+      },
+      {
+       "text": "------------",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "------------- ------- ------------",
+     "w": 0,
+     "x": 68,
+     "y": 326.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Blood pressure",
+       "x": 68
+      },
+      {
+       "text": "138/86 mmHg",
+       "x": 188
+      },
+      {
+       "text": "142/90 mmHg",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Blood pressure 138/86 mmHg 142/90 mmHg",
+     "w": 0,
+     "x": 68,
+     "y": 346
+    },
+    {
+     "cells": [
+      {
+       "text": "Weight",
+       "x": 68
+      },
+      {
+       "text": "69 kg",
+       "x": 188
+      },
+      {
+       "text": "71 kg",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Weight 69 kg 71 kg",
+     "w": 0,
+     "x": 68,
+     "y": 365.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Ankles",
+       "x": 68
+      },
+      {
+       "text": "Mild swelling, both sides",
+       "x": 188
+      },
+      {
+       "text": "Not recorded",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Ankles Mild swelling, both sides Not recorded",
+     "w": 0,
+     "x": 68,
+     "y": 385
+    },
+    {
+     "cells": [
+      {
+       "text": "Heart and lungs",
+       "x": 68
+      },
+      {
+       "text": "Normal",
+       "x": 188
+      },
+      {
+       "text": "Not recorded",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Heart and lungs Normal Not recorded",
+     "w": 0,
+     "x": 68,
+     "y": 404.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Results reviewed",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Results reviewed",
+     "w": 80,
+     "x": 62,
+     "y": 434.5
+    },
+    {
+     "cells": [
+      {
+       "text": "HbA1c 7.2 % (was 8.1%). LDL cholesterol 112 mg/dL (was 148). Kidney function normal.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "HbA1c 7.2 % (was 8.1%). LDL cholesterol 112 mg/dL (was 148). Kidney function normal.",
+     "w": 420,
+     "x": 62,
+     "y": 449
+    },
+    {
+     "cells": [
+      {
+       "text": "Assessment",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Assessment",
+     "w": 50,
+     "x": 62,
+     "y": 479
+    },
+    {
+     "cells": [
+      {
+       "text": "Ankle swelling is likely a side effect of amlodipine. Blood sugar is better but still above target. Blood pressure is improved but not yet at target.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Ankle swelling is likely a side effect of amlodipine. Blood sugar is better but still above target. Blood pressure is improved but not yet at target.",
+     "w": 745,
+     "x": 62,
+     "y": 493.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Medicine changes",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Medicine changes",
+     "w": 80,
+     "x": 62,
+     "y": 523.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Medicine",
+       "x": 68
+      },
+      {
+       "text": "Change",
+       "x": 188
+      },
+      {
+       "text": "New instruction",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Medicine Change New instruction",
+     "w": 0,
+     "x": 68,
+     "y": 553.5
+    },
+    {
+     "cells": [
+      {
+       "text": "----------",
+       "x": 68
+      },
+      {
+       "text": "------------",
+       "x": 188
+      },
+      {
+       "text": "-------------------",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "---------- ------------ -------------------",
+     "w": 0,
+     "x": 68,
+     "y": 573
+    },
+    {
+     "cells": [
+      {
+       "text": "Amlodipine",
+       "x": 68
+      },
+      {
+       "text": "Stopped",
+       "x": 188
+      },
+      {
+       "text": "Do not take",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Amlodipine Stopped Do not take",
+     "w": 0,
+     "x": 68,
+     "y": 592.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Losartan",
+       "x": 68
+      },
+      {
+       "text": "Started",
+       "x": 188
+      },
+      {
+       "text": "50 mg once daily, morning",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Losartan Started 50 mg once daily, morning",
+     "w": 0,
+     "x": 68,
+     "y": 612
+    },
+    {
+     "cells": [
+      {
+       "text": "Metformin",
+       "x": 68
+      },
+      {
+       "text": "Increased",
+       "x": 188
+      },
+      {
+       "text": "1000 mg twice daily, with meals",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Metformin Increased 1000 mg twice daily, with meals",
+     "w": 0,
+     "x": 68,
+     "y": 631.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Atorvastatin",
+       "x": 68
+      },
+      {
+       "text": "No change",
+       "x": 188
+      },
+      {
+       "text": "10 mg once daily, at night",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Atorvastatin No change 10 mg once daily, at night",
+     "w": 0,
+     "x": 68,
+     "y": 651
+    },
+    {
+     "cells": [
+      {
+       "text": "Advice given",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Advice given",
+     "w": 60,
+     "x": 62,
+     "y": 681
+    },
+    {
+     "cells": [
+      {
+       "text": "• Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+       "x": 76
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "• Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "w": 645,
+     "x": 76,
+     "y": 695.5
+    },
+    {
+     "cells": [
+      {
+       "text": "• Stand up slowly at first, as losartan can cause dizziness.",
+       "x": 76
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "• Stand up slowly at first, as losartan can cause dizziness.",
+     "w": 300,
+     "x": 76,
+     "y": 710
+    },
+    {
+     "cells": [
+      {
+       "text": "• Book the yearly eye screening.",
+       "x": 76
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "• Book the yearly eye screening.",
+     "w": 160,
+     "x": 76,
+     "y": 724.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Follow-up",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Follow-up",
+     "w": 45,
+     "x": 62,
+     "y": 754.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Return in November. Kidney function and potassium to be included in the next blood test.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Return in November. Kidney function and potassium to be included in the next blood test.",
+     "w": 440,
+     "x": 62,
+     "y": 769
+    },
+    {
+     "cells": [
+      {
+       "text": "Seen by: Dr. A. Sample, General Medicine",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Seen by: Dr. A. Sample, General Medicine",
+     "w": 200,
+     "x": 62,
+     "y": 799
+    },
+    {
+     "cells": [
+      {
+       "text": "SYNTHETIC DOCUMENT - invented patient and clinic, for a hiring exercise only. Not medical advice. Page 1",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "SYNTHETIC DOCUMENT - invented patient and clinic, for a hiring exercise only. Not medical advice. Page 1",
+     "w": 520,
+     "x": 62,
+     "y": 829
+    }
+   ],
+   "org": " Sample Valley Clinic",
+   "pages": [
+    {
+     "h": 842,
+     "w": 595
+    }
+   ],
+   "personal": true,
+   "photo": true,
+   "sections": [
+    {
+     "lines": [
+      2,
+      3
+     ],
+     "passages": [
+      {
+       "docId": "p0",
+       "id": "p0:0:0",
+       "lines": [
+        2
+       ],
+       "section": "About this paper",
+       "text": "Date: **2026-05-12**"
+      },
+      {
+       "docId": "p0",
+       "id": "p0:0:1",
+       "lines": [
+        3
+       ],
+       "section": "About this paper",
+       "text": "Patient: Maya Example Age: 52 Sex: F Patient no: SV-0001"
+      }
+     ],
+     "tables": [],
+     "title": "About this paper"
+    },
+    {
+     "lines": [
+      5
+     ],
+     "passages": [
+      {
+       "docId": "p0",
+       "id": "p0:1:0",
+       "lines": [
+        5
+       ],
+       "section": "Reason for visit",
+       "text": "Planned review."
+      },
+      {
+       "docId": "p0",
+       "id": "p0:1:1",
+       "lines": [
+        5
+       ],
+       "section": "Reason for visit",
+       "text": "Swelling of both ankles since March."
+      }
+     ],
+     "tables": [],
+     "title": "Reason for visit"
+    },
+    {
+     "lines": [
+      7
+     ],
+     "passages": [
+      {
+       "docId": "p0",
+       "id": "p0:2:0",
+       "lines": [
+        7
+       ],
+       "section": "History",
+       "text": "Swelling is worse by evening after standing in the shop, and goes down overnight."
+      },
+      {
+       "docId": "p0",
+       "id": "p0:2:1",
+       "lines": [
+        7
+       ],
+       "section": "History",
+       "text": "No breathlessness or chest pain."
+      },
+      {
+       "docId": "p0",
+       "id": "p0:2:2",
+       "lines": [
+        7
+       ],
+       "section": "History",
+       "text": "Less thirsty and sleeping better."
+      },
+      {
+       "docId": "p0",
+       "id": "p0:2:3",
+       "lines": [
+        7
+       ],
+       "section": "History",
+       "text": "Has cut sweet tea to two cups a day and walks about 20 minutes most mornings."
+      }
+     ],
+     "tables": [],
+     "title": "History"
+    },
+    {
+     "lines": [
+      9
+     ],
+     "passages": [
+      {
+       "docId": "p0",
+       "id": "p0:3:0",
+       "lines": [
+        9
+       ],
+       "section": "Allergies",
+       "text": "Penicillin."
+      }
+     ],
+     "tables": [],
+     "title": "Allergies"
+    },
+    {
+     "lines": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "passages": [
+      {
+       "docId": "p0",
+       "id": "p0:4:0",
+       "lines": [
+        12
+       ],
+       "section": "Findings",
+       "text": "------------ ------- ------------"
+      },
+      {
+       "docId": "p0",
+       "id": "p0:4:1",
+       "lines": [
+        14
+       ],
+       "section": "Findings",
+       "text": "Weight; 138/86 mmHg: 69 kg; 142/90 mmHg: 71 kg"
+      },
+      {
+       "docId": "p0",
+       "id": "p0:4:2",
+       "lines": [
+        15
+       ],
+       "section": "Findings",
+       "text": "Ankles; 138/86 mmHg: Mild swelling, both sides; 142/90 mmHg: Not recorded"
+      },
+      {
+       "docId": "p0",
+       "id": "p0:4:3",
+       "lines": [
+        16
+       ],
+       "section": "Findings",
+       "text": "Heart and lungs; 138/86 mmHg: Normal; 142/90 mmHg: Not recorded"
+      }
+     ],
+     "tables": [
+      {
+       "cols": [
+        68,
+        188,
+        308
+       ],
+       "header": [
+        "Measurement",
+        "Today",
+        "Last visit"
+       ],
+       "mids": [
+        68,
+        188,
+        308
+       ],
+       "rows": []
+      },
+      {
+       "cols": [
+        68,
+        188,
+        308
+       ],
+       "header": [
+        "Blood pressure",
+        "138/86 mmHg",
+        "142/90 mmHg"
+       ],
+       "mids": [
+        68,
+        188,
+        308
+       ],
+       "rows": [
+        {
+         "cells": [
+          "Weight",
+          "69 kg",
+          "71 kg"
+         ],
+         "lines": [
+          14
+         ]
+        },
+        {
+         "cells": [
+          "Ankles",
+          "Mild swelling, both sides",
+          "Not recorded"
+         ],
+         "lines": [
+          15
+         ]
+        },
+        {
+         "cells": [
+          "Heart and lungs",
+          "Normal",
+          "Not recorded"
+         ],
+         "lines": [
+          16
+         ]
+        }
+       ]
+      }
+     ],
+     "title": "Findings"
+    },
+    {
+     "lines": [
+      18
+     ],
+     "passages": [
+      {
+       "docId": "p0",
+       "id": "p0:5:0",
+       "lines": [
+        18
+       ],
+       "section": "Results reviewed",
+       "text": "HbA1c 7.2 % (was 8.1%)."
+      },
+      {
+       "docId": "p0",
+       "id": "p0:5:1",
+       "lines": [
+        18
+       ],
+       "section": "Results reviewed",
+       "text": "LDL cholesterol 112 mg/dL (was 148)."
+      },
+      {
+       "docId": "p0",
+       "id": "p0:5:2",
+       "lines": [
+        18
+       ],
+       "section": "Results reviewed",
+       "text": "Kidney function normal."
+      }
+     ],
+     "tables": [],
+     "title": "Results reviewed"
+    },
+    {
+     "lines": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+     ],
+     "passages": [
+      {
+       "docId": "p0",
+       "id": "p0:6:0",
+       "lines": [
+        20
+       ],
+       "section": "Assessment",
+       "text": "Ankle swelling is likely a side effect of amlodipine."
+      },
+      {
+       "docId": "p0",
+       "id": "p0:6:1",
+       "lines": [
+        20
+       ],
+       "section": "Assessment",
+       "text": "Blood sugar is better but still above target."
+      },
+      {
+       "docId": "p0",
+       "id": "p0:6:2",
+       "lines": [
+        20
+       ],
+       "section": "Assessment",
+       "text": "Blood pressure is improved but not yet at target."
+      },
+      {
+       "docId": "p0",
+       "id": "p0:6:3",
+       "lines": [
+        21
+       ],
+       "section": "Assessment",
+       "text": "Medicine changes"
+      },
+      {
+       "docId": "p0",
+       "id": "p0:6:4",
+       "lines": [
+        23
+       ],
+       "section": "Assessment",
+       "text": "--------- ------------ -------------------"
+      },
+      {
+       "docId": "p0",
+       "id": "p0:6:5",
+       "lines": [
+        25
+       ],
+       "section": "Assessment",
+       "text": "Losartan; Stopped: Started; Do not take: 50 mg once daily, morning"
+      },
+      {
+       "docId": "p0",
+       "id": "p0:6:6",
+       "lines": [
+        26
+       ],
+       "section": "Assessment",
+       "text": "Metformin; Stopped: Increased; Do not take: 1000 mg twice daily, with meals"
+      },
+      {
+       "docId": "p0",
+       "id": "p0:6:7",
+       "lines": [
+        27
+       ],
+       "section": "Assessment",
+       "text": "Atorvastatin; Stopped: No change; Do not take: 10 mg once daily, at night"
+      }
+     ],
+     "tables": [
+      {
+       "cols": [
+        68,
+        188,
+        308
+       ],
+       "header": [
+        "Medicine",
+        "Change",
+        "New instruction"
+       ],
+       "mids": [
+        68,
+        188,
+        308
+       ],
+       "rows": []
+      },
+      {
+       "cols": [
+        68,
+        188,
+        308
+       ],
+       "header": [
+        "Amlodipine",
+        "Stopped",
+        "Do not take"
+       ],
+       "mids": [
+        68,
+        188,
+        308
+       ],
+       "rows": [
+        {
+         "cells": [
+          "Losartan",
+          "Started",
+          "50 mg once daily, morning"
+         ],
+         "lines": [
+          25
+         ]
+        },
+        {
+         "cells": [
+          "Metformin",
+          "Increased",
+          "1000 mg twice daily, with meals"
+         ],
+         "lines": [
+          26
+         ]
+        },
+        {
+         "cells": [
+          "Atorvastatin",
+          "No change",
+          "10 mg once daily, at night"
+         ],
+         "lines": [
+          27
+         ]
+        }
+       ]
+      }
+     ],
+     "title": "Assessment"
+    },
+    {
+     "lines": [
+      29,
+      30,
+      31
+     ],
+     "passages": [
+      {
+       "docId": "p0",
+       "id": "p0:7:0",
+       "lines": [
+        29
+       ],
+       "section": "Advice given",
+       "text": "Swelling should ease over the next few weeks."
+      },
+      {
+       "docId": "p0",
+       "id": "p0:7:1",
+       "lines": [
+        29
+       ],
+       "section": "Advice given",
+       "text": "Contact the clinic if it does not, or if one leg becomes painful or more swollen."
+      },
+      {
+       "docId": "p0",
+       "id": "p0:7:2",
+       "lines": [
+        30
+       ],
+       "section": "Advice given",
+       "text": "Stand up slowly at first, as losartan can cause dizziness."
+      },
+      {
+       "docId": "p0",
+       "id": "p0:7:3",
+       "lines": [
+        31
+       ],
+       "section": "Advice given",
+       "text": "Book the yearly eye screening."
+      }
+     ],
+     "tables": [],
+     "title": "Advice given"
+    },
+    {
+     "lines": [
+      33,
+      34,
+      35
+     ],
+     "passages": [
+      {
+       "docId": "p0",
+       "id": "p0:8:0",
+       "lines": [
+        33
+       ],
+       "section": "Follow-up",
+       "text": "Return in November."
+      },
+      {
+       "docId": "p0",
+       "id": "p0:8:1",
+       "lines": [
+        33
+       ],
+       "section": "Follow-up",
+       "text": "Kidney function and potassium to be included in the next blood test."
+      },
+      {
+       "docId": "p0",
+       "id": "p0:8:2",
+       "lines": [
+        34
+       ],
+       "section": "Follow-up",
+       "text": "Seen by: Dr. A. Sample, General Medicine"
+      },
+      {
+       "docId": "p0",
+       "id": "p0:8:3",
+       "lines": [
+        35
+       ],
+       "section": "Follow-up",
+       "text": "SYNTHETIC DOCUMENT - invented patient and clinic, for a hiring exercise only."
+      },
+      {
+       "docId": "p0",
+       "id": "p0:8:4",
+       "lines": [
+        35
+       ],
+       "section": "Follow-up",
+       "text": "Not medical advice."
+      },
+      {
+       "docId": "p0",
+       "id": "p0:8:5",
+       "lines": [
+        35
+       ],
+       "section": "Follow-up",
+       "text": "Page 1"
+      }
+     ],
+     "tables": [],
+     "title": "Follow-up"
+    }
+   ],
+   "title": "**Outpatient visit note**"
+  },
+  "text": "#  Sample Valley Clinic  \n**Outpatient visit note**  \n\nDate: **2026-05-12**  \nPatient: Maya Example Age: 52 Sex: F Patient no: SV-0001  \n\n## Reason for visit  \nPlanned review. Swelling of both ankles since March.  \n\n### History  \nSwelling is worse by evening after standing in the shop, and goes down overnight. No breathlessness or chest pain. Less thirsty and sleeping better. Has cut sweet tea to two cups a day and walks about 20 minutes most mornings.  \n\n## Allergies  \nPenicillin.  \n\n## Findings  \n\n| Measurement | Today | Last visit |\n|-------------|-------|------------|\n| Blood pressure | 138/86 mmHg | 142/90 mmHg |\n| Weight       | 69 kg   | 71 kg      |\n| Ankles        | Mild swelling, both sides     | Not recorded |\n| Heart and lungs    | Normal         | Not recorded |\n\n## Results reviewed  \nHbA1c 7.2 % (was 8.1%). LDL cholesterol 112 mg/dL (was 148). Kidney function normal.  \n\n### Assessment  \nAnkle swelling is likely a side effect of amlodipine. Blood sugar is better but still above target. Blood pressure is improved but not yet at target.  \n\n## Medicine changes  \n\n| Medicine | Change     | New instruction   |\n|----------|------------|-------------------|\n| Amlodipine  | Stopped    | Do not take       |\n| Losartan   | Started    | 50 mg once daily, morning |\n| Metformin  | Increased  | 1000 mg twice daily, with meals |\n| Atorvastatin | No change     | 10 mg once daily, at night |\n\n## Advice given  \n- Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.  \n- Stand up slowly at first, as losartan can cause dizziness.  \n- Book the yearly eye screening.  \n\n### Follow-up  \nReturn in November. Kidney function and potassium to be included in the next blood test.  \n\nSeen by: Dr. A. Sample, General Medicine  \n\nSYNTHETIC DOCUMENT - invented patient and clinic, for a hiring exercise only. Not medical advice. Page 1"
+ },
+ {
+  "doc": {
+   "author": "Dr. B. Sample",
+   "date": "2026-07-19",
+   "file": "p1.jpg",
+   "id": "p1",
+   "lines": [
+    {
+     "cells": [
+      {
+       "text": " Sample Valley Hospital",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": " Sample Valley Hospital",
+     "w": 115,
+     "x": 62,
+     "y": 54.5
+    },
+    {
+     "cells": [
+      {
+       "text": "**Discharge summary**",
+       "x": 62
+      }
+     ],
+     "h": 18,
+     "page": 1,
+     "text": "**Discharge summary**",
+     "w": 105,
+     "x": 62,
+     "y": 69
+    },
+    {
+     "cells": [
+      {
+       "text": "Date: **2026-07-19**",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Date: **2026-07-19**",
+     "w": 100,
+     "x": 62,
+     "y": 99
+    },
+    {
+     "cells": [
+      {
+       "text": "Patient: Maya Example Age: 52 Sex: F Patient no: SV-0001",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Patient: Maya Example Age: 52 Sex: F Patient no: SV-0001",
+     "w": 280,
+     "x": 62,
+     "y": 113.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Admitted 2026-07-17. Discharged 2026-07-19. Ward: General Medicine.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Admitted 2026-07-17. Discharged 2026-07-19. Ward: General Medicine.",
+     "w": 335,
+     "x": 62,
+     "y": 128
+    },
+    {
+     "cells": [
+      {
+       "text": "Diagnosis",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Diagnosis",
+     "w": 45,
+     "x": 62,
+     "y": 158
+    },
+    {
+     "cells": [
+      {
+       "text": "Chest infection.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Chest infection.",
+     "w": 80,
+     "x": 62,
+     "y": 172.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Other conditions",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Other conditions",
+     "w": 80,
+     "x": 62,
+     "y": 202.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Type 2 diabetes. High blood pressure.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Type 2 diabetes. High blood pressure.",
+     "w": 185,
+     "x": 62,
+     "y": 217
+    },
+    {
+     "cells": [
+      {
+       "text": "Allergies",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Allergies",
+     "w": 45,
+     "x": 62,
+     "y": 247
+    },
+    {
+     "cells": [
+      {
+       "text": "Penicillin.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Penicillin.",
+     "w": 55,
+     "x": 62,
+     "y": 261.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Why she came in",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Why she came in",
+     "w": 75,
+     "x": 62,
+     "y": 291.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Four days of cough with yellow phlegm, fever and tiredness, with breathlessness on climbing stairs since the day before admission.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Four days of cough with yellow phlegm, fever and tiredness, with breathlessness on climbing stairs since the day before admission.",
+     "w": 650,
+     "x": 62,
+     "y": 306
+    },
+    {
+     "cells": [
+      {
+       "text": "Hospital stay",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Hospital stay",
+     "w": 65,
+     "x": 62,
+     "y": 336
+    },
+    {
+     "cells": [
+      {
+       "text": "Chest X-ray showed a small patch of infection in the lower right lung. She was given an antibiotic through a drip, chosen with her penicillin allergy in mind, and fluids. Her fever settled within 24 hours.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Chest X-ray showed a small patch of infection in the lower right lung. She was given an antibiotic through a drip, chosen with her penicillin allergy in mind, and fluids. Her fever settled within 24 hours.",
+     "w": 1025,
+     "x": 62,
+     "y": 350.5
+    },
+    {
+     "cells": [
+      {
+       "text": "She did not need oxygen after the first evening. Blood sugar was between **140** and **190 mg/dL** during the stay.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "She did not need oxygen after the first evening. Blood sugar was between **140** and **190 mg/dL** during the stay.",
+     "w": 575,
+     "x": 62,
+     "y": 365
+    },
+    {
+     "cells": [
+      {
+       "text": "Measurement",
+       "x": 68
+      },
+      {
+       "text": "On admission",
+       "x": 188
+      },
+      {
+       "text": "At discharge",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Measurement On admission At discharge",
+     "w": 0,
+     "x": 68,
+     "y": 395
+    },
+    {
+     "cells": [
+      {
+       "text": "-------------",
+       "x": 68
+      },
+      {
+       "text": "--------------",
+       "x": 188
+      },
+      {
+       "text": "--------------",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "------------- -------------- --------------",
+     "w": 0,
+     "x": 68,
+     "y": 414.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Temperature",
+       "x": 68
+      },
+      {
+       "text": "38.7 C",
+       "x": 188
+      },
+      {
+       "text": "36.9 C",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Temperature 38.7 C 36.9 C",
+     "w": 0,
+     "x": 68,
+     "y": 434
+    },
+    {
+     "cells": [
+      {
+       "text": "Blood pressure",
+       "x": 68
+      },
+      {
+       "text": "118/74 mmHg",
+       "x": 188
+      },
+      {
+       "text": "128/80 mmHg",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Blood pressure 118/74 mmHg 128/80 mmHg",
+     "w": 0,
+     "x": 68,
+     "y": 453.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Oxygen level (room air)",
+       "x": 68
+      },
+      {
+       "text": "**92 %**",
+       "x": 188
+      },
+      {
+       "text": "**97 %**",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Oxygen level (room air) **92 %** **97 %**",
+     "w": 0,
+     "x": 68,
+     "y": 473
+    },
+    {
+     "cells": [
+      {
+       "text": "White blood cells",
+       "x": 68
+      },
+      {
+       "text": "**14.2 (H)**",
+       "x": 188
+      },
+      {
+       "text": "**9.1**",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "White blood cells **14.2 (H)** **9.1**",
+     "w": 0,
+     "x": 68,
+     "y": 492.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Creatinine",
+       "x": 68
+      },
+      {
+       "text": "**0.9 mg/dL**",
+       "x": 188
+      },
+      {
+       "text": "**0.8 mg/dL**",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Creatinine **0.9 mg/dL** **0.8 mg/dL**",
+     "w": 0,
+     "x": 68,
+     "y": 512
+    },
+    {
+     "cells": [
+      {
+       "text": "Potassium",
+       "x": 68
+      },
+      {
+       "text": "**4.4 mmol/L**",
+       "x": 188
+      },
+      {
+       "text": "**4.3 mmol/L**",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Potassium **4.4 mmol/L** **4.3 mmol/L**",
+     "w": 0,
+     "x": 68,
+     "y": 531.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Regular medicines *(as told by the patient, not checked against records)*",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Regular medicines *(as told by the patient, not checked against records)*",
+     "w": 365,
+     "x": 62,
+     "y": 561.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Metformin **500 mg** twice daily, losartan **50 mg** once daily, atorvastatin **10 mg** at night.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Metformin **500 mg** twice daily, losartan **50 mg** once daily, atorvastatin **10 mg** at night.",
+     "w": 485,
+     "x": 62,
+     "y": 576
+    },
+    {
+     "cells": [
+      {
+       "text": "No changes were made to regular medicines during this stay.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "No changes were made to regular medicines during this stay.",
+     "w": 295,
+     "x": 62,
+     "y": 606
+    },
+    {
+     "cells": [
+      {
+       "text": "Short course given at discharge",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Short course given at discharge",
+     "w": 155,
+     "x": 62,
+     "y": 636
+    },
+    {
+     "cells": [
+      {
+       "text": "Medicine",
+       "x": 68
+      },
+      {
+       "text": "Dose",
+       "x": 188
+      },
+      {
+       "text": "How often",
+       "x": 308
+      },
+      {
+       "text": "Notes",
+       "x": 428
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Medicine Dose How often Notes",
+     "w": 0,
+     "x": 68,
+     "y": 655.5
+    },
+    {
+     "cells": [
+      {
+       "text": "----------",
+       "x": 68
+      },
+      {
+       "text": "------------",
+       "x": 188
+      },
+      {
+       "text": "-------------",
+       "x": 308
+      },
+      {
+       "text": "---------------",
+       "x": 428
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "---------- ------------ ------------- ---------------",
+     "w": 0,
+     "x": 68,
+     "y": 675
+    },
+    {
+     "cells": [
+      {
+       "text": "Azithromycin",
+       "x": 68
+      },
+      {
+       "text": "500 mg",
+       "x": 188
+      },
+      {
+       "text": "Once daily",
+       "x": 308
+      },
+      {
+       "text": "For **3 days**, then stop",
+       "x": 428
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Azithromycin 500 mg Once daily For **3 days**, then stop",
+     "w": 0,
+     "x": 68,
+     "y": 694.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Advice at home",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Advice at home",
+     "w": 70,
+     "x": 62,
+     "y": 724.5
+    },
+    {
+     "cells": [
+      {
+       "text": "• Rest, drink plenty of water and return to work when you feel able.",
+       "x": 76
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "• Rest, drink plenty of water and return to work when you feel able.",
+     "w": 340,
+     "x": 76,
+     "y": 739
+    },
+    {
+     "cells": [
+      {
+       "text": "• A mild cough can last two to three weeks. See the clinic if it lasts longer.",
+       "x": 76
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "• A mild cough can last two to three weeks. See the clinic if it lasts longer.",
+     "w": 390,
+     "x": 76,
+     "y": 753.5
+    },
+    {
+     "cells": [
+      {
+       "text": "• Ask the clinic about a flu vaccine once fully recovered.",
+       "x": 76
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "• Ask the clinic about a flu vaccine once fully recovered.",
+     "w": 290,
+     "x": 76,
+     "y": 768
+    },
+    {
+     "cells": [
+      {
+       "text": "Come back urgently if",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Come back urgently if",
+     "w": 105,
+     "x": 62,
+     "y": 798
+    },
+    {
+     "cells": [
+      {
+       "text": "You have trouble breathing, chest pain, confusion, or a fever that returns.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "You have trouble breathing, chest pain, confusion, or a fever that returns.",
+     "w": 375,
+     "x": 62,
+     "y": 812.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Discharged by: Dr. B. Sample, Ward Medical Officer",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Discharged by: Dr. B. Sample, Ward Medical Officer",
+     "w": 250,
+     "x": 62,
+     "y": 842.5
+    },
+    {
+     "cells": [
+      {
+       "text": "SYNTHETIC DOCUMENT - invented patient and clinic, for a hiring exercise only. Not medical advice.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "SYNTHETIC DOCUMENT - invented patient and clinic, for a hiring exercise only. Not medical advice.",
+     "w": 485,
+     "x": 62,
+     "y": 872.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Page 1",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Page 1",
+     "w": 30,
+     "x": 62,
+     "y": 887
+    }
+   ],
+   "org": " Sample Valley Hospital",
+   "pages": [
+    {
+     "h": 842,
+     "w": 595
+    }
+   ],
+   "personal": true,
+   "photo": true,
+   "sections": [
+    {
+     "lines": [
+      2,
+      3,
+      4
+     ],
+     "passages": [
+      {
+       "docId": "p1",
+       "id": "p1:0:0",
+       "lines": [
+        2
+       ],
+       "section": "About this paper",
+       "text": "Date: **2026-07-19**"
+      },
+      {
+       "docId": "p1",
+       "id": "p1:0:1",
+       "lines": [
+        3
+       ],
+       "section": "About this paper",
+       "text": "Patient: Maya Example Age: 52 Sex: F Patient no: SV-0001"
+      },
+      {
+       "docId": "p1",
+       "id": "p1:0:2",
+       "lines": [
+        4
+       ],
+       "section": "About this paper",
+       "text": "Admitted 2026-07-17."
+      },
+      {
+       "docId": "p1",
+       "id": "p1:0:3",
+       "lines": [
+        4
+       ],
+       "section": "About this paper",
+       "text": "Discharged 2026-07-19."
+      },
+      {
+       "docId": "p1",
+       "id": "p1:0:4",
+       "lines": [
+        4
+       ],
+       "section": "About this paper",
+       "text": "Ward: General Medicine."
+      }
+     ],
+     "tables": [],
+     "title": "About this paper"
+    },
+    {
+     "lines": [
+      6
+     ],
+     "passages": [
+      {
+       "docId": "p1",
+       "id": "p1:1:0",
+       "lines": [
+        6
+       ],
+       "section": "Diagnosis",
+       "text": "Chest infection."
+      }
+     ],
+     "tables": [],
+     "title": "Diagnosis"
+    },
+    {
+     "lines": [
+      8
+     ],
+     "passages": [
+      {
+       "docId": "p1",
+       "id": "p1:2:0",
+       "lines": [
+        8
+       ],
+       "section": "Other conditions",
+       "text": "Type 2 diabetes."
+      },
+      {
+       "docId": "p1",
+       "id": "p1:2:1",
+       "lines": [
+        8
+       ],
+       "section": "Other conditions",
+       "text": "High blood pressure."
+      }
+     ],
+     "tables": [],
+     "title": "Other conditions"
+    },
+    {
+     "lines": [
+      10
+     ],
+     "passages": [
+      {
+       "docId": "p1",
+       "id": "p1:3:0",
+       "lines": [
+        10
+       ],
+       "section": "Allergies",
+       "text": "Penicillin."
+      }
+     ],
+     "tables": [],
+     "title": "Allergies"
+    },
+    {
+     "lines": [
+      12
+     ],
+     "passages": [
+      {
+       "docId": "p1",
+       "id": "p1:4:0",
+       "lines": [
+        12
+       ],
+       "section": "Why she came in",
+       "text": "Four days of cough with yellow phlegm, fever and tiredness, with breathlessness on climbing stairs since the day before admission."
+      }
+     ],
+     "tables": [],
+     "title": "Why she came in"
+    },
+    {
+     "lines": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+     ],
+     "passages": [
+      {
+       "docId": "p1",
+       "id": "p1:5:0",
+       "lines": [
+        14
+       ],
+       "section": "Hospital stay",
+       "text": "Chest X-ray showed a small patch of infection in the lower right lung."
+      },
+      {
+       "docId": "p1",
+       "id": "p1:5:1",
+       "lines": [
+        14
+       ],
+       "section": "Hospital stay",
+       "text": "She was given an antibiotic through a drip, chosen with her penicillin allergy in mind, and fluids."
+      },
+      {
+       "docId": "p1",
+       "id": "p1:5:2",
+       "lines": [
+        14
+       ],
+       "section": "Hospital stay",
+       "text": "Her fever settled within 24 hours."
+      },
+      {
+       "docId": "p1",
+       "id": "p1:5:3",
+       "lines": [
+        15
+       ],
+       "section": "Hospital stay",
+       "text": "She did not need oxygen after the first evening."
+      },
+      {
+       "docId": "p1",
+       "id": "p1:5:4",
+       "lines": [
+        15
+       ],
+       "section": "Hospital stay",
+       "text": "Blood sugar was between **140** and **190 mg/dL** during the stay."
+      },
+      {
+       "docId": "p1",
+       "id": "p1:5:5",
+       "lines": [
+        17
+       ],
+       "section": "Hospital stay",
+       "text": "------------ -------------- --------------"
+      },
+      {
+       "docId": "p1",
+       "id": "p1:5:6",
+       "lines": [
+        24
+       ],
+       "section": "Hospital stay",
+       "text": "Regular medicines *(as told by the patient, not checked against records)*"
+      },
+      {
+       "docId": "p1",
+       "id": "p1:5:7",
+       "lines": [
+        25
+       ],
+       "section": "Hospital stay",
+       "text": "Metformin **500 mg** twice daily, losartan **50 mg** once daily, atorvastatin **10 mg** at night."
+      },
+      {
+       "docId": "p1",
+       "id": "p1:5:8",
+       "lines": [
+        26
+       ],
+       "section": "Hospital stay",
+       "text": "No changes were made to regular medicines during this stay."
+      },
+      {
+       "docId": "p1",
+       "id": "p1:5:9",
+       "lines": [
+        27
+       ],
+       "section": "Hospital stay",
+       "text": "Short course given at discharge"
+      },
+      {
+       "docId": "p1",
+       "id": "p1:5:10",
+       "lines": [
+        29
+       ],
+       "section": "Hospital stay",
+       "text": "--------- ------------ ------------- ---------------"
+      },
+      {
+       "docId": "p1",
+       "id": "p1:5:11",
+       "lines": [
+        19
+       ],
+       "section": "Hospital stay",
+       "text": "Blood pressure; 38.7 C: 118/74 mmHg; 36.9 C: 128/80 mmHg"
+      },
+      {
+       "docId": "p1",
+       "id": "p1:5:12",
+       "lines": [
+        20
+       ],
+       "section": "Hospital stay",
+       "text": "Oxygen level (room air); 38.7 C: **92 %**; 36.9 C: **97 %**"
+      },
+      {
+       "docId": "p1",
+       "id": "p1:5:13",
+       "lines": [
+        21
+       ],
+       "section": "Hospital stay",
+       "text": "White blood cells; 38.7 C: **14.2 (H)**; 36.9 C: **9.1**"
+      },
+      {
+       "docId": "p1",
+       "id": "p1:5:14",
+       "lines": [
+        22
+       ],
+       "section": "Hospital stay",
+       "text": "Creatinine; 38.7 C: **0.9 mg/dL**; 36.9 C: **0.8 mg/dL**"
+      },
+      {
+       "docId": "p1",
+       "id": "p1:5:15",
+       "lines": [
+        23
+       ],
+       "section": "Hospital stay",
+       "text": "Potassium; 38.7 C: **4.4 mmol/L**; 36.9 C: **4.3 mmol/L**"
+      }
+     ],
+     "tables": [
+      {
+       "cols": [
+        68,
+        188,
+        308
+       ],
+       "header": [
+        "Measurement",
+        "On admission",
+        "At discharge"
+       ],
+       "mids": [
+        68,
+        188,
+        308
+       ],
+       "rows": []
+      },
+      {
+       "cols": [
+        68,
+        188,
+        308
+       ],
+       "header": [
+        "Temperature",
+        "38.7 C",
+        "36.9 C"
+       ],
+       "mids": [
+        68,
+        188,
+        308
+       ],
+       "rows": [
+        {
+         "cells": [
+          "Blood pressure",
+          "118/74 mmHg",
+          "128/80 mmHg"
+         ],
+         "lines": [
+          19
+         ]
+        },
+        {
+         "cells": [
+          "Oxygen level (room air)",
+          "**92 %**",
+          "**97 %**"
+         ],
+         "lines": [
+          20
+         ]
+        },
+        {
+         "cells": [
+          "White blood cells",
+          "**14.2 (H)**",
+          "**9.1**"
+         ],
+         "lines": [
+          21
+         ]
+        },
+        {
+         "cells": [
+          "Creatinine",
+          "**0.9 mg/dL**",
+          "**0.8 mg/dL**"
+         ],
+         "lines": [
+          22
+         ]
+        },
+        {
+         "cells": [
+          "Potassium",
+          "**4.4 mmol/L**",
+          "**4.3 mmol/L**"
+         ],
+         "lines": [
+          23
+         ]
+        }
+       ]
+      },
+      {
+       "cols": [
+        68,
+        188,
+        308,
+        428
+       ],
+       "header": [
+        "Medicine",
+        "Dose",
+        "How often",
+        "Notes"
+       ],
+       "mids": [
+        68,
+        188,
+        308,
+        428
+       ],
+       "rows": []
+      },
+      {
+       "cols": [
+        68,
+        188,
+        308,
+        428
+       ],
+       "header": [
+        "Azithromycin",
+        "500 mg",
+        "Once daily",
+        "For **3 days**, then stop"
+       ],
+       "mids": [
+        68,
+        188,
+        308,
+        428
+       ],
+       "rows": []
+      }
+     ],
+     "title": "Hospital stay"
+    },
+    {
+     "lines": [
+      32,
+      33,
+      34
+     ],
+     "passages": [
+      {
+       "docId": "p1",
+       "id": "p1:6:0",
+       "lines": [
+        32
+       ],
+       "section": "Advice at home",
+       "text": "Rest, drink plenty of water and return to work when you feel able."
+      },
+      {
+       "docId": "p1",
+       "id": "p1:6:1",
+       "lines": [
+        33
+       ],
+       "section": "Advice at home",
+       "text": "A mild cough can last two to three weeks."
+      },
+      {
+       "docId": "p1",
+       "id": "p1:6:2",
+       "lines": [
+        33
+       ],
+       "section": "Advice at home",
+       "text": "See the clinic if it lasts longer."
+      },
+      {
+       "docId": "p1",
+       "id": "p1:6:3",
+       "lines": [
+        34
+       ],
+       "section": "Advice at home",
+       "text": "Ask the clinic about a flu vaccine once fully recovered."
+      }
+     ],
+     "tables": [],
+     "title": "Advice at home"
+    },
+    {
+     "lines": [
+      36,
+      37,
+      38,
+      39
+     ],
+     "passages": [
+      {
+       "docId": "p1",
+       "id": "p1:7:0",
+       "lines": [
+        36
+       ],
+       "section": "Come back urgently if",
+       "text": "You have trouble breathing, chest pain, confusion, or a fever that returns."
+      },
+      {
+       "docId": "p1",
+       "id": "p1:7:1",
+       "lines": [
+        37
+       ],
+       "section": "Come back urgently if",
+       "text": "Discharged by: Dr. B. Sample, Ward Medical Officer"
+      },
+      {
+       "docId": "p1",
+       "id": "p1:7:2",
+       "lines": [
+        38
+       ],
+       "section": "Come back urgently if",
+       "text": "SYNTHETIC DOCUMENT - invented patient and clinic, for a hiring exercise only."
+      },
+      {
+       "docId": "p1",
+       "id": "p1:7:3",
+       "lines": [
+        38
+       ],
+       "section": "Come back urgently if",
+       "text": "Not medical advice."
+      },
+      {
+       "docId": "p1",
+       "id": "p1:7:4",
+       "lines": [
+        39
+       ],
+       "section": "Come back urgently if",
+       "text": "Page 1"
+      }
+     ],
+     "tables": [],
+     "title": "Come back urgently if"
+    }
+   ],
+   "title": "**Discharge summary**"
+  },
+  "text": "#  Sample Valley Hospital  \n**Discharge summary**  \n\nDate: **2026-07-19**  \nPatient: Maya Example Age: 52 Sex: F Patient no: SV-0001  \nAdmitted 2026-07-17. Discharged 2026-07-19. Ward: General Medicine.  \n\n## Diagnosis  \nChest infection.  \n\n## Other conditions  \nType 2 diabetes. High blood pressure.  \n\n## Allergies  \nPenicillin.  \n\n### Why she came in\nFour days of cough with yellow phlegm, fever and tiredness, with breathlessness on climbing stairs since the day before admission.\n\n### Hospital stay\nChest X-ray showed a small patch of infection in the lower right lung. She was given an antibiotic through a drip, chosen with her penicillin allergy in mind, and fluids. Her fever settled within 24 hours.  \nShe did not need oxygen after the first evening. Blood sugar was between **140** and **190 mg/dL** during the stay.\n\n| Measurement | On admission | At discharge |\n|-------------|--------------|--------------|\n| Temperature | 38.7 C     | 36.9 C       |\n| Blood pressure | 118/74 mmHg   | 128/80 mmHg    |\n| Oxygen level (room air) | **92 %**      | **97 %**        |\n| White blood cells | **14.2 (H)**     | **9.1**         |\n| Creatinine | **0.9 mg/dL**   | **0.8 mg/dL**    |\n| Potassium  | **4.4 mmol/L**| **4.3 mmol/L** |\n\n### Regular medicines *(as told by the patient, not checked against records)*  \nMetformin **500 mg** twice daily, losartan **50 mg** once daily, atorvastatin **10 mg** at night.  \n\nNo changes were made to regular medicines during this stay.\n\n## Short course given at discharge\n| Medicine | Dose       | How often   | Notes         |\n|----------|------------|-------------|---------------|\n| Azithromycin | 500 mg     | Once daily    | For **3 days**, then stop |\n\n### Advice at home  \n- Rest, drink plenty of water and return to work when you feel able.  \n- A mild cough can last two to three weeks. See the clinic if it lasts longer.  \n- Ask the clinic about a flu vaccine once fully recovered.  \n\n## Come back urgently if\nYou have trouble breathing, chest pain, confusion, or a fever that returns.\n\nDischarged by: Dr. B. Sample, Ward Medical Officer\n\nSYNTHETIC DOCUMENT - invented patient and clinic, for a hiring exercise only. Not medical advice.  \nPage 1"
+ },
+ {
+  "doc": {
+   "author": "Dr. A. Sample",
+   "date": "2026-11-10",
+   "file": "p2.jpg",
+   "id": "p2",
+   "lines": [
+    {
+     "cells": [
+      {
+       "text": " Sample Valley Clinic",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": " Sample Valley Clinic",
+     "w": 105,
+     "x": 62,
+     "y": 54.5
+    },
+    {
+     "cells": [
+      {
+       "text": "**Outpatient visit note**",
+       "x": 62
+      }
+     ],
+     "h": 18,
+     "page": 1,
+     "text": "**Outpatient visit note**",
+     "w": 125,
+     "x": 62,
+     "y": 69
+    },
+    {
+     "cells": [
+      {
+       "text": "Date: 2026-11-10",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Date: 2026-11-10",
+     "w": 80,
+     "x": 62,
+     "y": 99
+    },
+    {
+     "cells": [
+      {
+       "text": "Patient: Maya Example Age: 52 Sex: F Patient no: SV-0001",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Patient: Maya Example Age: 52 Sex: F Patient no: SV-0001",
+     "w": 280,
+     "x": 62,
+     "y": 113.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Reason for visit",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Reason for visit",
+     "w": 80,
+     "x": 62,
+     "y": 143.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Planned review. Feels well. No ankle swelling.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Planned review. Feels well. No ankle swelling.",
+     "w": 230,
+     "x": 62,
+     "y": 158
+    },
+    {
+     "cells": [
+      {
+       "text": "History",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "History",
+     "w": 35,
+     "x": 62,
+     "y": 188
+    },
+    {
+     "cells": [
+      {
+       "text": "Fully recovered from the chest infection in July. No cough or breathlessness. No dizziness on losartan. Walks about 30 minutes most days and now takes tea without sugar. Says she sometimes gets confused about which tablets to take, as she still has old strips at home.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Fully recovered from the chest infection in July. No cough or breathlessness. No dizziness on losartan. Walks about 30 minutes most days and now takes tea without sugar. Says she sometimes gets confused about which tablets to take, as she still has old strips at home.",
+     "w": 1340,
+     "x": 62,
+     "y": 202.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Allergies",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Allergies",
+     "w": 45,
+     "x": 62,
+     "y": 232.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Penicillin.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Penicillin.",
+     "w": 55,
+     "x": 62,
+     "y": 247
+    },
+    {
+     "cells": [
+      {
+       "text": "Findings",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Findings",
+     "w": 40,
+     "x": 62,
+     "y": 277
+    },
+    {
+     "cells": [
+      {
+       "text": "Measurement",
+       "x": 68
+      },
+      {
+       "text": "Today",
+       "x": 188
+      },
+      {
+       "text": "May 2026",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Measurement Today May 2026",
+     "w": 0,
+     "x": 68,
+     "y": 296.5
+    },
+    {
+     "cells": [
+      {
+       "text": "-------------",
+       "x": 68
+      },
+      {
+       "text": "-------",
+       "x": 188
+      },
+      {
+       "text": "----------",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "------------- ------- ----------",
+     "w": 0,
+     "x": 68,
+     "y": 316
+    },
+    {
+     "cells": [
+      {
+       "text": "Blood pressure",
+       "x": 68
+      },
+      {
+       "text": "126/78 mmHg",
+       "x": 188
+      },
+      {
+       "text": "138/86 mmHg",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Blood pressure 126/78 mmHg 138/86 mmHg",
+     "w": 0,
+     "x": 68,
+     "y": 335.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Weight",
+       "x": 68
+      },
+      {
+       "text": "67 kg",
+       "x": 188
+      },
+      {
+       "text": "69 kg",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Weight 67 kg 69 kg",
+     "w": 0,
+     "x": 68,
+     "y": 355
+    },
+    {
+     "cells": [
+      {
+       "text": "HbA1c",
+       "x": 68
+      },
+      {
+       "text": "6.8 %",
+       "x": 188
+      },
+      {
+       "text": "7.2 %",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "HbA1c 6.8 % 7.2 %",
+     "w": 0,
+     "x": 68,
+     "y": 374.5
+    },
+    {
+     "cells": [
+      {
+       "text": "LDL cholesterol",
+       "x": 68
+      },
+      {
+       "text": "109 mg/dL",
+       "x": 188
+      },
+      {
+       "text": "112 mg/dL",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "LDL cholesterol 109 mg/dL 112 mg/dL",
+     "w": 0,
+     "x": 68,
+     "y": 394
+    },
+    {
+     "cells": [
+      {
+       "text": "Creatinine",
+       "x": 68
+      },
+      {
+       "text": "0.8 mg/dL",
+       "x": 188
+      },
+      {
+       "text": "0.8 mg/dL",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Creatinine 0.8 mg/dL 0.8 mg/dL",
+     "w": 0,
+     "x": 68,
+     "y": 413.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Potassium",
+       "x": 68
+      },
+      {
+       "text": "4.4 mmol/L",
+       "x": 188
+      },
+      {
+       "text": "4.3 mmol/L",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Potassium 4.4 mmol/L 4.3 mmol/L",
+     "w": 0,
+     "x": 68,
+     "y": 433
+    },
+    {
+     "cells": [
+      {
+       "text": "Feet",
+       "x": 68
+      },
+      {
+       "text": "Skin intact, sensation normal",
+       "x": 188
+      },
+      {
+       "text": "Not recorded",
+       "x": 308
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Feet Skin intact, sensation normal Not recorded",
+     "w": 0,
+     "x": 68,
+     "y": 452.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Other reports reviewed",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Other reports reviewed",
+     "w": 110,
+     "x": 62,
+     "y": 482.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Eye screening in August: no diabetic eye disease. Flu vaccine given in September.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Eye screening in August: no diabetic eye disease. Flu vaccine given in September.",
+     "w": 405,
+     "x": 62,
+     "y": 497
+    },
+    {
+     "cells": [
+      {
+       "text": "Assessment",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Assessment",
+     "w": 50,
+     "x": 62,
+     "y": 527
+    },
+    {
+     "cells": [
+      {
+       "text": "Blood sugar and blood pressure are well controlled. LDL cholesterol is still above target.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Blood sugar and blood pressure are well controlled. LDL cholesterol is still above target.",
+     "w": 450,
+     "x": 62,
+     "y": 541.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Medicine changes",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Medicine changes",
+     "w": 80,
+     "x": 62,
+     "y": 571.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Atorvastatin increased to 20 mg once daily, at night. Continue all other regular medicines at the doses set on 2026-05-12.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Atorvastatin increased to 20 mg once daily, at night. Continue all other regular medicines at the doses set on 2026-05-12.",
+     "w": 610,
+     "x": 62,
+     "y": 586
+    },
+    {
+     "cells": [
+      {
+       "text": "Advice given",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Advice given",
+     "w": 60,
+     "x": 62,
+     "y": 616
+    },
+    {
+     "cells": [
+      {
+       "text": "• Return old and unused medicine strips to the pharmacy.",
+       "x": 76
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "• Return old and unused medicine strips to the pharmacy.",
+     "w": 280,
+     "x": 76,
+     "y": 630.5
+    },
+    {
+     "cells": [
+      {
+       "text": "• Bring all current medicines to the next visit.",
+       "x": 76
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "• Bring all current medicines to the next visit.",
+     "w": 240,
+     "x": 76,
+     "y": 645
+    },
+    {
+     "cells": [
+      {
+       "text": "• Report any muscle pain or weakness that has no clear cause.",
+       "x": 76
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "• Report any muscle pain or weakness that has no clear cause.",
+     "w": 305,
+     "x": 76,
+     "y": 659.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Follow-up",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Follow-up",
+     "w": 45,
+     "x": 62,
+     "y": 689.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Next visit 2027-02-09, with a fasting blood test. Do not eat for 8 hours before the test. Water is allowed. Pneumonia vaccine to be discussed at that visit.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Next visit 2027-02-09, with a fasting blood test. Do not eat for 8 hours before the test. Water is allowed. Pneumonia vaccine to be discussed at that visit.",
+     "w": 780,
+     "x": 62,
+     "y": 704
+    },
+    {
+     "cells": [
+      {
+       "text": "Seen by: Dr. A. Sample, General Medicine",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Seen by: Dr. A. Sample, General Medicine",
+     "w": 200,
+     "x": 62,
+     "y": 734
+    },
+    {
+     "cells": [
+      {
+       "text": "SYNTHETIC DOCUMENT - invented patient and clinic, for a hiring exercise only. Not medical advice.",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "SYNTHETIC DOCUMENT - invented patient and clinic, for a hiring exercise only. Not medical advice.",
+     "w": 485,
+     "x": 62,
+     "y": 764
+    },
+    {
+     "cells": [
+      {
+       "text": "Page 1",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Page 1",
+     "w": 30,
+     "x": 62,
+     "y": 778.5
+    }
+   ],
+   "org": " Sample Valley Clinic",
+   "pages": [
+    {
+     "h": 842,
+     "w": 595
+    }
+   ],
+   "personal": true,
+   "photo": true,
+   "sections": [
+    {
+     "lines": [
+      5
+     ],
+     "passages": [
+      {
+       "docId": "p2",
+       "id": "p2:0:0",
+       "lines": [
+        5
+       ],
+       "section": "Reason for visit",
+       "text": "Planned review."
+      },
+      {
+       "docId": "p2",
+       "id": "p2:0:1",
+       "lines": [
+        5
+       ],
+       "section": "Reason for visit",
+       "text": "Feels well."
+      },
+      {
+       "docId": "p2",
+       "id": "p2:0:2",
+       "lines": [
+        5
+       ],
+       "section": "Reason for visit",
+       "text": "No ankle swelling."
+      }
+     ],
+     "tables": [],
+     "title": "Reason for visit"
+    },
+    {
+     "lines": [
+      7
+     ],
+     "passages": [
+      {
+       "docId": "p2",
+       "id": "p2:1:0",
+       "lines": [
+        7
+       ],
+       "section": "History",
+       "text": "Fully recovered from the chest infection in July."
+      },
+      {
+       "docId": "p2",
+       "id": "p2:1:1",
+       "lines": [
+        7
+       ],
+       "section": "History",
+       "text": "No cough or breathlessness."
+      },
+      {
+       "docId": "p2",
+       "id": "p2:1:2",
+       "lines": [
+        7
+       ],
+       "section": "History",
+       "text": "No dizziness on losartan."
+      },
+      {
+       "docId": "p2",
+       "id": "p2:1:3",
+       "lines": [
+        7
+       ],
+       "section": "History",
+       "text": "Walks about 30 minutes most days and now takes tea without sugar."
+      },
+      {
+       "docId": "p2",
+       "id": "p2:1:4",
+       "lines": [
+        7
+       ],
+       "section": "History",
+       "text": "Says she sometimes gets confused about which tablets to take, as she still has old strips at home."
+      }
+     ],
+     "tables": [],
+     "title": "History"
+    },
+    {
+     "lines": [
+      9
+     ],
+     "passages": [
+      {
+       "docId": "p2",
+       "id": "p2:2:0",
+       "lines": [
+        9
+       ],
+       "section": "Allergies",
+       "text": "Penicillin."
+      }
+     ],
+     "tables": [],
+     "title": "Allergies"
+    },
+    {
+     "lines": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "passages": [
+      {
+       "docId": "p2",
+       "id": "p2:3:0",
+       "lines": [
+        12
+       ],
+       "section": "Findings",
+       "text": "------------ ------- ----------"
+      },
+      {
+       "docId": "p2",
+       "id": "p2:3:1",
+       "lines": [
+        14
+       ],
+       "section": "Findings",
+       "text": "Weight; 126/78 mmHg: 67 kg; 138/86 mmHg: 69 kg"
+      },
+      {
+       "docId": "p2",
+       "id": "p2:3:2",
+       "lines": [
+        15
+       ],
+       "section": "Findings",
+       "text": "HbA1c; 126/78 mmHg: 6.8 %; 138/86 mmHg: 7.2 %"
+      },
+      {
+       "docId": "p2",
+       "id": "p2:3:3",
+       "lines": [
+        16
+       ],
+       "section": "Findings",
+       "text": "LDL cholesterol; 126/78 mmHg: 109 mg/dL; 138/86 mmHg: 112 mg/dL"
+      },
+      {
+       "docId": "p2",
+       "id": "p2:3:4",
+       "lines": [
+        17
+       ],
+       "section": "Findings",
+       "text": "Creatinine; 126/78 mmHg: 0.8 mg/dL; 138/86 mmHg: 0.8 mg/dL"
+      },
+      {
+       "docId": "p2",
+       "id": "p2:3:5",
+       "lines": [
+        18
+       ],
+       "section": "Findings",
+       "text": "Potassium; 126/78 mmHg: 4.4 mmol/L; 138/86 mmHg: 4.3 mmol/L"
+      },
+      {
+       "docId": "p2",
+       "id": "p2:3:6",
+       "lines": [
+        19
+       ],
+       "section": "Findings",
+       "text": "Feet; 126/78 mmHg: Skin intact, sensation normal; 138/86 mmHg: Not recorded"
+      }
+     ],
+     "tables": [
+      {
+       "cols": [
+        68,
+        188,
+        308
+       ],
+       "header": [
+        "Measurement",
+        "Today",
+        "May 2026"
+       ],
+       "mids": [
+        68,
+        188,
+        308
+       ],
+       "rows": []
+      },
+      {
+       "cols": [
+        68,
+        188,
+        308
+       ],
+       "header": [
+        "Blood pressure",
+        "126/78 mmHg",
+        "138/86 mmHg"
+       ],
+       "mids": [
+        68,
+        188,
+        308
+       ],
+       "rows": [
+        {
+         "cells": [
+          "Weight",
+          "67 kg",
+          "69 kg"
+         ],
+         "lines": [
+          14
+         ]
+        },
+        {
+         "cells": [
+          "HbA1c",
+          "6.8 %",
+          "7.2 %"
+         ],
+         "lines": [
+          15
+         ]
+        },
+        {
+         "cells": [
+          "LDL cholesterol",
+          "109 mg/dL",
+          "112 mg/dL"
+         ],
+         "lines": [
+          16
+         ]
+        },
+        {
+         "cells": [
+          "Creatinine",
+          "0.8 mg/dL",
+          "0.8 mg/dL"
+         ],
+         "lines": [
+          17
+         ]
+        },
+        {
+         "cells": [
+          "Potassium",
+          "4.4 mmol/L",
+          "4.3 mmol/L"
+         ],
+         "lines": [
+          18
+         ]
+        },
+        {
+         "cells": [
+          "Feet",
+          "Skin intact, sensation normal",
+          "Not recorded"
+         ],
+         "lines": [
+          19
+         ]
+        }
+       ]
+      }
+     ],
+     "title": "Findings"
+    },
+    {
+     "lines": [
+      21
+     ],
+     "passages": [
+      {
+       "docId": "p2",
+       "id": "p2:4:0",
+       "lines": [
+        21
+       ],
+       "section": "Other reports reviewed",
+       "text": "Eye screening in August: no diabetic eye disease."
+      },
+      {
+       "docId": "p2",
+       "id": "p2:4:1",
+       "lines": [
+        21
+       ],
+       "section": "Other reports reviewed",
+       "text": "Flu vaccine given in September."
+      }
+     ],
+     "tables": [],
+     "title": "Other reports reviewed"
+    },
+    {
+     "lines": [
+      23
+     ],
+     "passages": [
+      {
+       "docId": "p2",
+       "id": "p2:5:0",
+       "lines": [
+        23
+       ],
+       "section": "Assessment",
+       "text": "Blood sugar and blood pressure are well controlled."
+      },
+      {
+       "docId": "p2",
+       "id": "p2:5:1",
+       "lines": [
+        23
+       ],
+       "section": "Assessment",
+       "text": "LDL cholesterol is still above target."
+      }
+     ],
+     "tables": [],
+     "title": "Assessment"
+    },
+    {
+     "lines": [
+      25
+     ],
+     "passages": [
+      {
+       "docId": "p2",
+       "id": "p2:6:0",
+       "lines": [
+        25
+       ],
+       "section": "Medicine changes",
+       "text": "Atorvastatin increased to 20 mg once daily, at night."
+      },
+      {
+       "docId": "p2",
+       "id": "p2:6:1",
+       "lines": [
+        25
+       ],
+       "section": "Medicine changes",
+       "text": "Continue all other regular medicines at the doses set on 2026-05-12."
+      }
+     ],
+     "tables": [],
+     "title": "Medicine changes"
+    },
+    {
+     "lines": [
+      27,
+      28,
+      29
+     ],
+     "passages": [
+      {
+       "docId": "p2",
+       "id": "p2:7:0",
+       "lines": [
+        27
+       ],
+       "section": "Advice given",
+       "text": "Return old and unused medicine strips to the pharmacy."
+      },
+      {
+       "docId": "p2",
+       "id": "p2:7:1",
+       "lines": [
+        28
+       ],
+       "section": "Advice given",
+       "text": "Bring all current medicines to the next visit."
+      },
+      {
+       "docId": "p2",
+       "id": "p2:7:2",
+       "lines": [
+        29
+       ],
+       "section": "Advice given",
+       "text": "Report any muscle pain or weakness that has no clear cause."
+      }
+     ],
+     "tables": [],
+     "title": "Advice given"
+    },
+    {
+     "lines": [
+      31,
+      33,
+      34
+     ],
+     "passages": [
+      {
+       "docId": "p2",
+       "id": "p2:8:0",
+       "lines": [
+        31
+       ],
+       "section": "Follow-up",
+       "text": "Next visit 2027-02-09, with a fasting blood test."
+      },
+      {
+       "docId": "p2",
+       "id": "p2:8:1",
+       "lines": [
+        31
+       ],
+       "section": "Follow-up",
+       "text": "Do not eat for 8 hours before the test."
+      },
+      {
+       "docId": "p2",
+       "id": "p2:8:2",
+       "lines": [
+        31
+       ],
+       "section": "Follow-up",
+       "text": "Water is allowed."
+      },
+      {
+       "docId": "p2",
+       "id": "p2:8:3",
+       "lines": [
+        31
+       ],
+       "section": "Follow-up",
+       "text": "Pneumonia vaccine to be discussed at that visit."
+      },
+      {
+       "docId": "p2",
+       "id": "p2:8:4",
+       "lines": [
+        33
+       ],
+       "section": "Follow-up",
+       "text": "SYNTHETIC DOCUMENT - invented patient and clinic, for a hiring exercise only."
+      },
+      {
+       "docId": "p2",
+       "id": "p2:8:5",
+       "lines": [
+        33
+       ],
+       "section": "Follow-up",
+       "text": "Not medical advice."
+      },
+      {
+       "docId": "p2",
+       "id": "p2:8:6",
+       "lines": [
+        34
+       ],
+       "section": "Follow-up",
+       "text": "Page 1"
+      }
+     ],
+     "tables": [],
+     "title": "Follow-up"
+    }
+   ],
+   "title": "**Outpatient visit note**"
+  },
+  "text": "#  Sample Valley Clinic  \n**Outpatient visit note**  \n\nDate: 2026-11-10  \nPatient: Maya Example Age: 52 Sex: F Patient no: SV-0001  \n\n## Reason for visit  \nPlanned review. Feels well. No ankle swelling.\n\n### History\nFully recovered from the chest infection in July. No cough or breathlessness. No dizziness on losartan. Walks about 30 minutes most days and now takes tea without sugar. Says she sometimes gets confused about which tablets to take, as she still has old strips at home.\n\n## Allergies\nPenicillin.\n\n### Findings  \n| Measurement | Today | May 2026 |\n|-------------|-------|----------|\n| Blood pressure | 126/78 mmHg | 138/86 mmHg |\n| Weight | 67 kg | 69 kg |\n| HbA1c | 6.8 % | 7.2 % |\n| LDL cholesterol | 109 mg/dL | 112 mg/dL |\n| Creatinine | 0.8 mg/dL | 0.8 mg/dL |\n| Potassium | 4.4 mmol/L | 4.3 mmol/L |\n| Feet | Skin intact, sensation normal | Not recorded |\n\n## Other reports reviewed  \nEye screening in August: no diabetic eye disease. Flu vaccine given in September.\n\n### Assessment  \nBlood sugar and blood pressure are well controlled. LDL cholesterol is still above target.\n\n### Medicine changes  \nAtorvastatin increased to 20 mg once daily, at night. Continue all other regular medicines at the doses set on 2026-05-12.\n\n## Advice given\n* Return old and unused medicine strips to the pharmacy.\n* Bring all current medicines to the next visit.\n* Report any muscle pain or weakness that has no clear cause.\n\n### Follow-up  \nNext visit 2027-02-09, with a fasting blood test. Do not eat for 8 hours before the test. Water is allowed. Pneumonia vaccine to be discussed at that visit.\n\nSeen by: Dr. A. Sample, General Medicine  \n\nSYNTHETIC DOCUMENT - invented patient and clinic, for a hiring exercise only. Not medical advice.  \nPage 1"
+ },
+ {
+  "doc": {
+   "author": "",
+   "date": "2026-02-27",
+   "file": "p3.jpg",
+   "id": "p3",
+   "lines": [
+    {
+     "cells": [
+      {
+       "text": "Marigold Women's Clinic",
+       "x": 62
+      }
+     ],
+     "h": 18,
+     "page": 1,
+     "text": "Marigold Women's Clinic",
+     "w": 115,
+     "x": 62,
+     "y": 54.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Sita Example, 28 F 27/2/2026",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Sita Example, 28 F 27/2/2026",
+     "w": 140,
+     "x": 62,
+     "y": 69
+    },
+    {
+     "cells": [
+      {
+       "text": "RX",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "RX",
+     "w": 10,
+     "x": 62,
+     "y": 83.5
+    },
+    {
+     "cells": [
+      {
+       "text": "1. Tab. Levothyroxine 50 mcg OD empty stomach",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "1. Tab. Levothyroxine 50 mcg OD empty stomach",
+     "w": 225,
+     "x": 62,
+     "y": 98
+    },
+    {
+     "cells": [
+      {
+       "text": "2. Tab. Ferrous sulphate 200 mg BD",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "2. Tab. Ferrous sulphate 200 mg BD",
+     "w": 170,
+     "x": 62,
+     "y": 112.5
+    },
+    {
+     "cells": [
+      {
+       "text": "TSH again in 4 weeks",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "TSH again in 4 weeks",
+     "w": 100,
+     "x": 62,
+     "y": 127
+    },
+    {
+     "cells": [
+      {
+       "text": "P. Pretend",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "P. Pretend",
+     "w": 50,
+     "x": 62,
+     "y": 141.5
+    }
+   ],
+   "org": "",
+   "pages": [
+    {
+     "h": 842,
+     "w": 595
+    }
+   ],
+   "personal": false,
+   "photo": true,
+   "sections": [
+    {
+     "lines": [
+      1
+     ],
+     "passages": [
+      {
+       "docId": "p3",
+       "id": "p3:0:0",
+       "lines": [
+        1
+       ],
+       "section": "About this paper",
+       "text": "Sita Example, 28 F 27/2/2026"
+      }
+     ],
+     "tables": [],
+     "title": "About this paper"
+    },
+    {
+     "lines": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "passages": [
+      {
+       "docId": "p3",
+       "id": "p3:1:0",
+       "lines": [
+        3
+       ],
+       "section": "RX",
+       "text": "Tab. Levothyroxine 50 mcg OD empty stomach"
+      },
+      {
+       "docId": "p3",
+       "id": "p3:1:1",
+       "lines": [
+        4,
+        5
+       ],
+       "section": "RX",
+       "text": "Tab. Ferrous sulphate 200 mg BD TSH again in 4 weeks"
+      },
+      {
+       "docId": "p3",
+       "id": "p3:1:2",
+       "lines": [
+        6
+       ],
+       "section": "RX",
+       "text": "P. Pretend"
+      }
+     ],
+     "tables": [],
+     "title": "RX"
+    }
+   ],
+   "title": "Marigold Women's Clinic"
+  },
+  "text": "# Marigold Women's Clinic\nSita Example, 28 F 27/2/2026\n## RX\n1. Tab. Levothyroxine 50 mcg OD empty stomach\n2. Tab. Ferrous sulphate 200 mg BD\nTSH again in 4 weeks\nP. Pretend"
+ },
+ {
+  "doc": {
+   "author": "",
+   "date": "2026-05-06",
+   "file": "p4.jpg",
+   "id": "p4",
+   "lines": [
+    {
+     "cells": [
+      {
+       "text": "Test report",
+       "x": 62
+      }
+     ],
+     "h": 18,
+     "page": 1,
+     "text": "Test report",
+     "w": 55,
+     "x": 62,
+     "y": 54.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Tenzin Example",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Tenzin Example",
+     "w": 70,
+     "x": 62,
+     "y": 69
+    },
+    {
+     "cells": [
+      {
+       "text": "Date: 06 May 2026",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Date: 06 May 2026",
+     "w": 85,
+     "x": 62,
+     "y": 83.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Test",
+       "x": 68
+      },
+      {
+       "text": "Result",
+       "x": 188
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Test Result",
+     "w": 0,
+     "x": 68,
+     "y": 113.5
+    },
+    {
+     "cells": [
+      {
+       "text": "ALT",
+       "x": 68
+      },
+      {
+       "text": "246",
+       "x": 188
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "ALT 246",
+     "w": 0,
+     "x": 68,
+     "y": 133
+    },
+    {
+     "cells": [
+      {
+       "text": "(liver)",
+       "x": 188
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "(liver)",
+     "w": 0,
+     "x": 68,
+     "y": 152.5
+    },
+    {
+     "cells": [
+      {
+       "text": "• Phoned at 14:10",
+       "x": 76
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "• Phoned at 14:10",
+     "w": 85,
+     "x": 76,
+     "y": 167
+    },
+    {
+     "cells": [
+      {
+       "text": "Allergies",
+       "x": 62
+      }
+     ],
+     "h": 12,
+     "page": 1,
+     "text": "Allergies",
+     "w": 45,
+     "x": 62,
+     "y": 197
+    },
+    {
+     "cells": [
+      {
+       "text": "Latex (itching and rash)",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Latex (itching and rash)",
+     "w": 120,
+     "x": 62,
+     "y": 211.5
+    },
+    {
+     "cells": [
+      {
+       "text": "Please keep this card",
+       "x": 62
+      }
+     ],
+     "h": 10.5,
+     "page": 1,
+     "text": "Please keep this card",
+     "w": 105,
+     "x": 62,
+     "y": 226
+    }
+   ],
+   "org": "",
+   "pages": [
+    {
+     "h": 842,
+     "w": 595
+    }
+   ],
+   "personal": false,
+   "photo": true,
+   "sections": [
+    {
+     "lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "passages": [
+      {
+       "docId": "p4",
+       "id": "p4:0:0",
+       "lines": [
+        1
+       ],
+       "section": "About this paper",
+       "text": "Tenzin Example"
+      },
+      {
+       "docId": "p4",
+       "id": "p4:0:1",
+       "lines": [
+        2
+       ],
+       "section": "About this paper",
+       "text": "Date: 06 May 2026"
+      },
+      {
+       "docId": "p4",
+       "id": "p4:0:2",
+       "lines": [
+        5
+       ],
+       "section": "About this paper",
+       "text": "(liver)"
+      },
+      {
+       "docId": "p4",
+       "id": "p4:0:3",
+       "lines": [
+        6
+       ],
+       "section": "About this paper",
+       "text": "Phoned at 14:10"
+      },
+      {
+       "docId": "p4",
+       "id": "p4:0:4",
+       "lines": [
+        4
+       ],
+       "section": "About this paper",
+       "text": "ALT; Result: 246"
+      }
+     ],
+     "tables": [
+      {
+       "cols": [
+        68,
+        188
+       ],
+       "header": [
+        "Test",
+        "Result"
+       ],
+       "mids": [
+        68,
+        188
+       ],
+       "rows": [
+        {
+         "cells": [
+          "ALT",
+          "246"
+         ],
+         "lines": [
+          4
+         ]
+        }
+       ]
+      }
+     ],
+     "title": "About this paper"
+    },
+    {
+     "lines": [
+      8,
+      9
+     ],
+     "passages": [
+      {
+       "docId": "p4",
+       "id": "p4:1:0",
+       "lines": [
+        8,
+        9
+       ],
+       "section": "Allergies",
+       "text": "Latex (itching and rash) Please keep this card"
+      }
+     ],
+     "tables": [],
+     "title": "Allergies"
+    }
+   ],
+   "title": "Test report"
+  },
+  "text": "# Test report\nTenzin Example\nDate: 06 May 2026\n\n| Test | Result | |\n| ALT | 246 | |\n| | (liver) | |\n- Phoned at 14:10\n\n\n## Allergies\nLatex (itching and rash)\nPlease keep this card"
+ }
+]

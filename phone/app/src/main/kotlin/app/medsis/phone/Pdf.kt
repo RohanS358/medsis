@@ -9,10 +9,13 @@ import com.tom_roush.pdfbox.text.PDFTextStripper
 import com.tom_roush.pdfbox.text.TextPosition
 import java.io.IOException
 import java.security.MessageDigest
+import java.text.Normalizer
 import kotlin.math.abs
 import kotlin.math.max
 
-class Unreadable(message: String) : Exception(message)
+open class Unreadable(message: String) : Exception(message)
+/** Only pictures of pages. The AI for photos can read those. */
+class Scanned : Unreadable("This looks like a photo or scan. I can only read papers that contain real text.")
 /** The same name for a paper as on the laptop. */
 fun paperId(bytes: ByteArray) = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }.take(12)
 const val BIGGEST = 25_000_000
@@ -34,7 +37,7 @@ fun readLines(bytes: ByteArray): Pair<List<Line>, List<Page>> {
     } catch (_: InvalidPasswordException) { throw Unreadable("This PDF is locked with a password. Please ask for a copy without one.") }
     catch (_: IOException) { throw Unreadable("This file is damaged, or it is not a PDF.") }
     catch (e: RuntimeException) { throw Unreadable("This file is damaged, or it is not a PDF.") }
-    if (lines.isEmpty()) throw Unreadable("This looks like a photo or scan. I can only read papers that contain real text.")
+    if (lines.isEmpty()) throw Scanned()
     return lines to pages
 }
 
@@ -46,10 +49,10 @@ private fun linesOf(letters: List<TextPosition>, page: Int): List<Line> {
         val pieces = mutableListOf<Piece>()
         var space = false
         for (t in row.sortedBy { it.xDirAdj }) {
-            val s = t.unicode ?: continue
+            val s = (t.unicode ?: continue).let { if (it.any { c -> c in 'ﬀ'..'ﬆ' }) Normalizer.normalize(it, Normalizer.Form.NFKC) else it } // "ﬂ" printed as one letter
             if (s.isBlank()) { space = true; continue }
             val x = t.xDirAdj.toDouble()
-            val h = t.fontSizeInPt.toDouble()
+            val h = t.textMatrix.scalingFactorY.toDouble() // as printed: fontSizeInPt leaves out how far the page itself is scaled
             val last = pieces.lastOrNull()
             val gap = if (last == null) 0.0 else x - last.end
             // A printed space holds words together. Without one, close words belong together and columns are further apart.

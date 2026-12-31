@@ -99,6 +99,9 @@ jobs:
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with: { distribution: temurin, java-version: 17 }
       - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" > /dev/null || true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
+      - run: node ../get-eye.ts
       - run: ./gradlew --no-daemon :rules:test :app:testDebugUnitTest
       # Without a key it is still built, to show that it can be. See docs/RELEASING.md.
       - name: Build, and sign if there is a key

@@ -688,6 +688,54 @@
   "ne": "जोड्ने कोड"
  },
  {
+  "en": "Dr. A. Sample scans this with their phone, or types the code in their Medsis. Show it only to them.",
+  "ne": "Dr. A. Sample ले यो आफ्नो फोनले स्क्यान गर्ने, वा कोड आफ्नो Medsis मा हाल्ने। अरूलाई नदेखाउनुहोस्।"
+ },
+ {
+  "en": "QR code of the invitation for Dr. A. Sample",
+  "ne": "Dr. A. Sample लाई जोड्ने QR कोड"
+ },
+ {
+  "en": "Scan their QR code",
+  "ne": "उहाँको QR कोड स्क्यान गर्नुहोस्"
+ },
+ {
+  "en": "Point the camera at the QR code. It is in their Medsis, under Family.",
+  "ne": "क्यामेरा QR कोडतिर राख्नुहोस्। त्यो उहाँको Medsis को परिवार भागमा छ।"
+ },
+ {
+  "en": "This is not a Medsis invitation.",
+  "ne": "यो Medsis को जोड्ने कोड होइन।"
+ },
+ {
+  "en": "To scan, Medsis needs the camera. Pictures from it are not kept.",
+  "ne": "स्क्यान गर्न क्यामेरा चाहिन्छ। यसले फोटो राख्दैन।"
+ },
+ {
+  "en": "Allow the camera",
+  "ne": "क्यामेरा चलाउन दिने"
+ },
+ {
+  "en": "Medsis may not use the camera. You can allow it in Android's settings.",
+  "ne": "Medsis ले क्यामेरा चलाउन पाएको छैन। फोनको सेटिङमा गएर दिन सकिन्छ।"
+ },
+ {
+  "en": "The camera could not be opened",
+  "ne": "क्यामेरा खुलेन"
+ },
+ {
+  "en": "Someone invites you",
+  "ne": "तपाईंलाई जोड्न खोजिएको छ"
+ },
+ {
+  "en": "You will see how they are, as far as they allow. They see nothing of yours.",
+  "ne": "उहाँले दिएसम्म उहाँको हालखबर देख्नुहुन्छ। तपाईंको कुरा उहाँले देख्नुहुन्न।"
+ },
+ {
+  "en": "Connected. I look for them on this Wi-Fi.",
+  "ne": "जोडियो। यही Wi-Fi मा खोज्दै छु।"
+ },
+ {
   "en": "Save an update file",
   "ne": "खबरको फाइल बनाउने"
  },
@@ -5914,6 +5962,38 @@
  {
   "en": "Add a PDF",
   "ne": "PDF थप्नुहोस्"
+ },
+ {
+  "en": "Take a photo",
+  "ne": "फोटो खिच्नुहोस्"
+ },
+ {
+  "en": "Choose a picture",
+  "ne": "फोटो छान्नुहोस्"
+ },
+ {
+  "en": "Choose a PDF",
+  "ne": "PDF छान्नुहोस्"
+ },
+ {
+  "en": "One page, flat, in good light. The photo stays on this phone.",
+  "ne": "एउटा पाना सिधा राखेर उज्यालोमा खिच्नुहोस्। फोटो यही फोनमा मात्र रहन्छ।"
+ },
+ {
+  "en": "Your photo",
+  "ne": "तपाईंको फोटो"
+ },
+ {
+  "en": "Reading your photo. This takes a few seconds.",
+  "ne": "फोटो पढ्दै छु, एकछिन है।"
+ },
+ {
+  "en": "This phone has no camera app",
+  "ne": "यो फोनमा क्यामेरा एप छैन"
+ },
+ {
+  "en": "This scan has many pages. Please take a photo of each page that matters.",
+  "ne": "यो स्क्यानमा धेरै पाना छन्। चाहिने पानाको मात्र एक-एक गरी फोटो खिच्नुहोस्।"
  },
  {
   "en": "Papers from a doctor?",

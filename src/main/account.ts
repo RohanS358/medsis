@@ -11,6 +11,8 @@ const ALPHABET = 'ABCDEFGHJKMNPQRSTVWXYZ23456789' // no 0/O, 1/I/L, U
 /** A code people can read out and type: groups of four, no look-alike letters. */
 export const readable = (length: number) => { let s = ''; while (s.length < length) for (const b of randomBytes(32)) if (b < 240 && s.length < length) s += ALPHABET[b % 30]; return s.match(/.{1,4}/g)!.join('-') }
 export const plainCode = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, '')
+/** What was typed, pasted, or copied from another scanner: the code alone, or the whole link in its QR code. */
+export const inviteCode = (s: string) => plainCode(s.trim().replace(/^medsis:\/*join\/*/i, ''))
 
 export const derive = (secret: string, salt: Buffer) => new Promise<Buffer>((ok, no) => scrypt(secret.normalize('NFKC'), salt, 32, { N: 1 << 16, r: 8, p: 1, maxmem: 1 << 27 }, (e, k) => (e ? no(e) : ok(k))))
 const seal = async (secret: string) => { const salt = randomBytes(16); return `${salt.toString('hex')}:${(await derive(secret, salt)).toString('hex')}` }

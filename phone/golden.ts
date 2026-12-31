@@ -4,7 +4,9 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { readAdvice } from '../src/main/advice.ts'
-import { readPaper } from '../src/main/pdf.ts'
+import qrcode from 'qrcode-generator'
+import { readPaper, together } from '../src/main/pdf.ts'
+import { readPhotoText } from '../src/main/photo.ts'
 import { buildRecord } from '../src/main/record.ts'
 import { DEFAULTS, slots } from '../src/main/reminders.ts'
 import { goalsFor } from '../src/main/game.ts'
@@ -19,16 +21,23 @@ mkdirSync(out, { recursive: true })
 const sorted = (v: any): any => Array.isArray(v) ? v.map(sorted) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().filter(k => v[k] !== undefined).map(k => [k, sorted(v[k])])) : v
 const write = (name: string, v: unknown) => writeFileSync(join(out, name + '.json'), JSON.stringify(sorted(v), null, 1) + '\n')
 
-for (const [who, dir] of [['maya', 'resources/documents'], ['hari', 'tests/papers']] as const) {
-  const docs: Doc[] = []
-  for (const f of readdirSync(join(root, dir)).filter(f => f.endsWith('.pdf')).sort()) { const b = readFileSync(join(root, dir, f)); docs.push(await readPaper(new Uint8Array(b), createHash('sha256').update(b).digest('hex').slice(0, 12), f)) }
-  docs.sort((a, b) => a.date.localeCompare(b.date) || a.file.localeCompare(b.file))
-  const r = buildRecord(docs), advice = readAdvice(r, docs, today, new Map())
+for (const [who, dir] of [['maya', 'resources/documents'], ['hari', 'tests/papers'], ...['aarav_child_asthma', 'bikram_heart_kidney', 'kamala_breast_cancer', 'sita_pregnancy', 'tenzin_tb_remote'].map(p => [p.split('_')[0], 'tests/people/' + p])] as const) {
+  const read: Doc[] = []
+  for (const f of readdirSync(join(root, dir)).filter(f => f.endsWith('.pdf') && !f.includes('scanned')).sort()) { const b = readFileSync(join(root, dir, f)); read.push(await readPaper(new Uint8Array(b), createHash('sha256').update(b).digest('hex').slice(0, 12), f)) }
+  const docs = together(read), r = buildRecord(docs, today), advice = readAdvice(r, docs, today, new Map())
   write(`${who}.docs`, docs); write(`${who}.record`, r); write(`${who}.advice`, advice); write(`${who}.slots`, slots(r, DEFAULTS))
   write(`${who}.goals`, goalsFor(r, advice, docs, slots(r, DEFAULTS).slots).map(({ icon: _, ...g }) => g))
   const o = { today, docs, medicines: r.medicines, disagreements: [], series: r.series, upcoming: r.upcoming, history: [], alerts: [], suggestions: suggest([], r, docs), questions: [], advice, episodes: [], contacts: [] } as unknown as Overview
   write(`${who}.spots`, summary(o).spots.map(s => ({ ...s, mark: s.series ? mark(s.series) : null })))
 }
+// Photos of papers, as copied and checked.
+const copied = ['05', '07', '10'].map(n => readFileSync(join(root, `tests/photos/${n}-copied.md`), 'utf8')).concat(
+  "# Marigold Women's Clinic\nSita Example, 28 F 27/2/2026\n## RX\n1. Tab. Levothyroxine 50 mcg OD empty stomach\n2. Tab. Ferrous sulphate 200 mg BD\nTSH again in 4 weeks\nP. Pretend",
+  '# Test report\nTenzin Example\nDate: 06 May 2026\n\n| Test | Result | |\n| ALT | 246 | |\n| | (liver) | |\n- Phoned at 14:10\n\n\n## Allergies\nLatex (itching and rash)\nPlease keep this card')
+write('photos', copied.map((text, i) => ({ text, doc: readPhotoText(text, `p${i}`, `p${i}.jpg`) })))
+// The QR code of an invitation, as the laptop draws it. The phone must be able to read it.
+const drawn = qrcode(0, 'M'); drawn.addData('medsis://join/ABCD-EFGH-JKMN-PQRS-TVWX-YZ23-4567-8923'); drawn.make()
+write('qr', Array.from({ length: drawn.getModuleCount() }, (_, y) => Array.from({ length: drawn.getModuleCount() }, (_, x) => drawn.isDark(y, x) ? '#' : ' ').join('')))
 const texts = ['14/03/2026', '03/14/2026', '14 Mar 2026', 'March 14, 2026', '2026-03-14', '5/6/26', '31/02/2026', 'on 12.11.2026 and 1-2-2027', '14th of March 2026', 'BP 142/90', '12/11']
 write('dates', texts.map(text => ({ text, found: datesIn(text) })))
 

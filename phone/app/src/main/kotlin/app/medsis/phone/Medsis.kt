@@ -50,7 +50,8 @@ class Medsis(private val app: Context, val store: Store, private val clock: () -
     // Everyone has the same Medsis now. One that was only for looking after others keeps its people, and its own days begin today.
     init { if (store.kept.local.role == "family") store.local { it.copy(role = "patient", started = today()) } }
     private var docs = store.papers()
-    private var record = buildRecord(docs)
+    private var record = buildRecord(docs, today())
+    private var recordOf = today()
     fun at() = clock().toString().take(16)
     fun today() = at().take(10)
     /** False when this copy has no server. Then nothing may say that news is on its way, even if Google was linked before. */
@@ -65,6 +66,7 @@ class Medsis(private val app: Context, val store: Store, private val clock: () -
         Mine.looks = store.kept.local.looks
         val at = at()
         val today = at.take(10)
+        if (recordOf != today) { record = buildRecord(docs, today); recordOf = today } // some tablets are over, some visits have passed
         val answers = store.answers()
         val reminding = store.reminding
         val advice = readAdvice(record, docs, today, answers)
@@ -126,13 +128,30 @@ class Medsis(private val app: Context, val store: Store, private val clock: () -
         store.addPaper(id, name, lines, pages, bytes)
         return buildDoc(lines, pages, id, name)
     }
-    fun reload() { docs = store.papers(); record = buildRecord(docs); store.saveAnswer("stepgoal:${today()}", null, at()); store.saveAnswer("cardiogoal:${today()}", null, at()); refresh() }
+    fun reload() { docs = store.papers(); record = buildRecord(docs, today()); store.saveAnswer("stepgoal:${today()}", null, at()); store.saveAnswer("cardiogoal:${today()}", null, at()); refresh() }
+    /** A photo, or a scan, that waits to be read and checked. Nothing of it is kept until then. */
+    var shot: Shot? = null
+    /** `text`: what the person compared with the photo. Only that counts, never what the AI made of it. */
+    fun addPhoto(shot: Shot, text: String): String {
+        val id = paperId(shot.jpeg)
+        if (docs.any { it.id == id }) throw Unreadable("This photo is already here")
+        val d = readPhotoText(text.take(20_000), id, "photo-$id.jpg", shot.page())
+        if (d.date.isEmpty()) throw Unreadable("I can't find the date. Add a line near the top like \"Date: 2026-07-19\".")
+        if (docs.any { it.title == d.title && it.date == d.date }) throw Unreadable("You already have this paper: ${d.title}, ${human(d.date)}")
+        if (d.sections.none { it.passages.isNotEmpty() }) throw Unreadable("There is no text to save")
+        store.addPaper(id, d.file, d.lines, d.pages, shot.jpeg, text.take(20_000))
+        return became(d)
+    }
     /** Says plainly what became of it. Silence would look like "all is well". */
     fun addPaper(name: String, bytes: ByteArray): String {
-        val d = try { keep(name, bytes) ?: return "This paper is already here." } catch (e: Unreadable) { return e.message!! }
-        store.mark("paper", keyOf(d.id))
+        val alone = try { keep(name, bytes) ?: return "This paper is already here." } catch (e: Scanned) { throw e } catch (e: Unreadable) { return e.message!! }
+        return became(alone)
+    }
+    private fun became(alone: Doc): String {
+        store.mark("paper", keyOf(alone.id))
         reload()
-        val r = buildRecord(listOf(d))
+        val d = docs.find { it.id == alone.id } ?: alone
+        val r = buildRecord(listOf(d), today())
         return when {
             !d.personal -> "I saw no patient name on it, so I keep it as general reading. Nothing in it changes your medicines or results."
             d.date.isEmpty() -> "I couldn't find a date I am sure of, so I kept it, but it changes nothing in your medicines or results."
@@ -142,7 +161,7 @@ class Medsis(private val app: Context, val store: Store, private val clock: () -
         }
     }
     /** From another device. Returns nothing: a paper that can't be read here is left out. */
-    fun paperArrived(id: String, name: String, bytes: ByteArray?) { if (bytes == null) store.removePaper(id) else if (docs.none { it.id == id } && paperId(bytes) == id) try { keep(name, bytes) } catch (_: Unreadable) {}; docs = store.papers() }
+    fun paperArrived(id: String, name: String, bytes: ByteArray?, text: String? = null) { if (bytes == null) store.removePaper(id) else if (docs.none { it.id == id } && paperId(bytes) == id) try { if (text != null) readPhotoText(text, id, name).let { store.addPaper(id, name, it.lines, it.pages, bytes, text) } else keep(name, bytes) } catch (_: Unreadable) {}; docs = store.papers() }
     fun removePaper(id: String) { store.removePaper(id); store.mark("paper", keyOf(id)); reload() }
 
     // ---------- the day ----------
@@ -260,6 +279,14 @@ class Medsis(private val app: Context, val store: Store, private val clock: () -
     fun question(q: Question, remove: Boolean = false) = then { store.saveQuestion(q, remove) }
     fun ask(text: String) { val t = text.trim().take(500); if (t.isNotEmpty() && now.questions.none { it.text == t }) then { store.saveQuestion(Question("#${store.newId()}", t, "", null, "", false)) } }
     fun job(id: String, done: Boolean) = then { store.saveAnswer("q:job:$id", if (done) "done" else "later:${at()}", at()) }
+    /** Connects to the person who gave this code. Returns what is wrong, or nothing. */
+    fun join(said: String): String {
+        val x = inviteCode(said)
+        if (x.length != 32) return "The code has 32 letters and numbers. This one has ${x.length}."
+        if (now.contacts.any { plainCode(it.code) == x }) return "This code is from your own Medsis. Ask them for theirs."
+        store.addPerson(x); refresh()
+        return ""
+    }
     fun contact(c: Contact) = then { store.saveContact(c.copy(name = c.name.trim().take(60), relation = c.relation.trim().take(60), phone = c.phone.trim().take(30), code = c.code.ifEmpty { readable(32) })) }
     fun deleteContact(id: Long) = then { store.deleteContact(id) }
     fun note(contact: Long, text: String) { if (text.isNotBlank()) then { store.addNote(contact, text.trim().take(500), at()) } }
@@ -286,3 +313,5 @@ private const val ALPHABET = "ABCDEFGHJKMNPQRSTVWXYZ23456789"
 /** A code people can read out and type: groups of four, no look-alike letters. */
 fun readable(length: Int) = SecureRandom().let { r -> (1..length).map { ALPHABET[r.nextInt(30)] }.joinToString("").chunked(4).joinToString("-") }
 fun plainCode(s: String) = s.uppercase().filter { it in 'A'..'Z' || it in '0'..'9' }
+/** What was typed, pasted or scanned: the code alone, or the whole link in its QR code. */
+fun inviteCode(s: String) = plainCode(s.trim().replace(Regex("^medsis:/*join/*", RegexOption.IGNORE_CASE), ""))

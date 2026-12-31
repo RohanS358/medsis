@@ -1,0 +1,361 @@
+{
+ "allergies": [
+  {
+   "name": "Peanut",
+   "reaction": "anaphylaxis",
+   "ref": {
+    "docId": "840f909a0e3a",
+    "kind": "paper",
+    "lines": [
+     6
+    ],
+    "quote": "Peanut (anaphylaxis)"
+   }
+  },
+  {
+   "name": "house dust mite",
+   "reaction": "",
+   "ref": {
+    "docId": "2c14ec3b8e02",
+    "kind": "paper",
+    "lines": [
+     15
+    ],
+    "quote": "Peanut (hives and vomiting after a peanut sweet), house dust mite"
+   }
+  }
+ ],
+ "disagreements": [],
+ "listed": [],
+ "medicines": [
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. H. Nonesuch",
+     "date": "2026-06-05",
+     "how": "into the outer thigh in an emergency",
+     "mg": 0.15,
+     "ref": {
+      "docId": "840f909a0e3a",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "Adrenaline auto-injector 0.15 mg, into the outer thigh in an emergency."
+     }
+    }
+   ],
+   "how": "into the outer thigh in an emergency",
+   "mg": 0.15,
+   "name": "Adrenaline auto-injector",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-06-05",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. H. Nonesuch",
+     "date": "2026-06-05",
+     "how": "100 mcg, 2 puffs twice daily with spacer",
+     "mg": null,
+     "ref": {
+      "docId": "840f909a0e3a",
+      "kind": "paper",
+      "lines": [
+       9
+      ],
+      "quote": "Budesonide inhaler 100 mcg, 2 puffs BD with spacer"
+     }
+    }
+   ],
+   "how": "100 mcg, 2 puffs twice daily with spacer",
+   "mg": null,
+   "name": "Budesonide inhaler",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-06-05",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "a doctor",
+     "date": "2026-08-19",
+     "how": "250 mg/5 ml, 6 ml only when needed",
+     "mg": null,
+     "ref": {
+      "docId": "1fbea87ec27e",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "Syp. Paracetamol 250 mg/5 ml, 6 ml SOS"
+     }
+    }
+   ],
+   "how": "250 mg/5 ml, 6 ml only when needed",
+   "mg": null,
+   "name": "Paracetamol",
+   "oldDoses": [],
+   "purpose": "for pain or fever",
+   "since": "2026-08-19",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Little Steps Pretend Child Clinic",
+     "date": "2026-01-17",
+     "how": "100 mcg, 2 puffs when needed, always through the spacer",
+     "mg": null,
+     "ref": {
+      "docId": "3b17d93173c7",
+      "kind": "paper",
+      "lines": [
+       12
+      ],
+      "quote": "Salbutamol inhaler; Dose: 100 mcg; How often: 2 puffs when needed; Notes: Always through the spacer"
+     }
+    },
+    {
+     "action": "started",
+     "by": "Dr. H. Nonesuch",
+     "date": "2026-06-05",
+     "how": "100 mcg, 2 puffs only when needed",
+     "mg": null,
+     "ref": {
+      "docId": "840f909a0e3a",
+      "kind": "paper",
+      "lines": [
+       10
+      ],
+      "quote": "Salbutamol inhaler 100 mcg, 2 puffs SOS"
+     }
+    }
+   ],
+   "how": "100 mcg, 2 puffs only when needed",
+   "mg": null,
+   "name": "Salbutamol inhaler",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-01-17",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "course",
+     "by": "a doctor",
+     "date": "2026-08-19",
+     "how": "250 mg/5 ml, 10 ml twice daily x 7 days",
+     "mg": null,
+     "ref": {
+      "docId": "1fbea87ec27e",
+      "kind": "paper",
+      "lines": [
+       7
+      ],
+      "quote": "Syp. Amoxicillin 250 mg/5 ml, 10 ml BD x 7 days"
+     }
+    }
+   ],
+   "how": "250 mg/5 ml, 10 ml twice daily x 7 days",
+   "mg": null,
+   "name": "Amoxicillin",
+   "oldDoses": [],
+   "purpose": "an antibiotic",
+   "since": "2026-08-19",
+   "status": "finished"
+  },
+  {
+   "events": [
+    {
+     "action": "course",
+     "by": "Dr. J. Fabricated",
+     "date": "2026-05-30",
+     "how": "once daily x 3 days",
+     "mg": 5,
+     "ref": {
+      "docId": "cb17a2551bcc",
+      "kind": "paper",
+      "lines": [
+       15
+      ],
+      "quote": "Syp. Cetirizine 5 mg OD x 3 days"
+     }
+    }
+   ],
+   "how": "once daily x 3 days",
+   "mg": 5,
+   "name": "Cetirizine",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-05-30",
+   "status": "finished"
+  },
+  {
+   "events": [
+    {
+     "action": "course",
+     "by": "Little Steps Pretend Child Clinic",
+     "date": "2026-01-17",
+     "how": "once daily, for 3 days, then stop",
+     "mg": 20,
+     "ref": {
+      "docId": "3b17d93173c7",
+      "kind": "paper",
+      "lines": [
+       13
+      ],
+      "quote": "Prednisolone; Dose: 20 mg; How often: Once daily; Notes: For 3 days, then stop"
+     }
+    },
+    {
+     "action": "course",
+     "by": "Dr. J. Fabricated",
+     "date": "2026-05-30",
+     "how": "once daily x 3 days",
+     "mg": 20,
+     "ref": {
+      "docId": "cb17a2551bcc",
+      "kind": "paper",
+      "lines": [
+       16
+      ],
+      "quote": "Tab. Prednisolone 20 mg OD x 3 days"
+     }
+    }
+   ],
+   "how": "once daily x 3 days",
+   "mg": 20,
+   "name": "Prednisolone",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-05-30",
+   "status": "finished"
+  }
+ ],
+ "series": [
+  {
+   "key": "bp",
+   "label": "Blood pressure",
+   "points": [
+    {
+     "date": "2026-05-30",
+     "ref": {
+      "docId": "cb17a2551bcc",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "Pulse 148, oxygen 91 %, BP 84/50 mmHg"
+     },
+     "value": 84,
+     "value2": 50,
+     "where": "EMERGENCY DEPARTMENT DISCHARGE SUMMARY"
+    }
+   ],
+   "range": "",
+   "unit": "mmHg"
+  },
+  {
+   "key": "weight",
+   "label": "Weight",
+   "points": [
+    {
+     "date": "2026-01-17",
+     "ref": {
+      "docId": "3b17d93173c7",
+      "kind": "paper",
+      "lines": [
+       7
+      ],
+      "quote": "Weight 21 kg."
+     },
+     "value": 21,
+     "where": "Visit note"
+    },
+    {
+     "date": "2026-05-30",
+     "ref": {
+      "docId": "cb17a2551bcc",
+      "kind": "paper",
+      "lines": [
+       7
+      ],
+      "quote": "Weight: 22 kg"
+     },
+     "value": 22,
+     "where": "EMERGENCY DEPARTMENT DISCHARGE SUMMARY"
+    },
+    {
+     "date": "2026-06-05",
+     "ref": {
+      "docId": "840f909a0e3a",
+      "kind": "paper",
+      "lines": [
+       4
+      ],
+      "quote": "Weight 22 kg"
+     },
+     "value": 22,
+     "where": "Prescription"
+    }
+   ],
+   "range": "",
+   "unit": "kg"
+  }
+ ],
+ "upcoming": [
+  {
+   "date": "2026-09-01",
+   "id": "vaccine-Influenza",
+   "note": "Last given 14 September 2025.",
+   "ref": {
+    "docId": "02077bb46de2",
+    "kind": "paper",
+    "lines": [
+     11
+    ],
+    "quote": "Influenza; Given on: 2025-09-14; Next due: September 2026"
+   },
+   "title": "Flu vaccine",
+   "when": "September 2026"
+  },
+  {
+   "date": "2027-03-02",
+   "id": "visit",
+   "note": "",
+   "ref": {
+    "docId": "2b1a51cf0d70",
+    "kind": "paper",
+    "lines": [
+     13
+    ],
+    "quote": "Next visit: 2 March 2027"
+   },
+   "title": "Visit to Dr. H. Nonesuch",
+   "when": "2 March 2027"
+  }
+ ],
+ "watches": [
+  {
+   "ref": {
+    "docId": "84d47c331522",
+    "kind": "paper",
+    "lines": [
+     8
+    ],
+    "quote": "See the clinic if this goes on for 24 hours."
+   },
+   "text": "See the clinic if this goes on for 24 hours.",
+   "urgent": false
+  }
+ ]
+}
