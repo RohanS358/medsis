@@ -2,8 +2,9 @@
 
 The newest first. Versions follow [semantic versioning](https://semver.org).
 
-## Next
+## 1.2.0
 
+- Medsis keeps itself up to date. A newer version is fetched quietly, and put in with one press, or on the laptop when it is closed. On a Mac the button opens the download page.
 - One file to download for each system. The laptop app fetches its AI by itself the first time it opens, goes on after a lost connection, and everything else works meanwhile.
 - Medsis opens and closes with a short animation of its logo. Any press or key ends it, and a danger sign or a ringing reminder never waits for it.
 - A new person is shown around in six pictures. It can be seen again in Settings.

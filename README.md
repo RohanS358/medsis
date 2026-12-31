@@ -4,7 +4,7 @@
 
 [![check](https://github.com/RohanS358/medsis/actions/workflows/check.yml/badge.svg)](https://github.com/RohanS358/medsis/actions/workflows/check.yml)
 [![release](https://github.com/RohanS358/medsis/actions/workflows/release.yml/badge.svg)](https://github.com/RohanS358/medsis/actions/workflows/release.yml)
-![tests](https://img.shields.io/badge/tests-146%20laptop%20·%20109%20phone%20·%202%20core-brightgreen)
+![tests](https://img.shields.io/badge/tests-152%20laptop%20·%20133%20phone%20·%202%20core-brightgreen)
 ![questions](https://img.shields.io/badge/health%20questions-66%2F66-brightgreen)
 ![internet](https://img.shields.io/badge/internet-not%20needed-195a5f)
 ![licence](https://img.shields.io/badge/code-MIT-lightgrey)
@@ -64,6 +64,8 @@ Everything is on the [releases page](https://github.com/RohanS358/medsis/release
 
 **The first time it opens, the laptop app downloads its AI by itself:** 2.7 GB, once. Everything that needs no AI works in the meantime. After a lost connection, or if Medsis is closed, it goes on where it stopped, and it checks that the file is exactly the one tested here. After that, no internet is needed.
 
+**It keeps itself up to date.** Medsis looks for a newer version at the start and every six hours, fetches it quietly, and says when it is ready. Press **Update now**, or just close Medsis, and the new one is there next time, with everything kept. A `.deb` asks for the computer's password first, and on a Mac the button opens the download page, because the app is not signed. The phone looks once a day on Wi-Fi, and Android asks before it installs.
+
 The apps are not signed by a company, so Windows and macOS warn at the first start. Checksums are in `SHA256SUMS-….txt`.
 
 ### The first five minutes
@@ -95,6 +97,16 @@ All desktop films below are recorded from the real app by [`docs/record.ts`](doc
 ### A walk through the app
 
 <img src="docs/gifs/tour.gif" alt="Medicines, the health summary, numbers, papers, calendar and family" width="800">
+
+### New in 1.2
+
+- **One file to install,** and it keeps itself up to date.
+- **An opening and a goodbye,** six pictures that show a new person around, and sounds: a medicine that is due rings until it is answered. A danger sign never waits for any of it, and one switch in Settings turns the sounds off.
+- **The phone reads photos of papers** by itself, and nothing leaves it. Nothing counts until the person has compared it with the photo.
+- **Family invitations are QR codes,** which the phone scans.
+- **Papers are read more carefully,** tried on fifty invented ones from five people ([`tests/people`](tests/people/README.md)).
+
+The whole list is in [CHANGELOG.md](CHANGELOG.md).
 
 ### On the phone
 
@@ -193,7 +205,7 @@ Voice is optional and offline. Medsis can read answers aloud, and explains cards
 
 ### The whole system
 
-<img src="docs/architecture.svg" alt="Architecture: on the laptop, the window asks the backend, rules read one record made from her papers, and the AI only picks a tool. The phone runs the same rules without AI. Family get a sealed, read-only summary over the home Wi-Fi. The online half is switched off" width="100%">
+<img src="docs/architecture.svg" alt="Architecture: on the laptop, the window asks the backend, rules read one record made from her papers, and the AI only picks a tool. The phone runs the same rules, and its only AI copies photos of papers. Family get a sealed, read-only summary over the home Wi-Fi. The online half is switched off" width="100%">
 
 *Teal is ordinary tested code, coral is the AI, dark is encrypted, green is* [<img src="docs/online.svg" alt="Online*" height="17" align="absmiddle">](#online-built-for-later) *(press it to see what that is).*  
 *The drawing is a file of its own: [open it large](docs/architecture.svg).*
@@ -312,7 +324,7 @@ The full design is in [the phone's design notes](docs/superpowers/specs/2026-12-
 
 ## Privacy and security
 
-Medsis is complete without the internet, and in this version nothing of hers is sent to any server. The window itself can't make a connection. Only the main process can: once, after installing, to download the AI's model from `registry.ollama.ai`, which sees an internet address but nothing about her; to its own AI engine on `127.0.0.1`, and to family on the home Wi-Fi.
+Medsis is complete without the internet, and in this version nothing of hers is sent to any server. The window itself can't make a connection. Only the main process can: once, after installing, to download the AI's model from `registry.ollama.ai`, which sees an internet address but nothing about her; to GitHub, to ask for a newer version and fetch it, which sees no more than that; to its own AI engine on `127.0.0.1`, and to family on the home Wi-Fi.
 
 | | |
 |---|---|
@@ -351,8 +363,8 @@ How it would be set up is in [server/README.md](server/README.md).
 
 | What | How many | Command |
 |---|---:|---|
-| **Laptop** (1 skipped): rules, storage, danger signs, every citation, other clinics' papers, attacks on the stored files and on sharing | 146 | `npm test` |
-| **Phone** (2 skipped): the rules against the laptop's results, storage, alerts, widgets, and every screen drawn | 109 | `./gradlew :rules:test :app:testDebugUnitTest` in `phone/` |
+| **Laptop** (1 skipped): rules, storage, danger signs, every citation, other clinics' papers, attacks on the stored files and on sharing | 152 | `npm test` |
+| **Phone** (2 skipped): the rules against the laptop's results, storage, alerts, widgets, and every screen drawn | 133 | `./gradlew :rules:test :app:testDebugUnitTest` in `phone/` |
 | **Core**: search and misspelt medicine names | 2 | `cargo test --manifest-path core/Cargo.toml` |
 
 One laptop test is skipped without the packed AI, and two phone tests without a laptop or server beside them. None of them need the AI.
@@ -430,7 +442,7 @@ At choosing tools the two are about the same. The photos were made from the PDFs
 
 ```mermaid
 flowchart LR
-  PR["Pull request"]:::plain --> C["Checks:<br/>types and 146 laptop tests<br/>109 phone tests, Rust core<br/>known advisories<br/>the real app, 7 runs"]:::rule --> MAIN["main"]:::out --> TAG["tag v1.2.3"]:::plain
+  PR["Pull request"]:::plain --> C["Checks:<br/>types and 152 laptop tests<br/>133 phone tests, Rust core<br/>known advisories<br/>the real app, 8 runs"]:::rule --> MAIN["main"]:::out --> TAG["tag v1.2.3"]:::plain
   TAG --> B["Built on<br/>Linux, Windows,<br/>macOS, Android"]:::rule --> TRY["Installed, opened,<br/>and its own AI<br/>asked a question"]:::ai --> PUB["Published"]:::out
   classDef rule fill:#dff3f1,stroke:#12b8b0,color:#102e30
   classDef ai fill:#fdeee9,stroke:#d97f6c,color:#102e30

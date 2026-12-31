@@ -25,6 +25,15 @@ Without them the phone app is built and tested, but not added to the release. Th
 cd phone && MEDSIS_KEYSTORE=/path/to/release.jks MEDSIS_KEYSTORE_PASSWORD=... ./gradlew :app:assembleRelease
 ```
 
+## How a new version reaches people
+
+From 1.2.0 on, the apps look at the latest published release of this repository and fetch it themselves: the laptop app with electron-updater (`src/main/update.ts`), the phone in `NewVersion.kt`. For that:
+
+- **The repository must be public.** While it is private, GitHub answers the apps with "not found", and they stay as they are.
+- The release needs `latest.yml`, `latest-linux.yml` and `latest-mac.yml`, which `release.yml` adds, and a phone app whose name ends in `-android.apk`.
+- The phone app must be signed with the same key as the one before it, or Android refuses it.
+- Version 1.1.0 does not know how to look. People who have it install 1.2.0 once by hand.
+
 ## Why the AI is not in the installers
 
 A file on a GitHub release can hold 2 GB, and so can a Windows installer. The AI's model alone is 2.7 GB. So each installer is one file without it, and the installed app fetches the model at the first start ([`src/main/model.ts`](../src/main/model.ts)) from `registry.ollama.ai`, pinned by its checksum. If that address ever stops working, new installations can't get the AI: change `FROM` there and make a release.
