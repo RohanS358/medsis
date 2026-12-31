@@ -132,7 +132,7 @@ She should not have to open an app to look after herself. The phone app has **17
 
 - **A card over whatever is open** names the medicine, with the picture she chose for it. The phone vibrates like a heartbeat for two minutes, then now and then until she answers. She allows this card once, and it never comes during a call.
 - **Two answers only:** done, or remind me later, with a time to choose. Later never goes past the hour, because a late nudge could cause a double dose.
-- **A notification with today's bar** fills up as goals are done, and has a button for each one still open.
+- **A notification with today's bar** fills up as goals are done, and has buttons for the next few.
 - **On a locked screen** it says only "Time for your medicine", so nobody else reads which one.
 - **One tick counts everywhere:** the card, the notification, the widgets and the app follow at once.
 
