@@ -1,0 +1,31 @@
+plugins { id("com.android.application"); kotlin("plugin.serialization"); kotlin("plugin.compose") }
+android {
+    namespace = "app.medsis.phone"
+    compileSdk { version = release(37) { minorApiLevel = 2 } }
+    defaultConfig { applicationId = "app.medsis.phone"; minSdk = 28; targetSdk = 37; versionCode = 1; versionName = "1.0"
+        // The same server as the laptop: resources/online.json.
+        buildConfigField("String", "SERVER", "\"${Regex("\"server\"\\s*:\\s*\"([^\"]*)\"").find(rootDir.resolve("../resources/online.json").readText())?.groupValues?.get(1) ?: ""}\"")
+    }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+    buildFeatures { compose = true; buildConfig = true }
+    packaging { resources.excludes += listOf("META-INF/versions/9/OSGI-INF/MANIFEST.MF", "META-INF/LICENSE*", "META-INF/NOTICE*") }
+    // The Nepali font, named in font.json there. The laptop uses the same files.
+    sourceSets["main"].assets.directories += "../../resources/nepali"
+    // The tests read the laptop's results and the invented papers of other clinics.
+    sourceSets["test"].resources.directories += listOf("../rules/src/test/resources", "../../tests/papers")
+    testOptions { unitTests { isIncludeAndroidResources = true; all { it.maxHeapSize = "2g"; it.maxParallelForks = 2; it.systemProperty("robolectric.graphicsMode", "NATIVE"); it.systemProperty("shots", rootDir.resolve("build/shots").path) } } }
+}
+dependencies {
+    implementation(project(":rules"))
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.activity:activity-compose:1.13.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
+    implementation("androidx.health.connect:connect-client:1.1.0")
+    implementation("com.tom-roush:pdfbox-android:2.0.27.0")
+    testImplementation(kotlin("test-junit"))
+    testImplementation("org.robolectric:robolectric:4.18.1")
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    testImplementation("androidx.test:core:1.7.0")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+}

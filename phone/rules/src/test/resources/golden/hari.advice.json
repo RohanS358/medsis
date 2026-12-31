@@ -1,0 +1,61 @@
+[
+ {
+  "by": "Dr. D. Invented",
+  "date": "2026-06-15",
+  "icon": "doctor",
+  "id": "42e831349529-13-2",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "42e831349529",
+    "kind": "paper",
+    "lines": [
+     13
+    ],
+    "quote": "Dr. D. Invented, Physician"
+   }
+  ],
+  "text": "Dr. D. Invented, Physician"
+ },
+ {
+  "by": "Dr. C. Invented",
+  "date": "2026-03-14",
+  "icon": "doctor",
+  "id": "cc798b0c4693-15-1",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "cc798b0c4693",
+    "kind": "paper",
+    "lines": [
+     15
+    ],
+    "quote": "Check blood pressure weekly."
+   }
+  ],
+  "text": "Check blood pressure weekly."
+ },
+ {
+  "by": "Dr. C. Invented",
+  "date": "2026-03-14",
+  "habit": "salt",
+  "icon": "meal2",
+  "id": "cc798b0c4693-15-0",
+  "kind": "habit",
+  "more": "",
+  "own": false,
+  "refs": [
+   {
+    "docId": "cc798b0c4693",
+    "kind": "paper",
+    "lines": [
+     15
+    ],
+    "quote": "Low salt diet."
+   }
+  ],
+  "text": "Low salt diet."
+ }
+]

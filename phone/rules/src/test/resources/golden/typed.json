@@ -1,0 +1,6452 @@
+{
+ "alerts": [
+  {
+   "ask": "I wrote down Amoxicillin, but I am allergic to penicillin. Is it safe for me?",
+   "body": "You wrote that you take Amoxicillin. It is in the penicillin family, and your papers say you are allergic to penicillin (skin rash). Speak to a doctor or pharmacist before you take any more.",
+   "id": "1-0",
+   "level": "urgent",
+   "refs": [
+    {
+     "entryId": 1,
+     "kind": "you",
+     "quote": "Amoxicillin"
+    },
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      16
+     ],
+     "quote": "Penicillin (skin rash)."
+    }
+   ],
+   "title": "Amoxicillin and your penicillin allergy"
+  },
+  {
+   "ask": "I was still taking amlodipine after it was stopped. Does that matter?",
+   "body": "Dr. A. Sample stopped it on 12 May 2026. Please call the clinic or a pharmacist today to check.",
+   "id": "2-1",
+   "level": "urgent",
+   "refs": [
+    {
+     "entryId": 2,
+     "kind": "you",
+     "quote": "Amlodipine"
+    },
+    {
+     "docId": "9658e8896583",
+     "kind": "paper",
+     "lines": [
+      25
+     ],
+     "quote": "Amlodipine; Change: Stopped; New instruction: Do not take"
+    }
+   ],
+   "title": "You wrote that you take amlodipine, but it was stopped"
+  },
+  {
+   "body": "You wrote \"none\", but your papers record penicillin (skin rash). Until a doctor tells you otherwise, keep telling people about it.",
+   "id": "8-7",
+   "level": "urgent",
+   "refs": [
+    {
+     "entryId": 8,
+     "kind": "you",
+     "quote": "none"
+    },
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      16
+     ],
+     "quote": "Penicillin (skin rash)."
+    }
+   ],
+   "title": "Your papers list an allergy to penicillin"
+  },
+  {
+   "ask": "Something I feel: chest pain, since yesterday. What could it be?",
+   "body": "\"Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.\" If this is happening now, please get medical help. Don't wait for your next visit.",
+   "emergency": true,
+   "id": "10-9",
+   "level": "urgent",
+   "refs": [
+    {
+     "entryId": 10,
+     "kind": "you",
+     "quote": "Chest pain, since yesterday"
+    },
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      37
+     ],
+     "quote": "You have trouble breathing, chest pain, confusion, or a fever that returns."
+    }
+   ],
+   "title": "Get help about: Chest pain"
+  },
+  {
+   "ask": "Something I feel: fainted. What could it be?",
+   "body": "This can be serious. If it is happening now, please get medical help. This is general safety advice, not from your papers.",
+   "emergency": true,
+   "id": "14-12",
+   "level": "urgent",
+   "refs": [
+    {
+     "entryId": 14,
+     "kind": "you",
+     "quote": "Fainted"
+    }
+   ],
+   "title": "Get help about: Fainted"
+  },
+  {
+   "ask": "I also take Tulsi tea (1 cup). Does it go with my other medicines?",
+   "body": "Your doctor may not know you take it. Mention it at your next visit, or ask a pharmacist whether it goes with your other medicines. I can't judge that.",
+   "id": "3-2",
+   "level": "check",
+   "refs": [
+    {
+     "entryId": 3,
+     "kind": "you",
+     "quote": "Tulsi tea 1 cup, every day"
+    }
+   ],
+   "title": "Tulsi tea is not in your papers"
+  },
+  {
+   "ask": "I have been taking metformin 500 mg twice a day, but my papers say 1000 mg twice daily, with meals. Which is right?",
+   "body": "You wrote 500 mg, twice a day. Your papers say 1000 mg twice daily, with meals. Check with the clinic or a pharmacist which one is right before changing anything.",
+   "id": "4-3",
+   "level": "check",
+   "refs": [
+    {
+     "entryId": 4,
+     "kind": "you",
+     "quote": "metfornin 500 mg, twice a day"
+    },
+    {
+     "docId": "9658e8896583",
+     "kind": "paper",
+     "lines": [
+      27
+     ],
+     "quote": "Metformin; Change: Increased; New instruction: 1000 mg twice daily, with meals"
+    },
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      26,
+      27
+     ],
+     "quote": "Continue all other regular medicines at the doses set on 2026-05-12."
+    }
+   ],
+   "title": "Your metformin doesn't match your papers"
+  },
+  {
+   "body": "Your papers say: 500 mg once daily, for 3 days, then stop. That was in July 2026. Ask the clinic or a pharmacist if you still have some.",
+   "id": "5-4",
+   "level": "check",
+   "refs": [
+    {
+     "entryId": 5,
+     "kind": "you",
+     "quote": "Azithromycin"
+    },
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      31
+     ],
+     "quote": "Azithromycin; Dose: 500 mg; How often: Once daily; Notes: For 3 days, then stop"
+    }
+   ],
+   "title": "Azithromycin was a short course"
+  },
+  {
+   "ask": "I have not been taking losartan. What should I do?",
+   "body": "Your papers say to continue it: 50 mg once daily, morning. Talk to the clinic before leaving it out.",
+   "id": "6-5",
+   "level": "check",
+   "refs": [
+    {
+     "entryId": 6,
+     "kind": "you",
+     "quote": "Losartan, not taking it now"
+    },
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      26,
+      27
+     ],
+     "quote": "Continue all other regular medicines at the doses set on 2026-05-12."
+    }
+   ],
+   "title": "You wrote that you no longer take losartan"
+  },
+  {
+   "ask": "I have been taking atorvastatin twice, but my papers say 20 mg once daily, at night. Which is right?",
+   "body": "You wrote twice. Your papers say 20 mg once daily, at night. Check with the clinic or a pharmacist which one is right before changing anything.",
+   "id": "7-6",
+   "level": "check",
+   "refs": [
+    {
+     "entryId": 7,
+     "kind": "you",
+     "quote": "Atorvastatin, twice"
+    },
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      26
+     ],
+     "quote": "Atorvastatin increased to 20 mg once daily, at night."
+    },
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      26
+     ],
+     "quote": "Atorvastatin increased to 20 mg once daily, at night."
+    }
+   ],
+   "title": "Your atorvastatin doesn't match your papers"
+  },
+  {
+   "ask": "Please add my allergy to Peanuts (Rash) to my record.",
+   "body": "Every paper that lists allergies names only penicillin. Ask the clinic to add this one.",
+   "id": "9-8",
+   "level": "check",
+   "refs": [
+    {
+     "entryId": 9,
+     "kind": "you",
+     "quote": "Peanuts, Rash"
+    },
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      16
+     ],
+     "quote": "Penicillin (skin rash)."
+    }
+   ],
+   "title": "Your allergy to Peanuts is not in your papers"
+  },
+  {
+   "ask": "Something I feel: muscle ache, since last week. What could it be?",
+   "body": "\"Report any muscle pain or weakness that has no clear cause.\" Please phone the clinic rather than waiting for your visit.",
+   "emergency": false,
+   "id": "11-10",
+   "level": "check",
+   "refs": [
+    {
+     "entryId": 11,
+     "kind": "you",
+     "quote": "Muscle ache, since last week, mild"
+    },
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      31
+     ],
+     "quote": "Report any muscle pain or weakness that has no clear cause."
+    }
+   ],
+   "title": "Muscle ache: your papers say to report this"
+  },
+  {
+   "ask": "I had Jaundice (1998) in the past. Is it on my record?",
+   "body": "February's visit note says \"No previous long-term illness.\" Your doctor may not know about it.",
+   "id": "18-15",
+   "level": "check",
+   "refs": [
+    {
+     "entryId": 18,
+     "kind": "you",
+     "quote": "Jaundice, 1998"
+    },
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      10
+     ],
+     "quote": "No previous long-term illness."
+    }
+   ],
+   "title": "Jaundice is not in your papers"
+  },
+  {
+   "ask": "I measured 172/98 at home. At what reading should I call you?",
+   "body": "The highest there is 148/92 on 10 February 2026. Your papers don't say at what number to call, so please phone the clinic and ask.",
+   "id": "22-17",
+   "level": "check",
+   "refs": [
+    {
+     "entryId": 22,
+     "kind": "you",
+     "quote": "Blood pressure 172/98, 20 December 2026"
+    },
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      19
+     ],
+     "quote": "Blood pressure; Today: 148/92 mmHg (second reading 146/90)"
+    }
+   ],
+   "title": "172/98 is higher than any reading in your papers"
+  },
+  {
+   "ask": "Something I feel: itchy nose. What could it be?",
+   "body": "Your papers don't say anything about this, so I can't tell you what it means. I've added it to your questions.",
+   "id": "12-11",
+   "level": "note",
+   "refs": [
+    {
+     "entryId": 12,
+     "kind": "you",
+     "quote": "Itchy nose"
+    }
+   ],
+   "title": "New for your doctor"
+  },
+  {
+   "ask": "Things have changed since my last visit: Smoking, two a day. Does it matter?",
+   "body": "Your papers say: \"Does not smoke or drink alcohol.\" If things have changed, tell your doctor.",
+   "id": "15-13",
+   "level": "note",
+   "refs": [
+    {
+     "entryId": 15,
+     "kind": "you",
+     "quote": "Smoking, two a day"
+    },
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      14
+     ],
+     "quote": "Does not smoke or drink alcohol."
+    }
+   ],
+   "title": "This is different from your papers"
+  },
+  {
+   "ask": "Things have changed since my last visit: Tea with sugar. Does it matter?",
+   "body": "Your papers say: \"Walks about 30 minutes most days and now takes tea without sugar.\" If things have changed, tell your doctor.",
+   "id": "16-14",
+   "level": "note",
+   "refs": [
+    {
+     "entryId": 16,
+     "kind": "you",
+     "quote": "Tea with sugar"
+    },
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      8
+     ],
+     "quote": "Walks about 30 minutes most days and now takes tea without sugar."
+    }
+   ],
+   "title": "This is different from your papers"
+  },
+  {
+   "ask": "Family illness to tell you about: my brother, stroke. Does it matter for me?",
+   "body": "Family illnesses can matter to your doctor. I've added it to your questions.",
+   "id": "20-16",
+   "level": "note",
+   "refs": [
+    {
+     "entryId": 20,
+     "kind": "you",
+     "quote": "Brother: Stroke"
+    }
+   ],
+   "title": "Brother: Stroke is not in your papers"
+  }
+ ],
+ "entries": [
+  {
+   "category": "medicine",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "what": "Amoxicillin"
+   },
+   "fromPaper": null,
+   "id": 1,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "medicine",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "taking": "Yes",
+    "what": "Amlodipine"
+   },
+   "fromPaper": null,
+   "id": 2,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "medicine",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "dose": "1 cup",
+    "often": "Every day",
+    "what": "Tulsi tea"
+   },
+   "fromPaper": null,
+   "id": 3,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "medicine",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "dose": "500 mg",
+    "often": "Twice a day",
+    "what": "metfornin"
+   },
+   "fromPaper": null,
+   "id": 4,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "medicine",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "what": "Azithromycin"
+   },
+   "fromPaper": null,
+   "id": 5,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "medicine",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "taking": "No",
+    "what": "Losartan"
+   },
+   "fromPaper": null,
+   "id": 6,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "medicine",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "often": "twice",
+    "what": "Atorvastatin"
+   },
+   "fromPaper": null,
+   "id": 7,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "allergy",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "what": "none"
+   },
+   "fromPaper": null,
+   "id": 8,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "allergy",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "reaction": "Rash",
+    "what": "Peanuts"
+   },
+   "fromPaper": null,
+   "id": 9,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "symptom",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "what": "Chest pain",
+    "when": "yesterday"
+   },
+   "fromPaper": null,
+   "id": 10,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "symptom",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "strength": "Mild",
+    "what": "Muscle ache",
+    "when": "last week"
+   },
+   "fromPaper": null,
+   "id": 11,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "symptom",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "what": "Itchy nose"
+   },
+   "fromPaper": null,
+   "id": 12,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "symptom",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "ongoing": "No",
+    "what": "Dizziness"
+   },
+   "fromPaper": null,
+   "id": 13,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "symptom",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "what": "Fainted"
+   },
+   "fromPaper": null,
+   "id": 14,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "habit",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "note": "two a day",
+    "what": "Smoking"
+   },
+   "fromPaper": null,
+   "id": 15,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "habit",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "what": "Tea with sugar"
+   },
+   "fromPaper": null,
+   "id": 16,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "habit",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "what": "Stopped smoking"
+   },
+   "fromPaper": null,
+   "id": 17,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "illness",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "what": "Jaundice",
+    "when": "1998"
+   },
+   "fromPaper": null,
+   "id": 18,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "illness",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "what": "Diabetes"
+   },
+   "fromPaper": null,
+   "id": 19,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "family",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "what": "Stroke",
+    "who": "Brother"
+   },
+   "fromPaper": null,
+   "id": 20,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "family",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "what": "Type 2 diabetes",
+    "who": "Mother"
+   },
+   "fromPaper": null,
+   "id": 21,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "reading",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "kind": "Blood pressure",
+    "value": "172/98",
+    "when": "2026-12-20"
+   },
+   "fromPaper": null,
+   "id": 22,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "reading",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "kind": "Blood pressure",
+    "note": "after a walk",
+    "value": "120/76",
+    "when": "2026-12-22"
+   },
+   "fromPaper": null,
+   "id": 23,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "reading",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "kind": "Weight",
+    "value": "66.5",
+    "when": "2026-12-21"
+   },
+   "fromPaper": null,
+   "id": 24,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  }
+ ],
+ "episodes": [
+  {
+   "answers": {
+    "before": "first time",
+    "doing": "walking or working",
+    "help": "called",
+    "length": "skip",
+    "since": "just now",
+    "strength": "mild"
+   },
+   "at": "2026-12-28T09:10",
+   "checkAt": null,
+   "checks": [
+    {
+     "answer": "still",
+     "at": "2026-12-28T09:20"
+    },
+    {
+     "answer": "gone",
+     "at": "2026-12-28T09:40"
+    }
+   ],
+   "entryId": 10,
+   "id": 1,
+   "over": "2026-12-28T09:40",
+   "said": "I have a pressing pain in my chest",
+   "since": "",
+   "urgent": true,
+   "what": "Chest pain"
+  },
+  {
+   "answers": {
+    "stop": "yes"
+   },
+   "at": "2026-12-24T18:00",
+   "checkAt": "2026-12-26T10:00",
+   "checks": [
+    {
+     "answer": "worse",
+     "at": "2026-12-25T10:00"
+    }
+   ],
+   "entryId": null,
+   "id": 2,
+   "over": null,
+   "said": "I feel dizzy",
+   "since": "yesterday",
+   "urgent": false,
+   "what": "Dizziness"
+  },
+  {
+   "answers": {},
+   "at": "2026-12-26T08:00",
+   "checkAt": null,
+   "checks": [],
+   "entryId": null,
+   "id": 3,
+   "over": null,
+   "said": "I feel dizzy",
+   "since": "",
+   "urgent": false,
+   "what": "Dizziness"
+  },
+  {
+   "answers": {
+    "mistake": "yes"
+   },
+   "at": "2026-12-01T08:00",
+   "checkAt": null,
+   "checks": [],
+   "entryId": null,
+   "id": 4,
+   "over": "2026-12-01T08:01",
+   "said": "I have a burning pain in my left knee",
+   "since": "",
+   "urgent": false,
+   "what": "Left knee pain"
+  }
+ ],
+ "questions": [
+  {
+   "key": "above-ldl",
+   "text": "My LDL cholesterol was still above target. Has the new dose helped?",
+   "why": "The last visit note says so"
+  },
+  {
+   "key": "dose-Metformin-2026-07-19",
+   "text": "The hospital paper from July 2026 lists my metformin as 500 mg. Can you confirm my dose is 1000 mg, and correct the hospital record?",
+   "why": "Two papers disagree about metformin"
+  },
+  {
+   "key": "fasting:2027-02-09",
+   "text": "Before my fasting blood test, should I wait with my morning metformin?",
+   "why": "Your papers say not to eat before the test, and to take it with meals. Ask the clinic by phone before that day"
+  },
+  {
+   "key": "h:Family illness to tell you about: my brother, stroke. Does it matter for me?",
+   "text": "Family illness to tell you about: my brother, stroke. Does it matter for me?",
+   "why": "From your history: Brother: Stroke is not in your papers"
+  },
+  {
+   "key": "h:I also take Tulsi tea (1 cup). Does it go with my other medicines?",
+   "text": "I also take Tulsi tea (1 cup). Does it go with my other medicines?",
+   "why": "From your history: Tulsi tea is not in your papers"
+  },
+  {
+   "key": "h:I had Jaundice (1998) in the past. Is it on my record?",
+   "text": "I had Jaundice (1998) in the past. Is it on my record?",
+   "why": "From your history: Jaundice is not in your papers"
+  },
+  {
+   "key": "h:I have been taking atorvastatin twice, but my papers say 20 mg once daily, at night. Which is right?",
+   "text": "I have been taking atorvastatin twice, but my papers say 20 mg once daily, at night. Which is right?",
+   "why": "From your history: Your atorvastatin doesn't match your papers"
+  },
+  {
+   "key": "h:I have been taking metformin 500 mg twice a day, but my papers say 1000 mg twice daily, with meals. Which is right?",
+   "text": "I have been taking metformin 500 mg twice a day, but my papers say 1000 mg twice daily, with meals. Which is right?",
+   "why": "From your history: Your metformin doesn't match your papers"
+  },
+  {
+   "key": "h:I have not been taking losartan. What should I do?",
+   "text": "I have not been taking losartan. What should I do?",
+   "why": "From your history: You wrote that you no longer take losartan"
+  },
+  {
+   "key": "h:I measured 172/98 at home. At what reading should I call you?",
+   "text": "I measured 172/98 at home. At what reading should I call you?",
+   "why": "From your history: 172/98 is higher than any reading in your papers"
+  },
+  {
+   "key": "h:I was still taking amlodipine after it was stopped. Does that matter?",
+   "text": "I was still taking amlodipine after it was stopped. Does that matter?",
+   "why": "From your history: You wrote that you take amlodipine, but it was stopped"
+  },
+  {
+   "key": "h:I wrote down Amoxicillin, but I am allergic to penicillin. Is it safe for me?",
+   "text": "I wrote down Amoxicillin, but I am allergic to penicillin. Is it safe for me?",
+   "why": "From your history: Amoxicillin and your penicillin allergy"
+  },
+  {
+   "key": "h:Please add my allergy to Peanuts (Rash) to my record.",
+   "text": "Please add my allergy to Peanuts (Rash) to my record.",
+   "why": "From your history: Your allergy to Peanuts is not in your papers"
+  },
+  {
+   "key": "h:Something I feel: chest pain, since yesterday. What could it be?",
+   "text": "Something I feel: chest pain, since yesterday. What could it be?",
+   "why": "From your history: Get help about: Chest pain"
+  },
+  {
+   "key": "h:Something I feel: fainted. What could it be?",
+   "text": "Something I feel: fainted. What could it be?",
+   "why": "From your history: Get help about: Fainted"
+  },
+  {
+   "key": "h:Something I feel: itchy nose. What could it be?",
+   "text": "Something I feel: itchy nose. What could it be?",
+   "why": "From your history: New for your doctor"
+  },
+  {
+   "key": "h:Something I feel: muscle ache, since last week. What could it be?",
+   "text": "Something I feel: muscle ache, since last week. What could it be?",
+   "why": "From your history: Muscle ache: your papers say to report this"
+  },
+  {
+   "key": "h:Things have changed since my last visit: Smoking, two a day. Does it matter?",
+   "text": "Things have changed since my last visit: Smoking, two a day. Does it matter?",
+   "why": "From your history: This is different from your papers"
+  },
+  {
+   "key": "h:Things have changed since my last visit: Tea with sugar. Does it matter?",
+   "text": "Things have changed since my last visit: Tea with sugar. Does it matter?",
+   "why": "From your history: This is different from your papers"
+  },
+  {
+   "key": "pneumonia",
+   "text": "Should I have the pneumonia vaccine?",
+   "why": "Mentioned in September and November, but not given"
+  },
+  {
+   "key": "target",
+   "text": "What are my targets for blood sugar, blood pressure and cholesterol?",
+   "why": "Your papers mention targets but never give the numbers"
+  },
+  {
+   "key": "urine",
+   "text": "Is my yearly urine test for kidneys due now?",
+   "why": "The leaflet says once a year for most people. The last urine test in your papers is 10 February 2026."
+  }
+ ],
+ "signs": [
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Upper belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my upper belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left upper belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left upper belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Upper belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my upper belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left upper belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left upper belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Upper belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my upper belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left upper belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left upper belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Upper belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my upper belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left upper belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left upper belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Upper belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my upper belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left upper belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left upper belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Upper belly numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my upper belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left upper belly numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left upper belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my upper belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left upper belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Lower belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my lower belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left lower belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left lower belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Lower belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my lower belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left lower belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left lower belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Lower belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my lower belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left lower belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left lower belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Lower belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my lower belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left lower belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left lower belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Lower belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my lower belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left lower belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left lower belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Lower belly numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my lower belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left lower belly numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left lower belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my lower belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left lower belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Upper back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my upper back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left upper back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left upper back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Upper back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my upper back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left upper back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left upper back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Upper back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my upper back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left upper back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left upper back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Upper back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my upper back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left upper back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left upper back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Upper back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my upper back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left upper back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left upper back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Upper back numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my upper back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left upper back numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left upper back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my upper back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left upper back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Lower back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my lower back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left lower back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left lower back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Lower back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my lower back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left lower back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left lower back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Lower back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my lower back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left lower back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left lower back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Lower back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my lower back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left lower back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left lower back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Lower back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my lower back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left lower back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left lower back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Lower back numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my lower back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left lower back numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left lower back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my lower back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left lower back"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Lower leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my lower leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left lower leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left lower leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Lower leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my lower leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left lower leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left lower leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Lower leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my lower leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left lower leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left lower leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Lower leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my lower leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left lower leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left lower leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Lower leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my lower leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left lower leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left lower leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Lower leg numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my lower leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left lower leg numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left lower leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Lower leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my lower leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left lower leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left lower leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Forearm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my forearm"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left forearm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left forearm"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Forearm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my forearm"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left forearm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left forearm"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Forearm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my forearm"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left forearm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left forearm"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Forearm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my forearm"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left forearm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left forearm"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Forearm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my forearm"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left forearm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left forearm"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Forearm numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my forearm"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left forearm numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left forearm"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Forearm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my forearm"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left forearm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left forearm"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Shoulder pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my shoulder"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Left shoulder pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left shoulder"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Shoulder pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my shoulder"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Left shoulder pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left shoulder"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Shoulder pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my shoulder"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Left shoulder pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left shoulder"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Shoulder pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my shoulder"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Left shoulder pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left shoulder"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Shoulder pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my shoulder"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Left shoulder pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left shoulder"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Shoulder numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my shoulder"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left shoulder numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left shoulder"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Shoulder pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my shoulder"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Left shoulder pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left shoulder"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Stomach pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my stomach"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left stomach pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left stomach"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Stomach pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my stomach"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left stomach pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left stomach"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Stomach pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my stomach"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left stomach pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left stomach"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Stomach pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my stomach"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left stomach pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left stomach"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Stomach pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my stomach"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left stomach pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left stomach"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Stomach numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my stomach"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left stomach numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left stomach"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my stomach"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left stomach"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Elbow pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my elbow"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left elbow pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left elbow"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Elbow pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my elbow"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left elbow pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left elbow"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Elbow pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my elbow"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left elbow pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left elbow"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Elbow pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my elbow"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left elbow pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left elbow"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Elbow pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my elbow"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left elbow pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left elbow"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Elbow numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my elbow"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left elbow numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left elbow"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Elbow pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my elbow"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left elbow pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left elbow"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Throat pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my throat"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left throat pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left throat"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Throat pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my throat"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left throat pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left throat"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Throat pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my throat"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left throat pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left throat"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Throat pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my throat"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left throat pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left throat"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Throat pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my throat"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left throat pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left throat"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Throat numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my throat"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left throat numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left throat"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Throat pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my throat"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left throat pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left throat"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Finger pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my finger"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left finger pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left finger"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Finger pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my finger"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left finger pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left finger"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Finger pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my finger"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left finger pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left finger"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Finger pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my finger"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left finger pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left finger"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Finger pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my finger"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left finger pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left finger"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Finger numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my finger"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left finger numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left finger"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my finger"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left finger"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Thigh pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my thigh"
+  },
+  {
+   "found": [
+    {
+     "advice": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "name": "Left thigh pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left thigh"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Thigh pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my thigh"
+  },
+  {
+   "found": [
+    {
+     "advice": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "name": "Left thigh pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left thigh"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Thigh pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my thigh"
+  },
+  {
+   "found": [
+    {
+     "advice": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "name": "Left thigh pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left thigh"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Thigh pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my thigh"
+  },
+  {
+   "found": [
+    {
+     "advice": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "name": "Left thigh pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left thigh"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Thigh pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my thigh"
+  },
+  {
+   "found": [
+    {
+     "advice": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "name": "Left thigh pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left thigh"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Thigh numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my thigh"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left thigh numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left thigh"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Thigh pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my thigh"
+  },
+  {
+   "found": [
+    {
+     "advice": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "name": "Left thigh pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left thigh"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Ankle pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my ankle"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left ankle pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left ankle"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Ankle pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my ankle"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left ankle pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left ankle"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Ankle pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my ankle"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left ankle pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left ankle"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Ankle pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my ankle"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left ankle pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left ankle"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Ankle pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my ankle"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left ankle pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left ankle"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Ankle numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my ankle"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left ankle numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left ankle"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my ankle"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left ankle"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Wrist pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my wrist"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left wrist pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left wrist"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Wrist pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my wrist"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left wrist pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left wrist"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Wrist pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my wrist"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left wrist pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left wrist"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Wrist pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my wrist"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left wrist pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left wrist"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Wrist pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my wrist"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left wrist pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left wrist"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Wrist numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my wrist"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left wrist numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left wrist"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my wrist"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left wrist"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Tooth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my tooth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left tooth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left tooth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Tooth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my tooth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left tooth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left tooth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Tooth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my tooth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left tooth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left tooth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Tooth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my tooth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left tooth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left tooth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Tooth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my tooth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left tooth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left tooth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Tooth numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my tooth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left tooth numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left tooth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Tooth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my tooth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left tooth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left tooth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Teeth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my teeth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left teeth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left teeth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Teeth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my teeth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left teeth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left teeth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Teeth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my teeth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left teeth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left teeth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Teeth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my teeth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left teeth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left teeth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Teeth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my teeth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left teeth pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left teeth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Teeth numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my teeth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left teeth numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left teeth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my teeth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left teeth"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left belly pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Belly numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left belly numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left belly"
+  },
+  {
+   "found": [
+    {
+     "advice": "Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.",
+     "name": "Chest pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a dull pain in my chest"
+  },
+  {
+   "found": [
+    {
+     "advice": "Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.",
+     "name": "Chest pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a dull pain in my left chest"
+  },
+  {
+   "found": [
+    {
+     "advice": "Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.",
+     "name": "Chest pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sharp pain in my chest"
+  },
+  {
+   "found": [
+    {
+     "advice": "Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.",
+     "name": "Chest pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sharp pain in my left chest"
+  },
+  {
+   "found": [
+    {
+     "advice": "Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.",
+     "name": "Chest pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a burning pain in my chest"
+  },
+  {
+   "found": [
+    {
+     "advice": "Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.",
+     "name": "Chest pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a burning pain in my left chest"
+  },
+  {
+   "found": [
+    {
+     "advice": "Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.",
+     "name": "Chest pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a pressing pain in my chest"
+  },
+  {
+   "found": [
+    {
+     "advice": "Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.",
+     "name": "Chest pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a pressing pain in my left chest"
+  },
+  {
+   "found": [
+    {
+     "advice": "Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.",
+     "name": "Chest pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a throbbing pain in my chest"
+  },
+  {
+   "found": [
+    {
+     "advice": "Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.",
+     "name": "Chest pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a throbbing pain in my left chest"
+  },
+  {
+   "found": [
+    {
+     "advice": "Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.",
+     "name": "Chest pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have numbness in my chest"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left chest numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left chest"
+  },
+  {
+   "found": [
+    {
+     "advice": "Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.",
+     "name": "Chest pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my chest"
+  },
+  {
+   "found": [
+    {
+     "advice": "Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.",
+     "name": "Chest pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left chest"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Knee pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my knee"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left knee pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left knee"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Knee pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my knee"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left knee pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left knee"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Knee pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my knee"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left knee pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left knee"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Knee pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my knee"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left knee pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left knee"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Knee pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my knee"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left knee pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left knee"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Knee numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my knee"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left knee numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left knee"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Knee pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my knee"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left knee pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left knee"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left back pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Back numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left back numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left back"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Neck pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my neck"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left neck pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left neck"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Neck pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my neck"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left neck pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left neck"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Neck pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my neck"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left neck pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left neck"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Neck pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my neck"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left neck pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left neck"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Neck pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my neck"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left neck pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left neck"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Neck numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my neck"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left neck numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left neck"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my neck"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left neck"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Hand pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my hand"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left hand pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left hand"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Hand pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my hand"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left hand pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left hand"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Hand pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my hand"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left hand pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left hand"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Hand pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my hand"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left hand pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left hand"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Hand pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my hand"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left hand pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left hand"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Hand numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my hand"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left hand numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left hand"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Hand pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my hand"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left hand pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left hand"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Heel pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my heel"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left heel pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left heel"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Heel pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my heel"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left heel pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left heel"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Heel pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my heel"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left heel pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left heel"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Heel pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my heel"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left heel pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left heel"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Heel pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my heel"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left heel pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left heel"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Heel numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my heel"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left heel numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left heel"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Heel pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my heel"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left heel pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left heel"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Calf pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my calf"
+  },
+  {
+   "found": [
+    {
+     "advice": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "name": "Left calf pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left calf"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Calf pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my calf"
+  },
+  {
+   "found": [
+    {
+     "advice": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "name": "Left calf pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left calf"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Calf pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my calf"
+  },
+  {
+   "found": [
+    {
+     "advice": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "name": "Left calf pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left calf"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Calf pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my calf"
+  },
+  {
+   "found": [
+    {
+     "advice": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "name": "Left calf pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left calf"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Calf pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my calf"
+  },
+  {
+   "found": [
+    {
+     "advice": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "name": "Left calf pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left calf"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Calf numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my calf"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left calf numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left calf"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Calf pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my calf"
+  },
+  {
+   "found": [
+    {
+     "advice": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "name": "Left calf pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left calf"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Foot pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my foot"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left foot pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left foot"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Foot pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my foot"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left foot pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left foot"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Foot pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my foot"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left foot pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left foot"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Foot pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my foot"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left foot pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left foot"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Foot pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my foot"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left foot pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left foot"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Foot numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my foot"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left foot numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left foot"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Foot pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my foot"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left foot pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left foot"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Feet pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my feet"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left feet pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left feet"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Feet pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my feet"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left feet pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left feet"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Feet pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my feet"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left feet pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left feet"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Feet pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my feet"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left feet pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left feet"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Feet pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my feet"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left feet pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left feet"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Feet numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my feet"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left feet numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left feet"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my feet"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left feet"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Head pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my head"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left head pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left head"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Head pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my head"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left head pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left head"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Head pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my head"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left head pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left head"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Head pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my head"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left head pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left head"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Head pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my head"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left head pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left head"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Head numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my head"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left head numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left head"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my head"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left head"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Face pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my face"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left face pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left face"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Face pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my face"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left face pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left face"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Face pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my face"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left face pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left face"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Face pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my face"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left face pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left face"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Face pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my face"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left face pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left face"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Face numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my face"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left face numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left face"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my face"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left face"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Skin pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my skin"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left skin pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left skin"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Skin pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my skin"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left skin pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left skin"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Skin pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my skin"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left skin pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left skin"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Skin pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my skin"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left skin pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left skin"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Skin pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my skin"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left skin pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left skin"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Skin numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my skin"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left skin numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left skin"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my skin"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left skin"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Rib pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my rib"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left rib pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left rib"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Rib pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my rib"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left rib pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left rib"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Rib pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my rib"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left rib pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left rib"
+  },
+  {
+   "found": [
+    {
+     "advice": "Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.",
+     "name": "Chest pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a pressing pain in my rib"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left rib pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left rib"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Rib pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my rib"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left rib pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left rib"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Rib numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my rib"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left rib numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left rib"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my rib"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left rib"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Toe pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my toe"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left toe pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left toe"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Toe pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my toe"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left toe pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left toe"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Toe pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my toe"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left toe pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left toe"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Toe pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my toe"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left toe pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left toe"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Toe pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my toe"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left toe pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left toe"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Toe numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my toe"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left toe numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left toe"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my toe"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left toe"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Hip pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my hip"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left hip pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left hip"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Hip pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my hip"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left hip pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left hip"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Hip pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my hip"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left hip pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left hip"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Hip pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my hip"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left hip pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left hip"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Hip pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my hip"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left hip pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left hip"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Hip numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my hip"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left hip numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left hip"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Hip pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my hip"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left hip pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left hip"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Ear pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my ear"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left ear pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left ear"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Ear pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my ear"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left ear pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left ear"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Ear pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my ear"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left ear pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left ear"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Ear pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my ear"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left ear pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left ear"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Ear pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my ear"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left ear pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left ear"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Ear numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my ear"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left ear numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left ear"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Ear pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my ear"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left ear pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left ear"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Eye pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my eye"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left eye pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left eye"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Eye pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my eye"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left eye pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left eye"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Eye pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my eye"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left eye pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left eye"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Eye pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my eye"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left eye pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left eye"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Eye pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my eye"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left eye pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left eye"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Eye numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my eye"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left eye numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left eye"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Eye pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my eye"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left eye pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left eye"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Jaw pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my jaw"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left jaw pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left jaw"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Jaw pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my jaw"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left jaw pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left jaw"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Jaw pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my jaw"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left jaw pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left jaw"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Jaw pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my jaw"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left jaw pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left jaw"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Jaw pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my jaw"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left jaw pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left jaw"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Jaw numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my jaw"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left jaw numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left jaw"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Jaw pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my jaw"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left jaw pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left jaw"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Arm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my arm"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Left arm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left arm"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Arm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my arm"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Left arm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left arm"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Arm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my arm"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Left arm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left arm"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Arm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my arm"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Left arm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left arm"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Arm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my arm"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Left arm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left arm"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Arm numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my arm"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left arm numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left arm"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Arm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my arm"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Left arm pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left arm"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "name": "Left leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a dull pain in my left leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "name": "Left leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a sharp pain in my left leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "name": "Left leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a burning pain in my left leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "name": "Left leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a pressing pain in my left leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "name": "Left leg pain",
+     "urgent": false
+    }
+   ],
+   "text": "I have a throbbing pain in my left leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Leg numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Left leg numbness",
+     "urgent": false
+    }
+   ],
+   "text": "I have numbness in my left leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Sudden strong pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have a sudden, very strong pain in my left leg"
+  },
+  {
+   "found": [
+    {
+     "advice": "Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.",
+     "name": "Chest pain",
+     "urgent": true
+    }
+   ],
+   "text": "I have chest pain"
+  },
+  {
+   "found": [
+    {
+     "advice": "Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.",
+     "name": "Trouble breathing",
+     "urgent": true
+    }
+   ],
+   "text": "I have trouble breathing"
+  },
+  {
+   "found": [
+    {
+     "advice": "Stand up slowly at first, as losartan can cause dizziness.",
+     "name": "Dizziness",
+     "urgent": false
+    }
+   ],
+   "text": "I feel dizzy"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Tiredness",
+     "urgent": false
+    }
+   ],
+   "text": "I feel very tired"
+  },
+  {
+   "found": [
+    {
+     "advice": "Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.",
+     "name": "Fever",
+     "urgent": true
+    }
+   ],
+   "text": "I have a fever"
+  },
+  {
+   "found": [
+    {
+     "advice": "Metformin can upset the stomach in the first weeks.",
+     "name": "Upset stomach",
+     "urgent": false
+    }
+   ],
+   "text": "I have an upset stomach"
+  },
+  {
+   "found": [
+    {
+     "advice": "Report any muscle pain or weakness that has no clear cause.",
+     "name": "Muscle ache",
+     "urgent": false
+    }
+   ],
+   "text": "My legs are aching"
+  },
+  {
+   "found": [
+    {
+     "advice": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "name": "Swollen legs",
+     "urgent": false
+    }
+   ],
+   "text": "My feet are swollen"
+  },
+  {
+   "found": [],
+   "text": "No fever today"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Bad fall",
+     "urgent": true
+    }
+   ],
+   "text": "I fell and can't get up"
+  },
+  {
+   "found": [
+    {
+     "advice": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+     "name": "Left calf pain",
+     "urgent": false
+    }
+   ],
+   "text": "my left calf hurts"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Took too many tablets",
+     "urgent": true
+    }
+   ],
+   "text": "I took too many tablets"
+  },
+  {
+   "found": [
+    {
+     "advice": "",
+     "name": "Fainted",
+     "urgent": true
+    }
+   ],
+   "text": "I fainted"
+  },
+  {
+   "found": [],
+   "text": "can not sleep"
+  },
+  {
+   "found": [
+    {
+     "advice": "Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.",
+     "name": "Trouble breathing",
+     "urgent": true
+    }
+   ],
+   "text": "सास फेर्न गाह्रो छ"
+  },
+  {
+   "found": [],
+   "text": "nothing at all"
+  }
+ ],
+ "stories": [
+  "Pressing pain, chest. Started just now. Mild. Came while walking or working. First time. Called for help. Still there at 9:20 am. Gone by 9:40 am.",
+  "Started yesterday. Worse at 25 December, 10:00 am.",
+  "",
+  "Burning pain, left knee. Gone by 8:01 am."
+ ],
+ "strips": [
+  {
+   "body": "Dr. A. Sample stopped amlodipine on 12 May 2026. Set the strip aside and return it to the pharmacy.",
+   "guessed": false,
+   "name": "Amlodipine",
+   "refs": [
+    {
+     "docId": "9658e8896583",
+     "kind": "paper",
+     "lines": [
+      25
+     ],
+     "quote": "Amlodipine; Change: Stopped; New instruction: Do not take"
+    }
+   ],
+   "title": "Stopped. Don't take this one",
+   "typed": "Amlodipine 5 mg",
+   "verdict": "stopped"
+  },
+  {
+   "body": "This strip says 500 mg. That was your dose until 12 May 2026. Your dose is now 1000 mg twice daily, with meals. Your papers don't say how many tablets of which size make up that dose, so ask the pharmacist before using this strip.",
+   "guessed": false,
+   "name": "Metformin",
+   "refs": [
+    {
+     "docId": "9658e8896583",
+     "kind": "paper",
+     "lines": [
+      27
+     ],
+     "quote": "Metformin; Change: Increased; New instruction: 1000 mg twice daily, with meals"
+    },
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      29
+     ],
+     "quote": "Metformin; Dose: 500 mg; How often: Twice daily; Notes: With meals"
+    }
+   ],
+   "title": "Right medicine, old strength",
+   "typed": "Metformin 500mg",
+   "verdict": "old-dose"
+  },
+  {
+   "body": "1000 mg twice daily, with meals. Check the expiry date printed on the strip.",
+   "guessed": false,
+   "name": "Metformin",
+   "refs": [
+    {
+     "docId": "9658e8896583",
+     "kind": "paper",
+     "lines": [
+      27
+     ],
+     "quote": "Metformin; Change: Increased; New instruction: 1000 mg twice daily, with meals"
+    },
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      26,
+      27
+     ],
+     "quote": "Continue all other regular medicines at the doses set on 2026-05-12."
+    }
+   ],
+   "title": "Yes, this is one you take now",
+   "typed": "METFORMIN 1000 mg",
+   "verdict": "current"
+  },
+  {
+   "body": "Your papers say 1000 mg twice daily, with meals. Look for the number before \"mg\" on the strip and type it too, for example \"Metformin 1000 mg\".",
+   "guessed": false,
+   "name": "Metformin",
+   "refs": [
+    {
+     "docId": "9658e8896583",
+     "kind": "paper",
+     "lines": [
+      27
+     ],
+     "quote": "Metformin; Change: Increased; New instruction: 1000 mg twice daily, with meals"
+    }
+   ],
+   "title": "You do take metformin, but which strength is this?",
+   "typed": "Metformin",
+   "verdict": "unknown"
+  },
+  {
+   "body": "This strip says 10 mg. That was your dose until 10 November 2026. Your dose is now 20 mg once daily, at night. Your papers don't say how many tablets of which size make up that dose, so ask the pharmacist before using this strip.",
+   "guessed": false,
+   "name": "Atorvastatin",
+   "refs": [
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      26
+     ],
+     "quote": "Atorvastatin increased to 20 mg once daily, at night."
+    },
+    {
+     "docId": "f9f9a11989d6",
+     "kind": "paper",
+     "lines": [
+      14,
+      15
+     ],
+     "quote": "Atorvastatin; Dose: 10 mg; How often: Once daily; Notes: At night, for cholesterol"
+    }
+   ],
+   "title": "Right medicine, old strength",
+   "typed": "Atorvastatin 10 mg",
+   "verdict": "old-dose"
+  },
+  {
+   "body": "20 mg once daily, at night. Check the expiry date printed on the strip.",
+   "guessed": true,
+   "name": "Atorvastatin",
+   "refs": [
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      26
+     ],
+     "quote": "Atorvastatin increased to 20 mg once daily, at night."
+    },
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      26
+     ],
+     "quote": "Atorvastatin increased to 20 mg once daily, at night."
+    }
+   ],
+   "title": "Yes, this is one you take now",
+   "typed": "Atorvastatn 20 mg",
+   "verdict": "current"
+  },
+  {
+   "body": "Augmentin is in the penicillin family, and your papers say you are allergic to penicillin (skin rash). Take the strip to a pharmacist.",
+   "guessed": false,
+   "name": "Augmentin",
+   "refs": [
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      16
+     ],
+     "quote": "Penicillin (skin rash)."
+    }
+   ],
+   "title": "Do not take this one",
+   "typed": "Augmentin 625",
+   "verdict": "unknown"
+  },
+  {
+   "body": "Your papers say: 500 mg once daily, for 3 days, then stop. It was given on 19 July 2026. Return what is left to the pharmacy.",
+   "guessed": false,
+   "name": "Azithromycin",
+   "refs": [
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      31
+     ],
+     "quote": "Azithromycin; Dose: 500 mg; How often: Once daily; Notes: For 3 days, then stop"
+    }
+   ],
+   "title": "A short course that is finished",
+   "typed": "Azithromycin 500 mg",
+   "verdict": "finished"
+  },
+  {
+   "body": "This strip says 25 mg. Your dose is now 50 mg once daily, morning. Your papers don't say how many tablets of which size make up that dose, so ask the pharmacist before using this strip.",
+   "guessed": false,
+   "name": "Losartan",
+   "refs": [
+    {
+     "docId": "9658e8896583",
+     "kind": "paper",
+     "lines": [
+      26
+     ],
+     "quote": "Losartan; Change: Started; New instruction: 50 mg once daily, morning"
+    }
+   ],
+   "title": "Right medicine, different strength",
+   "typed": "Losartan 25 mg",
+   "verdict": "old-dose"
+  },
+  {
+   "body": "A strip often has a brand name in large letters and the real medicine name in small letters underneath. Try typing the small name. If it still isn't here, don't take it until a pharmacist has seen it.",
+   "guessed": false,
+   "name": "Crocin",
+   "refs": [],
+   "title": "I can't find this in your papers",
+   "typed": "Crocin",
+   "verdict": "unknown"
+  },
+  {
+   "body": "A strip often has a brand name in large letters and the real medicine name in small letters underneath. Try typing the small name. If it still isn't here, don't take it until a pharmacist has seen it.",
+   "guessed": false,
+   "name": "Losar",
+   "refs": [],
+   "title": "I can't find this in your papers",
+   "typed": "Losar",
+   "verdict": "unknown"
+  }
+ ],
+ "suggestions": [
+  {
+   "category": "allergy",
+   "data": {
+    "reaction": "skin rash",
+    "what": "Penicillin"
+   },
+   "ref": {
+    "docId": "85f22af6c15d",
+    "kind": "paper",
+    "lines": [
+     16
+    ],
+    "quote": "Penicillin (skin rash)."
+   }
+  },
+  {
+   "category": "family",
+   "data": {
+    "what": "high blood pressure",
+    "who": "Father"
+   },
+   "ref": {
+    "docId": "85f22af6c15d",
+    "kind": "paper",
+    "lines": [
+     10,
+     11
+    ],
+    "quote": "Father had high blood pressure."
+   }
+  },
+  {
+   "category": "illness",
+   "data": {
+    "what": "High blood pressure",
+    "when": "found February 2026"
+   },
+   "ref": {
+    "docId": "85f22af6c15d",
+    "kind": "paper",
+    "lines": [
+     26
+    ],
+    "quote": "High blood pressure."
+   }
+  },
+  {
+   "category": "illness",
+   "data": {
+    "what": "Chest infection",
+    "when": "July 2026"
+   },
+   "ref": {
+    "docId": "887cc83af300",
+    "kind": "paper",
+    "lines": [
+     6
+    ],
+    "quote": "Chest infection."
+   }
+  }
+ ]
+}

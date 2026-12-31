@@ -1,0 +1,205 @@
+[
+ {
+  "by": "Dr. A. Sample",
+  "date": "2026-11-10",
+  "done": false,
+  "icon": "pill",
+  "id": "01bef81c24c2-29-0",
+  "kind": "job",
+  "more": "Not done yet",
+  "own": false,
+  "refs": [
+   {
+    "docId": "01bef81c24c2",
+    "kind": "paper",
+    "lines": [
+     29
+    ],
+    "quote": "Return old and unused medicine strips to the pharmacy."
+   }
+  ],
+  "strips": true,
+  "text": "Return old and unused medicine strips to the pharmacy."
+ },
+ {
+  "by": "Dr. A. Sample",
+  "date": "2026-11-10",
+  "icon": "talk",
+  "id": "01bef81c24c2-31-2",
+  "kind": "report",
+  "more": "",
+  "own": false,
+  "refs": [
+   {
+    "docId": "01bef81c24c2",
+    "kind": "paper",
+    "lines": [
+     31
+    ],
+    "quote": "Report any muscle pain or weakness that has no clear cause."
+   }
+  ],
+  "text": "Report any muscle pain or weakness that has no clear cause.",
+  "what": "muscle pain or weakness"
+ },
+ {
+  "by": "Dr. A. Sample",
+  "date": "2026-11-10",
+  "icon": "pill",
+  "id": "01bef81c24c2-30-1",
+  "kind": "visit",
+  "more": "",
+  "refs": [
+   {
+    "docId": "01bef81c24c2",
+    "kind": "paper",
+    "lines": [
+     30
+    ],
+    "quote": "Bring all current medicines to the next visit."
+   }
+  ],
+  "text": "Bring all current medicines to the next visit."
+ },
+ {
+  "by": "Dr. A. Sample",
+  "date": "2026-02-10",
+  "habit": "sugar",
+  "icon": "leaf",
+  "id": "85f22af6c15d-32-0",
+  "kept": "November 2026: \"now takes tea without sugar\"",
+  "kind": "habit",
+  "more": "November 2026: \"now takes tea without sugar\"",
+  "own": false,
+  "refs": [
+   {
+    "docId": "85f22af6c15d",
+    "kind": "paper",
+    "lines": [
+     32
+    ],
+    "quote": "Cut down sugar in tea and avoid sweet drinks."
+   },
+   {
+    "docId": "01bef81c24c2",
+    "kind": "paper",
+    "lines": [
+     8
+    ],
+    "quote": "Walks about 30 minutes most days and now takes tea without sugar."
+   }
+  ],
+  "text": "Cut down sugar in tea and avoid sweet drinks."
+ },
+ {
+  "by": "Dr. A. Sample",
+  "date": "2026-02-10",
+  "habit": "walk",
+  "icon": "feet",
+  "id": "85f22af6c15d-33-1",
+  "kept": "November 2026: \"Walks about 30 minutes most days\"",
+  "kind": "habit",
+  "more": "November 2026: \"Walks about 30 minutes most days\"",
+  "own": false,
+  "refs": [
+   {
+    "docId": "85f22af6c15d",
+    "kind": "paper",
+    "lines": [
+     33
+    ],
+    "quote": "Walk daily, building up slowly."
+   },
+   {
+    "docId": "01bef81c24c2",
+    "kind": "paper",
+    "lines": [
+     8
+    ],
+    "quote": "Walks about 30 minutes most days and now takes tea without sugar."
+   }
+  ],
+  "text": "Walk daily, building up slowly."
+ },
+ {
+  "by": "Dr. A. Sample",
+  "date": "2026-02-10",
+  "habit": "salt",
+  "icon": "meal2",
+  "id": "85f22af6c15d-35-4",
+  "kind": "habit",
+  "more": "",
+  "own": false,
+  "refs": [
+   {
+    "docId": "85f22af6c15d",
+    "kind": "paper",
+    "lines": [
+     35
+    ],
+    "quote": "Reduce salt, including pickles and packet noodles."
+   }
+  ],
+  "text": "Reduce salt, including pickles and packet noodles."
+ },
+ {
+  "by": "Dr. B. Sample",
+  "date": "2026-07-19",
+  "done": true,
+  "icon": "needle",
+  "id": "887cc83af300-35-3",
+  "kind": "job",
+  "more": "Done. Paper of 10 November 2026",
+  "own": false,
+  "refs": [
+   {
+    "docId": "887cc83af300",
+    "kind": "paper",
+    "lines": [
+     35
+    ],
+    "quote": "Ask the clinic about a flu vaccine once fully recovered."
+   },
+   {
+    "docId": "01bef81c24c2",
+    "kind": "paper",
+    "lines": [
+     22
+    ],
+    "quote": "Flu vaccine given in September."
+   }
+  ],
+  "strips": false,
+  "text": "Ask the clinic about a flu vaccine once fully recovered."
+ },
+ {
+  "by": "Dr. A. Sample",
+  "date": "2026-05-12",
+  "done": true,
+  "icon": "see",
+  "id": "9658e8896583-33-3",
+  "kind": "job",
+  "more": "Done. Paper of 2 August 2026",
+  "own": false,
+  "refs": [
+   {
+    "docId": "9658e8896583",
+    "kind": "paper",
+    "lines": [
+     33
+    ],
+    "quote": "Book the yearly eye screening."
+   },
+   {
+    "docId": "b91eefc1772f",
+    "kind": "paper",
+    "lines": [
+     19
+    ],
+    "quote": "No signs of diabetic eye disease in either eye."
+   }
+  ],
+  "strips": false,
+  "text": "Book the yearly eye screening."
+ }
+]

@@ -1,0 +1,30 @@
+{
+ "slots": [
+  {
+   "food": [
+    "Metformin 500 mg"
+   ],
+   "id": "morning",
+   "medicines": [
+    "Metformin 500 mg",
+    "Telmisartan 80 mg"
+   ],
+   "name": "Morning",
+   "part": "morning",
+   "time": "08:00"
+  },
+  {
+   "food": [
+    "Metformin 500 mg"
+   ],
+   "id": "night",
+   "medicines": [
+    "Metformin 500 mg"
+   ],
+   "name": "Night",
+   "part": "night",
+   "time": "21:00"
+  }
+ ],
+ "unclear": []
+}

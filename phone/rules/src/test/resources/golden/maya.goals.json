@@ -1,0 +1,49 @@
+[
+ {
+  "id": "med:Atorvastatin",
+  "slots": [
+   "night"
+  ],
+  "title": "Atorvastatin 20 mg"
+ },
+ {
+  "id": "med:Losartan",
+  "slots": [
+   "morning"
+  ],
+  "title": "Losartan 50 mg"
+ },
+ {
+  "id": "med:Metformin",
+  "slots": [
+   "meal1",
+   "meal2"
+  ],
+  "title": "Metformin 1000 mg"
+ },
+ {
+  "id": "habit:sugar",
+  "slots": [],
+  "title": "Easy on sugar"
+ },
+ {
+  "id": "habit:walk",
+  "slots": [],
+  "title": "Walk"
+ },
+ {
+  "id": "habit:salt",
+  "slots": [],
+  "title": "Easy on salt"
+ },
+ {
+  "id": "habit:feet",
+  "slots": [],
+  "title": "Look at both feet"
+ },
+ {
+  "id": "habit:greens",
+  "slots": [],
+  "title": "Eat vegetables"
+ }
+]

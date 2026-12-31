@@ -1,0 +1,1273 @@
+{
+ "allergies": [
+  {
+   "name": "Penicillin",
+   "reaction": "skin rash",
+   "ref": {
+    "docId": "85f22af6c15d",
+    "kind": "paper",
+    "lines": [
+     16
+    ],
+    "quote": "Penicillin (skin rash)."
+   }
+  }
+ ],
+ "disagreements": [
+  {
+   "a": {
+    "label": "Discharge summary, 19 July 2026",
+    "ref": {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      27
+     ],
+     "quote": "Metformin 500 mg twice daily, losartan 50 mg once daily, atorvastatin 10 mg at night."
+    },
+    "text": "500 mg twice daily"
+   },
+   "ask": "The hospital paper from July 2026 lists my metformin as 500 mg. Can you confirm my dose is 1000 mg, and correct the hospital record?",
+   "b": {
+    "label": "Dr. A. Sample, 12 May 2026",
+    "ref": {
+     "docId": "9658e8896583",
+     "kind": "paper",
+     "lines": [
+      27
+     ],
+     "quote": "Metformin; Change: Increased; New instruction: 1000 mg twice daily, with meals"
+    },
+    "text": "1000 mg twice daily, with meals"
+   },
+   "id": "dose-Metformin-2026-07-19",
+   "medicine": "Metformin",
+   "settled": "The hospital list was written down from what you told them, and the paper says it was \"not checked against records\". Dr. A. Sample set the 1000 mg dose, and on 10 November 2026 wrote to continue at that same dose.",
+   "settledBy": {
+    "docId": "01bef81c24c2",
+    "kind": "paper",
+    "lines": [
+     26,
+     27
+    ],
+    "quote": "Continue all other regular medicines at the doses set on 2026-05-12."
+   },
+   "title": "Two papers disagree about metformin"
+  }
+ ],
+ "listed": [],
+ "medicines": [
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. A. Sample",
+     "date": "2026-02-24",
+     "how": "once daily, at night",
+     "mg": 10,
+     "ref": {
+      "docId": "f9f9a11989d6",
+      "kind": "paper",
+      "lines": [
+       14,
+       15
+      ],
+      "quote": "Atorvastatin; Dose: 10 mg; How often: Once daily; Notes: At night, for cholesterol"
+     }
+    },
+    {
+     "action": "confirmed",
+     "by": "Dr. A. Sample",
+     "date": "2026-05-12",
+     "how": "once daily, at night",
+     "mg": 10,
+     "ref": {
+      "docId": "9658e8896583",
+      "kind": "paper",
+      "lines": [
+       28
+      ],
+      "quote": "Atorvastatin; Change: No change; New instruction: 10 mg once daily, at night"
+     }
+    },
+    {
+     "action": "reported",
+     "by": "Dr. B. Sample",
+     "date": "2026-07-19",
+     "how": "at night",
+     "mg": 10,
+     "ref": {
+      "docId": "887cc83af300",
+      "kind": "paper",
+      "lines": [
+       27
+      ],
+      "quote": "Metformin 500 mg twice daily, losartan 50 mg once daily, atorvastatin 10 mg at night."
+     }
+    },
+    {
+     "action": "changed",
+     "by": "Dr. A. Sample",
+     "date": "2026-11-10",
+     "how": "once daily, at night",
+     "mg": 20,
+     "ref": {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       26
+      ],
+      "quote": "Atorvastatin increased to 20 mg once daily, at night."
+     }
+    }
+   ],
+   "how": "once daily, at night",
+   "mg": 20,
+   "name": "Atorvastatin",
+   "oldDoses": [
+    {
+     "mg": 10,
+     "ref": {
+      "docId": "f9f9a11989d6",
+      "kind": "paper",
+      "lines": [
+       14,
+       15
+      ],
+      "quote": "Atorvastatin; Dose: 10 mg; How often: Once daily; Notes: At night, for cholesterol"
+     },
+     "until": "2026-11-10"
+    }
+   ],
+   "purpose": "for cholesterol",
+   "since": "2026-11-10",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. A. Sample",
+     "date": "2026-05-12",
+     "how": "once daily, morning",
+     "mg": 50,
+     "ref": {
+      "docId": "9658e8896583",
+      "kind": "paper",
+      "lines": [
+       26
+      ],
+      "quote": "Losartan; Change: Started; New instruction: 50 mg once daily, morning"
+     }
+    },
+    {
+     "action": "reported",
+     "by": "Dr. B. Sample",
+     "date": "2026-07-19",
+     "how": "once daily",
+     "mg": 50,
+     "ref": {
+      "docId": "887cc83af300",
+      "kind": "paper",
+      "lines": [
+       27
+      ],
+      "quote": "Metformin 500 mg twice daily, losartan 50 mg once daily, atorvastatin 10 mg at night."
+     }
+    },
+    {
+     "action": "confirmed",
+     "by": "Dr. A. Sample",
+     "date": "2026-11-10",
+     "how": "once daily, morning",
+     "mg": 50,
+     "ref": {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       26,
+       27
+      ],
+      "quote": "Continue all other regular medicines at the doses set on 2026-05-12."
+     }
+    }
+   ],
+   "how": "once daily, morning",
+   "mg": 50,
+   "name": "Losartan",
+   "oldDoses": [],
+   "purpose": "for blood pressure",
+   "since": "2026-05-12",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. A. Sample",
+     "date": "2026-02-10",
+     "how": "twice daily, with meals",
+     "mg": 500,
+     "ref": {
+      "docId": "85f22af6c15d",
+      "kind": "paper",
+      "lines": [
+       29
+      ],
+      "quote": "Metformin; Dose: 500 mg; How often: Twice daily; Notes: With meals"
+     }
+    },
+    {
+     "action": "confirmed",
+     "by": "Dr. A. Sample",
+     "date": "2026-02-24",
+     "how": "twice daily, with meals",
+     "mg": 500,
+     "ref": {
+      "docId": "f9f9a11989d6",
+      "kind": "paper",
+      "lines": [
+       17
+      ],
+      "quote": "Metformin and amlodipine as before."
+     }
+    },
+    {
+     "action": "changed",
+     "by": "Dr. A. Sample",
+     "date": "2026-05-12",
+     "how": "twice daily, with meals",
+     "mg": 1000,
+     "ref": {
+      "docId": "9658e8896583",
+      "kind": "paper",
+      "lines": [
+       27
+      ],
+      "quote": "Metformin; Change: Increased; New instruction: 1000 mg twice daily, with meals"
+     }
+    },
+    {
+     "action": "reported",
+     "by": "Dr. B. Sample",
+     "date": "2026-07-19",
+     "how": "twice daily",
+     "mg": 500,
+     "ref": {
+      "docId": "887cc83af300",
+      "kind": "paper",
+      "lines": [
+       27
+      ],
+      "quote": "Metformin 500 mg twice daily, losartan 50 mg once daily, atorvastatin 10 mg at night."
+     }
+    },
+    {
+     "action": "confirmed",
+     "by": "Dr. A. Sample",
+     "date": "2026-11-10",
+     "how": "twice daily, with meals",
+     "mg": 1000,
+     "ref": {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       26,
+       27
+      ],
+      "quote": "Continue all other regular medicines at the doses set on 2026-05-12."
+     }
+    }
+   ],
+   "how": "twice daily, with meals",
+   "mg": 1000,
+   "name": "Metformin",
+   "oldDoses": [
+    {
+     "mg": 500,
+     "ref": {
+      "docId": "85f22af6c15d",
+      "kind": "paper",
+      "lines": [
+       29
+      ],
+      "quote": "Metformin; Dose: 500 mg; How often: Twice daily; Notes: With meals"
+     },
+     "until": "2026-05-12"
+    }
+   ],
+   "purpose": "for blood sugar",
+   "since": "2026-05-12",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. A. Sample",
+     "date": "2026-02-10",
+     "how": "once daily, morning",
+     "mg": 5,
+     "ref": {
+      "docId": "85f22af6c15d",
+      "kind": "paper",
+      "lines": [
+       30
+      ],
+      "quote": "Amlodipine; Dose: 5 mg; How often: Once daily; Notes: Morning"
+     }
+    },
+    {
+     "action": "confirmed",
+     "by": "Dr. A. Sample",
+     "date": "2026-02-24",
+     "how": "once daily, morning",
+     "mg": 5,
+     "ref": {
+      "docId": "f9f9a11989d6",
+      "kind": "paper",
+      "lines": [
+       17
+      ],
+      "quote": "Metformin and amlodipine as before."
+     }
+    },
+    {
+     "action": "stopped",
+     "by": "Dr. A. Sample",
+     "date": "2026-05-12",
+     "how": "do not take",
+     "mg": null,
+     "ref": {
+      "docId": "9658e8896583",
+      "kind": "paper",
+      "lines": [
+       25
+      ],
+      "quote": "Amlodipine; Change: Stopped; New instruction: Do not take"
+     }
+    }
+   ],
+   "how": "once daily, morning",
+   "mg": 5,
+   "name": "Amlodipine",
+   "oldDoses": [],
+   "purpose": "for blood pressure",
+   "since": "2026-05-12",
+   "status": "stopped"
+  },
+  {
+   "events": [
+    {
+     "action": "course",
+     "by": "Dr. B. Sample",
+     "date": "2026-07-19",
+     "how": "once daily, for 3 days, then stop",
+     "mg": 500,
+     "ref": {
+      "docId": "887cc83af300",
+      "kind": "paper",
+      "lines": [
+       31
+      ],
+      "quote": "Azithromycin; Dose: 500 mg; How often: Once daily; Notes: For 3 days, then stop"
+     }
+    }
+   ],
+   "how": "once daily, for 3 days, then stop",
+   "mg": 500,
+   "name": "Azithromycin",
+   "oldDoses": [],
+   "purpose": "an antibiotic",
+   "since": "2026-07-19",
+   "status": "finished"
+  }
+ ],
+ "series": [
+  {
+   "doctorSays": {
+    "date": "2026-11-10",
+    "ref": {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      24
+     ],
+     "quote": "Blood sugar and blood pressure are well controlled."
+    },
+    "text": "Blood sugar and blood pressure are well controlled."
+   },
+   "key": "hba1c",
+   "label": "Blood sugar (HbA1c)",
+   "points": [
+    {
+     "date": "2026-02-10",
+     "flag": "H",
+     "ref": {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       7
+      ],
+      "quote": "HbA1c; Result: 8.1 (H); Unit: %; Reference range: below 5.7"
+     },
+     "value": 8.1,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-05-12",
+     "flag": "H",
+     "ref": {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "HbA1c; Result: 7.2 (H); Previous (2026-02-10): 8.1 (H); Unit: %; Reference range: below 5.7"
+     },
+     "value": 7.2,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-11-10",
+     "ref": {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       16
+      ],
+      "quote": "HbA1c; Today: 6.8 %; May 2026: 7.2 %"
+     },
+     "value": 6.8,
+     "where": "Outpatient visit note"
+    }
+   ],
+   "range": "below 5.7",
+   "unit": "%"
+  },
+  {
+   "doctorSays": {
+    "date": "2026-11-10",
+    "ref": {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      24
+     ],
+     "quote": "Blood sugar and blood pressure are well controlled."
+    },
+    "text": "Blood sugar and blood pressure are well controlled."
+   },
+   "key": "bp",
+   "label": "Blood pressure",
+   "points": [
+    {
+     "date": "2026-02-10",
+     "ref": {
+      "docId": "85f22af6c15d",
+      "kind": "paper",
+      "lines": [
+       19
+      ],
+      "quote": "Blood pressure; Today: 148/92 mmHg (second reading 146/90)"
+     },
+     "value": 148,
+     "value2": 92,
+     "where": "Outpatient visit note"
+    },
+    {
+     "date": "2026-02-24",
+     "ref": {
+      "docId": "f9f9a11989d6",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "Blood pressure 142/90 mmHg."
+     },
+     "value": 142,
+     "value2": 90,
+     "where": "Prescription"
+    },
+    {
+     "date": "2026-05-12",
+     "ref": {
+      "docId": "9658e8896583",
+      "kind": "paper",
+      "lines": [
+       14
+      ],
+      "quote": "Blood pressure; Today: 138/86 mmHg; Last visit: 142/90 mmHg"
+     },
+     "value": 138,
+     "value2": 86,
+     "where": "Outpatient visit note"
+    },
+    {
+     "date": "2026-07-19",
+     "ref": {
+      "docId": "887cc83af300",
+      "kind": "paper",
+      "lines": [
+       21
+      ],
+      "quote": "Blood pressure; On admission: 118/74 mmHg; At discharge: 128/80 mmHg"
+     },
+     "value": 128,
+     "value2": 80,
+     "where": "Discharge summary"
+    },
+    {
+     "date": "2026-11-10",
+     "ref": {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       14
+      ],
+      "quote": "Blood pressure; Today: 126/78 mmHg; May 2026: 138/86 mmHg"
+     },
+     "value": 126,
+     "value2": 78,
+     "where": "Outpatient visit note"
+    }
+   ],
+   "range": "",
+   "unit": "mmHg"
+  },
+  {
+   "doctorSays": {
+    "date": "2026-11-10",
+    "ref": {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      24
+     ],
+     "quote": "LDL cholesterol is still above target."
+    },
+    "text": "LDL cholesterol is still above target."
+   },
+   "key": "ldl",
+   "label": "LDL cholesterol",
+   "points": [
+    {
+     "date": "2026-02-10",
+     "flag": "H",
+     "ref": {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       19
+      ],
+      "quote": "LDL cholesterol; Result: 148 (H); Unit: mg/dL; Reference range: below 100"
+     },
+     "value": 148,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-05-12",
+     "flag": "H",
+     "ref": {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       21
+      ],
+      "quote": "LDL cholesterol; Result: 112 (H); Previous (2026-02-10): 148 (H); Unit: mg/dL; Reference range: below 100"
+     },
+     "value": 112,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-11-10",
+     "ref": {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       17
+      ],
+      "quote": "LDL cholesterol; Today: 109 mg/dL; May 2026: 112 mg/dL"
+     },
+     "value": 109,
+     "where": "Outpatient visit note"
+    }
+   ],
+   "range": "below 100",
+   "unit": "mg/dL"
+  },
+  {
+   "key": "weight",
+   "label": "Weight",
+   "points": [
+    {
+     "date": "2026-02-10",
+     "ref": {
+      "docId": "85f22af6c15d",
+      "kind": "paper",
+      "lines": [
+       21
+      ],
+      "quote": "Weight and height; Today: 71 kg, 156 cm (BMI 29.2)"
+     },
+     "value": 71,
+     "where": "Outpatient visit note"
+    },
+    {
+     "date": "2026-02-24",
+     "ref": {
+      "docId": "f9f9a11989d6",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "Weight 71 kg."
+     },
+     "value": 71,
+     "where": "Prescription"
+    },
+    {
+     "date": "2026-05-12",
+     "ref": {
+      "docId": "9658e8896583",
+      "kind": "paper",
+      "lines": [
+       15
+      ],
+      "quote": "Weight; Today: 69 kg; Last visit: 71 kg"
+     },
+     "value": 69,
+     "where": "Outpatient visit note"
+    },
+    {
+     "date": "2026-11-10",
+     "ref": {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       15
+      ],
+      "quote": "Weight; Today: 67 kg; May 2026: 69 kg"
+     },
+     "value": 67,
+     "where": "Outpatient visit note"
+    }
+   ],
+   "range": "",
+   "unit": "kg"
+  },
+  {
+   "key": "glucose",
+   "label": "Fasting glucose",
+   "points": [
+    {
+     "date": "2026-02-10",
+     "flag": "H",
+     "ref": {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "Fasting glucose; Result: 162 (H); Unit: mg/dL; Reference range: 70 - 99"
+     },
+     "value": 162,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-05-12",
+     "flag": "H",
+     "ref": {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       9
+      ],
+      "quote": "Fasting glucose; Result: 131 (H); Previous (2026-02-10): 162 (H); Unit: mg/dL; Reference range: 70 - 99"
+     },
+     "value": 131,
+     "where": "Laboratory report"
+    }
+   ],
+   "range": "70 - 99",
+   "unit": "mg/dL"
+  },
+  {
+   "key": "total",
+   "label": "Total cholesterol",
+   "points": [
+    {
+     "date": "2026-02-10",
+     "flag": "H",
+     "ref": {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       18
+      ],
+      "quote": "Total cholesterol; Result: 232 (H); Unit: mg/dL; Reference range: below 200"
+     },
+     "value": 232,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-05-12",
+     "ref": {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       20
+      ],
+      "quote": "Total cholesterol; Result: 190; Previous (2026-02-10): 232 (H); Unit: mg/dL; Reference range: below 200"
+     },
+     "value": 190,
+     "where": "Laboratory report"
+    }
+   ],
+   "range": "below 200",
+   "unit": "mg/dL"
+  },
+  {
+   "key": "hdl",
+   "label": "HDL cholesterol",
+   "points": [
+    {
+     "date": "2026-02-10",
+     "flag": "L",
+     "ref": {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       20
+      ],
+      "quote": "HDL cholesterol; Result: 44 (L); Unit: mg/dL; Reference range: above 50"
+     },
+     "value": 44,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-05-12",
+     "flag": "L",
+     "ref": {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       22
+      ],
+      "quote": "HDL cholesterol; Result: 46 (L); Previous (2026-02-10): 44 (L); Unit: mg/dL; Reference range: above 50"
+     },
+     "value": 46,
+     "where": "Laboratory report"
+    }
+   ],
+   "range": "above 50",
+   "unit": "mg/dL"
+  },
+  {
+   "key": "trig",
+   "label": "Triglycerides",
+   "points": [
+    {
+     "date": "2026-02-10",
+     "flag": "H",
+     "ref": {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       21
+      ],
+      "quote": "Triglycerides; Result: 200 (H); Unit: mg/dL; Reference range: below 150"
+     },
+     "value": 200,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-05-12",
+     "flag": "H",
+     "ref": {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       23
+      ],
+      "quote": "Triglycerides; Result: 160 (H); Previous (2026-02-10): 200 (H); Unit: mg/dL; Reference range: below 150"
+     },
+     "value": 160,
+     "where": "Laboratory report"
+    }
+   ],
+   "range": "below 150",
+   "unit": "mg/dL"
+  },
+  {
+   "doctorSays": {
+    "date": "2026-05-12",
+    "ref": {
+     "docId": "9658e8896583",
+     "kind": "paper",
+     "lines": [
+      19
+     ],
+     "quote": "Kidney function normal."
+    },
+    "text": "Kidney function normal."
+   },
+   "key": "creatinine",
+   "label": "Creatinine (kidneys)",
+   "points": [
+    {
+     "date": "2026-02-10",
+     "ref": {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       11
+      ],
+      "quote": "Creatinine; Result: 0.8; Unit: mg/dL; Reference range: 0.6 - 1.1"
+     },
+     "value": 0.8,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-05-12",
+     "ref": {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       13
+      ],
+      "quote": "Creatinine; Result: 0.8; Previous (2026-02-10): 0.8; Unit: mg/dL; Reference range: 0.6 - 1.1"
+     },
+     "value": 0.8,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-07-19",
+     "ref": {
+      "docId": "887cc83af300",
+      "kind": "paper",
+      "lines": [
+       24
+      ],
+      "quote": "Creatinine; On admission: 0.9 mg/dL; At discharge: 0.8 mg/dL"
+     },
+     "value": 0.8,
+     "where": "Discharge summary"
+    },
+    {
+     "date": "2026-11-10",
+     "ref": {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       18
+      ],
+      "quote": "Creatinine; Today: 0.8 mg/dL; May 2026: 0.8 mg/dL"
+     },
+     "value": 0.8,
+     "where": "Outpatient visit note"
+    }
+   ],
+   "range": "0.6 - 1.1",
+   "unit": "mg/dL"
+  },
+  {
+   "key": "egfr",
+   "label": "eGFR (kidneys)",
+   "points": [
+    {
+     "date": "2026-02-10",
+     "ref": {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       12
+      ],
+      "quote": "eGFR; Result: 89; Unit: mL/min/1.73 m2; Reference range: above 60"
+     },
+     "value": 89,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-05-12",
+     "ref": {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       14,
+       15
+      ],
+      "quote": "eGFR; Result: 89; Previous (2026-02-10): 89; Unit: mL/min/ 1.73 m2; Reference range: above 60"
+     },
+     "value": 89,
+     "where": "Laboratory report"
+    }
+   ],
+   "range": "above 60",
+   "unit": "mL/min/1.73 m2"
+  },
+  {
+   "key": "potassium",
+   "label": "Potassium",
+   "points": [
+    {
+     "date": "2026-02-10",
+     "ref": {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       13
+      ],
+      "quote": "Potassium; Result: 4.2; Unit: mmol/L; Reference range: 3.5 - 5.1"
+     },
+     "value": 4.2,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-05-12",
+     "ref": {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       16
+      ],
+      "quote": "Potassium; Result: 4.3; Previous (2026-02-10): 4.2; Unit: mmol/L; Reference range: 3.5 - 5.1"
+     },
+     "value": 4.3,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-07-19",
+     "ref": {
+      "docId": "887cc83af300",
+      "kind": "paper",
+      "lines": [
+       25
+      ],
+      "quote": "Potassium; On admission: 4.4 mmol/L; At discharge: 4.3 mmol/L"
+     },
+     "value": 4.3,
+     "where": "Discharge summary"
+    },
+    {
+     "date": "2026-11-10",
+     "ref": {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       19
+      ],
+      "quote": "Potassium; Today: 4.4 mmol/L; May 2026: 4.3 mmol/L"
+     },
+     "value": 4.4,
+     "where": "Outpatient visit note"
+    }
+   ],
+   "range": "3.5 - 5.1",
+   "unit": "mmol/L"
+  },
+  {
+   "key": "urine",
+   "label": "Urine albumin/creatinine (kidneys)",
+   "points": [
+    {
+     "date": "2026-02-10",
+     "ref": {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       14,
+       15
+      ],
+      "quote": "Urine albumin/creatinine ratio; Result: 18; Unit: mg/g; Reference range: below 30"
+     },
+     "value": 18,
+     "where": "Laboratory report"
+    }
+   ],
+   "range": "below 30",
+   "unit": "mg/g"
+  },
+  {
+   "key": "hb",
+   "label": "Haemoglobin",
+   "points": [
+    {
+     "date": "2026-02-10",
+     "ref": {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       24
+      ],
+      "quote": "Haemoglobin; Result: 12.6; Unit: g/dL; Reference range: 12.0 - 15.5"
+     },
+     "value": 12.6,
+     "where": "Laboratory report"
+    }
+   ],
+   "range": "12.0 - 15.5",
+   "unit": "g/dL"
+  },
+  {
+   "key": "alt",
+   "label": "ALT (liver)",
+   "points": [
+    {
+     "date": "2026-02-10",
+     "ref": {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       25
+      ],
+      "quote": "ALT (liver); Result: 31; Unit: U/L; Reference range: 7 - 40"
+     },
+     "value": 31,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-05-12",
+     "ref": {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       27
+      ],
+      "quote": "ALT; Result: 29; Previous (2026-02-10): 31; Unit: U/L; Reference range: 7 - 40"
+     },
+     "value": 29,
+     "where": "Laboratory report"
+    }
+   ],
+   "range": "7 - 40",
+   "unit": "U/L"
+  },
+  {
+   "key": "tsh",
+   "label": "TSH (thyroid)",
+   "points": [
+    {
+     "date": "2026-02-10",
+     "ref": {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       26
+      ],
+      "quote": "TSH (thyroid); Result: 2.1; Unit: mIU/L; Reference range: 0.4 - 4.0"
+     },
+     "value": 2.1,
+     "where": "Laboratory report"
+    }
+   ],
+   "range": "0.4 - 4.0",
+   "unit": "mIU/L"
+  }
+ ],
+ "upcoming": [
+  {
+   "date": "2027-02-09",
+   "id": "visit",
+   "note": "With a fasting blood test. Do not eat for 8 hours before the test. Water is allowed.",
+   "ref": {
+    "docId": "01bef81c24c2",
+    "kind": "paper",
+    "lines": [
+     33
+    ],
+    "quote": "Next visit 2027-02-09, with a fasting blood test."
+   },
+   "title": "Visit to Dr. A. Sample",
+   "when": "9 February 2027"
+  },
+  {
+   "date": "2027-02-09",
+   "id": "pneumonia",
+   "note": "The pneumonia vaccine has not been given. It was mentioned on 15 September 2026, and is to be discussed at your visit on 9 February 2027.",
+   "ref": {
+    "docId": "01bef81c24c2",
+    "kind": "paper",
+    "lines": [
+     34
+    ],
+    "quote": "Pneumonia vaccine to be discussed at that visit."
+   },
+   "title": "Pneumonia vaccine",
+   "when": "Ask on 9 February 2027"
+  },
+  {
+   "date": "2027-02-10",
+   "id": "urine",
+   "note": "The leaflet says once a year for most people. The last urine test in your papers is 10 February 2026.",
+   "ref": {
+    "docId": "529a44efc348",
+    "kind": "paper",
+    "lines": [
+     34
+    ],
+    "quote": "Kidneys (blood and urine); How often for most people: Once a year"
+   },
+   "title": "Yearly urine test for kidneys",
+   "when": "Around February 2027"
+  },
+  {
+   "date": "2027-08-02",
+   "id": "eyes",
+   "note": "Last one was 2 August 2026: no signs of diabetic eye disease in either eye.",
+   "ref": {
+    "docId": "b91eefc1772f",
+    "kind": "paper",
+    "lines": [
+     26
+    ],
+    "quote": "Repeat in 12 months."
+   },
+   "title": "Eye screening",
+   "when": "Around August 2027"
+  },
+  {
+   "date": "2027-09-01",
+   "id": "vaccine-Influenza (seasonal)",
+   "note": "Last given 15 September 2026.",
+   "ref": {
+    "docId": "2a2af00c01d5",
+    "kind": "paper",
+    "lines": [
+     6
+    ],
+    "quote": "Influenza (seasonal); Date given: 2026-09-15; Next due: September 2027"
+   },
+   "title": "Flu vaccine",
+   "when": "September 2027"
+  }
+ ],
+ "watches": [
+  {
+   "ref": {
+    "docId": "f9f9a11989d6",
+    "kind": "paper",
+    "lines": [
+     22
+    ],
+    "quote": "Tell the clinic about muscle pain or weakness that has no clear cause."
+   },
+   "text": "Tell the clinic about muscle pain or weakness that has no clear cause.",
+   "urgent": false
+  },
+  {
+   "ref": {
+    "docId": "529a44efc348",
+    "kind": "paper",
+    "lines": [
+     21,
+     22
+    ],
+    "quote": "Tell the clinic about any wound that is not healing."
+   },
+   "text": "Tell the clinic about any wound that is not healing.",
+   "urgent": false
+  },
+  {
+   "ref": {
+    "docId": "529a44efc348",
+    "kind": "paper",
+    "lines": [
+     27,
+     28
+    ],
+    "quote": "Take something sugary and get medical help if you do not feel better."
+   },
+   "text": "Take something sugary and get medical help if you do not feel better.",
+   "urgent": true
+  },
+  {
+   "ref": {
+    "docId": "529a44efc348",
+    "kind": "paper",
+    "lines": [
+     37,
+     38
+    ],
+    "quote": "Keep drinking water, and contact the clinic early if you are vomiting or cannot eat."
+   },
+   "text": "Keep drinking water, and contact the clinic early if you are vomiting or cannot eat.",
+   "urgent": false
+  },
+  {
+   "ref": {
+    "docId": "9658e8896583",
+    "kind": "paper",
+    "lines": [
+     30,
+     30,
+     31
+    ],
+    "quote": "Contact the clinic if it does not, or if one leg becomes painful or more swollen."
+   },
+   "text": "Swelling should ease over the next few weeks. Contact the clinic if it does not, or if one leg becomes painful or more swollen.",
+   "urgent": false
+  },
+  {
+   "ref": {
+    "docId": "887cc83af300",
+    "kind": "paper",
+    "lines": [
+     34,
+     34
+    ],
+    "quote": "See the clinic if it lasts longer."
+   },
+   "text": "A mild cough can last two to three weeks. See the clinic if it lasts longer.",
+   "urgent": false
+  },
+  {
+   "ref": {
+    "docId": "887cc83af300",
+    "kind": "paper",
+    "lines": [
+     37
+    ],
+    "quote": "You have trouble breathing, chest pain, confusion, or a fever that returns."
+   },
+   "text": "Come back urgently if you have trouble breathing, chest pain, confusion, or a fever that returns.",
+   "urgent": true
+  },
+  {
+   "ref": {
+    "docId": "b91eefc1772f",
+    "kind": "paper",
+    "lines": [
+     26
+    ],
+    "quote": "Seek help sooner for sudden loss of vision, new floaters or flashes of light."
+   },
+   "text": "Seek help sooner for sudden loss of vision, new floaters or flashes of light.",
+   "urgent": true
+  },
+  {
+   "ref": {
+    "docId": "2a2af00c01d5",
+    "kind": "paper",
+    "lines": [
+     20
+    ],
+    "quote": "Get medical help at once for swelling of the face, trouble breathing or a widespread rash."
+   },
+   "text": "Get medical help at once for swelling of the face, trouble breathing or a widespread rash.",
+   "urgent": true
+  },
+  {
+   "ref": {
+    "docId": "01bef81c24c2",
+    "kind": "paper",
+    "lines": [
+     31
+    ],
+    "quote": "Report any muscle pain or weakness that has no clear cause."
+   },
+   "text": "Report any muscle pain or weakness that has no clear cause.",
+   "urgent": false
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+[
+ {
+  "id": "med:Metformin",
+  "slots": [
+   "morning",
+   "night"
+  ],
+  "title": "Metformin 500 mg"
+ },
+ {
+  "id": "med:Telmisartan",
+  "slots": [
+   "morning"
+  ],
+  "title": "Telmisartan 80 mg"
+ },
+ {
+  "id": "habit:salt",
+  "slots": [],
+  "title": "Easy on salt"
+ },
+ {
+  "id": "habit:bp",
+  "slots": [],
+  "title": "Measure blood pressure"
+ }
+]

@@ -1,0 +1,797 @@
+[
+ {
+  "shares": {
+   "history": true,
+   "medicines": true,
+   "reminders": true,
+   "results": true,
+   "visits": true,
+   "warnings": true
+  },
+  "update": {
+   "alerts": [
+    {
+     "body": "Maya wrote that they take Amoxicillin. It is in the penicillin family, and their papers say they are allergic to penicillin (skin rash). Speak to a doctor or pharmacist before they take any more.",
+     "level": "urgent",
+     "title": "Amoxicillin and their penicillin allergy"
+    },
+    {
+     "body": "Dr. A. Sample stopped it on 12 May 2026. Please call the clinic or a pharmacist today to check.",
+     "level": "urgent",
+     "title": "Maya wrote that they take amlodipine, but it was stopped"
+    },
+    {
+     "body": "Maya wrote \"none\", but their papers record penicillin (skin rash). Until a doctor tells they otherwise, keep telling people about it.",
+     "level": "urgent",
+     "title": "Maya's papers list an allergy to penicillin"
+    },
+    {
+     "body": "\"Come back urgently if they have trouble breathing, chest pain, confusion, or a fever that returns.\" If this is happening now, please get medical help. Don't wait for their next visit.",
+     "level": "urgent",
+     "title": "Get help about: Chest pain"
+    },
+    {
+     "body": "This can be serious. If it is happening now, please get medical help. This is general safety advice, not from their papers.",
+     "level": "urgent",
+     "title": "Get help about: Fainted"
+    },
+    {
+     "body": "Maya's doctor may not know they take it. Mention it at their next visit, or ask a pharmacist whether it goes with their other medicines. Medsis can't judge that.",
+     "level": "check",
+     "title": "Tulsi tea is not in their papers"
+    },
+    {
+     "body": "Maya wrote 500 mg, twice a day. Maya's papers say 1000 mg twice daily, with meals. Check with the clinic or a pharmacist which one is right before changing anything.",
+     "level": "check",
+     "title": "Maya's metformin doesn't match their papers"
+    },
+    {
+     "body": "Maya's papers say: 500 mg once daily, for 3 days, then stop. That was in July 2026. Ask the clinic or a pharmacist if they still have some.",
+     "level": "check",
+     "title": "Azithromycin was a short course"
+    },
+    {
+     "body": "Maya's papers say to continue it: 50 mg once daily, morning. Talk to the clinic before leaving it out.",
+     "level": "check",
+     "title": "Maya wrote that they no longer take losartan"
+    },
+    {
+     "body": "Maya wrote twice. Maya's papers say 20 mg once daily, at night. Check with the clinic or a pharmacist which one is right before changing anything.",
+     "level": "check",
+     "title": "Maya's atorvastatin doesn't match their papers"
+    },
+    {
+     "body": "Every paper that lists allergies names only penicillin. Ask the clinic to add this one.",
+     "level": "check",
+     "title": "Maya's allergy to Peanuts is not in their papers"
+    },
+    {
+     "body": "\"Report any muscle pain or weakness that has no clear cause.\" Please phone the clinic rather than waiting for their visit.",
+     "level": "check",
+     "title": "Muscle ache: their papers say to report this"
+    },
+    {
+     "body": "February's visit note says \"No previous long-term illness.\" Maya's doctor may not know about it.",
+     "level": "check",
+     "title": "Jaundice is not in their papers"
+    },
+    {
+     "body": "The highest there is 148/92 on 10 February 2026. Maya's papers don't say at what number to call, so please phone the clinic and ask.",
+     "level": "check",
+     "title": "172/98 is higher than any reading in their papers"
+    }
+   ],
+   "allergies": [
+    "Penicillin (skin rash)"
+   ],
+   "at": "2026-12-29T10:00",
+   "disagreements": [
+    {
+     "settled": "The hospital list was written down from what they told them, and the paper says it was \"not checked against records\". Dr. A. Sample set the 1000 mg dose, and on 10 November 2026 wrote to continue at that same dose.",
+     "title": "Two papers disagree about metformin"
+    }
+   ],
+   "doses": [
+    {
+     "icon": "time:morning",
+     "medicines": [
+      "Losartan 50 mg"
+     ],
+     "name": "Morning",
+     "state": "taken",
+     "time": "08:00"
+    },
+    {
+     "icon": "time:morning:meal",
+     "medicines": [
+      "Metformin 1000 mg"
+     ],
+     "name": "With your first main meal",
+     "state": "missed",
+     "time": "08:30"
+    },
+    {
+     "icon": "time:evening:meal",
+     "medicines": [
+      "Metformin 1000 mg"
+     ],
+     "name": "With your second main meal",
+     "state": "later",
+     "time": "19:00"
+    },
+    {
+     "icon": "time:night",
+     "medicines": [
+      "Atorvastatin 20 mg"
+     ],
+     "name": "Night",
+     "state": "later",
+     "time": "21:00"
+    }
+   ],
+   "episodes": [],
+   "from": "Maya",
+   "history": [
+    {
+     "category": "medicine",
+     "data": {
+      "what": "Amoxicillin"
+     }
+    },
+    {
+     "category": "medicine",
+     "data": {
+      "taking": "Yes",
+      "what": "Amlodipine"
+     }
+    },
+    {
+     "category": "medicine",
+     "data": {
+      "dose": "1 cup",
+      "often": "Every day",
+      "what": "Tulsi tea"
+     }
+    },
+    {
+     "category": "medicine",
+     "data": {
+      "dose": "500 mg",
+      "often": "Twice a day",
+      "what": "metfornin"
+     }
+    },
+    {
+     "category": "medicine",
+     "data": {
+      "what": "Azithromycin"
+     }
+    },
+    {
+     "category": "medicine",
+     "data": {
+      "taking": "No",
+      "what": "Losartan"
+     }
+    },
+    {
+     "category": "medicine",
+     "data": {
+      "often": "twice",
+      "what": "Atorvastatin"
+     }
+    },
+    {
+     "category": "allergy",
+     "data": {
+      "what": "none"
+     }
+    },
+    {
+     "category": "allergy",
+     "data": {
+      "reaction": "Rash",
+      "what": "Peanuts"
+     }
+    },
+    {
+     "category": "symptom",
+     "data": {
+      "what": "Chest pain",
+      "when": "yesterday"
+     }
+    },
+    {
+     "category": "symptom",
+     "data": {
+      "strength": "Mild",
+      "what": "Muscle ache",
+      "when": "last week"
+     }
+    },
+    {
+     "category": "symptom",
+     "data": {
+      "what": "Itchy nose"
+     }
+    },
+    {
+     "category": "symptom",
+     "data": {
+      "ongoing": "No",
+      "what": "Dizziness"
+     }
+    },
+    {
+     "category": "symptom",
+     "data": {
+      "what": "Fainted"
+     }
+    },
+    {
+     "category": "habit",
+     "data": {
+      "note": "two a day",
+      "what": "Smoking"
+     }
+    },
+    {
+     "category": "habit",
+     "data": {
+      "what": "Tea with sugar"
+     }
+    },
+    {
+     "category": "habit",
+     "data": {
+      "what": "Stopped smoking"
+     }
+    },
+    {
+     "category": "illness",
+     "data": {
+      "what": "Jaundice",
+      "when": "1998"
+     }
+    },
+    {
+     "category": "illness",
+     "data": {
+      "what": "Diabetes"
+     }
+    },
+    {
+     "category": "family",
+     "data": {
+      "what": "Stroke",
+      "who": "Brother"
+     }
+    },
+    {
+     "category": "family",
+     "data": {
+      "what": "Type 2 diabetes",
+      "who": "Mother"
+     }
+    },
+    {
+     "category": "reading",
+     "data": {
+      "kind": "Blood pressure",
+      "value": "172/98",
+      "when": "2026-12-20"
+     }
+    },
+    {
+     "category": "reading",
+     "data": {
+      "kind": "Blood pressure",
+      "note": "after a walk",
+      "value": "120/76",
+      "when": "2026-12-22"
+     }
+    },
+    {
+     "category": "reading",
+     "data": {
+      "kind": "Weight",
+      "value": "66.5",
+      "when": "2026-12-21"
+     }
+    }
+   ],
+   "medicines": [
+    {
+     "how": "once daily, at night",
+     "mg": 20,
+     "name": "Atorvastatin",
+     "purpose": "for cholesterol",
+     "since": "2026-11-10",
+     "status": "current"
+    },
+    {
+     "how": "once daily, morning",
+     "mg": 50,
+     "name": "Losartan",
+     "purpose": "for blood pressure",
+     "since": "2026-05-12",
+     "status": "current"
+    },
+    {
+     "how": "twice daily, with meals",
+     "mg": 1000,
+     "name": "Metformin",
+     "purpose": "for blood sugar",
+     "since": "2026-05-12",
+     "status": "current"
+    },
+    {
+     "how": "once daily, morning",
+     "mg": 5,
+     "name": "Amlodipine",
+     "purpose": "for blood pressure",
+     "since": "2026-05-12",
+     "status": "stopped"
+    },
+    {
+     "how": "once daily, for 3 days, then stop",
+     "mg": 500,
+     "name": "Azithromycin",
+     "purpose": "an antibiotic",
+     "since": "2026-07-19",
+     "status": "finished"
+    }
+   ],
+   "notes": [],
+   "questions": [
+    "I wrote down Amoxicillin, but I am allergic to penicillin. Is it safe for me?",
+    "I was still taking amlodipine after it was stopped. Does that matter?",
+    "Something I feel: chest pain, since yesterday. What could it be?",
+    "Something I feel: fainted. What could it be?",
+    "I also take Tulsi tea (1 cup). Does it go with my other medicines?",
+    "I have been taking metformin 500 mg twice a day, but my papers say 1000 mg twice daily, with meals. Which is right?",
+    "I have not been taking losartan. What should I do?",
+    "I have been taking atorvastatin twice, but my papers say 20 mg once daily, at night. Which is right?",
+    "Please add my allergy to Peanuts (Rash) to my record.",
+    "Something I feel: muscle ache, since last week. What could it be?",
+    "I had Jaundice (1998) in the past. Is it on my record?",
+    "I measured 172/98 at home. At what reading should I call you?",
+    "Something I feel: itchy nose. What could it be?",
+    "Things have changed since my last visit: Smoking, two a day. Does it matter?",
+    "Things have changed since my last visit: Tea with sugar. Does it matter?",
+    "Family illness to tell you about: my brother, stroke. Does it matter for me?",
+    "The hospital paper from July 2026 lists my metformin as 500 mg. Can you confirm my dose is 1000 mg, and correct the hospital record?",
+    "My LDL cholesterol was still above target. Has the new dose helped?",
+    "What are my targets for blood sugar, blood pressure and cholesterol?",
+    "Should I have the pneumonia vaccine?",
+    "Before my fasting blood test, should I wait with my morning metformin?",
+    "Is my yearly urine test for kidneys due now?"
+   ],
+   "reminders": [],
+   "results": [
+    {
+     "doctorSays": {
+      "date": "2026-11-10",
+      "text": "Blood sugar and blood pressure are well controlled."
+     },
+     "label": "Blood sugar (HbA1c)",
+     "points": [
+      {
+       "date": "2026-02-10",
+       "value": 8.1
+      },
+      {
+       "date": "2026-05-12",
+       "value": 7.2
+      },
+      {
+       "date": "2026-11-10",
+       "value": 6.8
+      }
+     ],
+     "range": "below 5.7",
+     "unit": "%"
+    },
+    {
+     "doctorSays": {
+      "date": "2026-11-10",
+      "text": "Blood sugar and blood pressure are well controlled."
+     },
+     "label": "Blood pressure",
+     "points": [
+      {
+       "date": "2026-02-10",
+       "value": 148,
+       "value2": 92
+      },
+      {
+       "date": "2026-02-24",
+       "value": 142,
+       "value2": 90
+      },
+      {
+       "date": "2026-05-12",
+       "value": 138,
+       "value2": 86
+      },
+      {
+       "date": "2026-07-19",
+       "value": 128,
+       "value2": 80
+      },
+      {
+       "date": "2026-11-10",
+       "value": 126,
+       "value2": 78
+      }
+     ],
+     "range": "",
+     "unit": "mmHg"
+    },
+    {
+     "doctorSays": {
+      "date": "2026-11-10",
+      "text": "LDL cholesterol is still above target."
+     },
+     "label": "LDL cholesterol",
+     "points": [
+      {
+       "date": "2026-02-10",
+       "value": 148
+      },
+      {
+       "date": "2026-05-12",
+       "value": 112
+      },
+      {
+       "date": "2026-11-10",
+       "value": 109
+      }
+     ],
+     "range": "below 100",
+     "unit": "mg/dL"
+    },
+    {
+     "label": "Weight",
+     "points": [
+      {
+       "date": "2026-02-10",
+       "value": 71
+      },
+      {
+       "date": "2026-02-24",
+       "value": 71
+      },
+      {
+       "date": "2026-05-12",
+       "value": 69
+      },
+      {
+       "date": "2026-11-10",
+       "value": 67
+      }
+     ],
+     "range": "",
+     "unit": "kg"
+    },
+    {
+     "label": "Fasting glucose",
+     "points": [
+      {
+       "date": "2026-02-10",
+       "value": 162
+      },
+      {
+       "date": "2026-05-12",
+       "value": 131
+      }
+     ],
+     "range": "70 - 99",
+     "unit": "mg/dL"
+    },
+    {
+     "label": "Total cholesterol",
+     "points": [
+      {
+       "date": "2026-02-10",
+       "value": 232
+      },
+      {
+       "date": "2026-05-12",
+       "value": 190
+      }
+     ],
+     "range": "below 200",
+     "unit": "mg/dL"
+    },
+    {
+     "label": "HDL cholesterol",
+     "points": [
+      {
+       "date": "2026-02-10",
+       "value": 44
+      },
+      {
+       "date": "2026-05-12",
+       "value": 46
+      }
+     ],
+     "range": "above 50",
+     "unit": "mg/dL"
+    },
+    {
+     "label": "Triglycerides",
+     "points": [
+      {
+       "date": "2026-02-10",
+       "value": 200
+      },
+      {
+       "date": "2026-05-12",
+       "value": 160
+      }
+     ],
+     "range": "below 150",
+     "unit": "mg/dL"
+    },
+    {
+     "doctorSays": {
+      "date": "2026-05-12",
+      "text": "Kidney function normal."
+     },
+     "label": "Creatinine (kidneys)",
+     "points": [
+      {
+       "date": "2026-02-10",
+       "value": 0.8
+      },
+      {
+       "date": "2026-05-12",
+       "value": 0.8
+      },
+      {
+       "date": "2026-07-19",
+       "value": 0.8
+      },
+      {
+       "date": "2026-11-10",
+       "value": 0.8
+      }
+     ],
+     "range": "0.6 - 1.1",
+     "unit": "mg/dL"
+    },
+    {
+     "label": "eGFR (kidneys)",
+     "points": [
+      {
+       "date": "2026-02-10",
+       "value": 89
+      },
+      {
+       "date": "2026-05-12",
+       "value": 89
+      }
+     ],
+     "range": "above 60",
+     "unit": "mL/min/1.73 m2"
+    },
+    {
+     "label": "Potassium",
+     "points": [
+      {
+       "date": "2026-02-10",
+       "value": 4.2
+      },
+      {
+       "date": "2026-05-12",
+       "value": 4.3
+      },
+      {
+       "date": "2026-07-19",
+       "value": 4.3
+      },
+      {
+       "date": "2026-11-10",
+       "value": 4.4
+      }
+     ],
+     "range": "3.5 - 5.1",
+     "unit": "mmol/L"
+    },
+    {
+     "label": "Urine albumin/creatinine (kidneys)",
+     "points": [
+      {
+       "date": "2026-02-10",
+       "value": 18
+      }
+     ],
+     "range": "below 30",
+     "unit": "mg/g"
+    },
+    {
+     "label": "Haemoglobin",
+     "points": [
+      {
+       "date": "2026-02-10",
+       "value": 12.6
+      }
+     ],
+     "range": "12.0 - 15.5",
+     "unit": "g/dL"
+    },
+    {
+     "label": "ALT (liver)",
+     "points": [
+      {
+       "date": "2026-02-10",
+       "value": 31
+      },
+      {
+       "date": "2026-05-12",
+       "value": 29
+      }
+     ],
+     "range": "7 - 40",
+     "unit": "U/L"
+    },
+    {
+     "label": "TSH (thyroid)",
+     "points": [
+      {
+       "date": "2026-02-10",
+       "value": 2.1
+      }
+     ],
+     "range": "0.4 - 4.0",
+     "unit": "mIU/L"
+    }
+   ],
+   "shares": {
+    "history": true,
+    "medicines": true,
+    "reminders": true,
+    "results": true,
+    "visits": true,
+    "warnings": true
+   },
+   "upcoming": [
+    {
+     "date": "2027-02-09",
+     "id": "visit",
+     "note": "With a fasting blood test. Do not eat for 8 hours before the test. Water is allowed.",
+     "title": "Visit to Dr. A. Sample",
+     "when": "9 February 2027"
+    },
+    {
+     "date": "2027-02-09",
+     "id": "pneumonia",
+     "note": "The pneumonia vaccine has not been given. It was mentioned on 15 September 2026, and is to be discussed at their visit on 9 February 2027.",
+     "title": "Pneumonia vaccine",
+     "when": "Ask on 9 February 2027"
+    },
+    {
+     "date": "2027-02-10",
+     "id": "urine",
+     "note": "The leaflet says once a year for most people. The last urine test in their papers is 10 February 2026.",
+     "title": "Yearly urine test for kidneys",
+     "when": "Around February 2027"
+    },
+    {
+     "date": "2027-08-02",
+     "id": "eyes",
+     "note": "Last one was 2 August 2026: no signs of diabetic eye disease in either eye.",
+     "title": "Eye screening",
+     "when": "Around August 2027"
+    },
+    {
+     "date": "2027-09-01",
+     "id": "vaccine-Influenza (seasonal)",
+     "note": "Last given 15 September 2026.",
+     "title": "Flu vaccine",
+     "when": "September 2027"
+    }
+   ]
+  }
+ },
+ {
+  "shares": {
+   "history": false,
+   "medicines": false,
+   "reminders": true,
+   "results": false,
+   "visits": true,
+   "warnings": false
+  },
+  "update": {
+   "alerts": [],
+   "allergies": [],
+   "at": "2026-12-29T10:00",
+   "disagreements": [],
+   "doses": [
+    {
+     "icon": "time:morning",
+     "medicines": [],
+     "name": "Morning",
+     "state": "taken",
+     "time": "08:00"
+    },
+    {
+     "icon": "time:morning:meal",
+     "medicines": [],
+     "name": "With your first main meal",
+     "state": "missed",
+     "time": "08:30"
+    },
+    {
+     "icon": "time:evening:meal",
+     "medicines": [],
+     "name": "With your second main meal",
+     "state": "later",
+     "time": "19:00"
+    },
+    {
+     "icon": "time:night",
+     "medicines": [],
+     "name": "Night",
+     "state": "later",
+     "time": "21:00"
+    }
+   ],
+   "episodes": [],
+   "from": "Maya",
+   "history": [],
+   "medicines": [],
+   "notes": [],
+   "questions": [],
+   "reminders": [],
+   "results": [],
+   "shares": {
+    "history": false,
+    "medicines": false,
+    "reminders": true,
+    "results": false,
+    "visits": true,
+    "warnings": false
+   },
+   "upcoming": [
+    {
+     "date": "2027-02-09",
+     "id": "visit",
+     "note": "With a fasting blood test. Do not eat for 8 hours before the test. Water is allowed.",
+     "title": "Visit to Dr. A. Sample",
+     "when": "9 February 2027"
+    },
+    {
+     "date": "2027-02-09",
+     "id": "pneumonia",
+     "note": "The pneumonia vaccine has not been given. It was mentioned on 15 September 2026, and is to be discussed at their visit on 9 February 2027.",
+     "title": "Pneumonia vaccine",
+     "when": "Ask on 9 February 2027"
+    },
+    {
+     "date": "2027-02-10",
+     "id": "urine",
+     "note": "The leaflet says once a year for most people. The last urine test in their papers is 10 February 2026.",
+     "title": "Yearly urine test for kidneys",
+     "when": "Around February 2027"
+    },
+    {
+     "date": "2027-08-02",
+     "id": "eyes",
+     "note": "Last one was 2 August 2026: no signs of diabetic eye disease in either eye.",
+     "title": "Eye screening",
+     "when": "Around August 2027"
+    },
+    {
+     "date": "2027-09-01",
+     "id": "vaccine-Influenza (seasonal)",
+     "note": "Last given 15 September 2026.",
+     "title": "Flu vaccine",
+     "when": "September 2027"
+    }
+   ]
+  }
+ }
+]
