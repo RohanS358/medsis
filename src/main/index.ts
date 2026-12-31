@@ -1,6 +1,6 @@
-import { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, nativeTheme, Notification, safeStorage, session, shell, Tray, utilityProcess, type UtilityProcess } from 'electron'
+import { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, nativeTheme, Notification, safeStorage, screen, session, shell, Tray, utilityProcess, type UtilityProcess } from 'electron'
 import { delimiter } from 'node:path'
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { freemem } from 'node:os'
 import { join } from 'node:path'
 import type { Notice } from './reminders.ts'
@@ -11,7 +11,9 @@ import { translator } from '../shared/nepali.ts'
 import { serverUrl } from './online.ts'
 import type { Setup } from './backend.ts'
 import { createHub } from './people.ts'
-import type { Keychain } from './vault.ts'
+import { MAX_UPDATE } from './family.ts'
+import { writeSafely, type Keychain } from './vault.ts'
+import { windowFrom } from './window.ts'
 
 /** Closing the terminal Medsis was opened from must not close Medsis: what it logs then goes nowhere. */
 for (const s of [process.stdout, process.stderr]) s.on('error', () => {})
@@ -26,15 +28,20 @@ const today = () => {
   return process.env.MEDSIS_TODAY ?? (local < '2026-12-28' ? '2026-12-28' : local)
 }
 
+/** Small files that only make it pleasant. Missing or unreadable is as good as empty, and must never keep Medsis from opening. */
+const readSmall = (path: string) => { try { return readFileSync(path, 'utf8') } catch { return '' } }
+const writeSmall = (path: string, text: string) => { try { writeSafely(path, text) } catch (e) { console.error('settings:', (e as Error).message) } }
+
 /** The window says which language it shows, so reminders come in the same one, also after a restart. */
 const languageFile = join(app.getPath('userData'), 'language'), nepali = translator(JSON.parse(readFileSync(join(resourcesDir, 'nepali', 'phrases.json'), 'utf8')))
-let language = existsSync(languageFile) ? readFileSync(languageFile, 'utf8') : 'en'
+let language = readSmall(languageFile).trim() === 'ne' ? 'ne' : 'en'
 const tr = (text: string) => language === 'ne' ? nepali(text) : text
 
 let win: BrowserWindow | null = null, tray: Tray | null = null, quitting = false, told = false, stayAwake = () => false
-/** The AI comes with the app. MEDSIS_MODEL, for trying other models, uses the Ollama installed on this computer instead. */
-const engine = process.env.MEDSIS_MODEL ? null : createEngine(join(resourcesDir, 'ai'), join(app.getPath('userData'), 'ai'))
-const ai = createAi(undefined, undefined, undefined, engine)
+/** The AI comes with the app, and the installed app uses nothing else. From the code, MEDSIS_MODEL tries another model with the Ollama on this computer. */
+const model = app.isPackaged ? 'qwen3.5:2b' : process.env.MEDSIS_MODEL
+const engine = !app.isPackaged && model ? null : createEngine(join(resourcesDir, 'ai'), join(app.getPath('userData'), 'ai'))
+const ai = createAi(model, undefined, undefined, engine)
 const send = (s: Stream) => win?.webContents.send('stream', s)
 
 /** Nothing in the window may reach the network. Only the main process connects: to its own AI engine on 127.0.0.1, to family on the home network, and to the Medsis server if she linked a Google account. */
@@ -138,7 +145,7 @@ function sound(samples: unknown, rate: unknown) {
 
 function createWindow() {
   const stateFile = join(app.getPath('userData'), 'window.json')
-  const size = existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, 'utf8')) : { width: 1280, height: 860 }
+  const size = windowFrom(readSmall(stateFile), [screen.getPrimaryDisplay(), ...screen.getAllDisplays()].map(d => d.workArea))
   const overlay = () => ({ color: '#00000000', symbolColor: nativeTheme.shouldUseDarkColors ? '#c3d0ce' : '#41595a', height: 40 })
   win = new BrowserWindow({
     ...size, minWidth: 420, minHeight: 600, show: false, title: 'Medsis',
@@ -147,15 +154,16 @@ function createWindow() {
     icon: join(resourcesDir, 'icon.png'),
     webPreferences: { preload: join(here, '../preload/index.cjs'), sandbox: true, contextIsolation: true, nodeIntegration: false, spellcheck: false },
   })
-  nativeTheme.on('updated', () => win?.setTitleBarOverlay?.(overlay()))
+  const w = win, repaint = () => w.setTitleBarOverlay?.(overlay())
+  nativeTheme.on('updated', repaint); w.on('closed', () => nativeTheme.off('updated', repaint)) // or every window ever opened would be kept
   win.once('ready-to-show', () => { if (!process.argv.includes('--hidden') || tray === null) win?.show() })
   win.on('show', () => send({ type: 'changed' })) // the AI is not loaded while the window is hidden
   win.on('close', e => {
     // With reminders on, closing the window keeps Medsis by the clock. The small logo there has "Quit".
     if (!quitting && tray && stayAwake()) { e.preventDefault(); win?.hide(); if (!told) { told = true; notify({ key: 'here', title: "I'm still here", body: 'Find me at the small Medsis sign by the clock.', page: 'home' }) } }
-    if (win && !win.isMaximized()) writeFileSync(stateFile, JSON.stringify(win.getBounds())) })
+    if (win && !win.isMaximized()) writeSmall(stateFile, JSON.stringify(win.getBounds())) })
   // Never a blank window: if the page can't load, its bridge is missing, or it crashes, it is opened again, a little later each time.
-  const w = win, dev = !app.isPackaged && process.env.ELECTRON_RENDERER_URL
+  const dev = !app.isPackaged && process.env.ELECTRON_RENDERER_URL
   let tries = 0, waiting: NodeJS.Timeout | undefined
   const load = () => { if (!w.isDestroyed()) void (dev ? w.loadURL(dev) : w.loadFile(join(here, '../renderer/index.html'))).catch(() => {}) } // the failure is handled below
   const again = (why: string) => { if (tries >= 30) return; console.warn('opening the page again:', why); clearTimeout(waiting); waiting = setTimeout(load, Math.min(500 * ++tries, 5000)) }
@@ -189,10 +197,11 @@ else {
       },
       async pickUpdate() {
         const f = (await dialog.showOpenDialog(win!, { title: 'Open an update', properties: ['openFile'], filters: [{ name: 'Medsis update', extensions: ['medsis'] }] })).filePaths[0]
+        if (f && statSync(f).size > MAX_UPDATE) throw new Error('This is not a Medsis update')
         return f ? readFileSync(f) : null
       },
       atLogin, keychain: await keychain(),
-      server: serverUrl(process.env.MEDSIS_SERVER ?? JSON.parse(readFileSync(join(resourcesDir, 'online.json'), 'utf8')).server),
+      server: serverUrl((app.isPackaged ? undefined : process.env.MEDSIS_SERVER) ?? JSON.parse(readFileSync(join(resourcesDir, 'online.json'), 'utf8')).server),
       openUrl: url => void shell.openExternal(url), comeBack: open,
       pickFiles: async () => (await dialog.showOpenDialog(win!, { title: 'Add papers', properties: ['openFile', 'multiSelections'], filters: [{ name: 'PDF', extensions: ['pdf'] }] })).filePaths,
     })
@@ -201,7 +210,7 @@ else {
       try { return { ok: await backend.call(name, args) } }
       catch (err) { console.error(name, (err as Error).name); return { error: (err as Error).message } }
     })
-    ipcMain.on('language', (e, l) => { if (e.senderFrame === win?.webContents.mainFrame && (l === 'en' || l === 'ne') && l !== language) { language = l; writeFileSync(languageFile, l) } })
+    ipcMain.on('language', (e, l) => { if (e.senderFrame === win?.webContents.mainFrame && (l === 'en' || l === 'ne') && l !== language) { language = l; writeSmall(languageFile, l) } })
     ipcMain.on('sound', (e, samples, rate) => { if (e.senderFrame === win?.webContents.mainFrame) sound(samples, rate) })
     stayAwake = backend.stayAwake
     try {
