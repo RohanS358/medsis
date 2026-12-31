@@ -74,6 +74,22 @@ h1 { font-size: clamp(2.5rem, 1rem + 5vw, 5.75rem); line-height: 1; }
 .said .chip { border-radius: 1.4rem 1.4rem .35rem 1.4rem; background: rgb(217 127 108 / .17); color: var(--coral-text); } .said .chip[aria-pressed='true'] { background: var(--coral-text); color: #fff; }
 .said { flex-direction: column; align-items: flex-start; }
 
+/* ---------- what can be pressed looks like it, says so, and a hand shows it until it is done ---------- */
+.chip, .pick button, .list button { box-shadow: 0 0 0 1px rgb(25 90 95 / .1), 0 2px 3px rgb(25 90 95 / .1), 0 5px 14px rgb(25 90 95 / .1); }
+.chip { display: inline-flex; align-items: center; gap: .55rem; background: var(--raised); font-weight: 550; }
+.said .chip { background: #fff4f0; box-shadow: 0 0 0 1.5px rgb(154 70 51 / .28), 0 4px 12px rgb(154 70 51 / .14); }
+.said .chip::before { content: ''; flex: none; width: 1.5em; height: 1.5em; border-radius: 50%; background: currentColor; mask: var(--play) center / contain no-repeat; -webkit-mask: var(--play) center / contain no-repeat; }
+:root { --play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM9.2 6.9c0-.8.9-1.3 1.6-.8l7 5c.6.4.6 1.3 0 1.7l-7 5c-.7.5-1.6 0-1.6-.8z'/%3E%3C/svg%3E"); --go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E"); }
+.pick button { position: relative; padding-right: 3.4rem; } .pick button::after { content: ''; position: absolute; right: 1.1rem; top: 50%; width: 1.5rem; height: 1.5rem; margin-top: -.75rem; border-radius: 50%; border: 2.5px solid var(--main); transition: .3s; } .pick .right::after { border: 7px solid #fff; } .pick .wrong::after { border-color: var(--line); }
+.list { gap: .5rem; } .list button { position: relative; background: color-mix(in srgb, var(--raised) 72%, transparent); padding-right: 2.6rem; } .list button::after { content: ''; position: absolute; right: .9rem; top: 50%; width: 1.25rem; height: 1.25rem; margin-top: -.625rem; background: var(--main); mask: var(--go) center / contain no-repeat; -webkit-mask: var(--go) center / contain no-repeat; }
+.list button[aria-pressed='true'] { background: var(--main); color: var(--on-main); } .list button[aria-pressed='true'] span { color: #d6ecea; } .list button[aria-pressed='true']::after { background: #fff; }
+.net { box-shadow: 0 0 0 2px var(--main), var(--shadow); } .btn.red { box-shadow: 0 8px 22px rgb(164 37 40 / .32); }
+:is(.chip, .pick button, .list button, .strip, .net, .btn) { transition: background-color .3s, color .3s, translate .25s var(--ease), box-shadow .25s; }
+@media (hover: hover) { :is(.chip, .pick button, .list button, .net, .slide .btn, .strip):hover { translate: 0 -3px; } .chip:not([aria-pressed='true']):hover, .pick button:not(.right):hover, .list button:not([aria-pressed='true']):hover { box-shadow: 0 0 0 2px var(--main), 0 10px 22px rgb(25 90 95 / .18); } .sheet:hover { box-shadow: 0 0 0 2px var(--teal), 0 18px 34px -8px rgb(16 46 48 / .34); } }
+.cue { display: flex; align-items: center; gap: .5rem; font-weight: 600; color: var(--main); } .cue svg { width: 1.35em; flex: none; } #more .cue { margin-bottom: -.3rem; }
+.hand { position: fixed; z-index: 8; left: 0; top: 0; width: 54px; pointer-events: none; opacity: 0; } .hand svg { display: block; filter: drop-shadow(0 6px 10px rgb(16 46 48 / .3)); } .hand i { position: absolute; left: 3px; top: -12px; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--teal); background: rgb(18 184 176 / .22); opacity: 0; }
+.phone .tag { position: absolute; left: 50%; top: -24px; translate: -50%; display: flex; align-items: center; gap: 10px; padding: 9px 22px; border-radius: 40px; background: var(--main); color: var(--on-main); font-size: 21px; font-weight: 600; white-space: nowrap; box-shadow: var(--shadow); transition: opacity .3s; } .tag svg { width: 24px; } .used .tag, [data-at='hello'] .tag { opacity: 0; }
+
 /* ---------- the devices ---------- */
 .stage { position: fixed; z-index: 2; inset: 0; pointer-events: none; }
 .device { position: absolute; left: 0; top: 0; transform-origin: 0 0; visibility: hidden; will-change: transform; }
@@ -143,8 +159,8 @@ h1 { font-size: clamp(2.5rem, 1rem + 5vw, 5.75rem); line-height: 1; }
 
 /* ---------- 9 more ---------- */
 #more { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 4fr); }
-.list { display: grid; gap: .15rem; width: 100%; }
-.list button { padding: .62rem 1rem; border-radius: 1.1rem; display: grid; transition: background-color .3s; width: 100%; } .list button:hover { background: var(--wash); } .list button[aria-pressed='true'] { background: var(--raised); box-shadow: var(--shadow); }
+.list { display: grid; width: 100%; }
+.list button { padding: .55rem 2.6rem .55rem 1rem; border-radius: 1.1rem; display: grid; width: 100%; }
 .list b { font-weight: 600; font-size: 1.125rem; } .list span { font-size: .9375rem; color: var(--ink-2); line-height: 1.35; }
 
 /* ---------- 10 family ---------- */
@@ -203,8 +219,9 @@ h1 { font-size: clamp(2.5rem, 1rem + 5vw, 5.75rem); line-height: 1; }
   .sheet { width: min(42%, 21vh); margin: calc(min(42%, 21vh) * -.6) 0 0 calc(min(42%, 21vh) * -.5); } .pick { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .pick button { min-width: 0; padding: .6rem .9rem; } .pick b { font-size: 1.3rem; } .why { min-height: 0; font-size: 1rem; }
   .steps li { min-height: 34px; gap: .6rem; font-size: 1rem; line-height: 1.25; } .steps i { width: 26px; height: 26px; }
   .sky { width: min(100%, 19rem); margin: auto; } .sky output b { font-size: 1.4rem; }
-  .strips { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; width: 100%; } .strip { width: 100%; height: 76px; padding: 7px; gap: 3px; } .strip span { white-space: nowrap; font-size: clamp(.6rem, 2.9vw, .75rem); left: 3px; right: 3px; } .verdict { min-height: 3.9rem; font-size: 1rem; line-height: 1.35; } .verdict b { font-size: 1.125rem; }
-  #more { grid-template-rows: auto auto minmax(0, 1fr); gap: .5rem; } #more .spot { order: 3; } .list { display: flex; gap: .4rem; width: auto; margin: 0 calc(var(--gut) * -1); padding: 3px var(--gut); overflow-x: auto; scrollbar-width: none; } #more .copy { justify-items: stretch; } .list button { width: auto; min-height: 44px; align-items: center; white-space: nowrap; flex: none; padding: .42rem 1rem; background: var(--wash); } .list button[aria-pressed='true'] { background: var(--main); color: var(--on-main); box-shadow: none; } .list b { font-size: .9375rem; font-weight: 500; } .list span { display: none; }
+  .strips { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; width: 100%; } .strip { width: 100%; height: 76px; padding: 7px; gap: 3px; } .tag { display: none !important; } .cue { font-size: 1rem; } .hand { width: 46px; } .pick button { padding-right: 2.6rem; } .pick button::after { right: .8rem; width: 1.3rem; height: 1.3rem; }
+  .strip span { white-space: nowrap; font-size: clamp(.6rem, 2.9vw, .75rem); left: 3px; right: 3px; } .verdict { min-height: 3.9rem; font-size: 1rem; line-height: 1.35; } .verdict b { font-size: 1.125rem; }
+  #more { grid-template-rows: auto auto minmax(0, 1fr); gap: .5rem; } #more .spot { order: 3; } .list { display: flex; gap: .5rem; width: auto; margin: 0 calc(var(--gut) * -1); padding: 4px var(--gut) 12px; overflow-x: auto; scrollbar-width: none; } #more .copy { justify-items: stretch; } .list button::after { display: none; } .list button { width: auto; min-height: 44px; align-items: center; white-space: nowrap; flex: none; padding: .42rem 1rem; background: var(--raised); } .list button[aria-pressed='true'] { background: var(--main); color: var(--on-main); } .list b { font-size: .9375rem; font-weight: 500; } .list span { display: none; }
   .shares { gap: 0 1.4rem; } .shares button { min-height: 44px; font-size: 1rem; } .shares .switch { scale: .85; transform-origin: 100% 50%; }
   .net { min-height: 60px; font-size: 1.1rem; } .facts { gap: .6rem 1.2rem; } .facts span { font-size: .875rem; } .cloud { width: 60px; margin-left: -30px; }
   #how { grid-template: auto auto minmax(0, 1fr) / 1fr; gap: 1rem; } #how .said { justify-self: start; justify-content: flex-start; } #how .said .chip { font-size: .9375rem; }
@@ -212,7 +229,7 @@ h1 { font-size: clamp(2.5rem, 1rem + 5vw, 5.75rem); line-height: 1; }
   #download { gap: 1.3rem; align-content: start; padding-bottom: calc(var(--foot) + 24px); } .gets { grid-template-columns: 1fr; } .get { grid-template-columns: 40px 1fr; column-gap: 1rem; } .get > svg { grid-row: 1 / 3; margin: .2rem 0 0; width: 34px; } .get p { min-height: 0; } .get .btn { grid-column: 1 / -1; } .notes { grid-template-columns: 1fr; }
   .enlarge { display: block; pointer-events: auto; } .big .enlarge { display: none; } .big .stage { z-index: 8; background: color-mix(in srgb, var(--bg) 94%, transparent); pointer-events: auto; } .big .close { visibility: visible; } .big .laptop { opacity: 0; }
 }
-@media (max-width: 900px) and (max-height: 700px) { h2 { font-size: 1.8rem; } .lead { font-size: 1rem; } .copy { gap: .6rem; } .why.idle, #help .lead, #how .lead, .facts span { display: none; } .facts { gap: .1rem 1.2rem; font-size: 1rem; } .path { gap: .3rem; } .path li { min-height: 2.6rem; } #how .said .chip { min-height: 40px; padding: .3rem .8rem; } }
+@media (max-width: 900px) and (max-height: 700px) { h2 { font-size: 1.8rem; } .lead { font-size: 1rem; } .copy { gap: .6rem; } .why.idle, .cue, #help .lead, #how .lead, .facts span { display: none; } .facts { gap: .1rem 1.2rem; font-size: 1rem; } .path { gap: .3rem; } .path li { min-height: 2.6rem; } #how .said .chip { min-height: 40px; padding: .3rem .8rem; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: .01s !important; } }
 </style>
 </head>
@@ -236,25 +253,29 @@ h1 { font-size: clamp(2.5rem, 1rem + 5vw, 5.75rem); line-height: 1; }
 
 <section class="slide" id="papers" aria-label="The problem" data-bg="#f3ede6">
   <div class="copy"><h2>Ten papers. Two of them disagree.</h2><p class="lead">In one year, Maya got ten papers about her diabetes and blood pressure. Two give a different dose of the same tablet. Which one would you follow?</p>
+    <p class="cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V4.5a2 2 0 0 1 4 0V10l4.6 1a3 3 0 0 1 2.3 3.5l-.6 3A5 5 0 0 1 14.400 21.500H12a5 5 0 0 1-3.900-1.900l-3.300-4.200a1.700 1.700 0 0 1 2.500-2.200L9 15z"/></svg>Press the one you would follow</p>
     <div class="pick"><button data-pick="500"><b>500 mg</b><span>Hospital, July</span></button><button data-pick="1000"><b>1000 mg</b><span>Clinic, May</span></button></div>
-    <p class="why idle" role="status">Move the papers around if you like. That is what she did, at her kitchen table.</p></div>
+    <p class="why idle small" role="status">You can also drag the papers around.</p></div>
   <div class="pile" id="pile"></div>
 </section>
 
 <section class="slide" id="ask" aria-label="Answers with their paper">
   <div class="copy"><h2>Ask, then check the paper.</h2><p class="lead">Every answer carries a small label. Press it and the paper opens beside it, with the line marked.</p>
+    <p class="cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V4.5a2 2 0 0 1 4 0V10l4.6 1a3 3 0 0 1 2.3 3.5l-.6 3A5 5 0 0 1 14.400 21.500H12a5 5 0 0 1-3.900-1.900l-3.300-4.200a1.700 1.700 0 0 1 2.500-2.200L9 15z"/></svg>Press a question and watch</p>
     <div class="chips said" data-films><button class="chip" data-film="dose">How much metformin should I take?</button><button class="chip" data-film="paper">Why does the hospital paper say 500?</button><button class="chip" data-film="visit">When is my next visit?</button></div></div>
   <i class="spot" data-for="laptop"></i>
 </section>
 
 <section class="slide flip" id="say" aria-label="One sentence is enough" data-bg="#f3ede6">
   <div class="copy"><h2>Say it in your own words.</h2><p class="lead">One sentence is enough, typed or spoken. Medsis writes it down, checks it against your papers, and never praises a mistake.</p>
+    <p class="cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V4.5a2 2 0 0 1 4 0V10l4.6 1a3 3 0 0 1 2.3 3.5l-.6 3A5 5 0 0 1 14.400 21.500H12a5 5 0 0 1-3.900-1.900l-3.300-4.200a1.700 1.700 0 0 1 2.500-2.200L9 15z"/></svg>Press a sentence and watch</p>
     <div class="chips said" data-films><button class="chip" data-film="took">I took my tablets, my pressure was 172/98</button><button class="chip" data-film="stopped">I took amlodipine today</button><button class="chip" data-film="twice">I took my tablets twice</button><button class="chip" data-film="knee">Not feeling well: my left knee</button></div></div>
   <i class="spot" data-for="laptop"></i>
 </section>
 
 <section class="slide" id="help" aria-label="Help comes first" data-bg="#fae9e6">
   <div class="copy"><h2>When it is serious, help comes first.</h2><p class="lead">Danger signs never wait for an AI. Tested rules catch them at once.</p>
+    <p class="cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V4.5a2 2 0 0 1 4 0V10l4.6 1a3 3 0 0 1 2.3 3.5l-.6 3A5 5 0 0 1 14.400 21.500H12a5 5 0 0 1-3.900-1.900l-3.300-4.200a1.700 1.700 0 0 1 2.500-2.200L9 15z"/></svg>Press it to see what happens</p>
     <button class="btn red" id="chest">Say “I have chest pain”</button>
     <ol class="steps"><li>The ambulance and Asha, one press away</li><li>Written down for the doctor</li><li>A sealed warning goes to her daughter</li><li>“It has reached Asha”, only once it really has</li></ol></div>
   <i class="spot" data-for="phone"></i>
@@ -264,44 +285,47 @@ h1 { font-size: clamp(2.5rem, 1rem + 5vw, 5.75rem); line-height: 1; }
   <div class="copy"><h2>Care you can see.</h2><p class="lead">What the doctors asked becomes a few goals a day. As each one is done, an organ turns green.</p>
     <div class="sky"><svg viewBox="0 0 400 190" aria-hidden="true"><path id="arc" d="M20 170Q200 -110 380 170" fill="none" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/><path id="arcdone" d="M20 170Q200 -110 380 170" fill="none" stroke="#e9a13a" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><g id="sun"><circle r="30" fill="#f5b83d" opacity=".22"/><circle r="20" fill="#f5b83d"/><path id="moon" d="M5 -10A11 11 0 1 0 11 5 9 9 0 0 1 5 -10z" fill="#fff" opacity="0"/></g></svg>
       <input type="range" min="480" max="1275" step="5" value="490" aria-label="Time of Maya’s day" data-grab><output><b></b><span class="small"></span></output></div>
-    <p class="small">Drag the sun through Maya’s day.</p></div>
+    <p class="cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V4.5a2 2 0 0 1 4 0V10l4.6 1a3 3 0 0 1 2.3 3.5l-.6 3A5 5 0 0 1 14.400 21.500H12a5 5 0 0 1-3.900-1.900l-3.300-4.200a1.700 1.700 0 0 1 2.500-2.200L9 15z"/></svg>Drag the sun through Maya’s day</p></div>
   <i class="spot" data-for="phone"></i>
 </section>
 
 <section class="slide" id="strips" aria-label="Old strips" data-bg="#f3ede6">
   <div class="copy"><h2>Old strips in the drawer? Drop one on the phone.</h2><p class="lead">Medsis compares the strip with your papers and says what to do with it.</p>
-    <div class="strips"></div><div class="verdict" role="status"><b>Three strips from Maya’s drawer</b><span class="small">Drag one over, or just press it.</span></div></div>
+    <p class="cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V4.5a2 2 0 0 1 4 0V10l4.6 1a3 3 0 0 1 2.3 3.5l-.6 3A5 5 0 0 1 14.400 21.500H12a5 5 0 0 1-3.900-1.900l-3.300-4.200a1.700 1.700 0 0 1 2.500-2.200L9 15z"/></svg>Drag a strip onto the phone, or just press it</p>
+    <div class="strips"></div><div class="verdict" role="status"><b>Three strips from Maya’s drawer</b><span class="small">One to keep, one to ask about, one to take back.</span></div></div>
   <i class="spot" data-for="phone"></i>
 </section>
 
 <section class="slide flip" id="doctor" aria-label="One page for the doctor">
   <div class="copy"><h2>The one page a doctor wants.</h2><p class="lead">A year of papers on a single sheet, ready to print. Behind it are the numbers, the medicines and the next visit.</p>
+    <p class="cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V4.5a2 2 0 0 1 4 0V10l4.6 1a3 3 0 0 1 2.3 3.5l-.6 3A5 5 0 0 1 14.400 21.500H12a5 5 0 0 1-3.900-1.900l-3.300-4.200a1.700 1.700 0 0 1 2.500-2.200L9 15z"/></svg>Press to look at each page</p>
     <div class="chips" data-films><button class="chip" data-film="summary">Summary</button><button class="chip" data-film="numbers">Numbers</button><button class="chip" data-film="meds">Medicines</button><button class="chip" data-film="papers">Papers</button><button class="chip" data-film="calendar">Calendar</button></div>
     <p class="small" id="about" role="status"></p></div>
   <i class="spot" data-for="laptop"></i>
 </section>
 
 <section class="slide" id="more" aria-label="Everything else" data-bg="#e6f2f0">
-  <div class="copy"><h2>And all this in your pocket.</h2><div class="list"></div></div>
+  <div class="copy"><h2>And all this in your pocket.</h2><p class="cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V4.5a2 2 0 0 1 4 0V10l4.6 1a3 3 0 0 1 2.3 3.5l-.6 3A5 5 0 0 1 14.400 21.500H12a5 5 0 0 1-3.900-1.900l-3.300-4.200a1.700 1.700 0 0 1 2.500-2.200L9 15z"/></svg>Press any of these. The phone shows it.</p><div class="list"></div></div>
   <i class="spot" data-for="phone"></i>
   <div class="list"></div>
 </section>
 
 <section class="slide flip" id="family" aria-label="Family">
   <div class="copy"><h2>Family knows. You choose what.</h2><p class="lead">This is what the people you choose will see. Switch something off and it is gone from their phone. Updates travel sealed, over the home Wi-Fi only.</p>
+    <p class="cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V4.5a2 2 0 0 1 4 0V10l4.6 1a3 3 0 0 1 2.3 3.5l-.6 3A5 5 0 0 1 14.400 21.500H12a5 5 0 0 1-3.900-1.900l-3.300-4.200a1.700 1.700 0 0 1 2.500-2.200L9 15z"/></svg>Press a switch and watch the phone</p>
     <div class="shares"></div></div>
   <i class="spot" data-for="phone"></i>
 </section>
 
 <section class="slide" id="offline" aria-label="Works offline" data-bg="#fbf8f4">
-  <div class="copy"><h2>Now switch the internet off.</h2><p class="lead">Go on, press it.</p>
+  <div class="copy"><h2>Now switch the internet off.</h2><p class="lead">Press the switch and see what stops working.</p>
     <button class="net" role="switch" aria-checked="true"><span>Internet</span><i class="switch"></i></button>
     <div class="facts"><div><b>Nothing is sent</b><span>Your papers stay on your laptop and your phone.</span></div><div><b>Locked on the disk</b><span>Encrypted with AES-256. Only you can open it.</span></div><div><b>No account</b><span>A name and a password that never leave the computer.</span></div><div><b>Its own AI</b><span>Fetched once, 2.7 GB. After that it runs on the laptop.</span></div></div></div>
   <div class="spots"><svg class="wires" aria-hidden="true"><path/><path/></svg><svg class="cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3.4 3 3.4 16 0 19M12 2.5c-3.4 3-3.4 16 0 19"/></svg><i class="spot" data-for="laptop"></i><i class="spot" data-for="phone"></i></div>
 </section>
 
 <section class="slide" id="how" aria-label="How it works" data-bg="#f3ede6">
-  <div class="copy"><h2>The AI never writes your answer.</h2><p class="lead">Small AIs sound calm even when they are wrong. So here it may only pick a tool, and only when the rules have no answer.</p></div>
+  <div class="copy"><h2>The AI never writes your answer.</h2><p class="lead">Small AIs sound calm even when they are wrong. So here it may only pick a tool, and only when the rules have no answer.</p><p class="cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V4.5a2 2 0 0 1 4 0V10l4.6 1a3 3 0 0 1 2.3 3.5l-.6 3A5 5 0 0 1 14.400 21.500H12a5 5 0 0 1-3.900-1.900l-3.300-4.200a1.700 1.700 0 0 1 2.500-2.200L9 15z"/></svg>Press a sentence to see its way</p></div>
   <div class="chips said"><button class="chip" data-path="2">How much metformin should I take?</button><button class="chip" data-path="0">I took my tablets twice</button><button class="chip" data-path="1">There is a brick on my chest</button></div>
   <ol class="path"><i class="ball" aria-hidden="true"></i>
     <li><b>Is it dangerous?</b><span>Rules look for danger signs before anything else.</span><em class="red"></em></li>
@@ -319,9 +343,10 @@ h1 { font-size: clamp(2.5rem, 1rem + 5vw, 5.75rem); line-height: 1; }
 
 <div class="stage">
   <div class="device laptop" role="img" aria-label="Medsis on a laptop"><div class="tilt"><div class="under"></div><div class="lid"><div class="screen"></div></div><div class="deck"></div></div></div>
-  <div class="device phone"><div class="tilt"><div class="body"></div><div class="glass"><iframe title="Medsis on a phone. It works: press anything" loading="eager"></iframe></div><button class="enlarge" aria-label="Make the phone larger to use it"><span>Press to use it</span></button></div></div>
+  <div class="device phone"><div class="tilt"><div class="body"></div><div class="glass"><iframe title="Medsis on a phone. It works: press anything" loading="eager"></iframe></div><div class="tag" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V4.5a2 2 0 0 1 4 0V10l4.6 1a3 3 0 0 1 2.3 3.5l-.6 3A5 5 0 0 1 14.400 21.500H12a5 5 0 0 1-3.900-1.900l-3.300-4.200a1.700 1.700 0 0 1 2.500-2.200L9 15z"/></svg>You can use this phone</div><button class="enlarge" aria-label="Make the phone larger to use it"><span>Press to use it</span></button></div></div>
 </div>
 <button class="btn close">Close</button>
+<div class="hand" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" fill="#fff" stroke="#102e30" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V4.5a2 2 0 0 1 4 0V10l4.6 1a3 3 0 0 1 2.3 3.5l-.6 3A5 5 0 0 1 14.400 21.500H12a5 5 0 0 1-3.900-1.900l-3.300-4.200a1.700 1.700 0 0 1 2.500-2.200L9 15z"/></svg></div>
 <div class="toast" role="status"><i>A</i><div><b>Asha answered</b><span class="small">“I am calling you now”</span></div></div>
 <nav class="nav" aria-label="Slides"><button class="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="dots"><i></i></div><span class="count" aria-live="polite"></span><button class="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></nav>
 
@@ -346,7 +371,7 @@ addEventListener('message', e => {
   if (m.phone === 'ready') { ready = true; waiting.splice(0).forEach(tell) }
   if (m.phone === 'wheel') wheel(m.dy)
   if (m.phone === 'key') key(m.key)
-  if (m.phone === 'press') { gsap.to('.hint', { autoAlpha: 0, duration: .3 }); sweep?.kill() }
+  if (m.phone === 'press') { learnt(); document.body.classList.add('used'); gsap.to('.hint', { autoAlpha: 0, duration: .3 }); sweep?.kill() }
 })
 frame.src = 'phone.html'
 const scene = (name, set) => { film(null); tell({ scene: name, set: { theme: 'light', ...set } }) }
@@ -389,7 +414,7 @@ if (!still && matchMedia('(hover: hover) and (min-width: 901px)').matches) addEv
 const split = new Map()
 function go(n, instantly = still) {
   if (n < 0 || n >= slides.length || n === at || busy) return
-  shrink(); timers.forEach(clearTimeout); timers = []; sweep?.kill()
+  shrink(); hush(); timers.forEach(clearTimeout); timers = []; sweep?.kill()
   const dir = Math.sign(n - at) || 1, from = slides[at], to = slides[n], first = at < 0
   at = n; busy = !instantly
   to.classList.add('on'); to.inert = false; to.scrollTop = 0
@@ -409,7 +434,7 @@ function go(n, instantly = still) {
   if (from) t.to([$('h1, h2', from), ...parts(from)], { y: -46 * dir, opacity: 0, duration: .42, ease: 'power3.in', stagger: { each: .025, from: dir > 0 ? 'start' : 'end' } }, 0).add(() => { from.classList.remove('on'); gsap.set([$('h1, h2', from), ...parts(from)], { clearProps: 'opacity,transform' }) })
   t.set(h, { opacity: 1, y: 0 }, 0).fromTo(lines, { yPercent: 108 * dir }, { yPercent: 0, duration: .95, ease: 'expo.out', stagger: .09 }, from ? .42 : .1)
   t.fromTo(rest, { y: 34 * dir, opacity: 0 }, { y: 0, opacity: 1, duration: .75, ease: 'expo.out', stagger: .06, clearProps: 'transform,opacity' }, from ? .56 : .3)
-  t.add(() => STAY[to.id]?.(), '>-0.35')
+  t.add(() => { STAY[to.id]?.(); teach(to.id) }, '>-0.35')
 }
 /** What of a slide comes and goes with it: everything but its heading and the places for devices. */
 const parts = s => [...$$('.copy > :not(h1, h2)', s), ...$$(':scope > :not(.copy, .spot, .spots, .pile)', s), ...$$('.spots > svg, .hint', s)]
@@ -492,7 +517,7 @@ function hour(v) {
   clock.textContent = `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; what.textContent = l.at(-1)?.[3] ?? 'Good morning, Maya'; range.setAttribute('aria-valuetext', `${clock.textContent}, ${what.textContent}`)
   tell({ set: { at: m, taken: get('taken'), habits: get('habits'), steps: Math.round(400 + p * 4200), daySeen: '2026-12-29' } })
 }
-range.addEventListener('input', () => { sweep?.kill(); hour(+range.value) }); range.addEventListener('pointerdown', () => sweep?.kill())
+range.addEventListener('input', () => { sweep?.kill(); hour(+range.value) }); range.addEventListener('pointerdown', () => { sweep?.kill(); hush() })
 
 // ---------- 7: strips ----------
 const STRIPS = [['Amlodipine 5 mg', '#e9b3a6', 'Stopped. Take it back.', 'Dr. Sample stopped it on 12 May. A pharmacy will take the strip.', 'red'], ['Metformin 500 mg', '#ffffff', 'Right medicine, old strength.', 'It was her dose until May. The pharmacist can say what to do with it.', 'amber'], ['Atorvastatin 20 mg', '#f3c887', 'Keep this one.', 'It is what she takes now, once a day at night.', 'green']], checked = new Set()
@@ -520,7 +545,7 @@ const net = $('.net'); let flow = null
 function wires() { const box = $('#offline .spots').getBoundingClientRect(), g = $('.cloud').getBoundingClientRect(), x = g.left + g.width / 2 - box.left, y = g.bottom - box.top + 6; $$('.wires path').forEach((p, i) => { const r = $$('#offline .spot')[i].getBoundingClientRect(), s = place(i ? 'phone' : 'laptop', null, r), tx = s.x - box.left + SIZE[i ? 'phone' : 'laptop'][0] * s.scale / 2 + (i ? 0 : -30), ty = s.y - box.top - 8; p.setAttribute('d', `M${x} ${y}C${x} ${y + (ty - y) * .6} ${tx} ${ty - (ty - y) * .6} ${tx} ${ty}`) }) }
 function online(on) {
   net.setAttribute('aria-checked', on); $('span', net).textContent = on ? 'Internet' : 'Internet is off'
-  const [h, l] = $$('#offline h2, #offline .lead'); h.textContent = on ? 'Now switch the internet off.' : 'Nothing changed.'; l.textContent = on ? 'Go on, press it.' : 'Every answer, reminder and warning still works. The phone beside this text is still yours to press.'
+  const [h, l] = $$('#offline h2, #offline .lead'); h.textContent = on ? 'Now switch the internet off.' : 'Nothing changed.'; l.textContent = on ? 'Press the switch and see what stops working.' : 'Every answer, reminder and warning still works. The phone beside this text is still yours to press.'
   document.body.classList.toggle('night', !on); document.body.style.setProperty('--bg', on ? '#fbf8f4' : '#0f2628'); tell({ set: { theme: on ? 'light' : 'dark' } }); show(on ? 'today' : 'today-dark')
   if (!on) { spring(h, { opacity: [0, 1], y: [24, 0] }); spring(l, { opacity: [0, 1], y: [24, 0] }, { delay: .06 }) }
   gsap.to('.wires path', { opacity: on ? 1 : 0, strokeDasharray: on ? '1 9' : '1 40', duration: still ? 0 : .7 }); gsap.to('.cloud', { opacity: on ? 1 : .25, scale: on ? 1 : .8, duration: .6, ease: 'back.out(2)' })
@@ -554,20 +579,36 @@ fetch('https://api.github.com/repos/RohanS358/medsis/releases/latest').then(r =>
 // ---------- what each slide does as it comes, once it is there, and when the window changes ----------
 const first = id => choose($(`#${id} [data-film]`))
 const ENTER = {
-  hello() { show('today'); scene('Today', { at: 515, taken: ['morning'] }) }, papers() { picks.forEach(b => b.className = ''); $('.why').classList.add('idle'); $('.why').textContent = 'Move the papers around if you like. That is what she did, at her kitchen table.'; scatter(true) },
+  hello() { show('today'); scene('Today', { at: 515, taken: ['morning'] }) }, papers() { picks.forEach(b => b.className = ''); $('.why').classList.add('idle'); $('.why').textContent = 'You can also drag the papers around.'; scatter(true) },
   ask() { first('ask') }, say() { first('say') }, help() { calm(); scene('Today', { contacts: [ASHA] }) },
   day() { scene('Today', { at: 490, taken: [], habits: [] }); told = -1; hour(490) },
-  strips() { checked.clear(); scene('Meds'); tell({ set: { l: { meds: 'strips' }, strips: [] } }); $('.verdict').innerHTML = '<b>Three strips from Maya’s drawer</b><span class="small">Drag one over, or just press it.</span>'; gsap.set('.strip', { opacity: 1 }) },
+  strips() { checked.clear(); scene('Meds'); tell({ set: { l: { meds: 'strips' }, strips: [] } }); $('.verdict').innerHTML = '<b>Three strips from Maya’s drawer</b><span class="small">One to keep, one to ask about, one to take back.</span>'; gsap.set('.strip', { opacity: 1 }) },
   doctor() { first('doctor') }, more() { const b = $('#more .list button'); press(b, $$('#more .list button')); scene('Where it hurts') },
   family() { $$('.shares button').forEach(b => b.setAttribute('aria-checked', 'true')); scene('Family: how they are') },
   offline() { online(true); show('today'); scene('Today', { at: 515, taken: ['morning'] }); wires() }, how() { cells.forEach(c => { c.classList.remove('lit'); gsap.set($('em', c), { opacity: 0 }) }) },
 }
 const STAY = {
-  day() { if (still) return hour(780); const o = { v: 490 }; sweep = gsap.to(o, { v: 1270, duration: 7, ease: 'sine.inOut', onUpdate: () => hour(o.v) }) },
+  day() { if (still) return hour(780); const o = { v: 490 }; sweep = gsap.to(o, { v: 1270, duration: 7, ease: 'sine.inOut', onStart: () => gsap.to(hand, { opacity: 1, duration: .4 }), onUpdate: () => { hour(o.v); const b = $('#sun').getBoundingClientRect(); gsap.set(hand, { x: b.left + b.width / 2 - 20, y: b.top + b.height / 2 }) }, onComplete: hush }) },
   offline() { flow?.kill(); if (!still) flow = gsap.to('.wires path', { strokeDashoffset: -100, duration: 5, repeat: -1, ease: 'none' }) },
   how() { $('[data-path="2"]').click() },
 }
 const STAY_PUT = { papers: () => scatter(), offline: wires }
+
+// ---------- the hand: shows what to press or drag, until the visitor has done it on that slide ----------
+const hand = $('.hand'), tried = new Set(); let demo = null
+const middle = (el, fx = .5, fy = .6) => { const b = el.getBoundingClientRect(); return { x: b.left + b.width * fx - 20, y: b.top + b.height * fy - 4 } }
+const pointAt = s => () => middle($(s), .8, .55), onPhone = (fx, fy) => () => middle($('.glass'), fx, fy)
+const SHOWS = { hello: [onPhone(.86, .7)], papers: [pointAt('[data-pick="500"]'), pointAt('[data-pick="1000"]')], ask: [pointAt('#ask .chip:nth-child(2)')], say: [pointAt('#say .chip:nth-child(3)')], help: [pointAt('#chest')], strips: 'drag', doctor: [pointAt('#doctor .chip:nth-child(2)'), pointAt('#doctor .chip:nth-child(3)')], more: [pointAt('#more .list button:nth-child(2)')], family: [() => middle($('.shares .switch'))], offline: [() => middle($('.net .switch'))], how: [pointAt('[data-path="0"]'), pointAt('[data-path="1"]')] }
+const tap = (t, at) => t.to('.hand svg', { scale: .84, duration: .16, transformOrigin: '35% 10%' }, at).fromTo('.hand i', { scale: .4, opacity: 1 }, { scale: 1.9, opacity: 0, duration: .7, ease: 'power2.out' }, '<.08').to('.hand svg', { scale: 1, duration: .25, ease: 'back.out(3)' }, '<.1')
+function hush() { demo?.kill(); demo = null; gsap.to(hand, { opacity: 0, duration: .2, overwrite: true }) }
+function teach(id) {
+  const way = SHOWS[id]; if (!way || still || tried.has(id)) return
+  demo?.kill(); const t = demo = gsap.timeline({ delay: .5, repeat: -1, repeatDelay: 3.2, repeatRefresh: true })
+  if (way === 'drag') { const a = () => middle($('.strip')), b = onPhone(.5, .36); t.set(hand, { x: () => a().x + 40, y: () => a().y + 60 }).to(hand, { x: () => a().x, y: () => a().y, opacity: 1, duration: .6, ease: 'power3.out' }); tap(t).to(hand, { x: () => b().x, y: () => b().y, duration: 1.2, ease: 'power2.inOut' }, '+=.1').to(hand, { opacity: 0, duration: .3 }, '+=.2'); return }
+  t.set(hand, { x: () => way[0]().x + 46, y: () => way[0]().y + 60 }); way.forEach(w => { t.to(hand, { x: () => w().x, y: () => w().y, opacity: 1, duration: .7, ease: 'power3.out' }); tap(t); t.to({}, { duration: .35 }) }); t.to(hand, { opacity: 0, y: '+=20', duration: .35 })
+}
+const learnt = () => { tried.add(slides[at]?.id); hush() }
+addEventListener('pointerdown', e => { if (!e.target.closest('.nav, .bar') && e.target.closest('button, a, .sheet, .strip, input')) learnt() }, true)
 
 // ---------- opening ----------
 const start = Math.max(0, slides.findIndex(s => '#' + s.id === location.hash))
