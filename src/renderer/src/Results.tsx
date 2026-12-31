@@ -2,7 +2,7 @@ import { ArrowDown, ArrowRight, ArrowUp, Plus } from 'lucide-react'
 import { useState } from 'react'
 import type { Entry, Overview, Series } from '../../shared/types.ts'
 import { ago, human } from '../../shared/dates.ts'
-import { mark, MAIN, shown } from '../../shared/summary.ts'
+import { mark, MAIN, moved, shown } from '../../shared/summary.ts'
 import { api } from './api.ts'
 import { grow } from './motion.ts'
 import { EntryForm } from './History.tsx'
@@ -21,7 +21,7 @@ export function Flag({ s }: { s: Series }) {
   const m = mark(s)
   if (!m) return null
   const arrow = m.is === 'Inside' ? '\u2713' : m.is === 'Higher' ? '\u2191' : '\u2193'
-  return <b className={`flag ${m.is === 'Inside' ? 'is-good' : m.critical ? 'is-critical' : 'is-out'}`}><i aria-hidden="true">{m.critical ? arrow + arrow : arrow}</i>{m.is === 'Inside' ? 'In range' : m.critical ? `Critical, ${m.is.toLowerCase()}` : m.is}</b>
+  return <b className={`flag ${m.is === 'Inside' ? 'is-good' : m.critical ? 'is-critical' : 'is-out'}`}><i aria-hidden="true">{m.critical ? arrow + arrow : arrow}</i>{m.is === 'Inside' ? 'In range' : `${m.critical ? 'Critical, ' : ''}${m.is === 'Higher' ? 'above range' : 'below range'}`.replace(/^[ab]/, c => c.toUpperCase())}</b>
 }
 
 export function Results() {
@@ -36,7 +36,7 @@ export function Results() {
           return (
             <section key={s.key} className="chart">
               <header><h2><Words>{s.label}</Words></h2><p className="figure">{shown(last)}<small>{s.unit}</small></p>
-                <p className="move"><Way size={18} aria-label={last.value < first.value ? 'Down' : last.value > first.value ? 'Up' : 'The same'} />from {shown(first)} <Flag s={s} /></p></header>
+                <p className="move">{first !== last && <><Way size={18} aria-hidden="true" />{`${moved(first, last)} ${shown(first)}`.replace(/^./, c => c.toUpperCase())}</>} <Flag s={s} /></p></header>
               <Plot s={s} own={own} />
               {own.length > 0 && <p className="key" ref={grow}><i className="dot" />From your papers<i className="dot own" />Measured by you</p>}
               {s.doctorSays ? <p className="says" title={`The doctor, ${human(s.doctorSays.date)}`}>"{s.doctorSays.text}" <Chip small refs={[s.doctorSays.ref]} /></p> : null}
