@@ -1,0 +1,17 @@
+# Credits and licences
+
+Medsis's own code is under the MIT licence. These parts, which come with it, are not:
+
+| Part | Where | Licence |
+|---|---|---|
+| **HFC Female voice** (Piper, `en_US-hfc_female-medium`), trained on the Hi-Fi-CAPTAIN corpus by NICT | `resources/voice` | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): **non-commercial use only**, with credit |
+| Nemotron Speech Streaming (English, 0.6B) by NVIDIA, converted for sherpa-onnx | `resources/ear` | [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/), copy and notice in that folder |
+| eSpeak NG pronunciation data | `resources/voice/espeak-ng-data` | GPL-3.0 |
+| sherpa-onnx speech engine, which includes eSpeak NG code | `node_modules/sherpa-onnx-*` | Apache-2.0, with GPL-3.0 parts |
+| Rethink Sans font | `src/renderer/src/fonts` | SIL Open Font License 1.1 |
+| Mukta font by Ek Type | `resources/nepali` | SIL Open Font License 1.1 |
+| ARAP 001 font by Agni Raj Poudel, converted to Unicode, enlarged and spaced with `tools/nepali-font.py` | `resources/nepali` | The download names its maker but no licence; ask before giving the app to others |
+
+So the packaged app as a whole may not be sold. Before any commercial use, replace the voice (for example with Piper's `en_GB-cori-medium`, whose recordings are public domain) and get advice on the GPL parts.
+
+The AI comes with the app, in `resources/ai` (fetched by `npm run ai`): the Ollama engine, which includes llama.cpp (both MIT), and the model Qwen3.5 2B by Alibaba Cloud. The model's licence is the text file beside it in `resources/ai/models/blobs`.
