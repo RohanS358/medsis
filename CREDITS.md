@@ -1,6 +1,6 @@
 # Credits and licences
 
-Medsis's own code is under the MIT licence. These parts, which come with it, are not:
+Medsis's own code is under the MIT licence, in [LICENSE](LICENSE). These parts, which come with it, are not:
 
 | Part | Where | Licence |
 |---|---|---|
@@ -10,7 +10,6 @@ Medsis's own code is under the MIT licence. These parts, which come with it, are
 | sherpa-onnx speech engine, which includes eSpeak NG code | `node_modules/sherpa-onnx-*` | Apache-2.0, with GPL-3.0 parts |
 | Rethink Sans font | `src/renderer/src/fonts` | SIL Open Font License 1.1 |
 | Mukta font by Ek Type | `resources/nepali` | SIL Open Font License 1.1 |
-| ARAP 001 font by Agni Raj Poudel, converted to Unicode, enlarged and spaced with `tools/nepali-font.py` | `resources/nepali` | The download names its maker but no licence; ask before giving the app to others |
 
 So the packaged app as a whole may not be sold. Before any commercial use, replace the voice (for example with Piper's `en_GB-cori-medium`, whose recordings are public domain) and get advice on the GPL parts.
 
