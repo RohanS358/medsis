@@ -26,17 +26,19 @@ jobs:
         run: |
           version=$(node -p "require('./package.json').version"); tag=v$version
           if [[ $REF == refs/tags/* && $REF != refs/tags/$tag ]]; then echo "The tag is ${REF#refs/tags/}, but package.json says $version"; exit 1; fi
+          state=$(gh release view "$tag" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2> /dev/null || echo none)
+          # What people may have downloaded is never replaced.
+          if [ "$state" = false ]; then echo "::notice::$tag is already published. Nothing to do."; exit 0; fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           awk -v v="## $version" 'index($0, v) == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
           test -s notes.md || { echo "CHANGELOG.md has nothing about $version"; exit 1; }
           cat docs/release-notes.md >> notes.md
-          if gh release view "$tag" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            test "$(gh release view "$tag" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true || { echo "$tag is already published"; exit 1; }
-            gh release edit "$tag" -R "$GITHUB_REPOSITORY" --notes-file notes.md
+          if [ "$state" = true ]; then gh release edit "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --notes-file notes.md
           else gh release create "$tag" -R "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" --title "Medsis $version" --notes-file notes.md; fi
 
   desktop:
     needs: draft
+    if: needs.draft.outputs.tag != ''
     strategy:
       fail-fast: false
       matrix:
@@ -88,7 +90,7 @@ jobs:
 
   phone:
     needs: draft
-    if: github.event_name == 'push' || inputs.only == 'all' || inputs.only == 'phone'
+    if: needs.draft.outputs.tag != '' && (github.event_name == 'push' || inputs.only == 'all' || inputs.only == 'phone')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     permissions: { contents: write }
