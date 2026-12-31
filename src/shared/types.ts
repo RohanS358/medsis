@@ -140,6 +140,7 @@ export interface Contact { id: number; name: string; relation: string; phone: st
 /** What one contact receives. Everything Maya did not share is simply absent. */
 export interface Update {
   from: string; at: string; shares: Shares
+  /** Names this one copy, so that the family's app can confirm it. Only over the home Wi-Fi, and missing from an older Medsis. */ version?: string
   /** `quiet`: Medsis asked how it is and got no answer. `mistake`: she took it back after it had arrived. */
   episodes: { id: number; what: string; urgent: boolean; said: string; at: string; over: string | null; quiet: boolean; mistake: boolean; story: string; reply: string }[]
   notes: { id: number; text: string; at: string; reply: string }[]

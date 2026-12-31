@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
-import { existsSync, mkdtempSync, readFileSync } from 'node:fs'
+import { existsSync, ftruncateSync, mkdtempSync, openSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, test } from 'node:test'
 import { openAccount } from '../src/main/account.ts'
 import type { Ai } from '../src/main/ai.ts'
 import { createBackend } from '../src/main/backend.ts'
-import { fetchUpdate, isHome, openUpdate, sealUpdate } from '../src/main/family.ts'
+import { addressee, fetchUpdate, isHome, openUpdate, sealUpdate, sendReply, sendSeen } from '../src/main/family.ts'
+import { createServer } from 'node:http'
 import { keychain } from './app.ts'
 import { DEFAULTS, type Notice } from '../src/main/reminders.ts'
 
@@ -64,6 +65,34 @@ test('logging out closes her window, not the sharing: also after a restart', asy
   let m = await open(); await m.call('signUp', ['Maya', 'tea-shop-2026', 'maya']); m.api.saveContact({ name: 'Asha', relation: '', phone: '', shares: all }); await m.api.setSharing(true)
   const c = code(); await m.call('signOut', []); await assert.rejects(m.call('overview', []), /sign in/); assert.equal((await fetchUpdate(`127.0.0.1:${port}`, c)).from, 'Maya')
   m.close(); m = await open(); assert.equal(m.account.isOpen(), false); assert.equal((await fetchUpdate(`127.0.0.1:${port}`, c)).from, 'Maya'); m.close()
+})
+test('"it has reached Asha" only after her Medsis has opened it', async () => {
+  const port = PORT + 600, at = `127.0.0.1:${port}`, url = (kind: string) => `http://${at}/${kind}/${addressee(c.code)}`, m = await createBackend({ ...base, dataDir: dir(), port }); after(() => m.close())
+  await m.api.signUp('Maya', 'tea-shop-2026', 'maya'); m.api.saveContact({ name: 'Asha', relation: '', phone: '', shares: all }); m.api.saveContact({ name: 'Ram', relation: '', phone: '', shares: all }); await m.api.setSharing(true)
+  const [c, other] = m.api.overview().contacts, told = () => m.api.overview().episodes.map(e => e.told[0].state).join(), seen = () => m.api.overview().contacts[0].seenAt
+  const post = (box: Buffer, to = url('seen')) => fetch(to, { method: 'POST', body: new Uint8Array(box) }).then(r => r.status, () => 404) // too long is cut off
+  await m.api.ask(null, 'I have chest pain'); assert.equal(told(), 'waiting')
+  // A stranger repeats the request, which can be read on the Wi-Fi; a connection breaks; an older Medsis never confirms.
+  const raw = Buffer.from(await (await fetch(url('update'))).arrayBuffer()); await fetch(url('update')).then(r => r.body!.cancel()); await fetchUpdate(at, c.code)
+  assert.equal(told(), 'waiting'); assert.equal(seen(), null)
+  // Forged: the update itself sent back, made up, for another purpose, or by another contact.
+  const { version } = openUpdate(raw, c.code); assert.ok(version)
+  for (const [box, to] of [[raw], [Buffer.from('x'.repeat(200))], [sealUpdate({ version }, c.code)], [sealUpdate({ version }, c.code, 'reply')], [sealUpdate({ version }, 'A'.repeat(32), 'seen')], [sealUpdate({ version: '0'.repeat(32) }, c.code, 'seen')], [sealUpdate({}, c.code, 'seen')], [sealUpdate({ version }, other.code, 'seen'), `http://${at}/seen/${addressee(other.code)}`]] as [Buffer, string?][]) assert.equal(await post(box, to), 404)
+  assert.equal(told(), 'waiting'); assert.equal(seen(), null)
+  // The real one, and the same one again after something new has happened.
+  const receipt = sealUpdate({ version }, c.code, 'seen'); assert.equal(await post(receipt), 200); assert.equal(told(), 'reached'); const first = seen(); assert.ok(first)
+  await m.api.ask(null, 'I fainted'); assert.equal(await post(receipt), 404); assert.equal(told(), 'reached,waiting'); assert.equal(seen(), first)
+  await sendSeen(at, c.code, (await fetchUpdate(at, c.code)).version!); assert.equal(told(), 'reached,reached')
+  // An answer proves it too, also when the update came as a file. Only for something this person was shown.
+  await m.api.ask(null, 'I hit my head'); await assert.rejects(sendReply(at, c.code, { item: 'e99', words: 'I have seen it' }), /did not take/); await sendReply(at, c.code, { item: 'e3', words: 'I have seen it' }); assert.equal(told(), 'reached,reached,reached'); assert.equal(m.api.overview().episodes[2].told[0].reply, 'I have seen it')
+})
+test('an answer without end is cut off', async () => {
+  let sent = 0
+  const big = createServer((_q, s) => { const k = Buffer.alloc(1 << 16), go = () => { while (sent < 4e8 && !s.destroyed) { sent += k.length; if (!s.write(k)) return void s.once('drain', go) } s.end() }; go() }).listen(PORT + 700, '127.0.0.1'); after(() => { big.closeAllConnections(); big.close() })
+  await assert.rejects(fetchUpdate(`127.0.0.1:${PORT + 700}`, 'A'.repeat(32)), /not a Medsis update/); assert.ok(sent < 3e7, `${sent} bytes were taken`)
+  file = Buffer.alloc(6e6); await assert.rejects(asha.api.openUpdateFile(), /not a Medsis update/); file = null
+  const m = await createBackend({ ...base, dataDir: dir(), port: PORT + 800, pickFiles: async () => [big1] }), big1 = join(dir(), 'big.pdf'); after(() => m.close()); ftruncateSync(openSync(big1, 'w'), 31e6)
+  await m.api.signUp('Hari', 'password-1-x', 'patient'); assert.match((await m.api.addPapers()).problems[0], /too large/)
 })
 test('a danger sign reaches the family once, with no details on screen', async () => {
   told.length = 0; now = '2026-12-28T12:05'; await maya.api.ask(null, 'I have chest pain'); await asha.api.checkPeople(); await asha.api.checkPeople()

@@ -18,16 +18,19 @@ const derive = (code: string, use: string) => Buffer.from(hkdfSync('sha256', pla
 export const addressee = (code: string) => derive(code, 'id').toString('hex').slice(0, 32)
 export const CODE_LENGTH = 32 // about 157 bits
 export const PORT = 47600
+/** An update is a few hundred kilobytes at most. The phone has the same limit. */
+export const MAX_UPDATE = 5e6
 
-/** `use` keeps the two directions apart: an update can never be passed off as a reply. */
-export function sealUpdate(u: object, code: string, use: 'key' | 'reply' = 'key'): Buffer {
+/** `use` keeps the messages apart: an update can never be passed off as a reply, nor as the receipt for itself. */
+type Use = 'key' | 'reply' | 'seen'
+export function sealUpdate(u: object, code: string, use: Use = 'key'): Buffer {
   const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', derive(code, use), iv), id = Buffer.from(addressee(code))
   c.setAAD(id)
   return Buffer.concat([Buffer.from('MEDSIS1'), id, iv, c.update(JSON.stringify(u), 'utf8'), c.final(), c.getAuthTag()])
 }
-export function openUpdate<T = Update>(b: Buffer, code: string, use: 'key' | 'reply' = 'key'): T {
+export function openUpdate<T = Update>(b: Buffer, code: string, use: Use = 'key'): T {
   const id = Buffer.from(addressee(code))
-  if (b.length < 80 || b.subarray(0, 7).toString() !== 'MEDSIS1') throw new Error('This is not a Medsis update')
+  if (b.length < 80 || b.length > MAX_UPDATE || b.subarray(0, 7).toString() !== 'MEDSIS1') throw new Error('This is not a Medsis update')
   if (!b.subarray(7, 39).equals(id)) throw new Error('This update is for someone else, or the code is not right')
   try {
     const d = createDecipheriv('aes-256-gcm', derive(code, use), b.subarray(39, 51)); d.setAAD(id); d.setAuthTag(b.subarray(-16))
@@ -67,7 +70,7 @@ export const homeAddress = () => Object.entries(networkInterfaces()).filter(([n]
 
 /** What the family can say back with one tap. Fixed words, so nothing else can be put on her screen. */
 export const REPLIES = ['I am calling you now', 'I am coming to you', 'I have seen it']
-export interface Door { update(id: string): Buffer | null; /** True if it was hers to take. */ reply(id: string, sealed: Buffer): boolean }
+export interface Door { update(id: string): Buffer | null; /** True if it was hers to take. */ reply(id: string, sealed: Buffer): boolean; /** The receipt: their app could open the update. True if it was a real one. */ seen(id: string, sealed: Buffer): boolean }
 
 const body = (req: IncomingMessage) => new Promise<Buffer | null>(ok => { const all: Buffer[] = []; let n = 0; req.on('data', d => { n += d.length; if (n > 2000) { ok(null); req.destroy() } else all.push(d) }); req.on('end', () => ok(Buffer.concat(all))); req.on('error', () => ok(null)) })
 const open = new Map<number, { server: Server; doors: Set<Door> }>()
@@ -80,11 +83,11 @@ export async function startSharing(door: Door, port = PORT): Promise<() => void>
   if (!open.has(port)) {
     const doors = new Set<Door>()
     const server = createServer(async (req, res) => {
-      const [, kind, id] = req.url?.match(/^\/(update|reply)\/([0-9a-f]{32})$/) ?? [], near = isHome(req.socket.remoteAddress ?? '')
+      const [, kind, id] = req.url?.match(/^\/(update|reply|seen)\/([0-9a-f]{32})$/) ?? [], near = isHome(req.socket.remoteAddress ?? '')
       let out: Buffer | null = null
       try {
         if (near && id && kind === 'update' && req.method === 'GET') for (const d of doors) out ??= d.update(id)
-        if (near && id && kind === 'reply' && req.method === 'POST') { const b = await body(req); if (b && [...doors].some(d => d.reply(id, b))) out = Buffer.from('ok') }
+        if (near && id && (kind === 'reply' || kind === 'seen') && req.method === 'POST') { const b = await body(req); if (b && [...doors].some(d => d[kind](id, b))) out = Buffer.from('ok') }
       } catch (e) { console.error('sharing:', (e as Error).message); out = null }
       res.writeHead(out ? 200 : 404, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' }).end(out ?? undefined)
     })
@@ -107,8 +110,19 @@ export async function sendReply(address: string, code: string, reply: { item: st
   const res = await fetch(`${homeUrl(address)}/reply/${addressee(code)}`, { method: 'POST', body: new Uint8Array(sealUpdate(reply, code, 'reply')), signal: AbortSignal.timeout(5000), redirect: 'error' }).catch(away)
   if (!res.ok) throw new Error('The other laptop did not take the reply. Please call instead.')
 }
+/** Tells her Medsis that this update was opened and kept here. If it gets lost, the next one is confirmed instead. */
+export async function sendSeen(address: string, code: string, version: string): Promise<void> {
+  await fetch(`${homeUrl(address)}/seen/${addressee(code)}`, { method: 'POST', body: new Uint8Array(sealUpdate({ version }, code, 'seen')), signal: AbortSignal.timeout(5000), redirect: 'error' }).catch(() => {})
+}
 export async function fetchUpdate(address: string, code: string): Promise<Update> {
   const res = await fetch(`${homeUrl(address)}/update/${addressee(code)}`, { signal: AbortSignal.timeout(5000), redirect: 'error' }).catch(away)
   if (!res.ok) throw new Error('The other laptop did not recognise this code. Sharing may have been turned off.')
-  return openUpdate(Buffer.from(await res.arrayBuffer()), code)
+  return openUpdate(await atMost(res, MAX_UPDATE), code)
+}
+/** Whoever answers may send without end, so it is counted while it arrives. */
+async function atMost(res: Response, most: number): Promise<Buffer> {
+  const all: Uint8Array[] = []
+  let n = 0
+  for await (const part of res.body ?? []) { n += part.length; if (n > most) throw new Error('This is not a Medsis update'); all.push(part) }
+  return Buffer.concat(all)
 }
