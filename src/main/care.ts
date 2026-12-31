@@ -74,8 +74,11 @@ export function cards(m: Moment): Card[] {
   // While a check is waiting, its warning does not say the same thing twice.
   const followed = new Set(due.map(e => e.entryId))
 
+  // "Take something sugary" is for the day she measured it, not for the days after. It stays on her page.
+  const old = new Set(m.alerts.filter(a => a.level === 'urgent').flatMap(a => m.entries.filter(e => e.category === 'reading' && !!e.data.when && e.data.when < day && a.refs.some(r => r.kind === 'you' && r.entryId === e.id)).map(e => e.id)))
+
   // 1. Warnings from what she wrote. An urgent one comes back every day until it is no longer true.
-  const warn = (level: Alert['level']) => { for (const a of m.alerts) if (a.level === level && !a.refs.some(r => r.kind === 'you' && followed.has(r.entryId))) {
+  const warn = (level: Alert['level']) => { for (const a of m.alerts) if (a.level === level && !a.refs.some(r => r.kind === 'you' && (followed.has(r.entryId) || old.has(r.entryId)))) {
     add({ key: `alert:${a.title}${a.level === 'urgent' ? ':' + day : ''}`, tone: a.level === 'urgent' ? 'red' : 'amber', level: a.level, icon: a.level === 'urgent' ? 'urgent' : 'alert', title: a.title, emergency: a.emergency, detail: a.body, say: a.say ?? [a.title + '.', a.body], refs: a.refs.toSorted((x, y) => Number(x.kind === 'you') - Number(y.kind === 'you')), answers: [OK, { id: 'see', label: 'Show me', icon: 'see', go: 'history', quiet: true }] })
   } }
   warn('urgent')

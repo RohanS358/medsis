@@ -11,10 +11,11 @@ import { humanise } from '../shared/dates.ts'
 import { chooseLines, type Ai, type AiMessage } from './ai.ts'
 import type { Core } from './core.ts'
 import type { Fact } from './facts.ts'
-import { danger, isQuestion, SOMEONE_ELSE, understand, type Me, type Plan } from './companion.ts'
+import { danger, isQuestion, understand, type Me, type Plan } from './companion.ts'
 import { findMedicine, penicillinIn } from './history.ts'
 import { ref, type Record } from './record.ts'
-import { notSaid, pickTool, quickTool, runTool, suspect } from './tools.ts'
+import { oddDose, SOMEONE_ELSE } from './tablets.ts'
+import { notSaid, pickTool, quickTool, runTool, suspect, toBeSure } from './tools.ts'
 
 export interface World { docs: Doc[]; record: Record; facts: Fact[]; entries: Entry[]; core: Core; today: string; now: string; me: Me; advice: Advice[] }
 export type Reply = Plan
@@ -76,6 +77,9 @@ export async function answer(w: World, ai: Ai, question: string, before: Message
 
   // 2. What rules are sure of, one thing at a time: "I took my tablets but my head hurts" is two. Whatever is left over still reaches the AI.
   const clean = question.replace(/^(hi+|hello|hey+|namaste)[ ,!.]+(?!there|medsis|again|friend|how are)(?=\w)/i, ''), parts = isQuestion(clean) || clean.includes('?') ? [clean] : pieces(clean)
+  // What she took is judged from everything she said, and then nothing in it is ticked piece by piece.
+  const odd = parts.length > 1 ? oddDose(w, clean) : null
+  if (odd) return merge([odd, ...parts.map(p => oddDose(w, p) ? null : understand(w, p)).filter(p => p !== null && !p.acts?.some(a => a.do === 'tick')) as Plan[]])
   const plans = parts.map(p => understand(w, p)), whole = understand(w, clean)
   if (parts.length < 2 || !plans.some(Boolean)) { if (whole) return whole }
   else {
@@ -100,8 +104,8 @@ async function think(w: World, ai: Ai, question: string, before: Message[], sign
     const call = quickTool(w, question) ?? await pickTool(w, ai, question, previous, signal)
     reply = await runTool(call, { w, ai, question, previous, signal })
     if (!isQuestion(question) && !SOMEONE_ELSE.test(question) && !/^(please )?(remind|add|delete|remove|change|ask|tell)\b/i.test(question)) {
-      const like = (await suspect(ai, question, signal).catch(e => { if (signal.aborted) throw e; return null }))?.toLowerCase()
-      if (like) { const beside = reply.kind === 'unknown' || reply.kind === 'chosen'; return { ...reply, kind: beside ? 'rule' : reply.kind, lines: beside ? undefined : reply.lines, ask: undefined, text: `I want to be sure. Is it ${like}? Then tap here, and I will get you help.${beside ? '' : ` ${reply.text}`}`, quick: [{ label: `Yes, ${like}`, icon: 'alert', ask: `I have it now: ${like}` }] } }
+      const like = (await suspect(ai, question, signal).catch(e => { if (signal.aborted) throw e; return null }))
+      if (like) { const beside = reply.kind === 'unknown' || reply.kind === 'chosen'; return { ...reply, kind: beside ? 'rule' : reply.kind, lines: beside ? undefined : reply.lines, ask: undefined, ...toBeSure(like, beside ? '' : reply.text) } }
     }
   } catch (e) {
     if (signal.aborted) throw e
@@ -189,7 +193,7 @@ const SORT_EXAMPLES: [string, object][] = [
 
 /** One thing at a time: "..., my calves ache" is a new piece, "..., they make me itch" belongs to the last one. */
 export const pieces = (text: string) => text.split(/(?:\.(?!\d)|[;!?\n])+|,\s*(?:and\s+|but\s+)?(?=(?:i|my|i'm|i've|i'd)\b)|(?<=\S+\s+\S+\s+\S+\s+)\b(?:and|but)\s+(?=(?:i|my|i'm|i've)\b)/i)
-  .map(p => p.trim()).filter(Boolean).reduce<string[]>((all, p) => (/^(they|it|which|that)\b/i.test(p) && all.length ? [...all.slice(0, -1), `${all.at(-1)}, ${p}`] : [...all, p]), []).slice(0, 8)
+  .map(p => p.trim()).filter(Boolean).reduce<string[]>((all, p) => (/^((they|it|which|that)\b|my \w+( and (my )?\w+)*$)/i.test(p) && all.length ? [...all.slice(0, -1), `${all.at(-1)}, ${p}`] : [...all, p]), []).slice(0, 8)
 
 export async function readOwnWords(ai: Ai, text: string, signal: AbortSignal): Promise<{ category: Entry['category']; data: { [k: string]: string } }[]> {
   const out: { category: Entry['category']; data: { [k: string]: string } }[] = []
