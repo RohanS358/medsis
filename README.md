@@ -160,49 +160,24 @@ Voice is optional and offline. Medsis can read answers aloud, and explains cards
 
 ### The whole system
 
-```mermaid
-flowchart TB
-  subgraph laptop["Laptop: Electron, works offline"]
-    direction TB
-    UI["Window: React<br/>cannot reach the internet"]
-    BE["Backend<br/>one function for each action"]
-    RULES["Rules in TypeScript<br/>record, advice, danger signs, cards, goals"]
-    CORE["Search and spelling<br/>Rust, compiled to WebAssembly"]
-    AI["AI engine inside the app<br/>Qwen3.5 2B on 127.0.0.1"]
-    VOICE["Voice and listening<br/>processes of their own"]
-    DB[("SQLite in memory<br/>one locked file on disk")]
-    UI <-->|"fixed list of calls"| BE
-    BE --> RULES --> CORE
-    BE <-->|"picks a tool"| AI
-    BE --- VOICE
-    BE <--> DB
-  end
-  subgraph phone["Phone: native Android, no AI"]
-    direction TB
-    PUI["Jetpack Compose, widgets, alerts"]
-    PR["The same rules in Kotlin"]
-    PDB[("Locked storage")]
-    PUI <--> PR <--> PDB
-  end
-  subgraph family["Family's Medsis"]
-    F["Read-only summary"]
-  end
-  RULES -.->|"writes down its results,<br/>the phone's tests must match them"| PR
-  BE <-->|"home Wi-Fi, sealed"| F
-  PR <-->|"home Wi-Fi, sealed"| F
-  BE -.->|"switched off"| S["Optional server<br/>Postgres, sees only sealed data"]
-```
+<img src="docs/architecture.svg" alt="Architecture: on the laptop, the window asks the backend, rules read one record made from her papers, and the AI only picks a tool. The phone runs the same rules without AI. Family get a sealed, read-only summary over the home Wi-Fi. The online half is switched off" width="100%">
+
+*Teal is ordinary tested code, coral is the AI, dark is encrypted. The drawing is a file of its own: [open it large](docs/architecture.svg).*
 
 ### From papers to one record
 
 ```mermaid
 flowchart LR
-  PDF["PDF with text"] --> L["Lines, each with<br/>its page and place"]
-  PH["Photo"] --> SEE["The AI copies the print"] --> CMP["She compares it<br/>with the photo"] --> L
-  L --> R["Record: medicines, results,<br/>visits, allergies"]
-  R --> D["Where papers disagree:<br/>who decided, who only copied"]
-  R --> A["What a doctor asked for:<br/>jobs, things to report, habits"]
-  D & A --> F["Facts, each with its sources"]
+  PDF["PDF with text"]:::plain --> L["Lines, each with<br/>its page and place"]:::rule
+  PH["Photo: the AI copies the print,<br/>and she compares it"]:::ai --> L
+  L --> R["One record:<br/>medicines, results,<br/>visits, allergies"]:::rule
+  R --> D["Where papers disagree:<br/>who decided,<br/>who only copied"]:::rule --> F["Facts, each<br/>with its sources"]:::out
+  R --> A["What a doctor asked:<br/>jobs, things to report,<br/>habits"]:::rule --> F
+  classDef rule fill:#dff3f1,stroke:#12b8b0,color:#102e30
+  classDef ai fill:#fdeee9,stroke:#d97f6c,color:#102e30
+  classDef red fill:#f8dfdf,stroke:#a42528,color:#102e30
+  classDef out fill:#195a5f,stroke:#195a5f,color:#ffffff
+  classDef plain fill:#ffffff,stroke:#c9c4bc,color:#102e30
 ```
 
 A photo counts only after she has compared it. Dates, names and doses that can't be read for certain are left open, and it says so.
@@ -213,15 +188,20 @@ PDFs with real text, and photos the person has checked. It knows the common name
 
 ```mermaid
 flowchart TD
-  M["What she says"] --> D{"Danger sign, too many tablets,<br/>thoughts of suicide?<br/>rules, about 0 ms"}
-  D -->|yes| H["Help first: numbers to call.<br/>Written down, family told, asked again"]
-  D -->|no| P{"Plain request?<br/>rules"}
-  P -->|"I took my tablets, 172/98"| DO["Done at once, with Undo"]
-  P -->|"dose, result, visit, meaning"| T
-  P -->|no| MODEL["Model picks 1 of 17 tools<br/>from those that fit"]
-  MODEL --> T["The tool runs: rules only"]
-  MODEL -.->|"it sounds like a danger"| Q["Asks: is it chest pain?<br/>Nothing is urgent until she says yes"]
-  T --> OUT["Lines with their sources,<br/>or a change that waits for Yes"]
+  M(["What she says"]):::plain --> D{{"1 · Danger sign, too many tablets, thoughts of suicide?"}}:::rule
+  D -->|yes| H["Help first: numbers to call.<br/>Written down, family told, asked again"]:::red
+  D -->|no| P{{"2 · Something the rules know for certain?"}}:::rule
+  P -->|"I took my tablets, 172/98"| DO["Done at once,<br/>with Undo"]:::out
+  P -->|"a dose, a result, a visit"| T["4 · The tool runs"]:::rule
+  P -->|no| MODEL["3 · The AI picks one of 17 tools,<br/>only from those that fit"]:::ai
+  MODEL --> T
+  MODEL -.->|"it sounds like a danger"| Q["Asks: is it chest pain?<br/>Nothing is urgent until she says yes"]:::red
+  T --> OUT["Lines with their sources,<br/>or a change that waits for Yes"]:::out
+  classDef rule fill:#dff3f1,stroke:#12b8b0,color:#102e30
+  classDef ai fill:#fdeee9,stroke:#d97f6c,color:#102e30
+  classDef red fill:#f8dfdf,stroke:#a42528,color:#102e30
+  classDef out fill:#195a5f,stroke:#195a5f,color:#ffffff
+  classDef plain fill:#ffffff,stroke:#c9c4bc,color:#102e30
 ```
 
 The model answers in a fixed JSON shape that lists only the tools allowed for this question, so it can't produce anything else. The 17 tools are: which medicines now, about one medicine, check a strip, results, targets, what is coming up, where papers disagree, allergies, search the papers, how I feel, my history, save, change or remove history, set a reminder, add a question for the doctor, and "not about health".
@@ -403,13 +383,13 @@ The photos were made from the PDFs, not taken with a phone.
 
 ```mermaid
 flowchart LR
-  PR["Pull request"] --> C1["laptop: types, 145 tests,<br/>known advisories"] & C2["core: Rust"] & C3["phone: 109 tests"] & C4["app: the real app,<br/>7 runs on a virtual screen"]
-  C1 & C2 & C3 & C4 --> MAIN["main"]
-  MAIN --> TAG["tag v1.2.3"]
-  TAG --> DR["Draft release<br/>notes from CHANGELOG"]
-  DR --> LX["Linux"] & WI["Windows"] & MA["macOS"] & AN["Android"]
-  LX & WI & MA --> TRY["Install it, open it,<br/>ask its own AI"]
-  TRY & AN --> PUB["Published"]
+  PR["Pull request"]:::plain --> C["Checks:<br/>types and 145 laptop tests<br/>109 phone tests, Rust core<br/>known advisories<br/>the real app, 7 runs"]:::rule --> MAIN["main"]:::out --> TAG["tag v1.2.3"]:::plain
+  TAG --> B["Built on<br/>Linux, Windows,<br/>macOS, Android"]:::rule --> TRY["Installed, opened,<br/>and its own AI<br/>asked a question"]:::ai --> PUB["Published"]:::out
+  classDef rule fill:#dff3f1,stroke:#12b8b0,color:#102e30
+  classDef ai fill:#fdeee9,stroke:#d97f6c,color:#102e30
+  classDef red fill:#f8dfdf,stroke:#a42528,color:#102e30
+  classDef out fill:#195a5f,stroke:#195a5f,color:#ffffff
+  classDef plain fill:#ffffff,stroke:#c9c4bc,color:#102e30
 ```
 
 - [`check.yml`](.github/workflows/check.yml) runs on every pull request and on `main`.
