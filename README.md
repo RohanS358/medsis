@@ -115,6 +115,41 @@ All desktop films below are recorded from the real app by [`docs/record.ts`](doc
 </tr>
 </table>
 
+### Outside the app: widgets and alerts
+
+She should not have to open an app to look after herself. The phone app has **17 home-screen widgets**, and several can be ticked right there.
+
+<img src="docs/phone-widgets.png" alt="Three phone home screens with Medsis widgets: the day under the sky, the medicine due now with a tick, organs as rings, medicines today, a body that turns green, the streak, latest results, how are you, a month, steps, days until the visit and a help button" width="100%">
+
+<sub>The widgets are drawn by the app's own code with the sample papers, and placed here on plain phones.</sub>
+
+<table>
+<tr>
+<td width="34%"><img src="docs/gifs/phone-alerts.gif" alt="A card over other apps says Time for Metformin. She can put it off or tick it, and the notification and widgets follow at once"></td>
+<td valign="top">
+
+**When a tablet is due**
+
+- **A card over whatever is open** names the medicine, with the picture she chose for it. The phone vibrates like a heartbeat for two minutes, then now and then until she answers. She allows this card once, and it never comes during a call.
+- **Two answers only:** done, or remind me later, with a time to choose. Later never goes past the hour, because a late nudge could cause a double dose.
+- **A notification with today's bar** fills up as goals are done, and has buttons for the next few.
+- **On a locked screen** it says only "Time for your medicine", so nobody else reads which one.
+- **One tick counts everywhere:** the card, the notification, the widgets and the app follow at once.
+
+<sub>Recorded from <a href="phone/ui.html"><code>phone/ui.html</code></a>, the clickable copy of the phone's screens.</sub>
+
+</td>
+</tr>
+</table>
+
+| Kind | Widgets |
+|---|---|
+| **Do it now** | What is due, with one tick · All of today's medicines · Daily goals · What matters now, with rings · Three faces for "How are you?" |
+| **See the day** | Medicines under the sky of this hour · The next one, by picture and name · How much of today is done · Steps |
+| **See the body** | The body, greener with each thing done · A ring for each organ · Latest results |
+| **Keep going** | Streak and what is next · Days in a row and this week · Every day that was kept |
+| **Be ready** | Days until the visit · Help, which opens the phone with the ambulance number |
+
 ## What it does
 
 | She says | What happens, without the AI |
