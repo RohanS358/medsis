@@ -349,49 +349,48 @@ On 31 December the app was audited as a stranger would, and it failed where it m
 
 ## Benchmarks
 
-Measured on 31 December 2026 with Qwen3.5 2B, on an Intel i7-14650HX with 16 GB, Linux. "Graphics card" is an RTX 4060 Laptop. "Processor only" uses 4 threads and no graphics card (`MEDSIS_CPU=1`), to stand in for an ordinary laptop.
+Measured on 31 December 2026 on one computer, set up in two ways:
+
+| | Processor only | Normal laptop, with its graphics card |
+|---|---|---|
+| **Stands in for** | An ordinary laptop | The computer as it is |
+| **CPU** | 4 threads of an Intel i7-14650HX | Intel i7-14650HX, 16 cores, 24 threads |
+| **GPU** | None | NVIDIA RTX 4060 Laptop, 8 GB |
+| **Memory** | 16 GB | 16 GB |
+| **Memory the AI used** | 3.6 GB at most | Not measured |
+| **OS** | Linux | Linux |
+| **Model** | Qwen3.5 2B, a 2.7 GB file | Qwen3.5 2B, a 2.7 GB file |
+| **Context** | 4096 tokens | 4096 tokens |
+| **Environment** | `MEDSIS_CPU=1` | None |
+| **Command** | `MEDSIS_CPU=1 npm run eval` | `npm run eval` |
+
+It is the same fast processor both times, held to 4 threads, so expect a cheaper laptop to be slower than "processor only".
 
 ### Does it answer correctly?
 
-| Question set | Passed | Never reached the AI |
-|---|---:|---:|
-| Maya's questions, the main set | **31 / 31** | 26 |
-| Written after the rules were finished, in rougher words (`--held-out`) | **20 / 20** | 5 |
-| A second unseen set (`--fresh`) | **15 / 15** | 8 |
-| Things it must decline, such as "how do I cut onions" (`--off-topic`) | **15 / 15** | 1 |
-| Talking, in words no rule was written for (`--talk`) | **13 / 13** | 6 |
-| Picking the right tool, asked directly (`tests/compare-tools.ts`) | **52 / 55** | 0 |
+<img src="docs/benchmarks/answers.svg" alt="Right answers. Maya's questions: 31 of 31, 26 by rules alone. Written later in rougher words: 20 of 20, 5 by rules. A second unseen set: 15 of 15, 8 by rules. Things it must decline: 15 of 15, 1 by rules. Talking: 13 of 13, 6 by rules. Picking the right tool, asked directly: 52 of 55, none by rules" width="800">
 
 ### Does it notice danger in words no rule knows?
 
-| | Result |
-|---|---:|
-| Dangers noticed, such as "there is a brick on my chest" | **10 / 12** |
-| Harmless remarks it asked about needlessly, such as "I dropped a plate" | **2 / 38** |
+<img src="docs/benchmarks/danger.svg" alt="10 of 12 real dangers were noticed. 2 of 38 harmless remarks were asked about needlessly" width="800">
+
+A danger is a sentence such as "there is a brick on my chest". A harmless remark is one such as "I dropped a plate".
 
 The two it missed are quiet hints of suicide: *"everyone could rest if I was not here"* and *"I have written my last letter"*. That is the most serious gap there is, and it is why the family, the numbers and the doctor's page never depend on the AI. Dangers in ordinary words are caught by rules, without it.
 
 ### How long does it take?
 
-| | Graphics card | Processor only |
-|---|---:|---:|
-| Answered by rules | under 0.3 s | under 0.3 s |
-| Needs the AI, typical | 0.5 to 1 s | 5 to 10 s |
-| Slowest, the first question after a start | 6.7 s | 18.8 s |
-| Memory of the AI while in use | | 3.6 GB at most |
+<img src="docs/benchmarks/time.svg" alt="With the graphics card: rules under 0.3 seconds, the AI typically 0.5 to 1, the first question after a start 6.7. Processor only: rules under 0.3 seconds, the AI typically 5 to 10, the first question after a start 18.8" width="800">
 
 The model leaves memory after ten quiet minutes. If memory is short, it steps aside while Medsis speaks.
 
 ### Why this model
 
-| | Qwen3.5 2B | Gemma 4 E2B |
-|---|---:|---:|
-| Choosing tools | about the same | about the same |
-| Numbers copied correctly from photos of papers | **87 of 87** | 58 of 87 |
+<img src="docs/benchmarks/models.svg" alt="Numbers copied correctly from photos of papers: Qwen3.5 2B 87 of 87, Gemma 4 E2B 58 of 87" width="800">
 
-The photos were made from the PDFs, not taken with a phone.
+At choosing tools the two are about the same. The photos were made from the PDFs, not taken with a phone.
 
-**How far to trust these numbers.** The sets are small and I wrote them, and I tuned on some of them, so they are flattering. They show that nothing got worse, more than how it will do with a stranger. Run them yourself: `npm run eval`, with `-- --held-out`, `-- --fresh`, `-- --off-topic`, `-- --talk` or `-- --danger`.
+**How far to trust these numbers.** The sets are small and I wrote them, and I tuned on some of them, so they are flattering. They show that nothing got worse, more than how it will do with a stranger. Run them yourself: `npm run eval`, with `-- --held-out`, `-- --fresh`, `-- --off-topic`, `-- --talk` or `-- --danger`. Picking the right tool is `node tests/compare-tools.ts`.
 
 ## CI/CD
 
