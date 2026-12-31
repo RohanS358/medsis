@@ -1,0 +1,17 @@
+appId: app.medsis.desktop
+productName: Medsis
+directories: { output: dist, buildResources: resources }
+files: [out/**, package.json, '!**/node_modules/{react,react-dom,lucide-react,@fontsource-variable}/**', '!**/node_modules/pdfjs-dist/{web,image_decoders,types,build}/**', '!**/node_modules/pdfjs-dist/legacy/{web,image_decoders}/**', '!**/node_modules/@napi-rs/**', '!**/*.map']
+extraResources: [{ from: resources, to: resources, filter: [core.wasm, icon.png, online.json, nepali/phrases.json, documents/**, voice/**, ear/**] }, { from: 'resources/ai/${os}', to: 'resources/ai/${os}' }, { from: CREDITS.md, to: CREDITS.md }]
+npmRebuild: false
+asarUnpack: ['**/node_modules/sherpa-onnx-*/**']
+icon: resources/icon.png
+artifactName: ${productName}-${version}-${os}-${arch}.${ext}
+linux: { extraResources: [{ from: resources/ai/models, to: resources/ai/models }], files: [out/**, '!**/node_modules/sherpa-onnx-win-*/**', '!**/node_modules/sherpa-onnx-darwin-*/**'], target: [deb, AppImage], category: Utility, maintainer: "Medsis <medsis@example.com>", synopsis: Understand your medical papers offline, executableName: medsis }
+win: { files: [out/**, '!**/node_modules/sherpa-onnx-linux-*/**', '!**/node_modules/sherpa-onnx-darwin-*/**'], target: nsis }
+# The model goes beside the Windows installer, in dist/ai-model: together they are over the 2 GB such an installer can hold.
+nsis: { include: resources/installer.nsh, oneClick: false, allowToChangeInstallationDirectory: true }
+mac: { extraResources: [{ from: resources/ai/models, to: resources/ai/models }], files: [out/**, '!**/node_modules/sherpa-onnx-linux-*/**', '!**/node_modules/sherpa-onnx-win-*/**'], extendInfo: { NSMicrophoneUsageDescription: To write down a question you speak. It stays on this Mac. }, target: [{ target: dmg, arch: [arm64, x64] }], category: public.app-category.healthcare-fitness, identity: null }
+afterPack: tests/check-package.cjs
+# Nobody can start the app as a plain Node program, or attach a debugger to it, to reach what the keychain opens for it.
+electronFuses: { runAsNode: false, enableNodeOptionsEnvironmentVariable: false, enableNodeCliInspectArguments: false, enableCookieEncryption: true, onlyLoadAppFromAsar: true, enableEmbeddedAsarIntegrityValidation: true }
