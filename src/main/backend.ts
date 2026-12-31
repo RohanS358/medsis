@@ -35,6 +35,8 @@ export interface Setup { dataDir: string; resourcesDir: string; ai: Ai; today: (
 /** Everything except deleting the account, which is the job of people.ts. */
 export type Own = Omit<Api, 'deleteAccount'>
 
+/** Raise it when explainPaper changes, so that what was saved before is worked out again. 2: abnormal results were called usual, and papers without headings came out empty. */
+const EXPLAINED = 2
 const MAX_PAPER = 30e6, TOO_LARGE = 'This file is too large or empty'
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/
 const CATEGORIES: Category[] = ['illness', 'allergy', 'medicine', 'family', 'symptom', 'habit', 'reading']
@@ -505,10 +507,10 @@ export async function createBackend(o: Setup) {
     async explain(docId) {
       const doc = docs.find(d => d.id === docId)
       if (!doc) throw new Error('No such paper')
-      const changed = changedSince(world().record, doc), saved = db.explanation(docId)
-      if (saved) return { ...JSON.parse(saved), changed }
+      const changed = changedSince(world().record, doc), saved = JSON.parse(db.explanation(docId) || 'null')
+      if (saved?.v === EXPLAINED) return { ...saved, changed }
       const { chosen, ...parts } = await explainPaper(o.ai, doc, begin())
-      if (chosen) db.saveExplanation(docId, JSON.stringify(parts))
+      if (chosen) db.saveExplanation(docId, JSON.stringify({ ...parts, v: EXPLAINED }))
       return { ...parts, changed }
     },
     saveEntry(e) {

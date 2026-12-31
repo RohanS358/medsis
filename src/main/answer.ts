@@ -13,7 +13,7 @@ import type { Core } from './core.ts'
 import type { Fact } from './facts.ts'
 import { danger, isQuestion, understand, type Me, type Plan } from './companion.ts'
 import { findMedicine, penicillinIn } from './history.ts'
-import { ref, type Record } from './record.ts'
+import { plainRange, ref, type Record } from './record.ts'
 import { oddDose, SOMEONE_ELSE } from './tablets.ts'
 import { notSaid, pickTool, quickTool, runTool, suspect, toBeSure } from './tools.ts'
 
@@ -120,7 +120,7 @@ async function think(w: World, ai: Ai, question: string, before: Message[], sign
 // ---------- one paper in plain words ----------
 
 /** A reworded summary from a small model said her cholesterol had "gone up" when it fell. So this chooses lines too. */
-export async function explainPaper(ai: Ai, doc: Doc, signal: AbortSignal): Promise<{ [part in 'why' | 'found' | 'asks']: Statement[] } & { chosen: boolean }> {
+export async function explainPaper(ai: Ai, doc: Doc, signal: AbortSignal): Promise<{ [part in 'why' | 'found' | 'asks' | 'says']: Statement[] } & { chosen: boolean }> {
   let chosen = true
   const all = doc.sections.flatMap(s => s.passages).filter(p => !/^(H|L) = |^Results should be|^This leaflet gives|^(Dose|Where given|Batch number);/.test(p.text)).slice(0, 60)
   const line = (p: Passage): Statement => ({ text: plain(p, doc), refs: [ref(p)] })
@@ -139,35 +139,74 @@ export async function explainPaper(ai: Ai, doc: Doc, signal: AbortSignal): Promi
   }
   const isWhy = (p: Passage) => /reason|^why|diagnos|complaint/i.test(p.section)
   const isAsk = (p: Passage) => /advice|plan|recommend|^rx$|medication|follow-up|next|medicine|short course|^continue$|come back|food|activity|foot|after the eye|when you are ill/i.test(p.section) && !/as told by/i.test(p.section) || /^Get medical help/.test(p.text)
-  const isLab = (p: Passage) => /; Result: /.test(p.text), flagged = (p: Passage) => /\((H|L)\)/.test(p.text.split('; ')[1] ?? '')
+  const isLab = (p: Passage) => /; Result: /.test(p.text), flagged = (p: Passage) => p.text.split('; ').slice(1).some(c => FLAG.test(c)), inside = (p: Passage) => { const lab = labIn(p, doc); return !!lab && against(lab.value, lab.range) === 'Inside' }
   const skip = /history|^allergies$|as told by|what was done|about this paper|^supply$/i
   const found = all.filter(p => !isWhy(p) && !isAsk(p) && !skip.test(p.section))
-  const fine = found.filter(p => isLab(p) && !flagged(p))
+  const fine = found.filter(p => isLab(p) && inside(p))
   const parts = {
     why: await choose('Why was this paper written?', all.filter(isWhy), () => false, 2),
     found: [
-      ...await choose(doc.personal ? 'What did it find out about their health?' : 'What are the main things it teaches?', found.filter(p => !fine.includes(p)), p => flagged(p) || /^(Result|Assessment|Results reviewed|Vaccine given)$/.test(p.section), found.some(isLab) ? 0 : 4),
+      ...await choose(doc.personal ? 'What did it find out about their health?' : 'What are the main things it teaches?', found.filter(p => !fine.includes(p)), p => isLab(p) || flagged(p) || /^(Result|Assessment|Results reviewed|Vaccine given)$/.test(p.section), found.some(isLab) ? 0 : 4),
       ...(fine.length ? [{ text: `Inside the laboratory's usual range: ${fine.map(p => p.text.split(';')[0]).join(', ')}.`, refs: fine.map(ref) }] : []),
     ],
     asks: await choose('What does it ask them to do?', all.filter(isAsk), p => /medicine|short course|follow-up|next|come back/i.test(p.section), 3),
   }
-  return { ...parts, chosen }
+  // A letter or a message has no headings, so nothing above knows what its lines are for. They are shown as they stand, all of them and in their order: a line may only be true together with the one before it.
+  return { ...parts, says: parts.why.length + parts.found.length + parts.asks.length ? [] : asWritten(doc, line), chosen }
+}
+
+/** What a paper without headings says, without the names, dates and greetings around it. */
+function asWritten(doc: Doc, line: (p: Passage) => Statement): Statement[] {
+  const out: Statement[] = [], head = doc.sections.filter(s => s.title === 'About this paper'), done = new Set<number>()
+  const nobody = (t: string, i: number) => {
+    const rest = t.replace(/\b\d{1,2} [A-Z][a-z]+\.? \d{4}\b|\b[A-Z][a-z]+\.? \d{1,2}, \d{4}\b|\b\d{1,4}[/.-]\d{1,2}[/.-]\d{1,4}\b/, '').replace(/[\s,]+$/, '')
+    return !rest || /^((child|patient)('s)? ?)?(name|date|date of birth|dob|sex|age|to|from|sent|patient|(visit|report) date)\s*:/i.test(t) || /^(dear|hi|hello|namaste)\b/i.test(t) || /, (MD|MBBS|MS|RN)\b/.test(t) || (i < 4 && /^\p{Lu}\p{Ll}+( \p{Lu}\p{Ll}+){1,2}$/u.test(rest))
+  }
+  for (const s of head) for (const [i, p] of s.passages.entries()) {
+    if (p.lines.some(l => done.has(l))) continue
+    // "Rifampicin resistance ....... NOT DETECTED": dots that lead to a result are no end of a sentence, so the printed line is kept whole.
+    const dotted = p.lines.filter(l => /\.{3,}|…/.test(doc.lines[l].text))
+    if (dotted.length) { for (const l of p.lines) { done.add(l); const text = doc.lines[l].text.replace(/\s*(\.{3,}|…+)\s*/g, ': '); out.push({ text, refs: [{ kind: 'paper', docId: doc.id, lines: [l], quote: doc.lines[l].text }] }) } continue }
+    // Nepali letters often come out of a PDF broken. Better none than wrong ones.
+    if (!nobody(p.text, i) && !/[\u0900-\u097F]/.test(p.text)) out.push(line(p))
+  }
+  return out.slice(0, 40)
+}
+
+const FLAG = /\((H|L)\)|\s(H|L)$/ // not the L of U/L
+/** Against the laboratory's own mark or range. Without either, nothing is said: calling 246 usual because nobody marked it would be the worst mistake here. */
+function against(value: string, range: string): 'Higher' | 'Lower' | 'Inside' | null {
+  const flag = value.match(FLAG), n = Number(value.match(/^\d+(?:\.\d+)?(?![\d/])/)?.[0] ?? NaN), r = plainRange(range)
+  if (flag) return (flag[1] ?? flag[2]) === 'H' ? 'Higher' : 'Lower'
+  if (!r || Number.isNaN(n)) return null
+  const [a, b] = (r.match(/\d+(?:\.\d+)?/g) ?? []).map(Number)
+  return r.startsWith('below') ? (n < a ? 'Inside' : 'Higher') : r.startsWith('above') ? (n > a ? 'Inside' : 'Lower') : n < a ? 'Lower' : n > b ? 'Higher' : 'Inside'
+}
+/** The row of a table of tests this passage was made from. */
+function labIn(p: Passage, doc: Doc): { name: string; value: string; unit: string; range: string; before: string } | null {
+  for (const t of doc.sections.flatMap(s => s.tables)) {
+    const row = t.rows.find(r => r.lines.join() === p.lines.join())?.cells
+    if (!row) continue
+    const cell = (h: RegExp) => row[t.header.findIndex((x, i) => i > 1 && h.test(x))] ?? ''
+    return /^tests?$/i.test(t.header[0]) && /^results?$/i.test(t.header[1] ?? '') ? { name: row[0], value: row[1], unit: cell(/^units?$/i), range: cell(/reference|normal|range/i), before: cell(/^previous/i) } : null
+  }
+  return null
 }
 
 /** A line of a paper as a readable sentence. Tables become sentences by rule; prose is kept, with "she" turned into "you". */
 export function plain(p: Passage, doc: Doc): string {
   const t = doc.sections.flatMap(s => s.tables).find(t => t.rows.some(r => r.lines.join() === p.lines.join()))
   const row = t?.rows.find(r => r.lines.join() === p.lines.join())?.cells
-  const cell = (h: RegExp) => row?.[t!.header.findIndex(x => h.test(x))] ?? ''
   if (t && row) {
-    const [name, first] = row
-    if (t.header[0] === 'Test') {
-      const flag = first.match(/\((H|L)\)/)?.[1], value = first.replace(/ \([HL]\)/, ''), before = t.header.findIndex(h => /^Previous/.test(h))
-      return `${name}: ${value} ${cell(/^Unit/)}. ${flag === 'H' ? 'Higher than' : flag === 'L' ? 'Lower than' : 'Inside'} the laboratory's usual range (${cell(/^Reference/)}).${before > 0 ? ` Last time it was ${row[before].replace(/ \([HL]\)/, '')}.` : ''}`
+    const [name] = row, lab = labIn(p, doc)
+    if (lab) {
+      const bare = (s: string) => s.replace(FLAG, '').trim(), is = against(lab.value, lab.range), amount = [bare(lab.value), lab.unit].filter(Boolean).join(' ')
+      const said = is ? lab.range ? ` ${is === 'Inside' ? 'Inside' : `${is} than`} the laboratory's usual range (${lab.range}).` : ` The laboratory marked it as ${is === 'Higher' ? 'high' : 'low'}.` : /^\d/.test(lab.value) && !lab.range ? ' The paper does not say what is usual.' : ''
+      return `${name}: ${amount}.${said}${lab.before ? ` Last time it was ${bare(lab.before)}.` : ''}`
     }
     if (t.header[0] === 'Medicine') return `${name}: ${row.slice(1).filter(Boolean).map((c, i) => i ? c.charAt(0).toLowerCase() + c.slice(1) : c).join(', ')}.`
     const rest = row.slice(1).map((c, i) => ({ head: t.header[i + 1], c })).filter(x => x.c && x.c !== 'Not recorded')
-    return humanise(`${name}: ${rest.map(x => x.head === 'Today' ? x.c : `${x.head.charAt(0).toLowerCase() === x.head.charAt(0) || / 20\d\d$/.test(x.head) ? x.head : x.head.charAt(0).toLowerCase() + x.head.slice(1)}: ${x.c.replace(/^None seen/, 'none seen')}`).join('; ')}.`)
+    return humanise(`${name}: ${rest.map(x => x.head === 'Today' || !x.head ? x.c : `${x.head.charAt(0).toLowerCase() === x.head.charAt(0) || / 20\d\d$/.test(x.head) ? x.head : x.head.charAt(0).toLowerCase() + x.head.slice(1)}: ${x.c.replace(/^None seen/, 'none seen')}`).join('; ')}.`)
   }
   const verb: { [v: string]: string } = { was: 'were', has: 'have', is: 'are', gets: 'get', does: 'do' }
   return humanise(p.text.replace(/\bshe\b/gi, m => m === 'She' ? 'You' : 'you').replace(/\bher\b/gi, m => m === 'Her' ? 'Your' : 'your')

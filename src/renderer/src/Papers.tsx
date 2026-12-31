@@ -53,7 +53,8 @@ function Reader({ doc, onBack }: { doc: Doc; onBack(): void }) {
         {x && <>
           {x.changed.length > 0 && <aside className="changed"><h2><TriangleAlert size={17} />This has changed</h2>{x.changed.map(c => <p key={c}>{c}</p>)}</aside>}
           {part('check', doc.personal ? 'What to do' : 'Tips', x.asks)}{part('see', doc.personal ? 'What it found' : 'What it explains', x.found)}{x.why.length > 0 && <Fold icon="ask" title="Why it was written">{x.why.map((s, i) => <p key={i} role="button" tabIndex={0} aria-pressed={picked === s} className="line pick" onClick={() => pick(s)} onKeyDown={e => e.key === 'Enter' && pick(s)}><Words>{s.text}</Words></p>)}</Fold>}
-          <p className="note">Press a line to see it in the paper. AI chose these lines but did not write them.</p>
+          {part('paper', 'What it says', x.says)}
+          <p className="note">{x.says.length ? 'These lines stand like this in the paper. Press one to see it there.' : x.why.length + x.found.length + x.asks.length ? 'Press a line to see it in the paper. AI chose these lines but did not write them.' : "I can't pick out lines from this paper. Please read the paper itself."}</p>
           {sure ? <p className="row">Remove this paper? <button className="btn danger" onClick={async () => { await api.removePaper(doc.id); await refresh(); say('Paper removed'); onBack() }}>Remove</button><button className="btn" onClick={() => setSure(false)}>Keep it</button></p>
             : <button className="link quiet" onClick={() => setSure(true)}><Trash2 size={14} />Remove this paper</button>}
         </>}

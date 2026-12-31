@@ -1,11 +1,13 @@
 /** Five invented people with ten papers each, all laid out differently (tests/people). What their record should say is in the README there. */
 import assert from 'node:assert/strict'
-import { mkdtempSync, readdirSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import type { Ai } from '../src/main/ai.ts'
+import { explainPaper } from '../src/main/answer.ts'
 import { createBackend } from '../src/main/backend.ts'
+import { readPaper } from '../src/main/pdf.ts'
 import { readPhotoText } from '../src/main/photo.ts'
 import { buildRecord, dose } from '../src/main/record.ts'
 
@@ -63,4 +65,25 @@ test('each rule by itself', () => {
   assert.deepEqual(rec('## Treatment given in hospital\nCeftriaxone 1000 mg by drip').medicines, []); assert.equal(rec('## Treatment given\n1. Tab. Cefixime 200 mg BD x 5 days').medicines.length, 1)
   const allergy = (t: string) => rec(`## Allergies\n${t}`).allergies.map(a => a.name)
   assert.deepEqual(allergy('Penicillin and aspirin'), ['Penicillin', 'aspirin']); assert.deepEqual(allergy('Latex (itching and rash), eggs\nDr. A. Invented, MD\nPlease always carry this card with you'), ['Latex', 'eggs'])
+})
+
+const explained = async (file: string) => explainPaper(ai, await readPaper(new Uint8Array(readFileSync(join('tests/people', file))), 'x', file), new AbortController().signal)
+test('no result is called usual unless the paper gives a range and it lies inside', async () => {
+  let seen = 0
+  for (const who of readdirSync('tests/people').filter(d => !d.includes('.'))) for (const f of readdirSync(join('tests/people', who)).filter(f => f.endsWith('.pdf') && !f.includes('scanned'))) {
+    const doc = await readPaper(new Uint8Array(readFileSync(join('tests/people', who, f))), 'x', f), x = await explained(join(who, f)), lines = [...x.why, ...x.found, ...x.asks, ...x.says]
+    for (const row of doc.sections.flatMap(s => s.tables).flatMap(t => t.rows)) if (row.cells.slice(1).some(c => /\s[HL]$|\([HL]\)/.test(c))) {
+      seen++; assert.ok(!lines.some(l => /^Inside the lab/.test(l.text) && l.text.slice(l.text.indexOf(':')).includes(row.cells[0])), `${f}: ${row.cells.join(' | ')}`)
+    }
+  }
+  assert.ok(seen > 25, `${seen} marked results`)
+  const kidney = await explained('bikram_heart_kidney/04_blood_tests_2026-02-12.pdf'); assert.ok(kidney.found.some(l => l.text === "Potassium: 5.6 mmol/L. Higher than the laboratory's usual range (3.5 - 5.1)."))
+  const liver = await explained('tenzin_tb_remote/07_liver_tests_2026-05-06.pdf'); assert.ok(liver.says.some(l => l.text === 'ALT: 246. The paper does not say what is usual.'))
+})
+test('a message or letter without headings shows its own lines, in their order', async () => {
+  const nurse = (await explained('kamala_breast_cancer/10_message_from_nurse_2026-12-08.pdf')).says.map(l => l.text)
+  assert.equal(nurse.length, 6); assert.match(nurse[1], /do not stop it/); assert.match(nurse[2], /venlafaxine 37\.5 mg once daily/); assert.match(nurse[5], /mammogram is due in January 2027/); assert.doesNotMatch(nurse.join(), /Hi Kamala|Sent:/)
+  const plan = (await explained('aarav_child_asthma/04_asthma_action_plan.pdf')).says.map(l => l.text); assert.ok(plan.findIndex(t => /RED/.test(t)) < plan.findIndex(t => /10 puffs/.test(t)), 'ten puffs only stand under red')
+  assert.deepEqual((await explained('tenzin_tb_remote/02_sputum_test_2026-03-16.pdf')).says.slice(1).map(l => l.text), ['M. tuberculosis: DETECTED (medium)', 'Rifampicin resistance: NOT DETECTED'])
+  assert.deepEqual((await explained('tenzin_tb_remote/06_nepali_health_post_note_2083-01-20.pdf')).says, [], 'letters that came out broken are not shown')
 })
