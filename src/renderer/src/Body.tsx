@@ -15,7 +15,7 @@ export const Figure = ({ sex, behind }: { sex: Sex; behind?: ReactNode }) => <>
   <g className="lines">{behind ?? <><Both>{FIGURE[sex].lines.map(d => <path key={d} d={d} />)}</Both><path d={MIDDLE} /></>}</g>
   <Hair d={behind ? FIGURE[sex].back : FIGURE[sex].hair} />
 </>
-const Part = ({ s: [d, ink, width, both] }: { s: Stroke }) => { const p = <path className={ink === 'soft' && !width ? 'soft area' : ink} strokeWidth={width} d={d} />; return both ? <Both>{p}</Both> : p }
+export const Part = ({ s: [d, ink, width, both] }: { s: Stroke }) => { const p = <path className={ink === 'soft' && !width ? 'soft area' : ink} strokeWidth={width} d={d} />; return both ? <Both>{p}</Both> : p }
 const ORDER = Object.keys(ORGANS)
 const marked = (x: Spot) => x.series ? mark(x.series) : x.mark
 const tone = (x: Spot) => { const m = marked(x); return !m ? 'is-plain' : m.is === 'Inside' ? 'is-good' : 'is-out' }

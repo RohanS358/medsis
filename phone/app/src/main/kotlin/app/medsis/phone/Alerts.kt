@@ -39,12 +39,12 @@ import java.time.ZoneId
 object Alerts {
     const val PROGRESS = 1
     private fun manager(c: Context) = c.getSystemService(NotificationManager::class.java)
-    /** Android never changes the vibration of a channel that already exists, so these have names of their own. */
-    private fun id(channel: String) = if (channel == "progress") channel else "$channel-felt"
+    /** Android never changes the vibration or the sound of a channel that already exists, so these have names of their own. A danger sign keeps the phone's own sound, whatever "Sounds" says. */
+    private fun id(channel: String) = when { channel == "progress" -> channel; channel == "urgent" -> "$channel-felt"; Sounds.on -> "$channel-heard"; else -> "$channel-quiet" }
     private fun channels(c: Context) {
-        for (old in listOf("tablets", "urgent", "notes")) manager(c).deleteNotificationChannel(old)
-        fun felt(id: String, name: String, how: Int, beat: LongArray) = NotificationChannel(id(id), tr(name), how).apply { lockscreenVisibility = Notification.VISIBILITY_PRIVATE; enableVibration(true); vibrationPattern = beat }
-        manager(c).createNotificationChannels(listOf(felt("tablets", "Medicines", NotificationManager.IMPORTANCE_HIGH, Buzz.DOSE), felt("urgent", "When something is wrong", NotificationManager.IMPORTANCE_HIGH, Buzz.URGENT), felt("notes", "Reminders and visits", NotificationManager.IMPORTANCE_DEFAULT, Buzz.NOTE),
+        for (old in listOf("tablets", "urgent", "notes") + listOf("tablets", "notes").flatMap { listOf("$it-felt", if (Sounds.on) "$it-quiet" else "$it-heard") }) manager(c).deleteNotificationChannel(old)
+        fun felt(id: String, name: String, how: Int, beat: LongArray, sound: Int = 0) = NotificationChannel(id(id), tr(name), how).apply { lockscreenVisibility = Notification.VISIBILITY_PRIVATE; enableVibration(true); vibrationPattern = beat; if (sound != 0) { if (Sounds.on) setSound(Sounds.uri(c, sound), Sounds.asNotice) else setSound(null, null) } }
+        manager(c).createNotificationChannels(listOf(felt("tablets", "Medicines", NotificationManager.IMPORTANCE_HIGH, Buzz.DOSE, R.raw.medicine_alert_for_continuous_loop), felt("urgent", "When something is wrong", NotificationManager.IMPORTANCE_HIGH, Buzz.URGENT), felt("notes", "Reminders and visits", NotificationManager.IMPORTANCE_DEFAULT, Buzz.NOTE, R.raw.notification),
             // The bar changes all day long, so it alone stays still.
             NotificationChannel("progress", tr("Today's progress"), NotificationManager.IMPORTANCE_LOW).apply { setShowBadge(false); lockscreenVisibility = Notification.VISIBILITY_PRIVATE }))
     }
@@ -62,6 +62,13 @@ object Alerts {
         .addAction(Notification.Action.Builder(null as Icon?, tr(yes), act(c, "done", n.key) { putExtra("what", n.slot); putExtra("day", day) }).build())
         .addAction(Notification.Action.Builder(null as Icon?, tr("Remind me later"), PendingIntent.getActivity(c, "later${n.key}".hashCode(), Intent(c, LaterActivity::class.java).putExtra("key", n.key).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)).build())
         .build()
+    private fun dose(c: Context, n: Notice, day: String) {
+        val card = Over.can(c)
+        post(c, idOf(n.slot), ask(c, n, day, if (card) "progress" else "tablets", "I took it").apply { if (!card) flags = flags or Notification.FLAG_INSISTENT })
+        if (card) Over.show(c, n, day) else exactly(c, System.currentTimeMillis() + Buzz.BEATING, act(c, "hush", ""))
+    }
+    /** What rings goes on standing there, but without a sound: she has seen it, or two minutes are over. In deep sleep an older Android may come some minutes late. */
+    fun hush(c: Context) { for (x in manager(c).activeNotifications) if (x.notification.flags and Notification.FLAG_INSISTENT != 0) post(c, x.id, Notification.Builder.recoverBuilder(c, x.notification).setChannelId("progress").setOnlyAlertOnce(true).build().apply { flags = flags and Notification.FLAG_INSISTENT.inv() }) }
     private fun idFor(key: String) = if (key.startsWith("dose:") || key.startsWith("again:") || key.startsWith("missed:")) idOf(key.substringAfterLast(':')) else key.hashCode()
     fun quiet(c: Context, key: String) = manager(c).cancel(idFor(key))
     fun idOf(slot: String) = "tablet:$slot".hashCode()
@@ -80,7 +87,7 @@ object Alerts {
             m.store.local { it.copy(said = it.said.andSaid(n.key)) }
             when (n.kind) {
                 // With the card over the app the notification stays quiet: one alert, not two.
-                "dose" -> { post(c, idOf(n.slot), ask(c, n, now.today, if (Over.can(c)) "progress" else "tablets", "I took it")); Over.show(c, n, now.today) }
+                "dose" -> dose(c, n, now.today)
                 "missed" -> post(c, idOf(n.slot), make(c, "notes", n.title, n.body, "today").build())
                 "own", "evening" -> post(c, n.key.hashCode(), ask(c, n, now.today, "notes", "Done"))
                 else -> post(c, n.key.hashCode(), make(c, if (n.urgent) "urgent" else "notes", n.title, n.body, if (n.kind == "visit") "calendar" else "today").build())
@@ -99,9 +106,11 @@ object Alerts {
         return listOfNotNull(nextLook(m.at(), if (m.now.reminding.tablets) m.now.slots else emptyList(), m.now.own, m.now.episodes), *snooze.toTypedArray(), if (m.store.people().isEmpty()) null else plusMinutes(m.at(), 15)).min()
     }
     private fun at(c: Context, minute: String) {
-        val a = c.getSystemService(AlarmManager::class.java)
         val t = LocalDateTime.parse(minute).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        val i = act(c, "tick", "")
+        exactly(c, t, act(c, "tick", ""))
+    }
+    private fun exactly(c: Context, t: Long, i: PendingIntent) {
+        val a = c.getSystemService(AlarmManager::class.java)
         if (Build.VERSION.SDK_INT < 31 || a.canScheduleExactAlarms()) a.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, i) else a.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, i)
     }
 
@@ -146,7 +155,7 @@ object Alerts {
         for (d in u.doses.orEmpty()) if (d.state == "missed") tell("missed:${u.at.take(10)}:${d.name}", "${u.from}: ${if (d.medicines.isEmpty()) "medicine" else called(d.medicines)} not ticked", "${d.name}, ${clock12(d.time)}. It may only be the tick that was forgotten.")
     }
     /** For trying it out from a test build. */
-    fun tryOut(c: Context, slot: String) { val m = Home.get(c); val s = m.now.slots.find { it.id == slot } ?: return; val n = Notice("dose:${m.today()}:$slot", "dose", "Time for ${s.called}", s.small, slot); post(c, idOf(slot), ask(c, n, m.today(), if (Over.can(c)) "progress" else "tablets", "I took it")); Over.show(c, n, m.today()) }
+    fun tryOut(c: Context, slot: String) { val m = Home.get(c); val s = m.now.slots.find { it.id == slot } ?: return; val n = Notice("dose:${m.today()}:$slot", "dose", "Time for ${s.called}", s.small, slot); dose(c, n, m.today()) }
     fun busy(c: Context) = c.getSystemService(AudioManager::class.java).mode != AudioManager.MODE_NORMAL || c.getSystemService(KeyguardManager::class.java).isKeyguardLocked
     fun canDraw(c: Context) = Settings.canDrawOverlays(c)
 }
@@ -166,6 +175,7 @@ class Bell : BroadcastReceiver() {
                     // From a notification a tablet can be ticked only within its hour. After that, only in the app.
                     "done" -> if (today) { if (slot != null) { if (offer(slot, m.now.day, m.at()) in listOf(Offer.TAKE, Offer.SOON)) m.tablet(slot, true) } else m.now.goals.find { it.id == what }?.let { m.habit(it, true); if (m.now.habits.isNotEmpty()) m.store.local { l -> l.copy(said = l.said - key) } } ?: m.now.cards.find { it.key.startsWith(key.substringBeforeLast(':')) }?.let { m.card(it, "done") }; Alerts.quiet(c, key) }
                     "feel" -> if (today) m.feel(what)
+                    "hush" -> Alerts.hush(c)
                     "bar" -> {} // Swiped away. The tick below puts it back.
                     else -> { count(c, m); kotlinx.coroutines.runBlocking { runCatching { Watch.read(c, m) }; runCatching { Screen.read(c, m) }; kotlinx.coroutines.withTimeoutOrNull(6000) { Home.online?.sync() } }
                         // Looking for others on the Wi-Fi can take long, and Android may stop it. Her own tablets come first.

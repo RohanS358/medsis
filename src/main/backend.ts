@@ -355,7 +355,7 @@ export async function createBackend(o: Setup) {
     }
     for (const n of due(now, buildRecord(docs), { settings: settings(), own: db.reminders(), shown: db.shown(), taken: new Set(db.taken(day).map(x => `${day}:${x}`)), felt: db.answers().has(`feel:${day}`), testAt: d => db.answers().get(`test:${d}`)?.answer, question: now.slice(11, 13) >= '16' && cardsNow().some(c => c.key.startsWith('q:')), habit: now.slice(11, 13) >= '16' && cardsNow().some(c => c.key.startsWith('habit:')) })) {
       db.markShown(n.key); if (n.also) db.markShown(n.also)
-      o.notify?.(n); o.send({ type: 'nudge', title: n.title, body: n.body, page: n.page })
+      o.notify?.(n); o.send({ type: 'nudge', title: n.title, body: n.body, page: n.page, medicine: n.key.match(/^(?:dose|again):[^:]+:(.+)$/)?.[1] })
     }
   }
 

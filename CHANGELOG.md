@@ -5,6 +5,11 @@ The newest first. Versions follow [semantic versioning](https://semver.org).
 ## Next
 
 - One file to download for each system. The laptop app fetches its AI by itself the first time it opens, goes on after a lost connection, and everything else works meanwhile.
+- Medsis opens and closes with a short animation of its logo. Any press or key ends it, and a danger sign or a ringing reminder never waits for it.
+- A new person is shown around in six pictures. It can be seen again in Settings.
+- Sounds: a medicine that is due rings until it is answered, for two minutes at most. Pop-ups, notices, presses and a finished day have their own. Never over the voice or the microphone, and one switch in Settings turns them off.
+- All of this on the phone too. There the goodbye comes with Back, the medicine rings together with the heartbeat, and a silent phone stays silent.
+- The phone's widgets have one margin, grow with the size they are given, and spread evenly over it. Longer words shrink before they are cut.
 
 ## 1.1.0
 

@@ -330,6 +330,7 @@ One laptop test is skipped without the packed AI, and two phone tests without a 
 | `npm run test:care` | A whole day looked after by talking, up to the printed summary | ✅ |
 | `npm run test:advice` | What the doctor asked for, up to the evening before the blood test | ✅ |
 | `npm run test:start` | Four ways a start can go wrong. The window is never left blank | ✅ |
+| `npm run test:intro` | Opening, closing, the first look around, and the sounds: one at a time, and never over the voice | ✅ |
 | `npm run test:family` | Two copies of the app: Maya's and her daughter's | ✅ |
 | `node tests/e2e-nepali.ts` | Every page in Nepali | ✅ |
 | `node tests/online.ts` | [<img src="docs/online.svg" alt="Online*" height="17" align="absmiddle">](#online-built-for-later) with a real Postgres and a stand-in for Google: conflicts, a new laptop, the internet going away | ✅ |

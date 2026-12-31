@@ -61,6 +61,7 @@ class Medsis(private val app: Context, val store: Store, private val clock: () -
 
     private fun look(): Now {
         Nepali.on = store.kept.local.lang == "ne" // widgets and alerts ask here too, without a screen
+        Sounds.on = store.kept.local.sounds
         Mine.looks = store.kept.local.looks
         val at = at()
         val today = at.take(10)
@@ -115,7 +116,7 @@ class Medsis(private val app: Context, val store: Store, private val clock: () -
     private fun then(f: () -> Unit) { f(); refresh() }
 
     // ---------- papers ----------
-    fun start(name: String, samples: Boolean) { store.local { it.copy(name = name.trim().take(60), started = today(), role = if (samples) "maya" else "patient") }; if (samples) samples() else reload() }
+    fun start(name: String, samples: Boolean) { store.local { it.copy(name = name.trim().take(60), started = today(), role = if (samples) "maya" else "patient", tour = true) }; if (samples) samples() else reload() }
     /** Maya's ten papers, to try it with. */
     fun samples() { for (f in app.assets.list("samples").orEmpty().sorted()) keep(f, app.assets.open("samples/$f").use { it.readBytes() }); reload() }
     private fun keep(name: String, bytes: ByteArray): Doc? {

@@ -8332,6 +8332,118 @@
   "ne": "अर्को छाक खानुअघि आजै औषधि पसल वा क्लिनिकमा फोन गरेर के खानुभयो, कति बेला खानुभयो, भन्नुहोस्।"
  },
  {
+  "en": "See you soon",
+  "ne": "फेरि भेटौँला"
+ },
+ {
+  "en": "I stay by the clock and keep reminding you.",
+  "ne": "म घडीछेउमै छु, बेला भएपछि सम्झाइहाल्छु।"
+ },
+ {
+  "en": "Goodbye",
+  "ne": "नमस्ते, फेरि भेटौँला"
+ },
+ {
+  "en": "I can't remind you until you open me again.",
+  "ne": "फेरि नखोलेसम्म म सम्झाउन सक्दिनँ।"
+ },
+ {
+  "en": "Take good care of yourself.",
+  "ne": "आफ्नो ख्याल राख्नुहोला।"
+ },
+ {
+  "en": "What I can do for you",
+  "ne": "म के-के गर्न सक्छु"
+ },
+ {
+  "en": "Hello, Dr. A. Sample. This is what I can do.",
+  "ne": "नमस्ते, Dr. A. Sample। म यति काम गर्न सक्छु।"
+ },
+ {
+  "en": "Give me your papers",
+  "ne": "आफ्ना रिपोर्ट मलाई दिनुहोस्"
+ },
+ {
+  "en": "Reports, prescriptions, hospital letters. I put them in order.",
+  "ne": "जाँचको रिपोर्ट, औषधिको पुर्जी, अस्पतालका कागज। म सबै मिलाएर राख्छु।"
+ },
+ {
+  "en": "Ask me about them",
+  "ne": "केही बुझ्नुपरे मलाई सोध्नुहोस्"
+ },
+ {
+  "en": "I show you the line in the paper where the answer comes from.",
+  "ne": "रिपोर्टमा कहाँ लेखेको छ, त्यही ठाउँ देखाएर भन्छु।"
+ },
+ {
+  "en": "I remind you of your meds",
+  "ne": "औषधि खाने बेला म सम्झाउँछु"
+ },
+ {
+  "en": "You choose the times. It rings until you answer.",
+  "ne": "समय तपाईं आफैँ मिलाउनुहोस्। जवाफ नदिएसम्म घण्टी बज्छ।"
+ },
+ {
+  "en": "See how you are",
+  "ne": "आफ्नो स्वास्थ्य कस्तो छ, हेर्नुहोस्"
+ },
+ {
+  "en": "Your numbers beside the body, on one page for the doctor too.",
+  "ne": "शरीरको चित्रसँगै जाँचको नतिजा। डाक्टरलाई देखाउन पनि एउटै पाना।"
+ },
+ {
+  "en": "Tell me. If it is dangerous, I show you who to call.",
+  "ne": "मलाई भन्नुहोस्। खतरा भए कसलाई फोन गर्ने, देखाइहाल्छु।"
+ },
+ {
+  "en": "It stays yours",
+  "ne": "तपाईंको कुरा तपाईंसँगै"
+ },
+ {
+  "en": "All is locked on this laptop. Your family sees only what you choose.",
+  "ne": "सबै यही ल्यापटपमा ताला लागेर बस्छ। परिवारले तपाईंले देखाएको मात्र हेर्न पाउँछन्।"
+ },
+ {
+  "en": "You find it here:",
+  "ne": "यहाँ भेटिन्छ:"
+ },
+ {
+  "en": "Skip the tour",
+  "ne": "अहिले पर्दैन"
+ },
+ {
+  "en": "Let's start",
+  "ne": "ल, सुरु गरौँ"
+ },
+ {
+  "en": "You can see this again in Settings.",
+  "ne": "यो फेरि हेर्न सेटिङमा जानुहोस्।"
+ },
+ {
+  "en": "Sounds",
+  "ne": "आवाज"
+ },
+ {
+  "en": "Show me what you can do",
+  "ne": "Medsis ले के-के गर्छ, हेर्ने"
+ },
+ {
+  "en": "I will still remind you.",
+  "ne": "बेला भएपछि म सम्झाइहाल्छु।"
+ },
+ {
+  "en": "A little care each day",
+  "ne": "दिनदिनै थोरै ख्याल"
+ },
+ {
+  "en": "It turns green as you look after it. Good days make a streak.",
+  "ne": "ख्याल राख्दै जाँदा शरीर हरियो हुँदै जान्छ। राम्रा दिनहरू गनिँदै जान्छन्।"
+ },
+ {
+  "en": "All is locked on this phone. Your family sees only what you choose.",
+  "ne": "सबै यही फोनमा ताला लागेर बस्छ। परिवारले तपाईंले देखाएको मात्र हेर्न पाउँछन्।"
+ },
+ {
   "en": "Your Metformin now is 1000 mg twice daily with meals. Dr. A. Sample set this dose on 8 November 2026.",
   "ne": "Metformin अहिले 1000 mg दिनमा दुई पटक खानासँग खाने हो। Dr. A. Sample ले 8 नोभेम्बर 2026 मा यति खानू भन्नुभएको हो।"
  },

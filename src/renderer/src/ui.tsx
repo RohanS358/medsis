@@ -1,4 +1,4 @@
-import { Annoyed, BedDouble, Bell, BookOpen, CalendarDays, ChartLine, Check, ChevronRight, CircleHelp, Clock, Eye, FileText, Files, Footprints, Frown, GlassWater, HeartPulse, Info, Leaf, Meh, MessageCircle, Moon, Orbit, PenLine, PersonStanding, Phone, Pill, Flame, Minimize2, Sparkles, Zap, Siren, Smile, Soup, Stethoscope, Sun, Sunrise, Sunset, Syringe, Thermometer, TriangleAlert, Users, Utensils, UtensilsCrossed, Wind, X } from 'lucide-react'
+import { Annoyed, BedDouble, Bell, BookOpen, CalendarDays, ChartLine, Check, ChevronRight, CircleHelp, Clock, Eye, FileText, Files, Footprints, Frown, GlassWater, HeartPulse, Info, Leaf, Meh, MessageCircle, Moon, Orbit, PenLine, PersonStanding, Phone, Pill, Flame, Minimize2, Sparkles, Zap, Siren, Smile, Soup, Stethoscope, Sun, Sunrise, Sunset, Syringe, Thermometer, TriangleAlert, Users, Utensils, UtensilsCrossed, Volume2, Wind, X } from 'lucide-react'
 import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode, type Ref as Ref_ } from 'react'
 import type { Alert, Overview, Place, Ref, Statement } from '../../shared/types.ts'
 import { human, sign } from '../../shared/dates.ts'
@@ -30,7 +30,7 @@ export const Mark = ({ size = 24 }: { size?: number }) => <img className="mark" 
 /** Pictures the backend may ask for by name. */
 const ICONS: { [name: string]: typeof Pill } = {
   check: Check, x: X, clock: Clock, bell: Bell, see: Eye, pen: PenLine, paper: FileText, papers: Files, ask: CircleHelp, alert: TriangleAlert, urgent: Siren, info: Info, calendar: CalendarDays, doctor: Stethoscope, people: Users, leaf: Leaf, pill: Pill, talk: MessageCircle, heart: HeartPulse,
-  morning: Sunrise, afternoon: Sun, evening: Sunset, meal1: Soup, meal2: Utensils, night: Moon, good: Smile, okay: Meh, bad: Frown, wind: Wind, dizzy: Orbit, tired: BedDouble, fever: Thermometer, stomach: Annoyed, legs: PersonStanding, chart: ChartLine, feet: Footprints, needle: Syringe, pain: Zap, flame: Flame, press: Minimize2, numb: Sparkles, phone: Phone, nofood: UtensilsCrossed, water: GlassWater, book: BookOpen,
+  morning: Sunrise, afternoon: Sun, evening: Sunset, meal1: Soup, meal2: Utensils, night: Moon, good: Smile, okay: Meh, bad: Frown, wind: Wind, dizzy: Orbit, tired: BedDouble, fever: Thermometer, stomach: Annoyed, legs: PersonStanding, chart: ChartLine, feet: Footprints, needle: Syringe, pain: Zap, flame: Flame, press: Minimize2, numb: Sparkles, phone: Phone, nofood: UtensilsCrossed, water: GlassWater, book: BookOpen, sound: Volume2,
 }
 export const Icon = ({ name, size = 24 }: { name: string; size?: number }) => { if (name.startsWith('time:')) return <TimeSign name={name} size={size} />; if (name === 'medsis') return <Mark size={size} />; const I = ICONS[name] ?? CircleHelp; return <I size={size} strokeWidth={size > 40 ? 1.6 : 2} aria-hidden /> }
 

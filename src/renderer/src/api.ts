@@ -1,6 +1,6 @@
 import type { Api, Stream } from '../../shared/types.ts'
 
-type Bridge = { call(name: string, args: unknown[]): Promise<{ ok?: unknown; error?: string }>; sound(samples: Float32Array, rate: number): void; language(l: string): void; onStream(fn: (s: Stream) => void): () => void; platform: string }
+type Bridge = { call(name: string, args: unknown[]): Promise<{ ok?: unknown; error?: string }>; sound(samples: Float32Array, rate: number): void; language(l: string): void; /** How the window comes up: with the opening, still hidden, or at once. */ arrival(): Promise<'open' | 'wait' | 'now'>; /** Goodbye is said. */ gone(): void; onStream(fn: (s: Stream) => void): () => void; platform: string }
 declare global { interface Window { medsis: Bridge } }
 
 type Remote = { [K in keyof Api]: (...a: Parameters<Api[K]>) => Promise<Awaited<ReturnType<Api[K]>>> }

@@ -63,7 +63,10 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var locked by mutableStateOf(false)
     /** A sheet that a widget asked for. */
     private var wanted by mutableStateOf("")
-    private fun to(open: String) { if (open.startsWith("sheet:")) { place = "today"; wanted = open.drop(6) } else place = open }
+    /** "open" or "bye" while Medsis opens or closes. What she comes for from a widget or an alert never waits for it, nor does a danger sign. */
+    private var scene by mutableStateOf("")
+    private fun opening() { if (medsis?.now?.episodes?.any { it.urgent && it.over == null } != true) scene = "open" }
+    private fun to(open: String) { scene = ""; if (open.startsWith("sheet:")) { place = "today"; wanted = open.drop(6) } else place = open }
     private val sensors by lazy { getSystemService(SensorManager::class.java) }
     private val counter by lazy { sensors.getDefaultSensor(Sensor.TYPE_STEP_COUNTER) }
     private fun has(p: String) = checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED
@@ -73,20 +76,25 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         try { medsis = Home.get(this) } catch (e: Exception) { problem = e.message ?: "Your records could not be opened" }
+        Sounds.ready(this)
+        if (savedInstanceState == null) opening()
         intent?.getStringExtra("open")?.let(::to)
         locked = (medsis?.now?.local?.lock ?: 0) > 0
         setContent {
             val l = medsis?.now?.local ?: Local()
             val d = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(d.density, d.fontScale * l.size)) {
-                MedsisTheme(if (l.theme == "system") isSystemInDarkTheme() else l.theme == "dark") { problem?.let { Text(it, Modifier.safeDrawingPadding().padding(24.dp), style = Type.title) } ?: medsis?.let { m -> key(l.lang) { App(m) } } }
+                MedsisTheme(if (l.theme == "system") isSystemInDarkTheme() else l.theme == "dark") { problem?.let { Text(it, Modifier.safeDrawingPadding().padding(24.dp), style = Type.title) } ?: medsis?.let { m -> key(l.lang) { Box(Modifier.fillMaxSize()) { App(m); if (scene.isNotEmpty()) key(scene) { Intro(scene == "bye", m.now.reminding.run { tablets || visits || checkins || habits } || m.now.own.isNotEmpty()) { val bye = scene == "bye"; if (bye) finish() else scene = "" } } } } } }
             }
         }
     }
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); i.getStringExtra("open")?.let(::to) }
+    /** Back from another page of Android, like the file picker, is not an opening. */
+    override fun onRestart() { super.onRestart(); if (left > 0 && SystemClock.elapsedRealtime() - left > 5 * 60_000L) opening() }
     override fun onResume() {
         super.onResume()
         open = true
+        Alerts.hush(this)
         val lock = medsis?.now?.local?.lock ?: 0
         if (lock > 0 && left > 0 && SystemClock.elapsedRealtime() - left > lock * 60_000L) locked = true
         medsis?.refresh(); listen()
@@ -143,8 +151,9 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         var wifi by rememberSaveable { mutableStateOf(false) }
         LaunchedEffect(m.now.contacts.size, m.now.people.size) { if (!wifi && !Wifi.may(this@MainActivity) && (m.now.contacts.isNotEmpty() || m.now.people.isNotEmpty())) { wifi = true; ask.launch(arrayOf(Wifi.LOCAL)) } }
         // Once in the evening the day comes up by itself.
-        LaunchedEffect(m.now.at, sheet) { val k = "howday:${m.now.today}"; if (sheet.isEmpty() && !m.now.noPapers && m.now.reminding.checkins && m.now.at.drop(11) >= CLOSING && k !in m.now.local.said) { m.look { it.copy(said = it.said.andSaid(k)) }; sheet = "day:${m.now.today}" } }
-        BackHandler(place != "today") { place = "today" }
+        LaunchedEffect(m.now.at, sheet) { val k = "howday:${m.now.today}"; if (sheet.isEmpty() && !m.now.noPapers && m.now.reminding.checkins && m.now.at.drop(11) >= CLOSING && k !in m.now.local.said) { m.look { it.copy(said = it.said.andSaid(k)) }; sheet = "day:${m.now.today}"; Sounds.popup(this@MainActivity) } }
+        BackHandler { if (place != "today") place = "today" else scene = "bye" }
+        if (m.now.local.tour && scene.isEmpty() && sheet.isEmpty() && m.now.cards.none { it.level == "urgent" }) { val seen = { m.look { it.copy(tour = false) } }; androidx.compose.ui.window.Dialog(seen, androidx.compose.ui.window.DialogProperties(dismissOnClickOutside = false, usePlatformDefaultWidth = false)) { TourCard(m.now.name, m.now.local.ambulance, seen) } }
         val tell: (String) -> Unit = { s -> if (s.isEmpty()) { m.feel("bad"); sheet = ""; say("Rest today. Your streak is safe.") } else { val e = m.tell(s); sheet = if (e == null) "" else if (e.urgent) "help:${e.id}" else "trouble:${e.id}" } }
         val act = Actions(m::tablet, m::habit, { sheet = "organ:${it.name}" }, { sheet = "list" }, { sheet = "unwell" }, upload, { sheet = "help:${m.help()}" }, { m.feel(null) },
             samples = { if (!busy) scope.launch { busy = true; try { withContext(Dispatchers.IO) { m.samples() } } finally { busy = false } } }, busy = busy)
@@ -184,7 +193,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         val k = getSystemService(KeyguardManager::class.java)
         val ask = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { if (it.resultCode == RESULT_OK) locked = false }
         @Suppress("DEPRECATION") val open = { val i = k.createConfirmDeviceCredentialIntent("Medsis", "Open your papers"); if (i != null) ask.launch(i) else locked = false }
-        LaunchedEffect(Unit) { open() }
+        LaunchedEffect(scene) { if (scene.isEmpty()) open() }
         Column(Modifier.fillMaxSize().background(colours.page).arrive().padding(24.dp), Arrangement.spacedBy(16.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) { Avatar(name, 72.dp); Text("Hello, $name", style = Type.big, color = colours.ink); Big("Open Medsis", Modifier.fillMaxWidth(), Icons.lock, onClick = open) }
     }
     /** Opens the phone with the number in it. She presses call herself. */

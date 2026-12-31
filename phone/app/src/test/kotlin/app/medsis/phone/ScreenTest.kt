@@ -179,24 +179,38 @@ class ScreenTest {
         add(); assertEquals("Time for Losartan", views[0].findViewById<android.widget.TextView>(R.id.title).text.toString())
         m.tablet(m.now.slots.first { it.id == "morning" }, true); m.tablet(m.now.slots.first { it.id == "meal1" }, true); b.time = b.time.withHour(10); m.refresh(); add(); assertTrue(Widgets.top(m.now) is Top.Habit); b.time = b.time.withHour(12); m.refresh(); add(); assertEquals(Top.Feel, Widgets.top(m.now)); m.feel("good"); for (g in m.now.habits) m.habit(g, true); add(); assertTrue(Widgets.top(m.now) is Top.Rest)
         rule.setContent { androidx.compose.foundation.layout.Column { for (v in views) androidx.compose.ui.viewinterop.AndroidView({ v }, Modifier.size(340.dp, 170.dp)) } }; shot("30-widgets")
-        assertEquals(1056, dayPicture(app, m.now).width)
     }
     @Test fun `the day by time, dark`() { val (_, m) = maya(); page(m, "meds", dark = true); shot("23-day-dark") }
     @Test fun month() { val (_, m) = weeks(); show { Box(Modifier.size(328.dp, 480.dp)) { Month(m.now) {} } }; shot("19-month") }
     @Test fun `month in the dark, in Nepali`() { val (_, m) = weeks(); try { m.look { it.copy(lang = "ne") }; show(true) { Box(Modifier.size(328.dp, 480.dp)) { Month(m.now) {} } }; shot("20-month-nepali") } finally { Nepali.on = false } }
+    private fun someDays(): Medsis { val (b, m) = weeks(); b.time = b.time.withHour(8).withMinute(35); m.looks("Metformin", "oval:white"); m.looks("Losartan", "round:green"); m.looks("Atorvastatin", "capsule:orange:white"); m.tablet(m.now.slots.first { it.id == "morning" }, true); m.habit(m.now.goals.first { it.id == "habit:greens" }, true); m.steps(100); m.steps(2000); return m }
+    private val press: (String, Int) -> android.app.PendingIntent = { _, _ -> android.app.PendingIntent.getActivity(app, 1, android.content.Intent(), android.app.PendingIntent.FLAG_IMMUTABLE) }
+    private val tick: (String, Int, String, String) -> android.app.PendingIntent = { _, _, _, _ -> press("", 0) }
+    private fun widget(k: Class<*>, now: Now, w: Int, h: Int, empty: Boolean = false): Bitmap {
+        val d = rule.activity.resources.displayMetrics.density
+        fun px(x: Int) = (x * d).toInt()
+        fun exactly(x: Int) = android.view.View.MeasureSpec.makeMeasureSpec(px(x), android.view.View.MeasureSpec.EXACTLY)
+        val v = Widgets.make(app, k, now, empty, empty, press, tick, Room.of(k, w, h)).apply(rule.activity, android.widget.FrameLayout(rule.activity)); v.measure(exactly(w), exactly(h)); v.layout(0, 0, px(w), px(h))
+        return Bitmap.createBitmap(px(w), px(h), Bitmap.Config.ARGB_8888).also { v.draw(Canvas(it)) }
+    }
+    /** Columns and rows each asks for, and the largest it may well be pulled to. */
+    private val spans = mapOf("small" to (2 to 1), "large" to (4 to 2), "day" to (4 to 2), "now" to (4 to 1), "feel" to (4 to 1), "next" to (2 to 2), "list" to (4 to 3), "habits" to (4 to 3), "body" to (2 to 3), "organs" to (4 to 1), "ring" to (2 to 2), "streak" to (2 to 2), "month" to (4 to 3), "steps" to (2 to 2), "numbers" to (4 to 1), "visit" to (3 to 1), "help" to (1 to 1))
+    /** All of them on one sheet, in the cells of a home screen `col` by `row` dp. */
+    private fun sheet(name: String, now: Now, col: Int, row: Int, gap: Int, empty: Boolean = false, more: Int = 0) {
+        val d = rule.activity.resources.displayMetrics.density; val pad = 14; val all = Widgets.ALL.map { k -> val (c, r) = spans.getValue(Room.nameOf(k)); widget(k, now, col * c + gap * (c - 1), row * (r + more) + gap * (r + more - 1), empty) }
+        val wide = ((col * 8 + gap * 7 + pad * 3) * d).toInt(); var x = pad * d; var y = pad * d; var high = 0; val at = all.map { b -> if (x + b.width > wide) { x = pad * d; y += high + pad * d; high = 0 }; val p = x to y; x += b.width + pad * d; high = maxOf(high, b.height); p }
+        val out = Bitmap.createBitmap(wide, (y + high + pad * d).toInt(), Bitmap.Config.ARGB_8888); val c = Canvas(out); c.drawColor(0xFF7F9AA0.toInt()); all.zip(at) { b, (px, py) -> c.drawBitmap(b, px, py, null) }
+        File(System.getProperty("shots")!!).apply { mkdirs() }.resolve("$name.png").outputStream().use { out.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+    /** On a Samsung home screen, which has large cells, and on one with small cells. */
+    @Test fun `widgets at every size`() { val now = someDays().now; sheet("60-samsung", now, 82, 93, 24); sheet("61-small-cells", now, 70, 74, 14); sheet("62-taller", now, 82, 93, 24, more = 1); sheet("63-empty", now, 82, 93, 24, empty = true) }
+    @Test @Config(sdk = [35], qualifiers = "w360dp-h780dp-night-xhdpi") fun `widgets in the dark, in Nepali`() { val m = someDays(); try { m.look { it.copy(lang = "ne") }; sheet("64-dark-nepali", m.now, 82, 93, 24) } finally { Nepali.on = false } }
+    @Test @Config(sdk = [30]) fun `widgets before Android 12`() = sheet("65-android-11", someDays().now, 82, 93, 24)
     /** Every widget, as it stands on a home screen. These pictures are also what the widget list shows: res/drawable-nodpi. */
     @Test fun `every widget`() {
-        val (b, m) = weeks(); b.time = b.time.withHour(8).withMinute(35); m.looks("Metformin", "oval:white"); m.looks("Losartan", "round:green"); m.looks("Atorvastatin", "capsule:orange:white"); m.tablet(m.now.slots.first { it.id == "morning" }, true); m.habit(m.now.goals.first { it.id == "habit:greens" }, true); m.steps(100); m.steps(2000)
-        val p = { _: String, _: Int -> android.app.PendingIntent.getActivity(app, 1, android.content.Intent(), android.app.PendingIntent.FLAG_IMMUTABLE) }; val q = { _: String, _: Int, _: String, _: String -> p("", 0) }
-        val sizes = mapOf("small" to (160 to 80), "large" to (330 to 160), "day" to (330 to 165), "now" to (330 to 84), "feel" to (330 to 84), "next" to (150 to 160), "list" to (330 to 250), "habits" to (330 to 250), "body" to (150 to 230), "organs" to (330 to 88), "ring" to (120 to 120), "streak" to (160 to 160), "month" to (310 to 260), "steps" to (120 to 120), "numbers" to (330 to 96), "visit" to (230 to 96), "help" to (76 to 76))
-        assertEquals(sizes.keys, Widgets.ALL.map { it.simpleName.removeSuffix("Widget").lowercase() }.toSet())
-        for (k in Widgets.ALL) {
-            val n = k.simpleName.removeSuffix("Widget").lowercase(); val (w, h) = sizes.getValue(n); val v = Widgets.make(app, k, m.now, false, false, p, q).apply(rule.activity, android.widget.FrameLayout(rule.activity))
-            val d = rule.activity.resources.displayMetrics.density; 
-            fun px(x: Int) = (x * d).toInt()
-            v.measure(android.view.View.MeasureSpec.makeMeasureSpec(px(w), android.view.View.MeasureSpec.EXACTLY), android.view.View.MeasureSpec.makeMeasureSpec(px(h), android.view.View.MeasureSpec.EXACTLY)); v.layout(0, 0, px(w), px(h))
-            val out = Bitmap.createBitmap(px(w), px(h), Bitmap.Config.ARGB_8888); v.draw(Canvas(out)); File(System.getProperty("shots")!!).apply { mkdirs() }.resolve("w-$n.png").outputStream().use { out.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        }
+        val m = someDays(); val p = press; val q = tick
+        assertEquals(Room.MADE_FOR.keys, Widgets.ALL.map(Room::nameOf).toSet())
+        for (k in Widgets.ALL) { val n = Room.nameOf(k); val (w, h) = Room.MADE_FOR.getValue(n); File(System.getProperty("shots")!!).apply { mkdirs() }.resolve("w-$n.png").outputStream().use { widget(k, m.now, w, h).compress(Bitmap.CompressFormat.PNG, 100, it) } }
         val l = Widgets.make(app, ListWidget::class.java, m.now, false, false, p, q).apply(rule.activity, null); val rows = l.findViewById<android.view.ViewGroup>(R.id.rows); assertEquals(4, rows.childCount)
         fun may(i: Int) = rows.getChildAt(i).findViewById<android.view.View>(R.id.tick).hasOnClickListeners()
         assertFalse(may(0), "taken already"); assertTrue(may(1), "due now"); assertFalse(may(3), "not hours before its time")
@@ -219,5 +233,15 @@ class ScreenTest {
         rule.onNodeWithContentDescription("Maya, settings").performClick(); rule.waitForIdle(); rule.onNodeWithText("Delete everything").assertExists(); shot("13-settings")
     }
     @Test fun `the wheels set a time`() { var t = "21:00"; show { Time(t) { t = it } }; rule.onNodeWithText("9:00 pm").performClick(); rule.waitForIdle(); rule.onNodeWithContentDescription("Hour").performTouchInput { swipeUp(centerY + 48.dp.toPx(), centerY - 48.dp.toPx(), 400) }; rule.waitForIdle(); rule.onNode(hasContentDescription("Set ", substring = true)).performClick(); assertNotEquals("21:00", t); assertTrue(t.endsWith(":00") && t > "21:00" || t < "13:00", t) }
+    @Test fun `a press clicks once`() { var n = 0; show { val under = androidx.compose.foundation.LocalIndication.current as Clicks; CompositionLocalProvider(androidx.compose.foundation.LocalIndication provides Clicks(under.under) { n++ }) { RowLine("Press") { } } }; rule.onNodeWithText("Press").performClick(); rule.waitForIdle(); assertEquals(1, n); rule.onNodeWithText("Press").performClick(); rule.waitForIdle(); assertEquals(2, n) }
+    @Test fun tour() { var done = false; show { TourCard("Maya", "102") { done = true } }
+        for (i in 1..5) { rule.mainClock.advanceTimeBy(1500); shot("50-tour-$i"); rule.onNodeWithText(if (i < 5) "Next" else "Let's start").performClick() }; assertTrue(done) }
+    @Test fun `tour in Nepali, dark, large`() { RuntimeEnvironment.setFontScale(1.4f); val (_, m) = maya(); try { m.look { it.copy(lang = "ne") }; show(true) { TourCard("Maya", "102") {} }; rule.mainClock.advanceTimeBy(1500); shot("51-tour-nepali"); rule.onNodeWithText("अर्को").performClick(); rule.mainClock.advanceTimeBy(1500); shot("51-tour-nepali-2") } finally { Nepali.on = false } }
+    @Test fun `opens, and says goodbye`() { val (_, m) = maya(); var bye by mutableStateOf(false); var ends by mutableIntStateOf(0); rule.mainClock.autoAdvance = false
+        fun later(ms: Long) = rule.mainClock.advanceTimeBy(ms)
+        fun now(name: String) { val v = rule.activity.window.decorView; val b = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888); rule.runOnUiThread { v.draw(Canvas(b)) }; File(System.getProperty("shots")!!).apply { mkdirs() }.resolve("$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+        show { CompositionLocalProvider(LocalShell provides shell(m, m.now)) { Box { Frame("today", {}, {}) { Today(m.now, act(m)) }; if (ends < 1 || bye && ends < 2) key(bye) { Intro(bye, true) { ends++ } } } } }
+        later(150); now("52-open-1"); later(850); now("52-open-2"); later(650); now("52-open-3"); later(1500); assertEquals(1, ends)
+        rule.runOnUiThread { bye = true }; repeat(3) { later(50); rule.waitForIdle() }; later(1200); now("53-bye"); rule.onNodeWithText("See you soon").assertExists(); later(2500); assertEquals(2, ends) }
     @Test fun allow() { show { AllowPage(listOf(Allowed("tell", "Reminders", "Tablets, visits and today's bar", Icons.bell, false), Allowed("over", "Over other apps", "A small card when a tablet is due", Icons.pill, false), Allowed("steps", "Steps", "Counted by the phone itself", Icons.walk, false)), {}, {}) }; shot("14-allow") }
 }

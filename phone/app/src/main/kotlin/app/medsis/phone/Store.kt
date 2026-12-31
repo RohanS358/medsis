@@ -14,7 +14,7 @@ typealias Fields = Map<String, JsonElement>
     val name: String = "", /** "maya" for the sample, otherwise "patient". An older Medsis also had "family". */ val role: String = "", val started: String = "", val sensor: Long? = null, val sensorDay: String = "",
     val theme: String = "system", val size: Float = 1f, val lock: Int = 0, val ambulance: String = "102", /** What she reads: "en" or "ne". */ val lang: String = "en", /** What the people who share with her last sent, by their code. Only to look at: nothing here is counted as hers. */ val received: Map<String, Update> = emptyMap(), val problems: Map<String, String> = emptyMap(),
     /** What this phone has already brought up, and what is put off until a minute. */
-    val said: Set<String> = emptySet(), val snooze: Map<String, String> = emptyMap(), /** Asked once whether alerts may come over other apps. */ val offered: Boolean = false,
+    val said: Set<String> = emptySet(), val snooze: Map<String, String> = emptyMap(), /** Asked once whether alerts may come over other apps. */ val offered: Boolean = false, /** She is still to be shown around. */ val tour: Boolean = false, val sounds: Boolean = true,
     /** Sleep, screen time and pulse, by day. They stay on this phone, also when it is linked. */ val seen: Map<String, Seen> = emptyMap(), /** The day on which the suggestion was put away. */ val tipped: String = "",
     /** How each medicine looks, as she chose it: "oval:white". */ val looks: Map<String, String> = emptyMap(), /** Where the people were last found on the Wi-Fi. */ val found: Map<String, String> = emptyMap(),
 )

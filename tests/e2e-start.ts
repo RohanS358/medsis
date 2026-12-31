@@ -12,7 +12,7 @@ async function start(before: (dir: string) => void = () => {}, env: Record<strin
   const dir = mkdtempSync(join(tmpdir(), 'medsis-start-'))
   for (const f of ['out', 'package.json']) cpSync(f, join(dir, f), { recursive: true }); for (const f of ['node_modules', 'resources']) symlinkSync(resolve(f), join(dir, f), 'junction')
   before(dir)
-  const app = await _electron.launch({ args: [...(process.env.MEDSIS_NO_SANDBOX ? ['--no-sandbox'] : []), dir], executablePath: join('node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : process.platform === 'darwin' ? 'Electron.app/Contents/MacOS/Electron' : 'electron'), env: { ...process.env as Record<string, string>, MEDSIS_DATA: mkdtempSync(join(tmpdir(), 'medsis-start-data-')), ...env } })
+  const app = await _electron.launch({ args: ['--mute-audio', ...(process.env.MEDSIS_NO_SANDBOX ? ['--no-sandbox'] : []), dir], executablePath: join('node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : process.platform === 'darwin' ? 'Electron.app/Contents/MacOS/Electron' : 'electron'), env: { ...process.env as Record<string, string>, MEDSIS_DATA: mkdtempSync(join(tmpdir(), 'medsis-start-data-')), ...env } })
   await app.firstWindow()
   // Asked through the app itself, so it still works after a crash of the page.
   const text = () => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].webContents.executeJavaScript('document.body ? document.body.innerText : ""') as Promise<string>).catch(() => '')

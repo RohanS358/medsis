@@ -261,6 +261,7 @@ export interface Api {
   savePdf(html: string, name: string, onePage?: boolean): Promise<boolean>
   aiStatus(): Promise<AiStatus>
 }
+export type Bye = 'hidden' | 'closed' | 'stopped'
 export type Stream =
   | { type: 'speech'; samples?: Float32Array; rate?: number; done?: boolean; failed?: boolean }
   /** Everything heard so far, not only the newest words. */
@@ -268,6 +269,12 @@ export type Stream =
   | { type: 'open'; page: Place }
   | { type: 'changed' }
   | { type: 'look'; size?: 'up' | 'down'; theme?: 'light' | 'dark' }
-  | { type: 'nudge'; title: string; body: string; page: Place }
+  | { type: 'nudge'; title: string; body: string; page: Place; /** The time of day of a medicine that is due, "morning": this one rings. */ medicine?: string }
+  /** The window comes back from the clock. `now`: for something that waits, so without the opening. */
+  | { type: 'hello'; now: boolean }
+  /** The window is about to go: only out of sight, for good, or for good although it was reminding her. */
+  | { type: 'bye'; how: Bye }
+  /** She closed the reminder that the computer showed. */
+  | { type: 'dismissed' }
   | { type: 'chat'; chatId: number }
   | { type: 'thinking'; chatId: number; label: string }

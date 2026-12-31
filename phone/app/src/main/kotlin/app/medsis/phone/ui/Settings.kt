@@ -59,6 +59,7 @@ import app.medsis.rules.tr
         val r = now.reminding
         Switched("Remind me of my tablets", r.tablets) { v -> sh.m.remind { it.copy(tablets = v) } }; Switched("Visits and checks", r.visits) { v -> sh.m.remind { it.copy(visits = v) } }
         Switched("Ask how I am", r.checkins) { v -> sh.m.remind { it.copy(checkins = v) } }; Switched("My daily goals", r.habits) { v -> sh.m.remind { it.copy(habits = v) } }
+        Switched("Sounds", l.sounds) { v -> sh.m.look { it.copy(sounds = v) } }
         if (now.linked) Small("If your laptop is linked too, both will remind you of tablets. Tick it on one, and look before you take a second one.", colours.amber)
         var number by rememberSaveable { mutableStateOf(l.ambulance) }
         Row(Modifier.fillMaxWidth().heightIn(min = 52.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Text("Ambulance number", Modifier.weight(1f), style = Type.strong, color = colours.ink); Inline(number, "Ambulance number", Modifier.width(120.dp), phone = true) { n -> number = n; n.filter { it.isDigit() || it in "+ " }.trim().let { x -> if (x.isNotEmpty()) sh.m.look { it.copy(ambulance = x) } } } }
@@ -71,6 +72,7 @@ import app.medsis.rules.tr
         Small("Colours"); Choice(listOf("light" to "Light", "dark" to "Dark", "system" to "Auto"), l.theme) { v -> sh.m.look { it.copy(theme = v) } }
         Small("Lock Medsis with the phone's own lock"); Choice(listOf(0 to "Never", 5 to "After 5 min", 30 to "After 30 min"), l.lock) { v -> sh.m.look { it.copy(lock = v) } }
     }
+    Panel { RowLine("Show me what you can do", icon = Icons.leaf) { sh.m.look { it.copy(tour = true) } } }
     Panel { Head("Everything of mine"); Sure("Delete everything", "This removes your papers and notes from this phone. It can't be undone.${if (now.email.isNotEmpty()) " Your online copy stays, unless you delete that first." else ""}", "Delete everything") { sh.m.wipe() } }
     Small("Medsis is not medical advice. In an emergency, call ${l.ambulance}. The reading voice is for non-commercial use only.", colours.ink3)
 }

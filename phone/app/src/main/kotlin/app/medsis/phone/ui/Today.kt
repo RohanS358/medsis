@@ -213,7 +213,7 @@ private class Said(val key: String, val tone: Tone, val title: String, val word:
     val whole = now.done == now.goals.size
     val c = androidx.compose.ui.platform.LocalContext.current
     var was by remember { mutableStateOf(whole) }
-    LaunchedEffect(whole) { if (whole && !was) app.medsis.phone.Buzz.joy(c); was = whole }
+    LaunchedEffect(whole) { if (whole && !was) { app.medsis.phone.Buzz.joy(c); app.medsis.phone.Sounds.done(c) }; was = whole }
     val tone = said?.tone ?: if (dose != null || habit != null) Tone.PLAIN else if (whole) Tone.GREEN else if (next != null) Tone.FORNOW else Tone.PLAIN
     AnimatedContent(key, transitionSpec = { (slideInHorizontally(spring(.8f, 380f)) { it } + fadeIn()) togetherWith (slideOutHorizontally { -it } + fadeOut()) }, label = "next") { shown -> if (shown == key) Card(tone) {
         val told = said

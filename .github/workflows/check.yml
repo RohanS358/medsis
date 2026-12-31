@@ -27,7 +27,7 @@ jobs:
   # - e2e-streak and e2e-online, about the online half, which is switched off. In a narrow window "Connect your phone"
   #   lies over "Call for help", and e2e-online never finishes here. Repair both before online is switched on.
   app:
-    strategy: { fail-fast: false, matrix: { test: [e2e-quick, e2e-care, e2e-advice, e2e-start, e2e-family, e2e-nepali, online] } }
+    strategy: { fail-fast: false, matrix: { test: [e2e-quick, e2e-care, e2e-advice, e2e-start, e2e-intro, e2e-family, e2e-nepali, online] } }
     name: app (${{ matrix.test }})
     runs-on: ubuntu-24.04
     timeout-minutes: 15

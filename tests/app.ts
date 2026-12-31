@@ -8,7 +8,7 @@ export const makeKeychain = (): Keychain => { const k = randomBytes(32); return 
 export const keychain = makeKeychain()
 
 export async function launch(data: string, args: string[] = [], env: Record<string, string> = {}) {
-  const app = await _electron.launch({ args: ['--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-features=CalculateNativeWinOcclusion', ...(process.env.MEDSIS_NO_SANDBOX ? ['--no-sandbox'] : []), ...args, '.'], executablePath: process.env.MEDSIS_APP ?? join('node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : process.platform === 'darwin' ? 'Electron.app/Contents/MacOS/Electron' : 'electron'), env: { ...process.env as Record<string, string>, MEDSIS_DATA: data, ...env } })
+  const app = await _electron.launch({ args: ['--mute-audio', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-features=CalculateNativeWinOcclusion', ...(process.env.MEDSIS_NO_SANDBOX ? ['--no-sandbox'] : []), ...args, '.'], executablePath: process.env.MEDSIS_APP ?? join('node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : process.platform === 'darwin' ? 'Electron.app/Contents/MacOS/Electron' : 'electron'), env: { ...process.env as Record<string, string>, MEDSIS_DATA: data, ...env } })
   // If a test ends early, this says why: a signal means a crash or a memory kill, "window closed by hand" means someone closed it.
   app.process().on('exit', (code, signal) => { if (signal || code) console.log(`    app ended: code ${code}, signal ${signal}`) })
   const w = await app.firstWindow(), wait = w.waitForSelector.bind(w)
@@ -33,6 +33,8 @@ export async function enter(w: Page, sample = true, name = 'Maya', shot?: (n: st
     await w.waitForSelector('.big-code'); await w.check('.sure input'); await w.click('text=Open Medsis')
   } else { await w.fill('.login input', PASSWORD); await w.click('.login .btn.primary') }
   await w.waitForSelector('.hello', { timeout: 30000 })
+  // A new person is first shown around, once.
+  if (await w.evaluate(() => localStorage.getItem('tour') === 'due')) { await w.waitForSelector('.tour'); await shot?.('21-tour'); await w.click('.tour >> text=Skip the tour'); await w.waitForSelector('.tour', { state: 'detached' }) }
   // The day's briefing comes once; the tests go on from there.
   if (await w.locator('.brief').count()) { await shot?.('43-briefing'); await w.click('.brief >> text=Thank you'); await w.waitForSelector('.brief', { state: 'detached' }) }
 }

@@ -382,3 +382,23 @@ main:has(> .streak) .page { padding-bottom: 5.5rem; } @media (max-width: 1150px)
 @container (max-width: 40rem) { .needs .under { padding-left: 0; } .brief-sheet td .flag { white-space: normal; } }
 .note.kin .big:not(.quiet) { background: var(--red); color: var(--raised); } .note.kin .big:not(.quiet):hover { background: color-mix(in srgb, var(--red), var(--ink) 15%); }
 .sees > span { flex: 1; } .sees.bad, .needs-help [role='img'] { color: var(--red); font-weight: 550; } .needs-help .avatar { background: var(--red-wash); color: var(--red); } .member.on { background: var(--wash-2); color: var(--ink); }
+
+/* opening and closing: the two halves of the logo come together */
+.intro { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--page); color: var(--ink); overflow: hidden; }
+.intro-in { height: 100%; display: grid; place-content: center; justify-items: center; gap: 1.4rem; padding: 2rem; text-align: center; }
+.intro-mark { width: 8.5rem; height: 8.5rem; overflow: visible; } .intro-mark .left { fill: #d65c33; } .intro-mark .right, .intro-mark .leaf { fill: #577e64; } .intro-mark path { transform-box: fill-box; transform-origin: center; }
+.intro h1 { font-size: 2.3rem; font-weight: 420; letter-spacing: -.02em; } .intro p { color: var(--ink-2); font-size: 1.15rem; margin-top: .3rem; max-width: 26rem; }
+.is-open .left { animation: half .7s var(--ease) backwards; --from: -190px, -60px; } .is-open .right { animation: half .7s var(--ease) backwards; --from: 190px, 60px; } .is-open .leaf { animation: leaf .45s .42s var(--ease) backwards; } .is-open .intro-name { animation: rise .45s .5s var(--ease) backwards; }
+.is-bye { animation: appear .25s; } .is-bye .intro-name { animation: rise .4s .4s var(--ease) backwards; }
+@keyframes half { from { transform: translate(var(--from)); opacity: 0; } } @keyframes leaf { from { transform: scale(0) rotate(-35deg); } }
+
+/* the first look around */
+.tour { width: min(30rem, 100vw - 2rem); max-height: calc(100vh - 3rem); overflow: hidden auto; padding: 0; text-align: center; }
+.tour-picture { display: block; width: 100%; height: auto; max-height: 42vh; background: #dff4f2; } .tour-disc { fill: #c4ebe8; } .tour-picture.is-meds, .tour-picture.is-yours { background: #fdeecb; } :is(.is-meds, .is-yours) .tour-disc { fill: #fbdf9f; } .tour-picture.is-unwell { background: #fbe4df; } .is-unwell .tour-disc { fill: #f6cdc5; }
+.tour .figure-map { --raised: #fff; --main: #195a5f; }
+.tour-text { display: grid; justify-items: center; gap: .35rem; padding: 1.2rem 1.6rem 0; } .tour-text h2 { font-size: 1.6rem; line-height: 1.25; font-weight: 550; } .tour-text p { color: var(--ink-2); font-size: 1.1rem; max-width: 24rem; min-height: 3.3rem; }
+.tour-where { white-space: nowrap; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.6rem; padding: 0 1rem; margin-top: .3rem; border-radius: 2rem; background: var(--wash); } .tour-where svg { color: var(--main); }
+.tour .listen { background: rgb(255 255 255 / .75); color: #195a5f; }
+.tour-dots { display: flex; justify-content: center; gap: .5rem; padding: 1rem 0; } .tour-dots i { width: .55rem; height: .55rem; border-radius: 1rem; background: var(--line-2); transition: width .25s var(--ease), background-color .25s; } .tour-dots .on { width: 1.6rem; background: var(--main); }
+.tour-row { position: sticky; bottom: 0; display: flex; justify-content: center; gap: .7rem; padding: .4rem 1.6rem 1.4rem; background: var(--raised); } @media (max-height: 760px) { .tour-picture { max-height: 26vh; } .tour-text p { min-height: 0; } .tour-dots { padding: .6rem 0; } .tour-row { padding-bottom: 1rem; } } .tour-row .btn { flex: 1; min-height: 3.1rem; font-size: 1.05rem; }
+.tour-text > * { animation: rise .32s var(--ease) backwards; } :is(.t1, .t2, .t3, .t4) { animation: lift .45s var(--ease) backwards; } .t2 { animation-delay: .08s; } .t3 { animation-delay: .16s; } .t4 { animation-delay: .26s; } @keyframes lift { from { transform: translateY(14px); opacity: 0; } }

@@ -299,6 +299,12 @@ class PhoneTest {
         val m = app.getSystemService(android.app.NotificationManager::class.java); m.createNotificationChannel(android.app.NotificationChannel("tablets", "old", android.app.NotificationManager.IMPORTANCE_HIGH)); Alerts.show(app, "x", "a", "b")
         assertNull(m.getNotificationChannel("tablets"), "the one that never vibrated is gone"); assertEquals(3, m.notificationChannels.count { it.shouldVibrate() && it.vibrationPattern != null }); assertFalse(m.getNotificationChannel("progress").shouldVibrate())
         val v = org.robolectric.Shadows.shadowOf(app.getSystemService(android.os.VibratorManager::class.java).defaultVibrator); Buzz.heart(app); assertTrue(v.isVibrating); assertEquals(0, v.repeat, "it goes on by itself"); Buzz.still(app); assertTrue(v.isCancelled)
+        // A medicine rings until it is seen, answered, or two minutes are over. Then it still stands there, silent.
+        val b = Bench(LocalDateTime.of(2026, 12, 29, 8, 0)).open(); b.start("Maya", true); fun raw(id: String) = m.getNotificationChannel(id)?.sound?.lastPathSegment
+        assertEquals("medicine_alert_for_continuous_loop", raw("tablets-heard")); assertEquals("notification", raw("notes-heard"))
+        m.notify(7, android.app.Notification.Builder(app, "tablets-heard").setSmallIcon(R.drawable.sign).setContentTitle("Time for Losartan").build().apply { flags = flags or android.app.Notification.FLAG_INSISTENT }); Alerts.hush(app)
+        m.activeNotifications.single { it.id == 7 }.notification.let { assertEquals("progress", it.channelId); assertEquals(0, it.flags and android.app.Notification.FLAG_INSISTENT); assertEquals("Time for Losartan", it.extras.getString("android.title")) }
+        try { b.look { it.copy(sounds = false) }; Alerts.show(app, "y", "a", "b"); assertNull(m.getNotificationChannel("notes-heard")); assertNull(raw("notes-quiet")); assertTrue(m.getNotificationChannel("notes-quiet").shouldVibrate(), "still felt"); assertNotNull(m.getNotificationChannel("urgent-felt").sound, "a danger sign is always heard") } finally { Sounds.on = true }
         for (p in listOf(Buzz.NOTE, Buzz.DOSE, Buzz.URGENT)) assertTrue(p[0] == 0L && p.size % 2 == 0 && p.all { it >= 0 })
     }
 }

@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android's own start picture stays empty, so the logo is not shown twice: Medsis opens with its own (Intro.kt). -->
+<resources><style name="Medsis" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/page</item><item name="android:windowSplashScreenBackground">@color/page</item><item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item></style></resources>

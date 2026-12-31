@@ -53,7 +53,7 @@ private fun edge(state: String) = when (state) { "taken" -> Light.cared; "missed
 const val DAY_W = 352f
 const val DAY_H = 176f
 /** Hills, trees and a house under the sky of this very minute, on 352 by 176. The sun, and later the moon, stands above the hour it is; each medicine stands at its own. Nothing is named, so it can also be a widget. */
-internal fun DrawScope.dayScene(list: List<Dose>, at: Int, font: Typeface, looks: Map<String, String> = Mine.looks) {
+internal fun DrawScope.dayScene(list: List<Dose>, at: Int, font: Typeface, looks: Map<String, String> = Mine.looks, /** How much more sky there is above. */ above: Float = 0f) {
     val clock = "%02d:%02d".format(java.util.Locale.ROOT, at / 60, at % 60)
     val part = partOf(clock)
     val a = air(part)
@@ -65,8 +65,8 @@ internal fun DrawScope.dayScene(list: List<Dose>, at: Int, font: Typeface, looks
     val left = sun.x > DAY_W / 2
     // Room for the words in the corner away from the sun.
     fun clear(px: Float, py: Float) = py > 58 || if (left) px > 124 else px < DAY_W - 160
-    drawRect(a.back, size = Size(DAY_W, DAY_H))
-    clipRect(0f, 0f, DAY_W, DAY_H) {
+    drawRect(a.back, Offset(0f, -above), Size(DAY_W, DAY_H + above))
+    clipRect(0f, -above, DAY_W, DAY_H) {
         for ((r, k) in listOf(120f to .14f, 82f to .18f, 50f to .24f)) drawCircle(a.light.copy(alpha = k), r, sun)
         if (dark) listOf(30f to 24f, 76f to 46f, 118f to 18f, 164f to 40f, 206f to 16f, 262f to 30f, 318f to 20f, 336f to 58f).forEachIndexed { i, (px, py) -> if (abs(px - sun.x) > 26 && clear(px, py)) drawCircle(Color.White, if (i % 3 == 0) 2.1f else 1.3f, Offset(px, py)) }
         else for ((px, py, s) in listOf(Triple(DAY_W * .22f, 36f, 1f), Triple(DAY_W * .62f, 26f, .8f), Triple(DAY_W * .86f, 48f, .9f))) if (abs(px - sun.x) > 46 && clear(px, py)) {
@@ -107,7 +107,6 @@ internal fun DrawScope.dayScene(list: List<Dose>, at: Int, font: Typeface, looks
         }
     }
 }
-fun dayPicture(c: android.content.Context, now: Now): android.graphics.Bitmap = drawn(DAY_W.toInt() * 3, DAY_H.toInt() * 3) { scale(3f, 3f, Offset.Zero) { dayScene(now.doses(), minutes(now.at.substring(11, 16)), c.resources.getFont(R.font.rethink_sans)) } }
 
 /** Medicines only. Closed it shows when, by picture; open it shows what, by name. */
 @Composable fun DayCard(list: List<Dose>, at: String, looks: Map<String, String> = Mine.looks, tick: ((Dose) -> Unit)? = null) {

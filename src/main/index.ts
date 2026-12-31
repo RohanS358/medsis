@@ -1,10 +1,10 @@
-import { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, nativeTheme, Notification, safeStorage, screen, session, shell, Tray, utilityProcess, type UtilityProcess } from 'electron'
+import { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, nativeTheme, Notification, powerMonitor, safeStorage, screen, session, shell, Tray, utilityProcess, type UtilityProcess } from 'electron'
 import { delimiter } from 'node:path'
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { freemem } from 'node:os'
 import { join } from 'node:path'
 import type { Notice } from './reminders.ts'
-import type { Api, Stream } from '../shared/types.ts'
+import type { Api, Bye, Stream } from '../shared/types.ts'
 import { createAi } from './ai.ts'
 import { createEngine } from './engine.ts'
 import { fetchModel, hasModel } from './model.ts'
@@ -83,12 +83,23 @@ async function savePdf(html: string, name: string, onePage = false): Promise<boo
 const showing = new Set<Notification>()
 function notify(n: Notice) {
   if (!Notification.isSupported()) return
-  const x = new Notification({ title: tr(n.title), body: tr(n.body), icon: join(resourcesDir, 'icon.png') })
+  const x = new Notification({ title: tr(n.title), body: tr(n.body), icon: join(resourcesDir, 'icon.png'), silent: true }) // the window makes the sound, also while it is hidden
   showing.add(x)
-  x.on('click', () => { open(); send({ type: 'open', page: n.page }) }); x.on('close', () => showing.delete(x))
+  x.on('click', () => { open(true); send({ type: 'open', page: n.page }) })
+  // Linux does not say why it closed, which may only be that time ran out. Then a medicine goes on ringing.
+  x.on('close', e => { showing.delete(x); if (e.reason === 'userCanceled') send({ type: 'dismissed' }) })
   x.show()
 }
-const open = () => { if (!win || win.isDestroyed()) createWindow(); else { win.show(); win.focus() } }
+/** `now`: she comes for something that waits, so nothing plays first. */
+const open = (now = false) => { quick = now; if (parting && !quitting) { clearTimeout(waited); parting = null; send({ type: 'hello', now: true }) } if (!win || win.isDestroyed()) createWindow(); else { win.show(); win.focus() } }
+
+/** The window says goodbye, then `then` happens. Closing it a second time, or a page that does not answer, ends the wait. */
+let quick = false, away = false, parted = false, parting: (() => void) | null = null, waited: NodeJS.Timeout | undefined
+function goodbye(how: Bye, then: () => void) {
+  parting = () => { clearTimeout(waited); parting = null; then() }
+  waited = setTimeout(() => parting?.(), 3000)
+  send({ type: 'bye', how })
+}
 
 /** Start with the laptop, so reminders work after a restart. Linux has no Electron setting for this, so it uses the standard autostart file. */
 const autostart = join(app.getPath('appData'), 'autostart', 'medsis.desktop')
@@ -157,14 +168,25 @@ function createWindow() {
     icon: join(resourcesDir, 'icon.png'),
     webPreferences: { preload: join(here, '../preload/index.cjs'), sandbox: true, contextIsolation: true, nodeIntegration: false, spellcheck: false },
   })
+  parted = false; away = process.argv.includes('--hidden') && tray !== null
   const w = win, repaint = () => w.setTitleBarOverlay?.(overlay())
   nativeTheme.on('updated', repaint); w.on('closed', () => nativeTheme.off('updated', repaint)) // or every window ever opened would be kept
   win.once('ready-to-show', () => { if (!process.argv.includes('--hidden') || tray === null) win?.show() })
-  win.on('show', () => send({ type: 'changed' })) // the AI is not loaded while the window is hidden
+  win.on('show', () => { if (away) { away = false; send({ type: 'hello', now: quick }) } send({ type: 'changed' }) }) // the AI is not loaded while the window is hidden
+  win.on('hide', () => { away = true })
   win.on('close', e => {
     // With reminders on, closing the window keeps Medsis by the clock. The small logo there has "Quit".
-    if (!quitting && tray && stayAwake()) { e.preventDefault(); win?.hide(); if (!told) { told = true; notify({ key: 'here', title: "I'm still here", body: 'Find me at the small Medsis sign by the clock.', page: 'home' }) } }
-    if (win && !win.isMaximized()) writeSmall(stateFile, JSON.stringify(win.getBounds())) })
+    const stays = () => !quitting && tray !== null && stayAwake()
+    const hide = () => { w.hide(); if (!told) { told = true; notify({ key: 'here', title: "I'm still here", body: 'Find me at the small Medsis sign by the clock.', page: 'home' }) } }
+    if (!w.isMaximized()) writeSmall(stateFile, JSON.stringify(w.getBounds()))
+    if (parting) { e.preventDefault(); return parting() }
+    // A Mac that is shutting down also asks the app to quit, and would stop if it had to wait.
+    if (!parted && w.isVisible() && !w.isMinimized() && !w.webContents.isLoading() && !w.webContents.isCrashed() && !(quitting && process.platform === 'darwin')) {
+      e.preventDefault()
+      return goodbye(stays() ? 'hidden' : stayAwake() ? 'stopped' : 'closed', () => { if (stays()) return hide(); parted = true; if (quitting) app.quit(); else w.close() })
+    }
+    if (stays()) { e.preventDefault(); hide() }
+  })
   // Never a blank window: if the page can't load, its bridge is missing, or it crashes, it is opened again, a little later each time.
   const dev = !app.isPackaged && process.env.ELECTRON_RENDERER_URL
   let tries = 0, waiting: NodeJS.Timeout | undefined
@@ -206,7 +228,7 @@ else {
       },
       atLogin, keychain: await keychain(),
       server: serverUrl((app.isPackaged ? undefined : process.env.MEDSIS_SERVER) ?? JSON.parse(readFileSync(join(resourcesDir, 'online.json'), 'utf8')).server),
-      openUrl: url => void shell.openExternal(url), comeBack: open,
+      openUrl: url => void shell.openExternal(url), comeBack: () => open(true),
       pickFiles: async () => (await dialog.showOpenDialog(win!, { title: 'Add papers', properties: ['openFile', 'multiSelections'], filters: [{ name: 'PDF', extensions: ['pdf'] }] })).filePaths,
     })
     ipcMain.handle('api', async (e, name: keyof Api, args: unknown[]) => {
@@ -214,18 +236,21 @@ else {
       try { return { ok: await backend.call(name, args) } }
       catch (err) { console.error(name, (err as Error).name); return { error: (err as Error).message } }
     })
+    ipcMain.handle('arrival', () => away ? 'wait' : quick ? 'now' : 'open')
+    ipcMain.on('gone', e => { if (e.senderFrame === win?.webContents.mainFrame) parting?.() })
     ipcMain.on('language', (e, l) => { if (e.senderFrame === win?.webContents.mainFrame && (l === 'en' || l === 'ne') && l !== language) { language = l; writeSmall(languageFile, l) } })
     ipcMain.on('sound', (e, samples, rate) => { if (e.senderFrame === win?.webContents.mainFrame) sound(samples, rate) })
     stayAwake = backend.stayAwake
     try {
       tray = new Tray(nativeImage.createFromPath(join(resourcesDir, 'icon.png')).resize({ width: 22, height: 22 }))
-      tray.setToolTip('Medsis'); tray.on('click', open)
-      tray.setContextMenu(Menu.buildFromTemplate([{ label: 'Open Medsis', click: open }, { label: 'Quit (reminders stop)', click: () => app.quit() }]))
+      tray.setToolTip('Medsis'); tray.on('click', () => open())
+      tray.setContextMenu(Menu.buildFromTemplate([{ label: 'Open Medsis', click: () => open() }, { label: 'Quit (reminders stop)', click: () => app.quit() }]))
     } catch (e) { console.error('tray:', e); tray = null }
     createWindow()
     const tick = () => { try { backend.tick() } catch (e) { console.error('reminders:', e) } }
     setTimeout(tick, 4000); setInterval(tick, 30000)
     app.on('before-quit', () => { quitting = true })
+    powerMonitor.on('shutdown', () => { parted = true }) // the computer is not kept waiting
     app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) createWindow() })
     app.on('will-quit', () => { engine?.stop(); backend.close() })
   }).catch(e => { dialog.showErrorBox('Medsis could not open', `${(e as Error).message}. Nothing was deleted.`); app.exit(1) })

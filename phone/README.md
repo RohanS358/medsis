@@ -17,4 +17,5 @@ Needs Java 17 and the Android SDK (platform 37.2), with its folder in `local.pro
 
 - `ui.html`: every screen as one clickable page with sample data, front end only. For trying out changes: open it in a browser, point at something, note what should change. Edited by hand; its functions have the names of the Kotlin ones.
 - `rules/`: plain Kotlin. `Harm.kt` has the laptop's patterns for too many tablets and thoughts of suicide. `Game.kt` has goals, green, streak and the one-hour rule; `Asked.kt` reads amounts and further goals from what a paper recommends. `Care.kt` weighs how well an organ is looked after, estimates the night and picks the suggestion.
+- `Sounds.kt`, `ui/Intro.kt`, `ui/Tour.kt`: the laptop's sounds, opening, goodbye and first look around. The pieces of the tour's pictures are the same in `ui.html`.
 - `app/`: storage (`Store.kt`, in the laptop's own rows), screen and watch (`Screen.kt`, `Watch.kt`), sharing with family over the home Wi-Fi, the same way as the laptop (`Wifi.kt`), the optional online copy (`Online.kt`), alerts (`Alerts.kt`, `Over.kt`), widgets, and the screens in `ui/`.

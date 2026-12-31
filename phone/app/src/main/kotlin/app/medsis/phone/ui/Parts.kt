@@ -129,12 +129,12 @@ object Icons {
 @Composable fun warmMain(): androidx.compose.ui.graphics.Brush = androidx.compose.ui.graphics.Brush.verticalGradient(listOf(androidx.compose.ui.graphics.lerp(colours.main, Color.White, .14f), colours.main))
 /** Every button: at least 52 dp high, and grows with large letters. */
 @Composable fun Big(label: String, modifier: Modifier = Modifier, icon: ImageVector? = null, main: Boolean = true, back: Color = if (main) colours.main else colours.wash, ink: Color = if (main) colours.onMain else colours.ink, onClick: () -> Unit) =
-    Surface(onClick, modifier.heightIn(min = 54.dp).semantics { role = Role.Button }, shape = RoundedCornerShape(18.dp), color = back, contentColor = ink) {
+    Surface(clicking(onClick), modifier.heightIn(min = 54.dp).semantics { role = Role.Button }, shape = RoundedCornerShape(18.dp), color = back, contentColor = ink) {
         Row((if (main && back == colours.main) Modifier.background(warmMain()) else Modifier).fillMaxHeight().padding(horizontal = 16.dp, vertical = 10.dp), Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) { if (icon != null) Icon(icon, null, Modifier.size(20.dp)); Text(label, style = Type.strong, textAlign = TextAlign.Center) }
     }
 /** A lesser button. Its soft fill says that it can be pressed. */
 @Composable fun Quiet(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) =
-    Surface(onClick, modifier.heightIn(min = 48.dp).semantics { role = Role.Button }, shape = RoundedCornerShape(16.dp), color = colours.main.copy(alpha = .11f), contentColor = colours.main) { Box(Modifier.padding(horizontal = 18.dp, vertical = 8.dp), Alignment.Center) { Text(label, style = Type.strong, textAlign = TextAlign.Center) } }
+    Surface(clicking(onClick), modifier.heightIn(min = 48.dp).semantics { role = Role.Button }, shape = RoundedCornerShape(16.dp), color = colours.main.copy(alpha = .11f), contentColor = colours.main) { Box(Modifier.padding(horizontal = 18.dp, vertical = 8.dp), Alignment.Center) { Text(label, style = Type.strong, textAlign = TextAlign.Center) } }
 
 // ---------- shared by every section ----------
 /** What a section can ask of the app around it. */

@@ -3,6 +3,7 @@ import type { Account, Online } from '../../shared/types.ts'
 import { api } from './api.ts'
 import { language, setLanguage } from './nepali/language.ts'
 import { arrive } from './motion.ts'
+import { setTourDue } from './Tour.tsx'
 import { GoogleMark, Mark, useBusy } from './ui.tsx'
 
 /** Signing in happens on this laptop and works with the internet off. Google is a choice, for someone who wants their record on more than one laptop. */
@@ -35,7 +36,7 @@ export function Login({ account, onIn }: { account: Account; onIn(): void }) {
       <button className="btn primary" disabled={busy}>Save new password</button><button type="button" className="link" onClick={() => setForgot(false)}>Back</button></form>)
     : frame(`Hello, ${account.name}`, `${account.password ? 'Type your password.' : 'Type your recovery code.'} ${account.keeps ? 'Medsis stays open for you until you log out.' : 'This computer has no keychain, so I ask each time Medsis starts.'}`, <form onSubmit={go(async () => { const c = await api.signIn(password); if (c) setRecovery(c); else onIn() })}>
       {account.password ? pass('Password', password, setPassword, 'current-password', true) : <label>Recovery code<input autoFocus value={password} onChange={e => setPassword(e.target.value)} autoComplete="off" spellCheck={false} /></label>}<button className="btn primary" disabled={busy || !password}>Sign in</button>{online?.email && withGoogle}{account.password && <button type="button" className="link" onClick={() => { setForgot(true); setPassword(''); setError('') }}>I forgot my password</button>}</form>)
-  const newAccount = (f: () => Promise<string>) => go(async () => setRecovery(await f())), who = <label>Your name<input autoFocus value={name} onChange={e => setName(e.target.value)} autoComplete="name" /></label>
+  const newAccount = (f: () => Promise<string>) => go(async () => { const c = await f(); setTourDue(true); setRecovery(c) }), who = <label>Your name<input autoFocus value={name} onChange={e => setName(e.target.value)} autoComplete="name" /></label>
   if (google === 'new') return frame('What is your name?', '', <form onSubmit={newAccount(() => api.signUp(name, '', 'patient'))}>
     {who}<button className="btn primary" disabled={busy || !name.trim()}>Continue</button><button type="button" className="link" onClick={() => setGoogle('')}>Back</button></form>)
   const form = <form onSubmit={newAccount(() => { same(); return api.signUp(name, password, sample ? 'maya' : 'patient') })}>

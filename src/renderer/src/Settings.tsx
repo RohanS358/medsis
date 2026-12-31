@@ -1,17 +1,18 @@
-import { Cloud, CloudOff, KeyRound, Laptop, Lock, LogOut, Trash2, UserRound } from 'lucide-react'
+import { BookOpen, Cloud, CloudOff, KeyRound, Laptop, Lock, LogOut, Trash2, UserRound } from 'lucide-react'
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import type { Account, AiStatus, Online, Overview } from '../../shared/types.ts'
 import { api, onStream } from './api.ts'
 import { ambulance, setAmbulance } from './Help.tsx'
 import { language, setLanguage, type Language } from './nepali/language.ts'
 import { blend, grow } from './motion.ts'
+import { setSounds } from './sound.ts'
 import { GoogleMark, Icon, PageFrame, useBusy, type View } from './ui.tsx'
 
 /** How it looks is kept for each person. The last one used is also the start for someone new. */
-export interface Look { view: View; size: string; theme: string; lock: string; lang: Language }
-const START: Look = { view: 'simple', size: '17', theme: 'system', lock: '0', lang: 'en' }
+export interface Look { view: View; size: string; theme: string; lock: string; lang: Language; sound: string }
+const START: Look = { view: 'simple', size: '17', theme: 'system', lock: '0', lang: 'en', sound: 'on' }
 export const readLook = (id: string): Look => Object.fromEntries(Object.entries(START).map(([k, d]) => [k, localStorage.getItem(`${k}:${id}`) ?? (k === 'lock' ? null : localStorage.getItem(k)) ?? d])) as unknown as Look
-export function showLook(l: Look) { const d = document.documentElement; d.dataset.theme = l.theme; d.dataset.view = l.view; d.style.fontSize = l.size + 'px' }
+export function showLook(l: Look) { const d = document.documentElement; d.dataset.theme = l.theme; d.dataset.view = l.view; d.style.fontSize = l.size + 'px'; setSounds(l.sound === 'on') }
 export function useLook({ id, lock }: Account, onLock: () => void) {
   const [look, set] = useState(() => ({ ...readLook(id), ...(lock !== null ? { lock: String(lock) } : {}) }))
   if (language() !== look.lang) setLanguage(look.lang) // before anything below is drawn
@@ -33,7 +34,7 @@ export const SIZES = ['15', '17', '20', '23']
 const Choice = ({ label, value, options, set }: { label: string; value: string; options: [string, string][]; set(v: string): void }) => <fieldset className="choice"><legend>{label}</legend><div className="seg">{options.map(([v, l]) => <button key={v} type="button" aria-pressed={value === v} onClick={() => blend(() => set(v))}>{l}</button>)}</div></fieldset>
 const Switch = ({ on, set, label, icon }: { on: boolean; set(v: boolean): void; label: string; icon: string }) => <button className="switch" role="switch" aria-checked={on} onClick={() => set(!on)}><Icon name={icon} size={26} /><b>{label}</b><i /></button>
 
-export function Settings({ account, look, setLook, ai, data, refresh, say, onOut }: { account: Account; look: Look; setLook(c: Partial<Look>): void; ai: AiStatus | null; data: Overview; refresh(): Promise<unknown>; say(t: string): void; onOut(): void }) {
+export function Settings({ account, look, setLook, ai, data, refresh, say, onOut, onTour }: { account: Account; look: Look; setLook(c: Partial<Look>): void; ai: AiStatus | null; data: Overview; refresh(): Promise<unknown>; say(t: string): void; onOut(): void; onTour(): void }) {
   const [open, setOpen] = useState<'' | 'name' | 'password' | 'code' | 'delete' | 'link' | 'stop' | 'others' | 'online'>(''), [a, setA] = useState(''), [b, setB] = useState(''), [c, setC] = useState(''), [code, setCode] = useState(''), [busy, run] = useBusy()
   const show = (x: typeof open) => { setOpen(open === x ? '' : x); setA(x === 'name' ? account.name : ''); setB(''); setC(''); setCode('') }
   const go = (f: () => Promise<unknown>) => run(async () => { try { await f() } catch (e) { say((e as Error).message) } })
@@ -64,6 +65,7 @@ export function Settings({ account, look, setLook, ai, data, refresh, say, onOut
       <Switch icon="pill" label="Remind me of my meds" on={r.tablets} set={v => go(async () => { await api.setReminders({ ...r, tablets: v }); await refresh() })} />
       <Switch icon="heart" label="Ask how I am" on={r.checkins} set={v => go(async () => { await api.setReminders({ ...r, checkins: v }); await refresh() })} />
       <Switch icon="leaf" label="One good habit a day" on={r.habits} set={v => go(async () => { await api.setReminders({ ...r, habits: v }); await refresh() })} />
+      <Switch icon="sound" label="Sounds" on={look.sound === 'on'} set={v => setLook({ sound: v ? 'on' : 'off' })} />
       <Switch icon="people" label="Tell my family on home Wi-Fi" on={data.sharing.on} set={v => go(async () => { await api.setSharing(v); await refresh() })} />
       {online?.linked && <Switch icon="people" label="Tell my family online" on={online.family} set={v => go(async () => { await api.setOnlineFamily(v); await see(); await refresh() })} />}
     </section>
@@ -75,6 +77,7 @@ export function Settings({ account, look, setLook, ai, data, refresh, say, onOut
       <Choice label="Show me" value={look.view} set={v => setLook({ view: v as View })} options={[['simple', 'Simple'], ['compact', 'Compact'], ['technical', 'Technical']]} />
       <Choice label="Lock by itself" value={look.lock} set={lock => setLook({ lock })} options={[['0', 'Never'], ['5', '5 minutes'], ['30', '30 minutes']]} />
     </section>
+    <section className="set-list" aria-label="Help"><button className="set-row" onClick={onTour}><BookOpen size={22} /><b>Show me what you can do</b></button></section>
     <section className="set-list" aria-label="Your account">
       {row('name', <UserRound size={22} />, 'Change my name')}
       {open === 'name' && form(async () => { await api.rename(a); show(''); onOut(); say('Changed') }, <label>Your name<input autoFocus required value={a} onChange={e => setA(e.target.value)} /></label>, 'Save')}
