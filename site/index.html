@@ -364,6 +364,11 @@ const spring = (el, to, o) => Motion.animate(el, to, still ? { duration: 0 } : {
 let at = -1, busy = false, timers = []
 const later = (ms, f) => timers.push(setTimeout(f, ms))
 
+// ---------- the app's own click, for what is pressed here and on the phone ----------
+const sound = Object.assign(new Audio('click.mp3'), { preload: 'auto', volume: .5 })
+function click() { sound.currentTime = 0; sound.play().catch(() => {}) }
+document.addEventListener('click', e => { if (e.isTrusted && e.target.closest?.('button:enabled, a')) click() }, true)
+
 // ---------- the phone: phone/ui.html, told what to show ----------
 const frame = $('iframe'); let ready = false, waiting = []
 const tell = m => { if (ready) frame.contentWindow.postMessage({ medsis: 1, ...m }, '*'); else waiting.push(m) }
@@ -372,6 +377,7 @@ addEventListener('message', e => {
   const m = e.data
   if (m.phone === 'ready') { ready = true; waiting.splice(0).forEach(tell) }
   if (m.phone === 'wheel') wheel(m.dy)
+  if (m.phone === 'click') click()
   if (m.phone === 'key') key(m.key)
   if (m.phone === 'press') { learnt(); document.body.classList.add('used'); sweep?.kill() }
 })
@@ -529,7 +535,7 @@ STRIPS.forEach(([name, c], i) => { const b = document.createElement('button'); b
     gsap.timeline().to(b, { x, y, scale: .75, rotation: 0, duration: still ? 0 : .5, ease: 'power3.inOut' }).to(b, { scale: .3, opacity: 0, duration: still ? 0 : .25, ease: 'power2.in' }).add(() => verdict(i)).set(b, { x: 0, y: 0, rotation: 0, scale: .8 }, '+=.5').to(b, { opacity: .45, scale: 1, duration: .5, ease: 'back.out(1.6)' })
   }
   b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drop() } })
-  Draggable.create(b, { onPress() { gsap.to(b, { scale: 1.06, opacity: 1, rotation: -4, duration: .2 }); b.style.zIndex = 5 }, onClick: drop, onDragEnd() { this.hitTest('.glass', '20%') ? drop() : spring(b, { x: 0, y: 0, rotate: 0, scale: 1 }, { stiffness: 300, damping: 22 }) } })
+  Draggable.create(b, { onPress() { gsap.to(b, { scale: 1.06, opacity: 1, rotation: -4, duration: .2 }); b.style.zIndex = 5 }, onClick: drop, onDragEnd() { this.hitTest('.glass', '20%') ? (click(), drop()) : spring(b, { x: 0, y: 0, rotate: 0, scale: 1 }, { stiffness: 300, damping: 22 }) } })
 })
 function verdict(i) { const [name, , title, why, tone] = STRIPS[i]; checked.delete(name); checked.add(name); tell({ strips: [...checked] }); const v = $('.verdict'); v.innerHTML = `<b class="tone-${tone}">${title}</b><span>${why}</span>`; spring(v, { opacity: [0, 1], y: [14, 0] }) }
 

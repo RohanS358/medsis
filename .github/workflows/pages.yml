@@ -3,7 +3,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ['site/**', phone/ui.html, src/renderer/src/logo.svg, src/renderer/src/fonts/**, .github/workflows/pages.yml]
+    paths: ['site/**', phone/ui.html, src/renderer/src/logo.svg, src/renderer/src/sounds/click_sound.mp3, src/renderer/src/fonts/**, .github/workflows/pages.yml]
   workflow_dispatch:
 permissions:
   contents: read
