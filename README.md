@@ -13,7 +13,7 @@
 
 *One sentence, recorded from the real app with the AI switched off: numbers to call come first, her daughter is on the list of who to tell, five taps follow, and the doctor's page is filled in.*
 
-[Download](#download) · [See it work](#see-it-work) · [How it works](#how-it-works) · [Tests](#tests) · [Benchmarks](#benchmarks) · [Privacy](#privacy-and-security) · [Build it](#build-it-from-the-code) · [Limits](#known-limits) · [<img src="docs/online.svg" alt="Online*" height="17" align="absmiddle">](#online-built-for-later)
+[Web page](https://rohans358.github.io/medsis/) · [Download](#download) · [See it work](#see-it-work) · [How it works](#how-it-works) · [Tests](#tests) · [Benchmarks](#benchmarks) · [Privacy](#privacy-and-security) · [Build it](#build-it-from-the-code) · [Limits](#known-limits) · [<img src="docs/online.svg" alt="Online*" height="17" align="absmiddle">](#online-built-for-later)
 
 > **Not medical advice.** Maya is invented, and so are all the papers here, including those of Hari from "other clinics" in `tests/papers`.
 

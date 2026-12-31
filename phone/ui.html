@@ -131,6 +131,8 @@ body.pointing .phone,body.pointing .phone *{cursor:crosshair!important}
 .stage{display:grid;justify-items:center}
 @media (max-width:920px){body{grid-template-columns:auto minmax(220px,320px);gap:20px;padding:16px}#scenes{grid-column:1/-1;position:static;max-height:none;order:3;columns:3}}
 @media (max-width:660px){body{grid-template-columns:minmax(0,1fr);padding:0;gap:16px}.phone{border-radius:0;width:100%;max-width:430px;height:100dvh}.bench{position:static;max-height:none;padding:0 16px 16px}#scenes{columns:2}}
+/* Inside another page (site/index.html): only the phone, filling its frame. */
+.embed{display:block;padding:0;min-height:0;background:none;overflow:hidden}.embed .bench,.embed #box{display:none!important}.embed .phone{width:100%;max-width:none;height:100vh;border-radius:0}
 </style>
 </head>
 <body>
@@ -823,6 +825,17 @@ $('#side').addEventListener('click',async e=>{const id=e.target.id,none=()=>{cho
   else if(id==='dark'){S.theme=darkNow()?'light':'dark';render()}else if(id==='again')jump(scene)});
 $('#side').addEventListener('input',e=>{if(e.target.id==='clock'){S.at=+e.target.value;render()}});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(chosen){chosen=null;frame(null);Side()}else if(pointing)setPointing(false);else if(S.dialog){S.dialog=null;render()}else if(S.sheet){sheet('');render()}});
+// Inside another page (site/index.html) the phone does as it is told, and hands back what it does not use itself.
+if(parent!==window){
+  document.body.classList.add('embed');S.sounds=false;
+  const into=(a,b)=>{for(const k in b)if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k])into(a[k],b[k]);else a[k]=b[k]}, up=m=>parent.postMessage({phone:m.is,...m},'*');
+  addEventListener('message',e=>{const d=e.data;if(e.source!==parent||!d?.medsis)return;if(d.scene){jump(d.scene);S.sounds=false}if(d.strips)S.strips=d.strips.map(judgeStrip);if(d.set)into(S,d.set);render()});
+  const moves=(el,dy)=>{for(;el&&el!==document.body;el=el.parentElement)if(el.scrollHeight>el.clientHeight+1&&/auto|scroll/.test(getComputedStyle(el).overflowY)&&(dy>0?el.scrollTop+el.clientHeight<el.scrollHeight-1:el.scrollTop>0))return true;return false};
+  addEventListener('wheel',e=>{if(!moves(e.target,e.deltaY))up({is:'wheel',dy:e.deltaY})},{passive:true});
+  addEventListener('pointerdown',()=>up({is:'press'}));
+  addEventListener('keydown',e=>{if(!e.defaultPrevented&&!/INPUT|TEXTAREA/.test(e.target.nodeName)&&/^(Arrow|Page|Home|End|Escape)/.test(e.key))up({is:'key',key:e.key})});
+  up({is:'ready'});
+}
 render();Side();
 </script>
 </body>
