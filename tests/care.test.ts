@@ -99,14 +99,14 @@ test('the AI may suspect a danger, but only she makes it one', async () => {
   assert.equal((await m.say(r.quick![0].ask)).kind, 'urgent')
 })
 test('family by talking: added, told, and answered', async () => {
-  const port = 46000 + Math.floor(Math.random() * 900), m = await person(); let r = await m.say("my daughter Asha's number is 9800000000"); assert.equal(m.api.overview().contacts.length, 0); m.api.confirm(r.id, true)
+  const port = 26000 + Math.floor(Math.random() * 900), m = await person(); let r = await m.say("my daughter Asha's number is 9800000000"); assert.equal(m.api.overview().contacts.length, 0); m.api.confirm(r.id, true)
   const c = m.api.overview().contacts[0]; assert.deepEqual([c.name, c.relation, c.phone, c.shares.history], ['Asha', 'Daughter', '9800000000', false])
   r = await m.say('ask Asha to call me'); assert.equal(r.action!.after[0], '"Please call me"'); assert.equal(m.api.overview().notes.length, 0, 'nothing is sent without a yes'); m.api.confirm(r.id, true); assert.equal(m.api.overview().notes[0].told.state, 'off')
   assert.equal((await m.say('call my daughter')).call, 'family'); assert.match((await m.say('tell my son I am fine')).text, /don't know how to reach/)
   void port
 })
 test('an answer from the family comes back, and only a real one', async () => {
-  const port = 46000 + Math.floor(Math.random() * 900), told: string[] = [], hers: string[] = [], base = { resourcesDir: 'resources', ai, today: () => '2026-12-29', now: () => '2026-12-29T10:00', send: () => {}, port }
+  const port = 26000 + Math.floor(Math.random() * 900), told: string[] = [], hers: string[] = [], base = { resourcesDir: 'resources', ai, today: () => '2026-12-29', now: () => '2026-12-29T10:00', send: () => {}, port }
   const m = await createBackend({ ...base, dataDir: dir(), notify: n => hers.push(`${n.title}: ${n.body}`) }), a = await createBackend({ ...base, dataDir: dir(), notify: n => told.push(n.title) }); after(() => { m.close(); a.close() })
   await m.api.signUp('Maya', 'tea-shop-2026', 'maya'); await a.api.signUp('Asha', 'far-away-daughter', 'patient'); m.api.saveContact({ name: 'Asha', relation: 'Daughter', phone: '1', shares: all }); await m.api.setSharing(true)
   await a.api.addPerson(m.api.overview().contacts[0].code, `127.0.0.1:${port}`); await m.api.ask(null, 'I have chest pain'); assert.equal(m.api.overview().episodes[0].told[0].state, 'waiting')

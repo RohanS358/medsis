@@ -7,7 +7,7 @@ import { enter, launch } from './app.ts'
 
 /** `pages` or `questions`; both when left out. The two can run at the same time. */
 const part = process.argv[2], shots = process.env.SHOTS ?? 'shots'; mkdirSync(shots, { recursive: true })
-const { app, w } = await launch(mkdtempSync(join(tmpdir(), 'medsis-ne-')), [], { MEDSIS_SERVER: 'none', MEDSIS_PORT: String(47900 + Math.floor(Math.random() * 90)), MEDSIS_TODAY: '2026-12-30' })
+const { app, w } = await launch(mkdtempSync(join(tmpdir(), 'medsis-ne-')), [], { MEDSIS_SERVER: 'none', MEDSIS_PORT: String(27900 + Math.floor(Math.random() * 90)), MEDSIS_TODAY: '2026-12-30' })
 const left = new Map<string, Set<string>>()
 const look = async (page: string) => {
   await w.waitForTimeout(500); await w.screenshot({ path: join(shots, `${page}.png`) })
