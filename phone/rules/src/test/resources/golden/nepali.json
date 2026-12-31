@@ -1992,6 +1992,18 @@
   "ne": "के देखियो"
  },
  {
+  "en": "What it says",
+  "ne": "के लेखिएको छ"
+ },
+ {
+  "en": "These lines stand like this in the paper. Press one to see it there.",
+  "ne": "यी लाइन रिपोर्टमा यस्तै लेखिएका छन्। थिच्नुभयो भने त्यहीँ देखिन्छ।"
+ },
+ {
+  "en": "I can't pick out lines from this paper. Please read the paper itself.",
+  "ne": "यो रिपोर्टबाट लाइन छान्न सकिनँ। कृपया रिपोर्ट नै पढ्नुहोस्।"
+ },
+ {
   "en": "What it explains",
   "ne": "के बुझाउँछ"
  },
