@@ -119,7 +119,7 @@ export interface Progress {
 }
 export interface Overview {
   today: string; progress: Progress
-  docs: Doc[]; medicines: Medicine[]; disagreements: Disagreement[]; series: Series[]; upcoming: Upcoming[]
+  docs: Doc[]; medicines: Medicine[]; /** How she pictures them, by name: "oval:white". */ looks: Record<string, string>; disagreements: Disagreement[]; series: Series[]; upcoming: Upcoming[]
   history: Entry[]; alerts: Alert[]; suggestions: Suggestion[]; questions: Question[]; strips: StripResult[]; reminders: Reminders
   /** What her doctors asked of her, open jobs first. */
   advice: Advice[]
@@ -194,6 +194,7 @@ export interface Api {
   addFile(name: string, bytes: Uint8Array): Promise<{ added: number; problems: string[] }>
   removePaper(docId: string): void
   explain(docId: string): Promise<Explanation>
+  /** How she pictures a medicine: "capsule:orange:white". */ setLook(name: string, look: string): Promise<void>
   saveEntry(e: { id?: number; category: Category; data: Record<string, string>; fromPaper?: Ref | null }): void
   deleteEntry(id: number): void
   readWords(text: string): Promise<{ category: Category; data: Record<string, string> }[]>

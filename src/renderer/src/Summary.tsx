@@ -10,6 +10,7 @@ import { grow } from './motion.ts'
 import { Questions } from './Questions.tsx'
 import { Flag, homeDots, Plot } from './Results.tsx'
 import { onePage } from './sheet.ts'
+import { Picture } from './Look.tsx'
 import { Fold, Icon, PageFrame, Takes, Words, useBusy, useShell, type Page } from './ui.tsx'
 
 /** Her health at a glance, for anyone with medical knowledge: a picture first, few words. Any line opens the paper it came from; each heading opens its full page. */
@@ -65,8 +66,8 @@ function Asked({ f }: { f: ReturnType<typeof summary>['advice'][number] }) {
   if (!f.job) return <Line f={f} cls={`${f.done ? 'is-done' : ''} ${f.hers ? 'on-screen' : ''}`} />
   return <li className={`asked ${f.done ? 'is-done' : ''}`}><ul><Line f={f} /></ul><button className="btn small on-screen" onClick={async () => { try { await api.tickJob(f.job!, !f.done); await refresh() } catch (e) { say((e as Error).message) } }}>{f.done ? 'Not done' : 'Done'}</button></li>
 }
-export function Tablet({ m }: { m: Drug }) {
-  const { show } = useShell(), body = <><Takes name={m.name} /><span><b>{m.name} {m.dose}</b><em> {m.text.slice(`${m.name} ${m.dose}`.length).replace(/^[, ]+/, '')}</em><small> {m.more}</small></span></>
+export function Tablet({ m, look }: { m: Drug; /** Someone else's own picture of it. On her page for the doctor there is none. */ look?: string }) {
+  const { show } = useShell(), body = <>{look && <Picture name={m.name} look={look} size={32} />}<Takes name={m.name} /><span><b>{m.name} {m.dose}</b><em> {m.text.slice(`${m.name} ${m.dose}`.length).replace(/^[, ]+/, '')}</em><small> {m.more}</small></span></>
   return <li>{m.refs.length ? <button className="fact" title="Where this comes from" onClick={() => show(m.refs)}>{body}</button> : <div className="fact">{body}</div>}</li>
 }
 

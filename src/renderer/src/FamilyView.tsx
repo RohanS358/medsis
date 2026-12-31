@@ -36,7 +36,7 @@ export function UpdateView({ u, reply }: { u: Update; reply?(item: string, words
     {t.spots.length > 0 && <Body spots={t.spots} sex={t.sex} />}
     <div className="halves">
       {s.history && part('Conditions', <List facts={t.conditions} />)}
-      {(s.medicines || t.remedies.length > 0) && part('Takes now', <>{now.length ? <ul>{now.map(m => <Tablet key={m.name} m={drug(m)} />)}</ul> : s.medicines && <p className="none">None recorded</p>}{t.remedies.length > 0 && <List facts={t.remedies.map(f => ({ ...f, icon: 'leaf' }))} />}</>)}
+      {(s.medicines || t.remedies.length > 0) && part('Takes now', <>{now.length ? <ul>{now.map(m => <Tablet key={m.name} m={drug(m)} look={about?.looks?.[m.name]} />)}</ul> : s.medicines && <p className="none">None recorded</p>}{t.remedies.length > 0 && <List facts={t.remedies.map(f => ({ ...f, icon: 'leaf' }))} />}</>)}
       {past.length > 0 && part('Stopped', <List facts={past.map(m => ({ icon: 'x', text: `${m.name}${m.mg ? ` ${m.mg} mg` : ''}`, more: `${m.status} on ${human(m.since)}`, refs: [] }))} />)}
       {slots.length > 0 && part(`Meds on ${human(u.at.slice(0, 10), false)}`, <div className="doses">{u.doses!.map(d => <div key={d.name} className={`dose is-${d.state}`}><span className="state">{d.state === 'taken' && <Check size={15} strokeWidth={3} />}</span><time>{clock12(d.time)}</time><span className="when-sign">{d.icon && <Icon name={d.icon} size={22} />}</span><span><b>{d.medicines.join(', ') || d.name}</b><small>{d.state === 'taken' ? 'Ticked as taken' : d.state === 'missed' ? 'Not ticked. It may only be the tick that was forgotten' : 'Later'}</small></span></div>)}</div>)}
     </div>

@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, s
 import { basename, join } from 'node:path'
 import type { Alert, Api, CareView, Category, Contact, Doc, Done, Message, Overview, Ref, ReminderSettings, Shares, Stream, Told, Update } from '../shared/types.ts'
 import { addDays, human, localMinute, sign } from '../shared/dates.ts'
+import { isLook } from '../shared/looks.ts'
 import { alertKey, isQuiet, minutesBetween, nextCheck, nextQuestion, plusMinutes, validAnswer } from '../shared/episodes.ts'
 import { answer, doctor, explainPaper, readOwnWords, type Reply, type World } from './answer.ts'
 import { suspect, toBeSure } from './tools.ts'
@@ -389,7 +390,7 @@ export async function createBackend(o: Setup) {
       const w = world(), alerts = findAlerts(core, w.entries, w.record, docs)
       db.syncQuestions(questionsFor(w, alerts))
       const { medicines, series, upcoming } = w.record, disagreements = asked(w), today = cards(moment(w, alerts))
-      return { today: w.today, progress: progress(w.record, w.advice, docs, slots(w.record, settings()).slots, db.answers(), db.taken, clock()), docs, medicines, disagreements, series, upcoming, history: w.entries, alerts, suggestions: suggest(w.entries, w.record, docs), questions: db.questions(), reminders: { settings: settings(), ...slots(w.record, settings()), taken: db.taken(clock().slice(0, 10)), own: db.reminders().filter(r => r.date === 'daily' || `${r.date}T${r.time}` > clock()), startsWithLaptop: o.atLogin?.get() ?? false }, advice: w.advice, cards: today, warming, feelings: feelingsFor(w.record, db.episodes(), docs.flatMap(d => d.sections.flatMap(s => s.passages)), clock().slice(0, 10)), episodes: careViews(), notes: db.notes().map(n => { const c = db.contacts().find(x => x.id === n.contactId)!; return { id: n.id, contactId: c.id, to: c.name, text: n.text, at: n.at, told: toldAbout(`n${n.id}`, [c])[0] } }), moods: [6, 5, 4, 3, 2, 1, 0].map(n => { const day = addDays(clock().slice(0, 10), -n); return { day, mood: db.answers().get(`feel:${day}`)?.answer ?? '' } }), log: db.log(), allergies: w.record.allergies.map(a => `${a.name}${a.reaction && ` (${a.reaction})`}`), contacts: db.contacts(), sharing: { on: !!stopSharing, address: homeAddress() }, people: api.people(), strips: db.strips().map(s => ({ id: s.id, ...judgeStrip(core, s.typed, w.record) })) }
+      return { today: w.today, progress: progress(w.record, w.advice, docs, slots(w.record, settings()).slots, db.answers(), db.taken, clock()), docs, medicines, looks: db.setting<Record<string, string>>('looks', {}), disagreements, series, upcoming, history: w.entries, alerts, suggestions: suggest(w.entries, w.record, docs), questions: db.questions(), reminders: { settings: settings(), ...slots(w.record, settings()), taken: db.taken(clock().slice(0, 10)), own: db.reminders().filter(r => r.date === 'daily' || `${r.date}T${r.time}` > clock()), startsWithLaptop: o.atLogin?.get() ?? false }, advice: w.advice, cards: today, warming, feelings: feelingsFor(w.record, db.episodes(), docs.flatMap(d => d.sections.flatMap(s => s.passages)), clock().slice(0, 10)), episodes: careViews(), notes: db.notes().map(n => { const c = db.contacts().find(x => x.id === n.contactId)!; return { id: n.id, contactId: c.id, to: c.name, text: n.text, at: n.at, told: toldAbout(`n${n.id}`, [c])[0] } }), moods: [6, 5, 4, 3, 2, 1, 0].map(n => { const day = addDays(clock().slice(0, 10), -n); return { day, mood: db.answers().get(`feel:${day}`)?.answer ?? '' } }), log: db.log(), allergies: w.record.allergies.map(a => `${a.name}${a.reaction && ` (${a.reaction})`}`), contacts: db.contacts(), sharing: { on: !!stopSharing, address: homeAddress() }, people: api.people(), strips: db.strips().map(s => ({ id: s.id, ...judgeStrip(core, s.typed, w.record) })) }
   }
 
   const api: Own = {
@@ -504,6 +505,10 @@ export async function createBackend(o: Setup) {
       return addPdf(basename(text(name, 200)) || 'paper', () => Buffer.from(bytes))
     },
     removePaper(docId) { if (files.has(docId)) { dropPaper(docId); db.mark('paper', paperKey(docId)) } },
+    async setLook(name, look) {
+      if (!world().record.medicines.some(m => m.name === name) || !isLook(look)) throw new Error('No such medicine or picture')
+      db.saveSetting('looks', { ...db.setting<Record<string, string>>('looks', {}), [name]: look })
+    },
     async explain(docId) {
       const doc = docs.find(d => d.id === docId)
       if (!doc) throw new Error('No such paper')

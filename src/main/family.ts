@@ -59,7 +59,7 @@ function aboutOf(o: Overview): About {
     sex: r.sex, mood: o.moods.at(-1)?.mood ?? '', resting: p.resting, done: p.done, of: p.goals.length, streak: p.streak, steps: p.steps ?? null,
     organs: r.spots.map(x => { const m = x.series && mark(x.series); return { id: x.id, label: x.label, value: x.value, more: x.more, mark: m?.is ?? null, critical: !!m?.critical, number: x.series ? shown(x.series.points.at(-1)!) : '', unit: x.series?.unit ?? '', done: 0, of: 0, care: 0 } }),
     conditions: r.conditions.map(f => ({ text: f.text, more: f.more ?? '' })), said: r.assessment?.facts.map(f => f.text) ?? [], saidBy: r.assessment?.by ?? '',
-    papers: o.docs.filter(d => d.personal).toReversed().map(d => ({ text: d.title, more: [d.date && human(d.date), d.author || d.org].filter(Boolean).join(', ') })), looks: {},
+    papers: o.docs.filter(d => d.personal).toReversed().map(d => ({ text: d.title, more: [d.date && human(d.date), d.author || d.org].filter(Boolean).join(', ') })), looks: o.looks,
   }
 }
 
