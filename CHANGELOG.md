@@ -2,7 +2,7 @@
 
 The newest first. Versions follow [semantic versioning](https://semver.org).
 
-## Next
+## 1.2.2
 
 - **A result marked "5.6 H", without brackets, was called "inside the laboratory's usual range" on the page of its paper.** So was one whose paper gives no range. Now that is only said when the paper gives a range and the number lies in it. The charts, the summary and the warnings were right all along.
 - A letter, a message or a card without headings was shown as empty. Its own lines stand there now, in their order.
