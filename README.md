@@ -196,7 +196,7 @@ flowchart TD
   P -->|"a dose, a result, a visit"| T["4 · The tool runs"]:::rule
   P -->|no| MODEL["3 · The AI picks one of 17 tools,<br/>only from those that fit"]:::ai
   MODEL --> T
-  MODEL -.->|"it sounds like a danger"| Q["Asks: is it chest pain?<br/>Nothing is urgent until she says yes"]:::red
+  MODEL -.->|"it sounds like a danger"| Q["Asks about that danger, one of ten.<br/>Nothing is urgent until she says yes"]:::red
   T --> OUT["Lines with their sources,<br/>or a change that waits for Yes"]:::out
   classDef rule fill:#dff3f1,stroke:#12b8b0,color:#102e30
   classDef ai fill:#fdeee9,stroke:#d97f6c,color:#102e30
@@ -204,6 +204,8 @@ flowchart TD
   classDef out fill:#195a5f,stroke:#195a5f,color:#ffffff
   classDef plain fill:#ffffff,stroke:#c9c4bc,color:#102e30
 ```
+
+**The ten dangers the AI listens for,** when she says something in words the rules don't know: chest pain, trouble breathing, weakness on one side or slurred speech, fainting, a bad fall, heavy bleeding, sudden loss of sight, a swollen face or throat, too many tablets, and not wanting to live. For "there is a brick on my chest" it asks "Is it chest pain?"; for "one eye went black suddenly", "Is it loss of sight?". When she says it in ordinary words, step 1 catches it without the AI.
 
 The model answers in a fixed JSON shape that lists only the tools allowed for this question, so it can't produce anything else. The 17 tools are: which medicines now, about one medicine, check a strip, results, targets, what is coming up, where papers disagree, allergies, search the papers, how I feel, my history, save, change or remove history, set a reminder, add a question for the doctor, and "not about health".
 
