@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Medsis" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/page</item></style>
+    <style name="Medsis" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/app</item></style>
     <style name="Medsis.Over" parent="Medsis"><item name="android:windowIsTranslucent">true</item><item name="android:windowBackground">@android:color/transparent</item><item name="android:backgroundDimEnabled">true</item></style>
+    <!-- Behind the pages of the app. The widgets keep `page`, which is white. The same as in ui/Theme.kt. -->
+    <color name="app">#F5F2E9</color>
     <color name="page">#FFFFFF</color>
     <color name="main">#195A5F</color>
     <color name="cared">#23853A</color>

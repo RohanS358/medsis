@@ -2,6 +2,11 @@
 
 The newest first. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+### Changed
+- The phone app has a warm background in the light theme, with white tiles on it.
+
 ## 1.1.0
 
 The first version on GitHub.
