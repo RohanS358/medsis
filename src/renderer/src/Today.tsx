@@ -7,6 +7,7 @@ import { api } from './api.ts'
 import { Help } from './Help.tsx'
 import { grow } from './motion.ts'
 import { Chip, Icon, Level, Mark, useShell } from './ui.tsx'
+import { stopRinging } from './sound.ts'
 import { MAIN, moved, shown } from '../../shared/summary.ts'
 import { hush, speak } from './voice.ts'
 
@@ -23,6 +24,7 @@ export function Today() {
   const reply = async (a: Card['answers'][number]) => {
     if (busy) return
     setBusy(true)
+    if (/^(dose|late):/.test(card.key)) stopRinging() // answered, also with "Later"
     try { const words = await api.answerCard(card.key, a.id); setTicked(/^(dose|late):/.test(card.key)); if (!a.ask && !a.go) setBack(words); await refresh(); if (a.ask) ask(a.ask); else if (a.go) go(a.go) } catch (e) { say((e as Error).message); await refresh() } finally { setBusy(false) }
   }
   const read = () => { if (aloud) { hush(); setAloud(false) } else { setAloud(true); speak(card.say, failed => { setAloud(false); if (failed) say('I could not say this aloud') }) } }

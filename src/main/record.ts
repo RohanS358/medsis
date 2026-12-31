@@ -6,13 +6,15 @@
  * records". The clinic had set 1000 mg in May and confirmed it in November, so 1000 mg stands.
  */
 import type { Disagreement, Doc, MedEvent, Medicine, Passage, Point, Ref, Section, Series, Upcoming, Watch } from '../shared/types.ts'
-import { addMonths, datesIn, human, humanise, monthNumber } from '../shared/dates.ts'
+import { addDays, addMonths, datesIn, human, humanise, monthNumber } from '../shared/dates.ts'
 
 export interface Record { medicines: Medicine[]; disagreements: Disagreement[]; series: Series[]; upcoming: Upcoming[]; watches: Watch[]; allergies: { name: string; reaction: string; ref: Ref }[]; /** Only ever on a list of what someone took, never prescribed in these papers. */ listed: { name: string; text: string; date: string; ref: Ref }[] }
 
 export const ref = (p: Passage): Ref => ({ kind: 'paper', docId: p.docId, lines: p.lines, quote: p.text })
-const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase()
-const mgOf = (s: string) => { const m = s.match(/([\d.]+)\s*mg\b(?!\/)/); return m ? Number(m[1]) : null }
+const capital = (s: string) => (s.charAt(0).toUpperCase() + s.slice(1).toLowerCase()).replace(/\b[a-z]\d+\b/g, x => x.toUpperCase())
+/** One plain strength. 150/75 mg and 250 mg/5 ml say more than one number can, and stay in words. */
+const MG = /(?<![\d./])([\d.]+)\s*mg\b(?!\s*\/)/
+const mgOf = (s: string) => { const m = s.match(MG); return m ? Number(m[1]) : null }
 const lower = (s: string) => s.replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase())
 
 /** What each medicine is generally for. General knowledge, shown with a label saying so. */
@@ -47,21 +49,34 @@ export function inWords(s: string): string {
 const isCourse = (s: string) => { const m = s.match(/\b(\d+)\s*(day|week)s?\b/i); return !!m && Number(m[1]) * (/week/i.test(m[2]) ? 7 : 1) <= 14 }
 const isListed = (title: string) => /as told by|not checked|on admission|previous|past|prior|history/i.test(title)
 
-export function buildRecord(all: Doc[]): Record {
+/** "Stop it if you vomit" is advice for later, not a stop. */
+const LATER = /\b(if|when|before|unless)\b/i, IF = /\bif\b/i
+const stops = (text: string, name = '[A-Za-z]+') => {
+  const now = text.match(new RegExp(`^(?:please )?(?:stop|discontinue)(?: taking)? (${name})\\b(.*)`, 'i')), done = text.match(new RegExp(`^(?:stopped|discontinued) (${name})\\b(.*)|^(${name})(?: (?:was|is|has been))? (?:stopped|discontinued)\\b(.*)`, 'i'))
+  return now ? (LATER.test(now[2]) ? '' : now[1]) : done && !IF.test(done[2] ?? done[4]) ? done[1] ?? done[3] : ''
+}
+/** Given by a nurse, once. Nothing to take at home. */
+const inHospital = (title: string) => /\bgiven\b.*\b(hospital|ward|emergency|icu|drip)\b|\bduring (the |this )?(stay|admission)\b/i.test(title)
+const TB = /rifampicin|isoniazid|pyrazinamide|ethambutol/i
+/** The last day of "until end of July 2026", or '' */
+const lastDay = (how: string) => { const m = how.match(/\buntil (?:the )?(?:end of )?(?:(\d{1,2}) )?([A-Z][a-z]+) (\d{4})/), n = m ? monthNumber(m[2]) : 0; if (!m || !n) return ''; const first = `${m[3]}-${String(n).padStart(2, '0')}-01`; return m[1] ? first.slice(0, 8) + m[1].padStart(2, '0') : addDays(addMonths(first, 1), -1) }
+
+/** `today` decides which tablets are over and which visit is next. Without it, the day of the newest paper. */
+export function buildRecord(all: Doc[], today = all.reduce((a, d) => d.personal && d.date > a ? d.date : a, '')): Record {
   const docs = all.filter(d => d.personal && d.date).sort((a, b) => a.date.localeCompare(b.date))
   const passages = all.flatMap(d => d.sections.flatMap(s => s.passages))
-  const listed: Record['listed'] = [], medicines = readMedicines(docs, listed)
+  const listed: Record['listed'] = [], medicines = readMedicines(docs, listed, today)
   return {
     medicines, listed: listed.filter(x => !medicines.some(m => m.name === x.name)), disagreements: findDisagreements(docs, medicines), series: readSeries(docs),
-    upcoming: readUpcoming(all, docs), watches: readWatches(passages), allergies: readAllergies(docs),
+    upcoming: readUpcoming(all, docs, today), watches: readWatches(passages), allergies: readAllergies(docs),
   }
 }
 
 // ---------- medicines ----------
 
-const how = (s: string) => lower(inWords(s).replace(/([\d.]+)\s*mg\b/, '').replace(/^[\s,;]+|[\s,;.]+$/g, ''))
+const how = (s: string) => lower(inWords(s).replace(MG, '').replace(/^[\s,;]+|[\s,;.]+$/g, ''))
 
-function readMedicines(docs: Doc[], listed: Record['listed']): Medicine[] {
+function readMedicines(docs: Doc[], listed: Record['listed'], today: string): Medicine[] {
   const meds = new Map<string, Medicine>()
   const record = (name: string, e: MedEvent) => {
     let m = meds.get(name)
@@ -91,13 +106,13 @@ function readMedicines(docs: Doc[], listed: Record['listed']): Medicine[] {
       const change = t.header.indexOf('Change')
       for (const r of t.rows) {
         const whole = medLine(r.cells[nameAt]), name = whole?.name ?? capital(r.cells[nameAt].replace(FORM, '').trim()), p = rowPassage(r.lines)
-        if (!/^[A-Za-z][A-Za-z+/ -]{2,40}$/.test(name)) continue
+        if (!/^[A-Za-z][A-Za-z0-9+/ -]{2,80}$/.test(name) || inHospital(s.title)) continue
         if (change > 0) {
           const said = r.cells[change].toLowerCase(), text = r.cells[change + 1] ?? ''
           record(name, event(/stop/.test(said) ? 'stopped' : /start/.test(said) ? 'started' : /no change/.test(said) ? 'confirmed' : 'changed', text, p))
         } else {
           // The cholesterol note is a reason, not an instruction.
-          const text = [whole?.rest ?? '', ...r.cells.filter((_, i) => i > nameAt)].filter(Boolean).map(c => lower(inWords(c))).join(', ').replace(/, for [a-z ]+$/, '')
+          const text = [whole?.rest ?? '', ...r.cells.map((c, i) => i <= nameAt || !c ? '' : /^(until|till|end date|stop date)$/i.test(t.header[i]) ? `until ${c.replace(/^(The )?End\b/, 'end')}` : c)].filter(Boolean).map(c => lower(inWords(c))).join(', ').replace(/, for [a-z ]+$/, '')
           const course = /short course/i.test(s.title) || /then stop/i.test(text) || isCourse(text)
           record(name, event(isListed(s.title) ? 'reported' : course ? 'course' : 'started', text, p))
         }
@@ -105,9 +120,14 @@ function readMedicines(docs: Doc[], listed: Record['listed']): Medicine[] {
     }
     // A medicine already known, stopped in a plan or in advice, is stopped.
     if (/^(plan|advice|assessment|recommendations?|follow)/i.test(s.title)) for (const p of s.passages) for (const med of [...meds.values()]) {
-      if (med.status === 'current' && new RegExp(`^(?:please )?(?:stop|discontinue)(?: taking)? ${med.name}\\b|^${med.name}(?: (?:was|is|has been))? (?:stopped|discontinued)\\b`, 'i').test(p.text)) record(med.name, event('stopped', '', p))
+      if (med.status === 'current' && stops(p.text, med.name.replace(/[+]/g, '\\+'))) record(med.name, event('stopped', '', p))
     }
-    if (!/medicine|medication|drug|continue|^rx$|℞|prescription|^treatment/i.test(s.title) || /allerg/i.test(s.title)) continue
+    // "All TB medicines were stopped": each of them, unless the same sentence gives them back.
+    if (!isListed(s.title)) for (const p of s.passages) {
+      const m = p.text.match(/^all (?:(?:his|her|your|the|regular|other) )*(?:(\w+) )?(?:medicines?|medications?|tablets|drugs) (?:were|are|have been) stopped\b(?!.*\b(?:restart|resum|again|if)\w*)/i)
+      if (m && (!m[1] || /^tb$/i.test(m[1]))) for (const med of [...meds.values()]) if (med.status === 'current' && (!m[1] || TB.test(med.name))) record(med.name, event('stopped', '', p))
+    }
+    if (!/medicine|medication|drug|continue|^rx$|℞|prescription|^treatment/i.test(s.title) || /allerg/i.test(s.title) || inHospital(s.title)) continue
     const reported = isListed(s.title)
     for (const p of s.passages) {
       if (s.tables.some(t => t.rows.some(r => r.lines.join() === p.lines.join()))) continue
@@ -117,8 +137,8 @@ function readMedicines(docs: Doc[], listed: Record['listed']): Medicine[] {
       }
       const m = p.text.match(/^([A-Z][a-z]+) (?:was )?(increased|reduced|decreased|changed|raised|lowered) to (.+?)\.?$/)
       if (m) { record(m[1], event('changed', m[3], p)); continue }
-      const stop = p.text.match(/^(?:Stop|Stopped|Discontinue|Discontinued) ([A-Za-z]+)|^([A-Z][a-z]+) (?:was |has been )?(?:stopped|discontinued)/)
-      if (stop) { record(capital(stop[1] ?? stop[2]), event('stopped', '', p)); continue }
+      const stop = stops(p.text)
+      if (stop) { record(capital(stop), event('stopped', '', p)); continue }
       const line = !/^continue$/i.test(s.title) && medLine(p.text)
       if (line) { record(line.name, event(isCourse(line.rest) ? 'course' : 'started', line.rest, p)); continue }
       for (const med of meds.values()) {
@@ -130,6 +150,7 @@ function readMedicines(docs: Doc[], listed: Record['listed']): Medicine[] {
       }
     }
   }
+  for (const m of meds.values()) { const end = lastDay(m.how); if (m.status === 'current' && end && end < today) m.status = 'finished' }
   const order = { current: 0, stopped: 1, finished: 2 }
   return [...meds.values()].sort((a, b) => order[a.status] - order[b.status] || a.name.localeCompare(b.name))
 }
@@ -204,19 +225,21 @@ function readSeries(docs: Doc[]): Series[] {
     let s = out.find(x => x.key === key)!
     const same = (a: string, b: string) => a.toLowerCase().replace(/\s/g, '') === b.toLowerCase().replace(/\s/g, '')
     // 8.4 mmol/L and 162 mg/dL can't share a chart. Another unit gets its own.
-    if (unit && s.unit && !same(unit, s.unit)) { const own = `${key}:${unit}`; s = out.find(x => x.key === own) ?? out[out.push({ key: own, label: `${s.label}, ${unit}`, unit, range: '', points: [] }) - 1] }
+    if ((unit && s.unit && !same(unit, s.unit)) || far(key, unit, s, p)) { const other = unit || 'no unit written', own = `${key}:${other}`; s = out.find(x => x.key === own) ?? out[out.push({ key: own, label: `${s.label}, ${other}`, unit, range: '', points: [] }) - 1] }
     if (range) s.range = range
-    s.unit ||= unit || raw.replace(/\([HL]\)|\b[HL]\b/, '').replace(/^[\d./\s]+/, '').replace(/[,(].*$/, '').trim()
+    s.unit ||= unit || raw.replace(/\([HL]\)|\s[HL]$/, '').replace(/^[\d./\s]+/, '').replace(/[,(].*$/, '').trim()
     if (!s.points.some(q => q.date === p.date)) s.points.push(p) // laboratory papers are read first
   }
+  // Without a unit, a sugar of 96 and one of 5.4 were not measured in the same one.
+  const far = (key: string, unit: string, s: Series, p: Point) => { const last = s.points.at(-1), x = last ? p.value / last.value : 1; return (!unit || !s.unit) && /^(glucose|total|ldl|hdl|trig|creatinine|bilirubin|uric|hb)$/.test(key) && (x > 8 || x < 1 / 8) }
   const parse = (raw: string) => {
-    const m = raw.match(/^(\d+(?:\.\d+)?)(?:\/(\d+))?/)
-    return m && { value: Number(m[1]), ...(m[2] ? { value2: Number(m[2]) } : {}), ...(raw.match(/\((H|L)\)|\s(H|L)$/) ? { flag: raw.match(/\b(H|L)\b/)![1] as 'H' | 'L' } : {}) }
+    const m = raw.match(/^(\d+(?:\.\d+)?)(?:\/(\d+))?/), flag = raw.match(/\((H|L)\)|\s(H|L)$/) // not the L of U/L
+    return m && { value: Number(m[1]), ...(m[2] ? { value2: Number(m[2]) } : {}), ...(flag ? { flag: (flag[1] ?? flag[2]) as 'H' | 'L' } : {}) }
   }
   const labsFirst = [...docs].sort((a, b) => a.date.localeCompare(b.date) || Number(/laboratory/i.test(b.title)) - Number(/laboratory/i.test(a.title)))
   for (const d of labsFirst) for (const s of d.sections) {
     for (const t of s.tables) {
-      if (!/^(tests?( name)?|name of test|investigations?|parameters?|measurements?|examinations?|analyte)$/i.test(t.header[0].trim())) continue
+      if (!/^(tests?( name)?|name of test|investigations?|parameters?|measurements?|examinations?|analyte)$/i.test(t.header[0].trim()) && t.header.some(Boolean)) continue
       const col = (re: RegExp) => t.header.findIndex((h, i) => i > 0 && re.test(h.trim()))
       const at = col(/^at discharge$/i) > 0 ? col(/^at discharge$/i) : col(/^(results?|values?|observed( value)?|today)$/i) > 0 ? col(/^(results?|values?|observed( value)?|today)$/i) : 1
       const unitAt = col(/^units?$/i), rangeAt = col(/reference|\bref\b|normal|range/i)
@@ -251,20 +274,23 @@ function readSeries(docs: Doc[]): Series[] {
 
 // ---------- what is coming, and what to watch for ----------
 
-function readUpcoming(all: Doc[], docs: Doc[]): Upcoming[] {
-  const out: Upcoming[] = []
+function readUpcoming(all: Doc[], docs: Doc[], today: string): Upcoming[] {
+  const out: Upcoming[] = [], visits: Upcoming[] = []
   const each = (fn: (d: Doc, s: Section, p: Passage) => void) => { for (const d of docs) for (const s of d.sections) for (const p of s.passages) fn(d, s, p) }
   each((d, s, p) => {
-    const coming = p.text.match(/^(?:next (?:visit|appointment|review)|follow[- ]?up|review)(?: on| date)?\s*[:\-]?\s*/i), day = coming && datesIn(p.text.slice(coming[0].length)).find(x => x.at === 0)?.iso, visit = day ? [day, day] : null
+    const coming = p.text.match(/^(?:next (?:visit|appointment|review)|follow[- ]?up|review)(?: on| date)?\s*[:\-]?\s*/i), day = coming && datesIn(p.text.slice(coming[0].length), d.monthFirst).find(x => x.at === 0)?.iso, visit = day ? [day, day] : null
     if (visit) {
       const note = s.passages.filter(q => q !== p && /eat|water/i.test(q.text)).map(q => q.text).join(' ')
-      const old = out.findIndex(u => u.id === 'visit')
-      if (old >= 0) out.splice(old, 1)
-      out.push({ id: 'visit', title: 'Visit to ' + (d.author || d.org), when: human(visit[1]), date: visit[1], note: `${/fasting blood test/i.test(p.text) ? 'With a fasting blood test. ' : ''}${note}`, ref: ref(p) })
+      const title = 'Visit to ' + (d.author || d.org), old = visits.findIndex(u => u.title === title)
+      if (old >= 0) visits.splice(old, 1)
+      visits.push({ id: 'visit', title, when: human(visit[1]), date: visit[1], note: `${/fasting blood test/i.test(p.text) ? 'With a fasting blood test. ' : ''}${note}`, ref: ref(p) })
     }
     const repeat = p.text.match(/^Repeat in (\d+) months/)
     if (repeat) { const at = addMonths(d.date, Number(repeat[1])); out.push({ id: 'eyes', title: 'Eye screening', when: 'Around ' + human(at.slice(0, 7)), date: at, note: `Last one was ${human(d.date)}: ${lower(docs.find(x => x === d)!.sections.find(x => x.title === 'Result')?.passages[0]?.text ?? '')}`, ref: ref(p) }) }
   })
+  // Each doctor may expect her. The next one is "the visit"; if none is ahead, the last one that was planned.
+  const ahead = visits.filter(v => v.date >= today).sort((a, b) => a.date.localeCompare(b.date))
+  for (const [i, v] of (ahead.length ? ahead : visits.slice(-1)).entries()) out.push(i ? { ...v, id: `visit:${v.date}` } : v)
   for (const d of docs) for (const s of d.sections) for (const t of s.tables) {
     const due = t.header.indexOf('Next due')
     if (due < 0) continue
@@ -297,13 +323,15 @@ function readWatches(passages: Passage[]): Watch[] {
   })
 }
 
+const SIGNED = /(?:^|\s)(?:Dr\b|(?:Electronically )?[Ss]igned\b|[A-Z][\w.]* (?:[A-Z][\w.]* )?[A-Z][\w.]+, (?:MD|MBBS|MS|RN)\b).*$/
 function readAllergies(docs: Doc[]): Record['allergies'] {
   const out = new Map<string, Record['allergies'][number]>()
   for (const d of docs) for (const s of d.sections) for (const p of s.passages) {
     const said = /^(known |drug )*allerg(y|ies)$/i.test(s.title) ? p.text : p.text.match(/^(?:(?:known |drug )*allerg(?:y|ies)|allergic to)\s*[:\-]?\s+(.+)/i)?.[1]
-    if (said) for (const one of said.split(/,(?![^(]*\))|;|\band\b/)) {
+    // The doctor's name at the foot of the paper is no allergy.
+    if (said) for (const one of said.replace(SIGNED, '').split(/,(?![^(]*\))|;(?![^(]*\))|\band\b(?![^(]*\))/)) {
     const m = one.trim().match(/^([A-Za-z ]+?)(?: \((.+)\))?\.?$/)
-    if (m && !/^(none|nil|no |not |nkda|nka)/i.test(m[1] + ' ') && !out.get(m[1])?.reaction) out.set(m[1], { name: m[1], reaction: m[2] ?? '', ref: ref(p) })
+    if (m && !/^(none|nil|no |not |nkda|nka)/i.test(m[1] + ' ') && m[1].split(' ').length <= 4 && (!out.get(m[1])?.reaction || /anaphyla/i.test(m[2] ?? ''))) out.set(m[1], { name: m[1], reaction: m[2] ?? '', ref: ref(p) })
     }
   }
   return [...out.values()]

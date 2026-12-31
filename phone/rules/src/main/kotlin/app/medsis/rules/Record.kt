@@ -5,8 +5,10 @@ package app.medsis.rules
  * The one judgement it encodes: a prescriber's decision outranks a list copied from memory.
  */
 fun ref(p: Passage) = Ref("paper", p.text, p.docId, p.lines)
-private fun capital(s: String) = s.take(1).uppercase() + s.drop(1).lowercase()
-private fun mgOf(s: String) = Regex("""([\d.]+)\s*mg\b(?!/)""").find(s)?.groupValues?.get(1)?.toDoubleOrNull()
+private fun capital(s: String) = (s.take(1).uppercase() + s.drop(1).lowercase()).replace(Regex("""\b[a-z]\d+\b""")) { it.value.uppercase() }
+/** One plain strength. 150/75 mg and 250 mg/5 ml say more than one number can, and stay in words. */
+private val MG = Regex("""(?<![\d./])([\d.]+)\s*mg\b(?!\s*/)""")
+private fun mgOf(s: String) = MG.find(s)?.groupValues?.get(1)?.toDoubleOrNull()
 internal fun lower(s: String) = if (Regex("^[A-Z][a-z]").containsMatchIn(s)) s.take(1).lowercase() + s.drop(1) else s
 private fun String.has(re: String) = Regex(re, I).containsMatchIn(this)
 
@@ -24,6 +26,8 @@ private val MED_COLUMN = Regex("""^(medicines?|medications?|drugs?( name)?|(name
 private val FORM = Regex("""^(?:tab(?:let)?s?|cap(?:sule)?s?|inj(?:ection)?|syp|syr(?:up)?|t|c)\b\.?\s*""", I)
 private val STRENGTH = Regex("""\d+(?:\.\d+)?(?:\s*/\s*\d+(?:\.\d+)?)?\s*(?:mg|mcg|µg|g|ml|iu|units?)\b""", I)
 private val NAME = Regex("""^[A-Za-z][A-Za-z+/ -]{2,40}$""")
+/** In a column of medicines there is room for more: "Vitamin D3", or four in one tablet. */
+private val IN_COLUMN = Regex("""^[A-Za-z][A-Za-z0-9+/ -]{2,80}$""")
 /** "Tab. Telmisartan 40 mg OD" -> its name, and the rest. null when there is no name and strength to be sure of. */
 private fun medLine(text: String): Pair<String, String>? {
     val t = text.replaceFirst(Regex("""^\(?\d{1,2}[.)]\s+"""), "").replaceFirst(FORM, "")
@@ -49,19 +53,39 @@ fun inWords(s: String): String {
 private fun isCourse(s: String) = Regex("""\b(\d+)\s*(day|week)s?\b""", I).find(s)?.let { it.groupValues[1].toInt() * (if (it.groupValues[2].equals("week", true)) 7 else 1) <= 14 } ?: false
 private fun isListed(title: String) = title.has("as told by|not checked|on admission|previous|past|prior|history")
 
-fun buildRecord(all: List<Doc>): Record {
+/** "Stop it if you vomit" is advice for later, not a stop. */
+private val LATER = Regex("""\b(if|when|before|unless)\b""", I)
+private fun stops(text: String, name: String = "[A-Za-z]+"): String {
+    Regex("^(?:please )?(?:stop|discontinue)(?: taking)? ($name)\\b(.*)", I).find(text)?.let { return if (LATER.containsMatchIn(it.groupValues[2])) "" else it.groupValues[1] }
+    val done = Regex("^(?:stopped|discontinued) ($name)\\b(.*)|^($name)(?: (?:was|is|has been))? (?:stopped|discontinued)\\b(.*)", I).find(text)?.groupValues ?: return ""
+    return if ((done[2] + done[4]).has("""\bif\b""")) "" else done[1].ifEmpty { done[3] }
+}
+/** Given by a nurse, once. Nothing to take at home. */
+private fun inHospital(title: String) = title.has("""\bgiven\b.*\b(hospital|ward|emergency|icu|drip)\b|\bduring (the |this )?(stay|admission)\b""")
+private val ALL_STOPPED = Regex("""^all (?:(?:his|her|your|the|regular|other) )*(?:(\w+) )?(?:medicines?|medications?|tablets|drugs) (?:were|are|have been) stopped\b(?!.*\b(?:restart|resum|again|if)\w*)""", I)
+/** The last day of "until end of July 2026", or "" */
+private fun lastDay(how: String): String {
+    val (day, month, year) = Regex("""\buntil (?:the )?(?:end of )?(?:(\d{1,2}) )?([A-Z][a-z]+) (\d{4})""").find(how)?.destructured ?: return ""
+    val n = monthNumber(month)
+    if (n == 0) return ""
+    val first = "$year-${n.toString().padStart(2, '0')}-01"
+    return if (day.isNotEmpty()) first.take(8) + day.padStart(2, '0') else addDays(addMonths(first, 1), -1)
+}
+
+/** `today` decides which tablets are over and which visit is next. Without it, the day of the newest paper. */
+fun buildRecord(all: List<Doc>, today: String = all.filter { it.personal }.maxOfOrNull { it.date } ?: ""): Record {
     val docs = all.filter { it.personal && it.date.isNotEmpty() }.sortedBy { it.date }
     val listed = mutableListOf<Listed>()
-    val medicines = readMedicines(docs, listed)
-    return Record(medicines, findDisagreements(docs, medicines), readSeries(docs), readUpcoming(all, docs), readWatches(all.passages()), readAllergies(docs), listed.filter { x -> medicines.none { it.name == x.name } })
+    val medicines = readMedicines(docs, listed, today)
+    return Record(medicines, findDisagreements(docs, medicines), readSeries(docs), readUpcoming(all, docs, today), readWatches(all.passages()), readAllergies(docs), listed.filter { x -> medicines.none { it.name == x.name } })
 }
 fun List<Doc>.passages() = flatMap { d -> d.sections.flatMap { it.passages } }
 
 // ---------- medicines ----------
-private fun how(s: String) = lower(inWords(s).replaceFirst(Regex("""([\d.]+)\s*mg\b"""), "").replace(Regex("""^[\s,;]+|[\s,;.]+$"""), ""))
+private fun how(s: String) = lower(inWords(s).replaceFirst(MG, "").replace(Regex("""^[\s,;]+|[\s,;.]+$"""), ""))
 fun dose(mg: Double?, how: String) = listOfNotNull(mg?.takeIf { it != 0.0 }?.let { "${num(it)} mg" }, how.ifEmpty { null }).joinToString(" ")
 
-private fun readMedicines(docs: List<Doc>, listed: MutableList<Listed>): List<Medicine> {
+private fun readMedicines(docs: List<Doc>, listed: MutableList<Listed>, today: String): List<Medicine> {
     val meds = linkedMapOf<String, Medicine>()
     fun record(name: String, e: MedEvent) {
         if (name !in meds) {
@@ -90,13 +114,13 @@ private fun readMedicines(docs: List<Doc>, listed: MutableList<Listed>): List<Me
                 val whole = medLine(r.cells[nameAt])
                 val name = whole?.first ?: capital(r.cells[nameAt].replaceFirst(FORM, "").trim())
                 val p = s.passages.first { it.lines == r.lines }
-                if (!NAME.matches(name)) continue
+                if (!IN_COLUMN.matches(name) || inHospital(s.title)) continue
                 if (change > 0) {
                     val said = r.cells[change].lowercase()
                     record(name, event(if ("stop" in said) "stopped" else if ("start" in said) "started" else if ("no change" in said) "confirmed" else "changed", r.cells.getOrElse(change + 1) { "" }, p))
                 } else {
                     // The cholesterol note is a reason, not an instruction.
-                    val text = (listOf(whole?.second ?: "") + r.cells.drop(nameAt + 1)).filter { it.isNotEmpty() }.joinToString(", ") { lower(inWords(it)) }.replace(Regex(", for [a-z ]+$"), "")
+                    val text = (listOf(whole?.second ?: "") + r.cells.withIndex().drop(nameAt + 1).map { (i, c) -> if (c.isNotEmpty() && t.header[i].has("^(until|till|end date|stop date)$")) "until " + c.replaceFirst(Regex("""^(The )?End\b"""), "end") else c }).filter { it.isNotEmpty() }.joinToString(", ") { lower(inWords(it)) }.replace(Regex(", for [a-z ]+$"), "")
                     val course = s.title.has("short course") || text.has("then stop") || isCourse(text)
                     record(name, event(if (isListed(s.title)) "reported" else if (course) "course" else "started", text, p))
                 }
@@ -104,10 +128,14 @@ private fun readMedicines(docs: List<Doc>, listed: MutableList<Listed>): List<Me
         }
         // A medicine already known, stopped in a plan or in advice, is stopped.
         if (s.title.has("^(plan|advice|assessment|recommendations?|follow)")) for (p in s.passages) for (med in meds.values.toList()) {
-            val n = Regex.escape(med.name)
-            if (med.status == "current" && p.text.has("""^(?:please )?(?:stop|discontinue)(?: taking)? $n\b|^$n(?: (?:was|is|has been))? (?:stopped|discontinued)\b""")) record(med.name, event("stopped", "", p))
+            if (med.status == "current" && stops(p.text, Regex.escape(med.name)).isNotEmpty()) record(med.name, event("stopped", "", p))
         }
-        if (!s.title.has("medicine|medication|drug|continue|^rx$|℞|prescription|^treatment") || s.title.has("allerg")) continue
+        // "All TB medicines were stopped": each of them, unless the same sentence gives them back.
+        if (!isListed(s.title)) for (p in s.passages) {
+            val which = ALL_STOPPED.find(p.text)?.groupValues?.get(1) ?: continue
+            if (which.isEmpty() || which.equals("tb", true)) for (med in meds.values.toList()) if (med.status == "current" && (which.isEmpty() || med.name.has("rifampicin|isoniazid|pyrazinamide|ethambutol"))) record(med.name, event("stopped", "", p))
+        }
+        if (!s.title.has("medicine|medication|drug|continue|^rx$|℞|prescription|^treatment") || s.title.has("allerg") || inHospital(s.title)) continue
         for (p in s.passages) {
             if (s.tables.any { t -> t.rows.any { it.lines == p.lines } }) continue
             if (isListed(s.title)) {
@@ -116,8 +144,8 @@ private fun readMedicines(docs: List<Doc>, listed: MutableList<Listed>): List<Me
             }
             val m = Regex("""^([A-Z][a-z]+) (?:was )?(increased|reduced|decreased|changed|raised|lowered) to (.+?)\.?$""").find(p.text)
             if (m != null) { record(m.groupValues[1], event("changed", m.groupValues[3], p)); continue }
-            val stop = Regex("""^(?:Stop|Stopped|Discontinue|Discontinued) ([A-Za-z]+)|^([A-Z][a-z]+) (?:was |has been )?(?:stopped|discontinued)""").find(p.text)
-            if (stop != null) { record(capital(stop.groupValues[1].ifEmpty { stop.groupValues[2] }), event("stopped", "", p)); continue }
+            val stop = stops(p.text)
+            if (stop.isNotEmpty()) { record(capital(stop), event("stopped", "", p)); continue }
             val line = if (s.title.equals("continue", true)) null else medLine(p.text)
             if (line != null) { record(line.first, event(if (isCourse(line.second)) "course" else "started", line.second, p)); continue }
             for (med in meds.values.toList()) {
@@ -127,6 +155,7 @@ private fun readMedicines(docs: List<Doc>, listed: MutableList<Listed>): List<Me
             }
         }
     }
+    for ((name, m) in meds.toMap()) { val end = lastDay(m.how); if (m.status == "current" && end.isNotEmpty() && end < today) meds[name] = m.copy(status = "finished") }
     val order = listOf("current", "stopped", "finished")
     return meds.values.sortedWith(compareBy({ order.indexOf(it.status) }, { it.name }))
 }
@@ -202,7 +231,7 @@ fun plainRange(raw: String): String {
 private class Value(val value: Double, val value2: Double?, val flag: String?)
 private fun parse(raw: String): Value? {
     val m = Regex("""^(\d+(?:\.\d+)?)(?:/(\d+))?""").find(raw) ?: return null
-    val flag = if (Regex("""\((H|L)\)|\s(H|L)$""").containsMatchIn(raw)) Regex("""\b(H|L)\b""").find(raw)!!.value else null
+    val flag = Regex("""\((H|L)\)|\s(H|L)$""").find(raw)?.let { it.groupValues[1] + it.groupValues[2] } // not the L of U/L
     return Value(m.groupValues[1].toDouble(), m.groupValues[2].toDoubleOrNull(), flag)
 }
 private class Filling(val key: String, val label: String, var unit: String = "", var range: String = "", val points: MutableList<Point> = mutableListOf(), var says: Says? = null)
@@ -213,14 +242,17 @@ private fun readSeries(docs: List<Doc>): List<Series> {
     fun put(key: String, raw: String, unit: String, d: Doc, p: Passage, v: Value, range: String = "") {
         var s = out.first { it.key == key }
         // 8.4 mmol/L and 162 mg/dL can't share a chart. Another unit gets its own.
-        if (unit.isNotEmpty() && s.unit.isNotEmpty() && same(unit) != same(s.unit)) { val label = s.label; s = out.find { it.key == "$key:$unit" } ?: Filling("$key:$unit", "$label, $unit", unit).also { out += it } }
+        // Without a unit, a sugar of 96 and one of 5.4 were not measured in the same one.
+        val times = s.points.lastOrNull()?.let { v.value / it.value } ?: 1.0
+        val far = (unit.isEmpty() || s.unit.isEmpty()) && key.has("^(glucose|total|ldl|hdl|trig|creatinine|bilirubin|uric|hb)$") && (times > 8 || times < 1.0 / 8)
+        if ((unit.isNotEmpty() && s.unit.isNotEmpty() && same(unit) != same(s.unit)) || far) { val label = s.label; val other = unit.ifEmpty { "no unit written" }; s = out.find { it.key == "$key:$other" } ?: Filling("$key:$other", "$label, $other", unit).also { out += it } }
         if (range.isNotEmpty()) s.range = range
-        if (s.unit.isEmpty()) s.unit = unit.ifEmpty { raw.replaceFirst(Regex("""\([HL]\)|\b[HL]\b"""), "").replaceFirst(Regex("""^[\d./\s]+"""), "").replaceFirst(Regex("[,(].*$"), "").trim() }
+        if (s.unit.isEmpty()) s.unit = unit.ifEmpty { raw.replaceFirst(Regex("""\([HL]\)|\s[HL]$"""), "").replaceFirst(Regex("""^[\d./\s]+"""), "").replaceFirst(Regex("[,(].*$"), "").trim() }
         if (s.points.none { it.date == d.date }) s.points += Point(d.date, v.value, v.value2, d.title, ref(p), v.flag) // laboratory papers are read first
     }
     for (d in docs.sortedWith(compareBy({ it.date }, { !it.title.has("laboratory") }))) for (s in d.sections) {
         for (t in s.tables) {
-            if (!t.header[0].trim().has("^(tests?( name)?|name of test|investigations?|parameters?|measurements?|examinations?|analyte)$")) continue
+            if (!t.header[0].trim().has("^(tests?( name)?|name of test|investigations?|parameters?|measurements?|examinations?|analyte)$") && t.header.any { it.isNotEmpty() }) continue
             fun col(re: String) = t.header.withIndex().indexOfFirst { (i, h) -> i > 0 && h.trim().has(re) }
             val at = listOf(col("^at discharge$"), col("""^(results?|values?|observed( value)?|today)$"""), 1).first { it > 0 }
             val unitAt = col("^units?$")
@@ -250,21 +282,26 @@ private fun readSeries(docs: List<Doc>): List<Series> {
 }
 
 // ---------- what is coming, and what to watch for ----------
-private fun readUpcoming(all: List<Doc>, docs: List<Doc>): List<Upcoming> {
+private fun readUpcoming(all: List<Doc>, docs: List<Doc>, today: String): List<Upcoming> {
     val out = mutableListOf<Upcoming>()
+    val visits = mutableListOf<Upcoming>()
     for (d in docs) for (s in d.sections) for (p in s.passages) {
         val coming = Regex("""^(?:next (?:visit|appointment|review)|follow[- ]?up|review)(?: on| date)?\s*[:\-]?\s*""", I).find(p.text)
-        val day = coming?.let { c -> datesIn(p.text.drop(c.value.length)).find { it.at == 0 }?.iso }
+        val day = coming?.let { c -> datesIn(p.text.drop(c.value.length), d.monthFirst).find { it.at == 0 }?.iso }
         if (day != null) {
             val note = s.passages.filter { it !== p && it.text.has("eat|water") }.joinToString(" ") { it.text }
-            out.removeAll { it.id == "visit" }
-            out += Upcoming("visit", "Visit to " + d.author.ifEmpty { d.org }, human(day), day, (if (p.text.has("fasting blood test")) "With a fasting blood test. " else "") + note, ref(p))
+            val title = "Visit to " + d.author.ifEmpty { d.org }
+            visits.removeAll { it.title == title }
+            visits += Upcoming("visit", title, human(day), day, (if (p.text.has("fasting blood test")) "With a fasting blood test. " else "") + note, ref(p))
         }
         Regex("""^Repeat in (\d+) months""").find(p.text)?.let {
             val at = addMonths(d.date, it.groupValues[1].toInt())
             out += Upcoming("eyes", "Eye screening", "Around " + human(at.take(7)), at, "Last one was ${human(d.date)}: ${lower(d.sections.find { x -> x.title == "Result" }?.passages?.firstOrNull()?.text ?: "")}", ref(p))
         }
     }
+    // Each doctor may expect them. The next one is "the visit"; if none is ahead, the last one that was planned.
+    val ahead = visits.filter { it.date >= today }.sortedBy { it.date }
+    out += ahead.ifEmpty { visits.takeLast(1) }.mapIndexed { i, v -> if (i == 0) v else v.copy(id = "visit:${v.date}") }
     for (d in docs) for (s in d.sections) for (t in s.tables) {
         val due = t.header.indexOf("Next due")
         if (due < 0) continue
@@ -301,14 +338,16 @@ private fun readWatches(passages: List<Passage>): List<Watch> = passages.withInd
     else Watch(if (p.section.has("^Come back")) "${p.section} ${lower(p.text)}" else p.text, "${p.section} ${p.text}".has("urgent|at once|seek help sooner|get medical help"), ref(p))
 }
 
+/** The doctor's name at the foot of the paper is no allergy. */
+private val SIGNED = Regex("""(?:^|\s)(?:Dr\b|(?:Electronically )?[Ss]igned\b|[A-Z][\w.]* (?:[A-Z][\w.]* )?[A-Z][\w.]+, (?:MD|MBBS|MS|RN)\b).*$""")
 private fun readAllergies(docs: List<Doc>): List<Allergy> {
     val out = linkedMapOf<String, Allergy>()
     for (d in docs) for (s in d.sections) for (p in s.passages) {
         val said = if (s.title.has("^(known |drug )*allerg(y|ies)$")) p.text else Regex("""^(?:(?:known |drug )*allerg(?:y|ies)|allergic to)\s*[:\-]?\s+(.+)""", I).find(p.text)?.groupValues?.get(1) ?: continue
-        for (one in said.split(Regex(""",(?![^(]*\))|;|\band\b"""))) {
+        for (one in said.replaceFirst(SIGNED, "").split(Regex(""",(?![^(]*\))|;(?![^(]*\))|\band\b(?![^(]*\))"""))) {
             val m = Regex("""^([A-Za-z ]+?)(?: \((.+)\))?\.?$""").find(one.trim()) ?: continue
             val name = m.groupValues[1]
-            if (!"$name ".has("^(none|nil|no |not |nkda|nka)") && out[name]?.reaction.isNullOrEmpty()) out[name] = Allergy(name, m.groupValues[2], ref(p))
+            if (!"$name ".has("^(none|nil|no |not |nkda|nka)") && name.split(' ').size <= 4 && (out[name]?.reaction.isNullOrEmpty() || m.groupValues[2].has("anaphyla"))) out[name] = Allergy(name, m.groupValues[2], ref(p))
         }
     }
     return out.values.toList()

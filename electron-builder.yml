@@ -6,14 +6,15 @@ extraResources: [{ from: resources, to: resources, filter: [core.wasm, icon.png,
 npmRebuild: false
 asarUnpack: ['**/node_modules/sherpa-onnx-*/**']
 icon: resources/icon.png
+# Where the installed app looks for a newer version (src/main/update.ts).
+publish: { provider: github, owner: RohanS358, repo: medsis }
 artifactName: ${productName}-${version}-${os}-${arch}.${ext}
-linux: { extraResources: [{ from: resources/ai/models, to: resources/ai/models }], files: [out/**, '!**/node_modules/sherpa-onnx-win-*/**', '!**/node_modules/sherpa-onnx-darwin-*/**'], target: [deb, AppImage], category: Utility, maintainer: "Medsis <medsis@example.com>", synopsis: Understand your medical papers offline, executableName: medsis }
-# The model is as good as random, so xz would only take twenty minutes longer.
+linux: { files: [out/**, '!**/node_modules/sherpa-onnx-win-*/**', '!**/node_modules/sherpa-onnx-darwin-*/**'], target: [deb, AppImage], category: Utility, maintainer: "Medsis <medsis@example.com>", synopsis: Understand your medical papers offline, executableName: medsis }
 deb: { compression: gz }
-win: { extraResources: [{ from: resources/ai/models, to: resources/ai/models, filter: ['**/*', '!blobs/sha256-b709d81508a078a686961de6ca07a953b895d9b286c46e17f00fb267f4f2d297'] }], files: [out/**, '!**/node_modules/sherpa-onnx-linux-*/**', '!**/node_modules/sherpa-onnx-darwin-*/**'], target: nsis }
-# The model goes beside the Windows installer, as dist/Medsis-ai-1.bin and -2.bin: a Windows installer, and a file on a GitHub release, can hold 2 GB at most.
+win: { files: [out/**, '!**/node_modules/sherpa-onnx-linux-*/**', '!**/node_modules/sherpa-onnx-darwin-*/**'], target: nsis }
+# The AI's model is in no installer: a Windows installer, and a file on a GitHub release, can hold 2 GB at most. The installed app fetches it (src/main/model.ts).
 nsis: { include: resources/installer.nsh, oneClick: false, allowToChangeInstallationDirectory: true }
-mac: { extraResources: [{ from: resources/ai/models, to: resources/ai/models }], files: [out/**, '!**/node_modules/sherpa-onnx-linux-*/**', '!**/node_modules/sherpa-onnx-win-*/**'], extendInfo: { NSMicrophoneUsageDescription: To write down a question you speak. It stays on this Mac. }, target: [{ target: dmg, arch: [arm64, x64] }], category: public.app-category.healthcare-fitness, identity: '-' } # signed for nobody in particular: a Mac with an Apple chip refuses an app with no signature at all
+mac: { files: [out/**, '!**/node_modules/sherpa-onnx-linux-*/**', '!**/node_modules/sherpa-onnx-win-*/**'], extendInfo: { NSMicrophoneUsageDescription: To write down a question you speak. It stays on this Mac. }, target: [{ target: dmg, arch: [arm64, x64] }], category: public.app-category.healthcare-fitness, identity: '-' } # signed for nobody in particular: a Mac with an Apple chip refuses an app with no signature at all
 afterPack: tests/check-package.cjs
 # Nobody can start the app as a plain Node program, or attach a debugger to it, to reach what the keychain opens for it.
 electronFuses: { runAsNode: false, enableNodeOptionsEnvironmentVariable: false, enableNodeCliInspectArguments: false, enableCookieEncryption: true, onlyLoadAppFromAsar: true, enableEmbeddedAsarIntegrityValidation: true }

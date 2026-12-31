@@ -2,7 +2,7 @@ import { flushSync } from 'react-dom'
 
 /** Movement for things React adds and removes. Use as a ref: <li ref={grow}>. Colours, presses and folds are plain CSS. */
 const EASE = 'cubic-bezier(.23, 1, .32, 1)'
-const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+export const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 type Frames = { [property: string]: [hidden: string, shown: string] }
 type Move = (el: HTMLElement) => Frames
 

@@ -688,6 +688,54 @@
   "ne": "जोड्ने कोड"
  },
  {
+  "en": "Dr. A. Sample scans this with their phone, or types the code in their Medsis. Show it only to them.",
+  "ne": "Dr. A. Sample ले यो आफ्नो फोनले स्क्यान गर्ने, वा कोड आफ्नो Medsis मा हाल्ने। अरूलाई नदेखाउनुहोस्।"
+ },
+ {
+  "en": "QR code of the invitation for Dr. A. Sample",
+  "ne": "Dr. A. Sample लाई जोड्ने QR कोड"
+ },
+ {
+  "en": "Scan their QR code",
+  "ne": "उहाँको QR कोड स्क्यान गर्नुहोस्"
+ },
+ {
+  "en": "Point the camera at the QR code. It is in their Medsis, under Family.",
+  "ne": "क्यामेरा QR कोडतिर राख्नुहोस्। त्यो उहाँको Medsis को परिवार भागमा छ।"
+ },
+ {
+  "en": "This is not a Medsis invitation.",
+  "ne": "यो Medsis को जोड्ने कोड होइन।"
+ },
+ {
+  "en": "To scan, Medsis needs the camera. Pictures from it are not kept.",
+  "ne": "स्क्यान गर्न क्यामेरा चाहिन्छ। यसले फोटो राख्दैन।"
+ },
+ {
+  "en": "Allow the camera",
+  "ne": "क्यामेरा चलाउन दिने"
+ },
+ {
+  "en": "Medsis may not use the camera. You can allow it in Android's settings.",
+  "ne": "Medsis ले क्यामेरा चलाउन पाएको छैन। फोनको सेटिङमा गएर दिन सकिन्छ।"
+ },
+ {
+  "en": "The camera could not be opened",
+  "ne": "क्यामेरा खुलेन"
+ },
+ {
+  "en": "Someone invites you",
+  "ne": "तपाईंलाई जोड्न खोजिएको छ"
+ },
+ {
+  "en": "You will see how they are, as far as they allow. They see nothing of yours.",
+  "ne": "उहाँले दिएसम्म उहाँको हालखबर देख्नुहुन्छ। तपाईंको कुरा उहाँले देख्नुहुन्न।"
+ },
+ {
+  "en": "Connected. I look for them on this Wi-Fi.",
+  "ne": "जोडियो। यही Wi-Fi मा खोज्दै छु।"
+ },
+ {
   "en": "Save an update file",
   "ne": "खबरको फाइल बनाउने"
  },
@@ -5916,6 +5964,38 @@
   "ne": "PDF थप्नुहोस्"
  },
  {
+  "en": "Take a photo",
+  "ne": "फोटो खिच्नुहोस्"
+ },
+ {
+  "en": "Choose a picture",
+  "ne": "फोटो छान्नुहोस्"
+ },
+ {
+  "en": "Choose a PDF",
+  "ne": "PDF छान्नुहोस्"
+ },
+ {
+  "en": "One page, flat, in good light. The photo stays on this phone.",
+  "ne": "एउटा पाना सिधा राखेर उज्यालोमा खिच्नुहोस्। फोटो यही फोनमा मात्र रहन्छ।"
+ },
+ {
+  "en": "Your photo",
+  "ne": "तपाईंको फोटो"
+ },
+ {
+  "en": "Reading your photo. This takes a few seconds.",
+  "ne": "फोटो पढ्दै छु, एकछिन है।"
+ },
+ {
+  "en": "This phone has no camera app",
+  "ne": "यो फोनमा क्यामेरा एप छैन"
+ },
+ {
+  "en": "This scan has many pages. Please take a photo of each page that matters.",
+  "ne": "यो स्क्यानमा धेरै पाना छन्। चाहिने पानाको मात्र एक-एक गरी फोटो खिच्नुहोस्।"
+ },
+ {
   "en": "Papers from a doctor?",
   "ne": "डाक्टरका रिपोर्ट छन्?"
  },
@@ -7120,6 +7200,50 @@
   "ne": "फोल्डर इन्स्टलरको छेउमा राख्नुहोस्।"
  },
  {
+  "en": "A newer Medsis is ready",
+  "ne": "नयाँ Medsis आयो"
+ },
+ {
+  "en": "Version Dr. A. Sample. Your papers and settings stay.",
+  "ne": "संस्करण Dr. A. Sample। तपाईंका रिपोर्ट र सेटिङ जस्ताको तस्तै रहन्छन्।"
+ },
+ {
+  "en": "Update now",
+  "ne": "अहिले अपडेट गर्ने"
+ },
+ {
+  "en": "The update did not work. Nothing has changed.",
+  "ne": "अपडेट भएन। पहिले जस्तो थियो त्यस्तै छ।"
+ },
+ {
+  "en": "The AI's files are missing. Install Medsis again.",
+  "ne": "AI का फाइल छैनन्। Medsis फेरि राख्नुहोस्।"
+ },
+ {
+  "en": "I can't chat yet. This laptop is too full.",
+  "ne": "अहिले कुराकानी चल्दैन। ल्यापटपमा ठाउँ छैन।"
+ },
+ {
+  "en": "Make 4 GB of free space. Medsis then goes on by itself.",
+  "ne": "4 GB जति ठाउँ खाली गर्नुहोस्। त्यसपछि Medsis आफैं अगाडि बढ्छ।"
+ },
+ {
+  "en": "I can't chat yet. I need the internet once.",
+  "ne": "अहिले कुराकानी चल्दैन। एकपटक इन्टरनेट चाहिन्छ।"
+ },
+ {
+  "en": "Connect this laptop to the internet. Medsis does the rest by itself, and goes on where it stopped. Everything else works now.",
+  "ne": "ल्यापटपमा इन्टरनेट जोड्नुहोस्। बाँकी काम Medsis आफैं गर्छ, जहाँ रोकिएको थियो त्यहीँबाट। अरू सबै अहिले नै चल्छ।"
+ },
+ {
+  "en": "Getting ready to chat: 12.5%. Everything else works.",
+  "ne": "कुराकानीको तयारी हुँदैछ: 12.5%। अरू सबै चल्छ।"
+ },
+ {
+  "en": "The AI is being downloaded, 2.7 GB, only this once. If you close Medsis, it goes on next time.",
+  "ne": "AI डाउनलोड हुँदैछ, 2.7 GB, यो एकपटक मात्र हो। Medsis बन्द गर्नुभयो भने अर्को पटक बाँकीबाट सुरु हुन्छ।"
+ },
+ {
   "en": "This phone sends nothing to your family by itself. Please call them when you need them.",
   "ne": "यो फोनबाट परिवारलाई आफैं खबर जाँदैन। चाहिएको बेला फोन गर्नुहोस्।"
  },
@@ -8302,6 +8426,118 @@
  {
   "en": "Call your pharmacist or the clinic today, before your next tablet, and tell them what you took and when.",
   "ne": "अर्को छाक खानुअघि आजै औषधि पसल वा क्लिनिकमा फोन गरेर के खानुभयो, कति बेला खानुभयो, भन्नुहोस्।"
+ },
+ {
+  "en": "See you soon",
+  "ne": "फेरि भेटौँला"
+ },
+ {
+  "en": "I stay by the clock and keep reminding you.",
+  "ne": "म घडीछेउमै छु, बेला भएपछि सम्झाइहाल्छु।"
+ },
+ {
+  "en": "Goodbye",
+  "ne": "नमस्ते, फेरि भेटौँला"
+ },
+ {
+  "en": "I can't remind you until you open me again.",
+  "ne": "फेरि नखोलेसम्म म सम्झाउन सक्दिनँ।"
+ },
+ {
+  "en": "Take good care of yourself.",
+  "ne": "आफ्नो ख्याल राख्नुहोला।"
+ },
+ {
+  "en": "What I can do for you",
+  "ne": "म के-के गर्न सक्छु"
+ },
+ {
+  "en": "Hello, Dr. A. Sample. This is what I can do.",
+  "ne": "नमस्ते, Dr. A. Sample। म यति काम गर्न सक्छु।"
+ },
+ {
+  "en": "Give me your papers",
+  "ne": "आफ्ना रिपोर्ट मलाई दिनुहोस्"
+ },
+ {
+  "en": "Reports, prescriptions, hospital letters. I put them in order.",
+  "ne": "जाँचको रिपोर्ट, औषधिको पुर्जी, अस्पतालका कागज। म सबै मिलाएर राख्छु।"
+ },
+ {
+  "en": "Ask me about them",
+  "ne": "केही बुझ्नुपरे मलाई सोध्नुहोस्"
+ },
+ {
+  "en": "I show you the line in the paper where the answer comes from.",
+  "ne": "रिपोर्टमा कहाँ लेखेको छ, त्यही ठाउँ देखाएर भन्छु।"
+ },
+ {
+  "en": "I remind you of your meds",
+  "ne": "औषधि खाने बेला म सम्झाउँछु"
+ },
+ {
+  "en": "You choose the times. It rings until you answer.",
+  "ne": "समय तपाईं आफैँ मिलाउनुहोस्। जवाफ नदिएसम्म घण्टी बज्छ।"
+ },
+ {
+  "en": "See how you are",
+  "ne": "आफ्नो स्वास्थ्य कस्तो छ, हेर्नुहोस्"
+ },
+ {
+  "en": "Your numbers beside the body, on one page for the doctor too.",
+  "ne": "शरीरको चित्रसँगै जाँचको नतिजा। डाक्टरलाई देखाउन पनि एउटै पाना।"
+ },
+ {
+  "en": "Tell me. If it is dangerous, I show you who to call.",
+  "ne": "मलाई भन्नुहोस्। खतरा भए कसलाई फोन गर्ने, देखाइहाल्छु।"
+ },
+ {
+  "en": "It stays yours",
+  "ne": "तपाईंको कुरा तपाईंसँगै"
+ },
+ {
+  "en": "All is locked on this laptop. Your family sees only what you choose.",
+  "ne": "सबै यही ल्यापटपमा ताला लागेर बस्छ। परिवारले तपाईंले देखाएको मात्र हेर्न पाउँछन्।"
+ },
+ {
+  "en": "You find it here:",
+  "ne": "यहाँ भेटिन्छ:"
+ },
+ {
+  "en": "Skip the tour",
+  "ne": "अहिले पर्दैन"
+ },
+ {
+  "en": "Let's start",
+  "ne": "ल, सुरु गरौँ"
+ },
+ {
+  "en": "You can see this again in Settings.",
+  "ne": "यो फेरि हेर्न सेटिङमा जानुहोस्।"
+ },
+ {
+  "en": "Sounds",
+  "ne": "आवाज"
+ },
+ {
+  "en": "Show me what you can do",
+  "ne": "Medsis ले के-के गर्छ, हेर्ने"
+ },
+ {
+  "en": "I will still remind you.",
+  "ne": "बेला भएपछि म सम्झाइहाल्छु।"
+ },
+ {
+  "en": "A little care each day",
+  "ne": "दिनदिनै थोरै ख्याल"
+ },
+ {
+  "en": "It turns green as you look after it. Good days make a streak.",
+  "ne": "ख्याल राख्दै जाँदा शरीर हरियो हुँदै जान्छ। राम्रा दिनहरू गनिँदै जान्छन्।"
+ },
+ {
+  "en": "All is locked on this phone. Your family sees only what you choose.",
+  "ne": "सबै यही फोनमा ताला लागेर बस्छ। परिवारले तपाईंले देखाएको मात्र हेर्न पाउँछन्।"
  },
  {
   "en": "Your Metformin now is 1000 mg twice daily with meals. Dr. A. Sample set this dose on 8 November 2026.",

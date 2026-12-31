@@ -1,0 +1,207 @@
+[
+ {
+  "id": "heart",
+  "label": "Blood pressure",
+  "mark": null,
+  "more": "down from 148/86, 3 weeks ago",
+  "refs": [
+   {
+    "docId": "9a38c5a32ccc",
+    "kind": "paper",
+    "lines": [
+     4
+    ],
+    "quote": "BP 124/72 mmHg, weight 58 kg."
+   }
+  ],
+  "series": {
+   "key": "bp",
+   "label": "Blood pressure",
+   "points": [
+    {
+     "date": "2025-11-20",
+     "ref": {
+      "docId": "ff886e976270",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "BP 148/86 mmHg, weight 66 kg."
+     },
+     "value": 148,
+     "value2": 86,
+     "where": "Consultation letter"
+    },
+    {
+     "date": "2026-04-24",
+     "ref": {
+      "docId": "0acaae4fad7d",
+      "kind": "paper",
+      "lines": [
+       14
+      ],
+      "quote": "Blood pressure; On admission: 162/94 mmHg; At discharge: 138/80 mmHg"
+     },
+     "value": 138,
+     "value2": 80,
+     "where": "Discharge summary"
+    },
+    {
+     "date": "2026-07-15",
+     "ref": {
+      "docId": "23ccac0ad6a6",
+      "kind": "paper",
+      "lines": [
+       15
+      ],
+      "quote": "BP 142/82 mmHg, weight 63 kg."
+     },
+     "value": 142,
+     "value2": 82,
+     "where": "Clinic letter"
+    },
+    {
+     "date": "2026-12-09",
+     "ref": {
+      "docId": "9a38c5a32ccc",
+      "kind": "paper",
+      "lines": [
+       4
+      ],
+      "quote": "BP 124/72 mmHg, weight 58 kg."
+     },
+     "value": 124,
+     "value2": 72,
+     "where": "Outpatient visit note"
+    }
+   ],
+   "range": "",
+   "unit": "mmHg"
+  },
+  "value": "124/72 mmHg"
+ },
+ {
+  "id": "kidneys",
+  "label": "Kidneys, creatinine",
+  "mark": {
+   "critical": false,
+   "is": "Higher"
+  },
+  "more": "up from 1.9, 5 months ago",
+  "refs": [
+   {
+    "docId": "23ccac0ad6a6",
+    "kind": "paper",
+    "lines": [
+     10
+    ],
+    "quote": "Creatinine; Result: 2.0 H; Unit: mg/dL; Normal range: 0.7 - 1.3"
+   }
+  ],
+  "series": {
+   "key": "creatinine",
+   "label": "Creatinine (kidneys)",
+   "points": [
+    {
+     "date": "2026-02-12",
+     "flag": "H",
+     "ref": {
+      "docId": "a872f92705d3",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "Creatinine; Result: 1.9 H; Unit: mg/dL; Reference: 0.7 - 1.3"
+     },
+     "value": 1.9,
+     "where": "LAB REPORT"
+    },
+    {
+     "date": "2026-04-24",
+     "ref": {
+      "docId": "0acaae4fad7d",
+      "kind": "paper",
+      "lines": [
+       17
+      ],
+      "quote": "Creatinine; On admission: 2.3 mg/dL; At discharge: 2.0 mg/dL"
+     },
+     "value": 2,
+     "where": "Discharge summary"
+    },
+    {
+     "date": "2026-07-15",
+     "flag": "H",
+     "ref": {
+      "docId": "23ccac0ad6a6",
+      "kind": "paper",
+      "lines": [
+       10
+      ],
+      "quote": "Creatinine; Result: 2.0 H; Unit: mg/dL; Normal range: 0.7 - 1.3"
+     },
+     "value": 2,
+     "where": "Clinic letter"
+    }
+   ],
+   "range": "0.7 - 1.3",
+   "unit": "mg/dL"
+  },
+  "value": "2 mg/dL"
+ },
+ {
+  "id": "blood",
+  "label": "Blood, haemoglobin",
+  "mark": {
+   "critical": false,
+   "is": "Lower"
+  },
+  "more": "8 months ago",
+  "refs": [
+   {
+    "docId": "0acaae4fad7d",
+    "kind": "paper",
+    "lines": [
+     15
+    ],
+    "quote": "Haemoglobin; On admission: 10.1 g/dL; At discharge: 9.8 g/dL"
+   }
+  ],
+  "series": {
+   "key": "hb",
+   "label": "Haemoglobin",
+   "points": [
+    {
+     "date": "2026-02-12",
+     "flag": "L",
+     "ref": {
+      "docId": "a872f92705d3",
+      "kind": "paper",
+      "lines": [
+       14
+      ],
+      "quote": "Hemoglobin; Result: 11.2 L; Unit: g/dL; Reference: 13.0 - 17.0"
+     },
+     "value": 11.2,
+     "where": "LAB REPORT"
+    },
+    {
+     "date": "2026-04-24",
+     "ref": {
+      "docId": "0acaae4fad7d",
+      "kind": "paper",
+      "lines": [
+       15
+      ],
+      "quote": "Haemoglobin; On admission: 10.1 g/dL; At discharge: 9.8 g/dL"
+     },
+     "value": 9.8,
+     "where": "Discharge summary"
+    }
+   ],
+   "range": "13.0 - 17.0",
+   "unit": "g/dL"
+  },
+  "value": "9.8 g/dL"
+ }
+]

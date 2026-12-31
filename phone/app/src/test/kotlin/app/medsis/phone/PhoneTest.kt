@@ -41,14 +41,16 @@ class PhoneTest {
     /** Another PDF reader than the laptop's: positions may differ a little, what the papers say may not. */
     @Test fun `every sample paper says the same as on the laptop`() {
         val json = Json { explicitNulls = false }
-        for ((who, files) in listOf("maya" to app.assets.list("samples")!!.sorted().map { it to app.assets.open("samples/$it").use { s -> s.readBytes() } }, "hari" to listOf("1_prescription", "2_lab", "3_letter", "4_leaflet").map { "$it.pdf" to resource("$it.pdf") })) {
-            val docs = files.map { (f, b) -> readLines(b).let { (l, p) -> buildDoc(l, p, paperId(b), f) } }.sortedWith(compareBy({ it.date }, { it.file }))
+        for ((who, files) in listOf("maya" to app.assets.list("samples")!!.sorted().map { it to app.assets.open("samples/$it").use { s -> s.readBytes() } }, "hari" to listOf("1_prescription", "2_lab", "3_letter", "4_leaflet").map { "$it.pdf" to resource("$it.pdf") }) + listOf("aarav_child_asthma", "bikram_heart_kidney", "kamala_breast_cancer", "sita_pregnancy", "tenzin_tb_remote").map { p -> p.substringBefore('_') to java.io.File("../../tests/people/$p").listFiles()!!.filter { it.extension == "pdf" && "scanned" !in it.name }.sorted().map { it.name to it.readBytes() } }) {
+            val docs = together(files.map { (f, b) -> readLines(b).let { (l, p) -> buildDoc(l, p, paperId(b), f) } })
             val laptop = json.decodeFromString<List<Doc>>(resource("golden/$who.docs.json").decodeToString())
             for ((a, b) in laptop.zip(docs)) {
                 assertEquals(listOf(a.id, a.title, a.org, a.date, a.author, a.personal, a.unsure), listOf(b.id, b.title, b.org, b.date, b.author, b.personal, b.unsure))
-                assertEquals(a.sections.map { s -> s.title to s.passages.map { it.text } }, b.sections.map { s -> s.title to s.passages.map { it.text } }, a.file)
+                // Where a wide gap ends one thing and begins the next, the two readers may differ. The words may not. A title in w i d e letters has its gaps elsewhere.
+                fun words(d: Doc) = d.sections.map { s -> (listOf(s.title) + s.passages.map { it.text }).joinToString("").replace(" ", "") }
+                assertEquals(words(a), words(b), a.file)
             }
-            assertEquals(json.decodeFromString<Record>(resource("golden/$who.record.json").decodeToString()), buildRecord(docs))
+            assertEquals(json.decodeFromString<Record>(resource("golden/$who.record.json").decodeToString()), buildRecord(docs, "2026-12-29"))
         }
     }
     @Test fun `a scan, a locked and a damaged file are refused in plain words`() {
@@ -57,6 +59,31 @@ class PhoneTest {
         assertContains(assertFailsWith<Unreadable> { readLines(pdf(false)) }.message!!, "photo or scan")
         assertContains(assertFailsWith<Unreadable> { readLines(pdf(true)) }.message!!, "password")
         for (b in listOf(ByteArray(0), "hello".toByteArray(), good.copyOf(300))) assertFailsWith<Unreadable> { readLines(b) }
+    }
+    @Test fun `an invitation as a QR code, read back as a camera sees it`() {
+        val code = "ABCD-EFGH-JKMN-PQRS-TVWX-YZ23-4567-8923"
+        val q = qr(inviteLink(code))
+        // Eleven points a square, grey on grey, turned, in rows that are longer than the picture.
+        for (turn in 0..3) for (night in listOf(false, true)) { val n = q.width * 11; val row = n + 37; val b = ByteArray(row * n) { 90 }
+            for (y in 0 until n) for (x in 0 until n) { val (u, v) = when (turn) { 0 -> x to y; 1 -> y to n - 1 - x; 2 -> n - 1 - x to n - 1 - y; else -> n - 1 - y to x }; b[y * row + x] = if (q[u / 11, v / 11] != night) 60 else 190.toByte() }
+            assertEquals("medsis://join/$code", readQr(b, row, n, n), "turned $turn, night $night") }
+        val laptop = Json.decodeFromString<List<String>>(resource("golden/qr.json").decodeToString()); val m0 = (laptop.size + 8) * 6
+        assertEquals("medsis://join/$code", readQr(ByteArray(m0 * m0) { i -> if (laptop.getOrNull(i / m0 / 6 - 4)?.getOrNull(i % m0 / 6 - 4) == '#') 20 else 235.toByte() }, m0, m0, m0), "drawn by the laptop")
+        assertNull(readQr(ByteArray(300 * 200) { (it * 31).toByte() }, 300, 300, 200))
+        for (t in listOf(code, code.lowercase(), " medsis://join/$code ", "MEDSIS://JOIN/$code", plainCode(code))) assertEquals(plainCode(code), inviteCode(t), t)
+        val m = Bench().open().apply { start("Asha", false) }
+        assertContains(m.join("https://example.com"), "32 letters"); assertEquals("", m.join(inviteLink(code))); assertEquals(listOf(plainCode(code)), m.now.people)
+        m.contact(Contact(0, "Ram", "", "", Shares(), "", null)); assertContains(m.join(inviteLink(m.now.contacts.single().code)), "your own Medsis")
+    }
+    /** A library may bring its own reporting along, as ONNX Runtime did. Only the parts named here start with the app. */
+    @Test fun `nothing that reports starts with the app`() {
+        val all = app.packageManager.getPackageInfo(app.packageName, android.content.pm.PackageManager.GET_PROVIDERS or android.content.pm.PackageManager.GET_SERVICES or android.content.pm.PackageManager.GET_RECEIVERS)
+        val names = (all.providers.orEmpty().map { it.name } + all.services.orEmpty().map { it.name } + all.receivers.orEmpty().map { it.name }).filterNot { it.startsWith("app.medsis.") || it.startsWith("androidx.") }
+        assertEquals(emptyList(), names)
+    }
+    @Test fun `other scanners find Medsis for an invitation`() {
+        val i = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(inviteLink("ABCD"))).addCategory(android.content.Intent.CATEGORY_BROWSABLE)
+        assertEquals(listOf("app.medsis.phone.MainActivity"), app.packageManager.queryIntentActivities(i.setPackage(app.packageName), 0).map { it.activityInfo.name })
     }
     @Test fun `nothing readable on the disk, and everything back after a restart`() {
         val b = Bench(); b.open().start("Maya", true)
@@ -117,6 +144,12 @@ class PhoneTest {
         b.time = b.time.plusDays(1); m.steps(9000); assertEquals(0, m.now.steps)
         repeat(7) { b.time = b.time.plusDays(1); m.steps(10_000); m.steps(14_000) }
         b.time = b.time.plusDays(1); m.refresh(); assertEquals(3000, m.now.stepGoal, "the leaflet's 30 minutes, also when she walks more")
+    }
+    @Test fun `a newer Medsis is taken only if it is newer, ours, and can be checked`() {
+        fun said(tag: String, name: String = "Medsis-9.0.0-android.apk", digest: String = "\"sha256:ab\"", url: String = "https://github.com/RohanS358/medsis/releases/download/v9.0.0/a.apk") = """{"tag_name":"$tag","assets":[{"name":"$name","digest":$digest,"browser_download_url":"$url"}]}"""
+        assertEquals("ab", NewVersion.read(said("v1.2.0"), "1.1.9")!!.sum); assertEquals("1.10.0", NewVersion.read(said("v1.10.0"), "1.9.0")!!.version)
+        for (old in listOf("v1.1.9", "v1.1.0", "v0.9.9", "next")) assertNull(NewVersion.read(said(old), "1.1.9"), old)
+        assertNull(NewVersion.read(said("v1.2.0", name = "Medsis-1.2.0-win-x64.exe"), "1.1.0")); assertNull(NewVersion.read(said("v1.2.0", digest = "null"), "1.1.0")); assertNull(NewVersion.read(said("v1.2.0", url = "https://example.com/a.apk"), "1.1.0"))
     }
     @Test fun `no papers is calm`() { val b = Bench(); val m = b.open(); m.start("Hari", false); assertTrue(m.now.noPapers); b.time = b.time.plusDays(3); m.refresh(); assertEquals(emptyList(), m.now.warnings); assertTrue(m.now.week.none { it.second == End.MISSED }) }
     @Test fun `what the laptop sealed opens here`() {
@@ -299,6 +332,12 @@ class PhoneTest {
         val m = app.getSystemService(android.app.NotificationManager::class.java); m.createNotificationChannel(android.app.NotificationChannel("tablets", "old", android.app.NotificationManager.IMPORTANCE_HIGH)); Alerts.show(app, "x", "a", "b")
         assertNull(m.getNotificationChannel("tablets"), "the one that never vibrated is gone"); assertEquals(3, m.notificationChannels.count { it.shouldVibrate() && it.vibrationPattern != null }); assertFalse(m.getNotificationChannel("progress").shouldVibrate())
         val v = org.robolectric.Shadows.shadowOf(app.getSystemService(android.os.VibratorManager::class.java).defaultVibrator); Buzz.heart(app); assertTrue(v.isVibrating); assertEquals(0, v.repeat, "it goes on by itself"); Buzz.still(app); assertTrue(v.isCancelled)
+        // A medicine rings until it is seen, answered, or two minutes are over. Then it still stands there, silent.
+        val b = Bench(LocalDateTime.of(2026, 12, 29, 8, 0)).open(); b.start("Maya", true); fun raw(id: String) = m.getNotificationChannel(id)?.sound?.lastPathSegment
+        assertEquals("medicine_alert_for_continuous_loop", raw("tablets-heard")); assertEquals("notification", raw("notes-heard"))
+        m.notify(7, android.app.Notification.Builder(app, "tablets-heard").setSmallIcon(R.drawable.sign).setContentTitle("Time for Losartan").build().apply { flags = flags or android.app.Notification.FLAG_INSISTENT }); Alerts.hush(app)
+        m.activeNotifications.single { it.id == 7 }.notification.let { assertEquals("progress", it.channelId); assertEquals(0, it.flags and android.app.Notification.FLAG_INSISTENT); assertEquals("Time for Losartan", it.extras.getString("android.title")) }
+        try { b.look { it.copy(sounds = false) }; Alerts.show(app, "y", "a", "b"); assertNull(m.getNotificationChannel("notes-heard")); assertNull(raw("notes-quiet")); assertTrue(m.getNotificationChannel("notes-quiet").shouldVibrate(), "still felt"); assertNotNull(m.getNotificationChannel("urgent-felt").sound, "a danger sign is always heard") } finally { Sounds.on = true }
         for (p in listOf(Buzz.NOTE, Buzz.DOSE, Buzz.URGENT)) assertTrue(p[0] == 0L && p.size % 2 == 0 && p.all { it >= 0 })
     }
 }

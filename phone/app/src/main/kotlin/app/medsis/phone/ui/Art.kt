@@ -124,15 +124,6 @@ internal fun drawn(w: Int, h: Int, f: DrawScope.() -> Unit): android.graphics.Bi
 private val FACES = mapOf("good" to (GREEN to "M34 58Q50 76 66 58"), "okay" to (YELLOW to "M36 64H64"), "bad" to (PINK to "M35 69Q50 53 65 69"))
 internal fun DrawScope.face(id: String) { val (tint, mouth) = FACES.getValue(id); lit(oval(50f, 50f, 44f), tint, 8f); for (x in listOf(36f, 64f)) drawLine(DEEP, Offset(x, 38f), Offset(x, 45f), 7f, StrokeCap.Round); drawPath(d(mouth), DEEP, style = Stroke(6f, cap = StrokeCap.Round)); shine(21f, 34f, 27f, 25f) }
 internal fun DrawScope.check() { drawCircle(Light.cared.copy(alpha = .18f), 50f, Offset(50f, 50f)); drawPath(d("M31 52L45 66L70 37"), Light.cared, style = Stroke(8f, cap = StrokeCap.Round, join = StrokeJoin.Round)) }
-/** For the large widget: a ring for each organ, filled by today's care, with its name below. */
-internal fun ringsPicture(c: android.content.Context, list: List<app.medsis.rules.UOrgan>, places: Int = 4): android.graphics.Bitmap = drawn(places * 64 * 3, 70 * 3) { scale(3f, 3f, Offset.Zero) { list.forEachIndexed { i, o ->
-    val x = i * 64f + 32
-    drawCircle(Color(0xFF12B8B0).copy(alpha = .16f), 25f, Offset(x, 26f))
-    val green = Color(c.getColor(app.medsis.phone.R.color.cared))
-    if (o.care > 0) drawArc(green, -90f, 360 * o.care, false, Offset(x - 23.5f, 2.5f), Size(47f, 47f), style = Stroke(3.2f, cap = StrokeCap.Round))
-    drawContext.canvas.run { save(); translate(x - 15, 11f); androidx.compose.ui.graphics.drawscope.CanvasDrawScope().draw(androidx.compose.ui.unit.Density(1f), androidx.compose.ui.unit.LayoutDirection.Ltr, this, Size(30f, 30f)) { alone(o.organ!!, inkOf(o)) }; restore() }
-    drawContext.canvas.nativeCanvas.drawText(tr(SHORT[o.organ] ?: o.organ!!.label), x, 65f, android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { typeface = c.resources.getFont(app.medsis.phone.R.font.rethink_sans); textSize = 11f; textAlign = android.graphics.Paint.Align.CENTER; color = c.getColor(app.medsis.phone.R.color.ink2) })
-} } }
 /** Troubles, shown on the same figure as everywhere: the part of the body it is about, with what hurts marked. */
 @Composable fun Feeling(id: String, size: Dp = 64.dp) {
     val k = colours
@@ -158,7 +149,7 @@ internal fun ringsPicture(c: android.content.Context, list: List<app.medsis.rule
     val s by animateFloatAsState(if (down) .97f else 1f, spring(.8f, Spring.StiffnessMedium), label = "press")
     val edge by animateColorAsState(if (on) colours.teal.copy(alpha = .26f).compositeOver(colours.raised) else back, label = "back")
     Box(modifier.fillMaxHeight().scale(s)) {
-        Column(Modifier.fillMaxWidth().fillMaxHeight().soft(RoundedCornerShape(20.dp)).clip(RoundedCornerShape(20.dp)).background(edge).clickable(press, null, role = Role.Button, onClick = go).padding(horizontal = 6.dp, vertical = 12.dp), Arrangement.spacedBy(8.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) { art(); Text(label, style = Type.smallStrong, color = ink, textAlign = TextAlign.Center) }
+        Column(Modifier.fillMaxWidth().fillMaxHeight().soft(RoundedCornerShape(20.dp)).clip(RoundedCornerShape(20.dp)).background(edge).clickable(press, null, role = Role.Button, onClick = clicking(go)).padding(horizontal = 6.dp, vertical = 12.dp), Arrangement.spacedBy(8.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) { art(); Text(label, style = Type.smallStrong, color = ink, textAlign = TextAlign.Center) }
         if (count > 0) Text("$count", Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 11.dp), style = Type.smallStrong, color = colours.ink2)
     }
 }
@@ -167,5 +158,5 @@ internal fun ringsPicture(c: android.content.Context, list: List<app.medsis.rule
     val press = remember { MutableInteractionSource() }
     val down by press.collectIsPressedAsState()
     val s by animateFloatAsState(if (down) .93f else 1f, spring(.7f, Spring.StiffnessMedium), label = "press")
-    Box(Modifier.size(size).scale(s).clip(CircleShape).background(if (main) warmMain() else SolidColor(colours.wash)).clickable(press, null, onClick = go).clearAndSetSemantics { contentDescription = tr(says); role = Role.Button; onClick { go(); true } }, Alignment.Center) { Icon(icon, null, Modifier.size(size * .42f), tint = if (main) colours.onMain else colours.ink2) }
+    Box(Modifier.size(size).scale(s).clip(CircleShape).background(if (main) warmMain() else SolidColor(colours.wash)).clickable(press, null, onClick = clicking(go)).clearAndSetSemantics { contentDescription = tr(says); role = Role.Button; onClick { go(); true } }, Alignment.Center) { Icon(icon, null, Modifier.size(size * .42f), tint = if (main) colours.onMain else colours.ink2) }
 }

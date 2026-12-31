@@ -3,7 +3,9 @@
 Ten papers each, from different "clinics", in different layouts, some with very little on them. Nobody here is real.
 Make a new account for each person and add their folder. To change a paper, edit `make.py` and run `python3 tests/people/make.py`.
 
-39 are PDFs with text, 9 are phone photos (`.jpg`, these need the AI), and 2 are scans saved as PDF (`scanned` in the name), which Medsis should politely refuse.
+39 are PDFs with text, 9 are phone photos (`.jpg`, these need the AI), and 2 are scans saved as PDF (`scanned` in the name), which the laptop politely refuses and the phone reads like a photo.
+
+`tests/people.test.ts` checks the PDFs on the laptop, `phone/golden.ts` that the phone says the same, and `EyeTest.kt` the photos.
 
 What the record should say on 31 December 2026, once every paper that can be read is in:
 

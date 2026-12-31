@@ -1,0 +1,415 @@
+{
+ "allergies": [],
+ "disagreements": [],
+ "listed": [],
+ "medicines": [
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. G. Phantom",
+     "date": "2026-06-08",
+     "how": "once daily, until February 2027",
+     "mg": 225,
+     "ref": {
+      "docId": "e0be3b5f995c",
+      "kind": "paper",
+      "lines": [
+       9
+      ],
+      "quote": "Isoniazid; Dose: 225 mg; How often: Once daily; Until: February 2027"
+     }
+    }
+   ],
+   "how": "once daily, until February 2027",
+   "mg": 225,
+   "name": "Isoniazid",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-06-08",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. G. Phantom",
+     "date": "2026-06-08",
+     "how": "once daily, until February 2027",
+     "mg": 10,
+     "ref": {
+      "docId": "e0be3b5f995c",
+      "kind": "paper",
+      "lines": [
+       11
+      ],
+      "quote": "Pyridoxine; Dose: 10 mg; How often: Once daily; Until: February 2027"
+     }
+    }
+   ],
+   "how": "once daily, until February 2027",
+   "mg": 10,
+   "name": "Pyridoxine",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-06-08",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. G. Phantom",
+     "date": "2026-06-08",
+     "how": "once daily, empty stomach, until February 2027",
+     "mg": 450,
+     "ref": {
+      "docId": "e0be3b5f995c",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "Rifampicin; Dose: 450 mg; How often: Once daily, empty stomach; Until: February 2027"
+     }
+    }
+   ],
+   "how": "once daily, empty stomach, until February 2027",
+   "mg": 450,
+   "name": "Rifampicin",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-06-08",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "District Example Hospital, TB Clinic",
+     "date": "2026-03-18",
+     "how": "150/75 mg, 3 together, empty stomach, next 4 months",
+     "mg": null,
+     "ref": {
+      "docId": "7c254c363e36",
+      "kind": "paper",
+      "lines": [
+       10
+      ],
+      "quote": "Rifampicin + Isoniazid; Strength per tablet: 150/75 mg; Tablets a day: 3 together, empty stomach; Duration: next 4 months"
+     }
+    },
+    {
+     "action": "stopped",
+     "by": "Dr. G. Phantom",
+     "date": "2026-05-19",
+     "how": "",
+     "mg": null,
+     "ref": {
+      "docId": "deaef4d74654",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "All TB medicines were stopped on 2026-05-07."
+     }
+    }
+   ],
+   "how": "150/75 mg, 3 together, empty stomach, next 4 months",
+   "mg": null,
+   "name": "Rifampicin + isoniazid",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-05-19",
+   "status": "stopped"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "District Example Hospital, TB Clinic",
+     "date": "2026-03-18",
+     "how": "150/75/400/275 mg, 3 together, empty stomach, 2 months",
+     "mg": null,
+     "ref": {
+      "docId": "7c254c363e36",
+      "kind": "paper",
+      "lines": [
+       9
+      ],
+      "quote": "Rifampicin + Isoniazid + Pyrazinamide + Ethambutol; Strength per tablet: 150/75/400/275 mg; Tablets a day: 3 together, empty stomach; Duration: 2 months"
+     }
+    },
+    {
+     "action": "stopped",
+     "by": "Dr. G. Phantom",
+     "date": "2026-05-19",
+     "how": "",
+     "mg": null,
+     "ref": {
+      "docId": "deaef4d74654",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "All TB medicines were stopped on 2026-05-07."
+     }
+    }
+   ],
+   "how": "150/75/400/275 mg, 3 together, empty stomach, 2 months",
+   "mg": null,
+   "name": "Rifampicin + isoniazid + pyrazinamide + ethambutol",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-05-19",
+   "status": "stopped"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. G. Phantom",
+     "date": "2026-06-08",
+     "how": "once daily, until end of July 2026",
+     "mg": 800,
+     "ref": {
+      "docId": "e0be3b5f995c",
+      "kind": "paper",
+      "lines": [
+       10
+      ],
+      "quote": "Ethambutol; Dose: 800 mg; How often: Once daily; Until: End of July 2026"
+     }
+    }
+   ],
+   "how": "once daily, until end of July 2026",
+   "mg": 800,
+   "name": "Ethambutol",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-06-08",
+   "status": "finished"
+  }
+ ],
+ "series": [
+  {
+   "key": "weight",
+   "label": "Weight",
+   "points": [
+    {
+     "date": "2026-03-18",
+     "ref": {
+      "docId": "7c254c363e36",
+      "kind": "paper",
+      "lines": [
+       4
+      ],
+      "quote": "Weight: 49 kg"
+     },
+     "value": 49,
+     "where": "TB TREATMENT CARD"
+    },
+    {
+     "date": "2026-05-19",
+     "ref": {
+      "docId": "deaef4d74654",
+      "kind": "paper",
+      "lines": [
+       13
+      ],
+      "quote": "Weight; On admission: 51 kg; At discharge: 50 kg"
+     },
+     "value": 50,
+     "where": "Discharge summary"
+    }
+   ],
+   "range": "",
+   "unit": "kg"
+  },
+  {
+   "key": "creatinine",
+   "label": "Creatinine (kidneys)",
+   "points": [
+    {
+     "date": "2026-03-18",
+     "ref": {
+      "docId": "ffb4abf75e16",
+      "kind": "paper",
+      "lines": [
+       5
+      ],
+      "quote": "Creatinine; 0.8"
+     },
+     "value": 0.8,
+     "where": "Lab"
+    }
+   ],
+   "range": "",
+   "unit": ""
+  },
+  {
+   "key": "hb",
+   "label": "Haemoglobin",
+   "points": [
+    {
+     "date": "2026-03-18",
+     "ref": {
+      "docId": "ffb4abf75e16",
+      "kind": "paper",
+      "lines": [
+       6
+      ],
+      "quote": "Hb; 12.1"
+     },
+     "value": 12.1,
+     "where": "Lab"
+    }
+   ],
+   "range": "",
+   "unit": ""
+  },
+  {
+   "key": "alt",
+   "label": "ALT (liver)",
+   "points": [
+    {
+     "date": "2026-03-18",
+     "ref": {
+      "docId": "ffb4abf75e16",
+      "kind": "paper",
+      "lines": [
+       2
+      ],
+      "quote": "ALT; 28"
+     },
+     "value": 28,
+     "where": "Lab"
+    },
+    {
+     "date": "2026-05-06",
+     "ref": {
+      "docId": "342e8aa02e01",
+      "kind": "paper",
+      "lines": [
+       5
+      ],
+      "quote": "ALT; Result: 246"
+     },
+     "value": 246,
+     "where": "LAB REPORT"
+    },
+    {
+     "date": "2026-05-19",
+     "flag": "H",
+     "ref": {
+      "docId": "deaef4d74654",
+      "kind": "paper",
+      "lines": [
+       11
+      ],
+      "quote": "ALT; On admission: 246 U/L (H); At discharge: 74 U/L (H)"
+     },
+     "value": 74,
+     "where": "Discharge summary"
+    }
+   ],
+   "range": "",
+   "unit": "U/L"
+  },
+  {
+   "key": "ast",
+   "label": "AST (liver)",
+   "points": [
+    {
+     "date": "2026-03-18",
+     "ref": {
+      "docId": "ffb4abf75e16",
+      "kind": "paper",
+      "lines": [
+       3
+      ],
+      "quote": "AST; 31"
+     },
+     "value": 31,
+     "where": "Lab"
+    },
+    {
+     "date": "2026-05-06",
+     "ref": {
+      "docId": "342e8aa02e01",
+      "kind": "paper",
+      "lines": [
+       6
+      ],
+      "quote": "AST; Result: 198"
+     },
+     "value": 198,
+     "where": "LAB REPORT"
+    }
+   ],
+   "range": "",
+   "unit": ""
+  },
+  {
+   "key": "bilirubin",
+   "label": "Bilirubin (liver)",
+   "points": [
+    {
+     "date": "2026-03-18",
+     "ref": {
+      "docId": "ffb4abf75e16",
+      "kind": "paper",
+      "lines": [
+       4
+      ],
+      "quote": "Bilirubin; 0.7"
+     },
+     "value": 0.7,
+     "where": "Lab"
+    },
+    {
+     "date": "2026-05-06",
+     "ref": {
+      "docId": "342e8aa02e01",
+      "kind": "paper",
+      "lines": [
+       7
+      ],
+      "quote": "Bilirubin total; Result: 3.1"
+     },
+     "value": 3.1,
+     "where": "LAB REPORT"
+    },
+    {
+     "date": "2026-05-19",
+     "ref": {
+      "docId": "deaef4d74654",
+      "kind": "paper",
+      "lines": [
+       12
+      ],
+      "quote": "Bilirubin; On admission: 3.1 mg/dL (H); At discharge: 1.1 mg/dL"
+     },
+     "value": 1.1,
+     "where": "Discharge summary"
+    }
+   ],
+   "range": "",
+   "unit": "mg/dL"
+  }
+ ],
+ "upcoming": [],
+ "watches": [
+  {
+   "ref": {
+    "docId": "deaef4d74654",
+    "kind": "paper",
+    "lines": [
+     18
+    ],
+    "quote": "Eyes turn yellow, you vomit, or you feel confused or very sleepy."
+   },
+   "text": "Come back urgently if eyes turn yellow, you vomit, or you feel confused or very sleepy.",
+   "urgent": true
+  }
+ ]
+}

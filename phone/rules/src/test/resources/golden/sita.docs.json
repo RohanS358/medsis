@@ -1,0 +1,4563 @@
+[
+ {
+  "author": "Dr. P. Pretend",
+  "date": "2026-02-20",
+  "file": "01_booking_card_2026-02-20.pdf",
+  "id": "eb4da4734956",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Marigold Women's Clinic (invented), Pokhara",
+      "w": 175.34724872293523,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Marigold Women's Clinic (invented), Pokhara",
+    "w": 175.34724872293523,
+    "x": 59.9999975,
+    "y": 58.25249764781256
+   },
+   {
+    "cells": [
+     {
+      "h": 13.994999416875,
+      "text": "ANTENATAL BOOKING CARD",
+      "w": 162.53064903848923,
+      "x": 216.4804634799803
+     }
+    ],
+    "h": 13.994999416875,
+    "page": 1,
+    "text": "ANTENATAL BOOKING CARD",
+    "w": 162.53064903848923,
+    "x": 216.4804634799803,
+    "y": 76.75499680187497
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Patient Name: Sita Example",
+      "w": 102.51923795743576,
+      "x": 63.749997343749996
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Age: 28 yrs",
+      "w": 41.468768225747915,
+      "x": 311.24998703125
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Patient Name: Sita Example Age: 28 yrs",
+    "w": 288.9687579132479,
+    "x": 63.749997343749996,
+    "y": 107.75249558531254
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Visit Date: 20/02/2026",
+      "w": 80.52584579882718,
+      "x": 63.749997343749996
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Card no: MW-2291",
+      "w": 69.10451657471609,
+      "x": 311.24998703125
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Visit Date: 20/02/2026 Card no: MW-2291",
+    "w": 316.6045062622161,
+    "x": 63.749997343749996,
+    "y": 128.75249471031248
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "LMP: 05/01/2026",
+      "w": 62.442087152317164,
+      "x": 63.749997343749996
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "EDD: 12/10/2026",
+      "w": 62.886243733810794,
+      "x": 311.24998703125
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "LMP: 05/01/2026 EDD: 12/10/2026",
+    "w": 310.38623342131075,
+    "x": 63.749997343749996,
+    "y": 149.75249383531252
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Gravida 1, Para 0",
+      "w": 64.25292000186579,
+      "x": 63.749997343749996
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Height: 154 cm",
+      "w": 55.13569168777163,
+      "x": 311.24998703125
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Gravida 1, Para 0 Height: 154 cm",
+    "w": 302.6356813752716,
+    "x": 63.749997343749996,
+    "y": 170.75249296031257
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "EXAMINATION",
+      "w": 62.42831270565069,
+      "x": 59.9999975
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "EXAMINATION",
+    "w": 62.42831270565069,
+    "x": 59.9999975,
+    "y": 199.75499182687497
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "BP: 108/68 mmHg",
+      "w": 66.97645353838516,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "BP: 108/68 mmHg",
+    "w": 66.97645353838516,
+    "x": 59.9999975,
+    "y": 221.00249086656254
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Weight: 52 kg",
+      "w": 49.98600629632055,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Weight: 52 kg",
+    "w": 49.98600629632055,
+    "x": 59.9999975,
+    "y": 235.25249027281257
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Pulse 82 per minute",
+      "w": 72.91164549108555,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Pulse 82 per minute",
+    "w": 72.91164549108555,
+    "x": 59.9999975,
+    "y": 249.50248967906248
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "ALLERGIES",
+      "w": 51.58108741875666,
+      "x": 59.9999975
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "ALLERGIES",
+    "w": 51.58108741875666,
+    "x": 59.9999975,
+    "y": 275.5049886706249
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "None known",
+      "w": 45.56389480557521,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "None known",
+    "w": 45.56389480557521,
+    "x": 59.9999975,
+    "y": 296.7524877103125
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "FAMILY HISTORY",
+      "w": 74.15538170316108,
+      "x": 59.9999975
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "FAMILY HISTORY",
+    "w": 74.15538170316108,
+    "x": 59.9999975,
+    "y": 322.004986733125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Mother has type 2 diabetes. Elder sister takes a thyroid tablet.",
+      "w": 224.66854210335833,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Mother has type 2 diabetes. Elder sister takes a thyroid tablet.",
+    "w": 224.66854210335833,
+    "x": 59.9999975,
+    "y": 343.2524857728125
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "PLAN",
+      "w": 24.530128559741726,
+      "x": 59.9999975
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "PLAN",
+    "w": 24.53012855974172,
+    "x": 59.9999975,
+    "y": 368.504984795625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Booking blood tests this week.",
+      "w": 110.28442566936329,
+      "x": 74.999996875
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Booking blood tests this week.",
+    "w": 110.28442566936329,
+    "x": 74.999996875,
+    "y": 389.7524838353125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Folic acid 400 mcg every day until 12 weeks.",
+      "w": 162.6760938613771,
+      "x": 74.999996875
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Folic acid 400 mcg every day until 12 weeks.",
+    "w": 162.6760938613771,
+    "x": 74.999996875,
+    "y": 401.0024833665625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Dating scan at 12 weeks.",
+      "w": 91.59542327307183,
+      "x": 74.999996875
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Dating scan at 12 weeks.",
+    "w": 91.59542327307182,
+    "x": 74.999996875,
+    "y": 412.2524828978125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Avoid raw meat, alcohol and tobacco.",
+      "w": 136.1141746181238,
+      "x": 74.999996875
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Avoid raw meat, alcohol and tobacco.",
+    "w": 136.1141746181238,
+    "x": 74.999996875,
+    "y": 423.50248242906247
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Dr. P. Pretend, Obstetrics",
+      "w": 91.9030161493208,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Dr. P. Pretend, Obstetrics",
+    "w": 91.90301614932079,
+    "x": 59.9999975,
+    "y": 454.2524811478125
+   }
+  ],
+  "org": "Marigold Women's Clinic (invented), Pokhara",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "passages": [
+     {
+      "docId": "eb4da4734956",
+      "id": "eb4da4734956:0:0",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Patient Name: Sita Example"
+     },
+     {
+      "docId": "eb4da4734956",
+      "id": "eb4da4734956:0:1",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Age: 28 yrs"
+     },
+     {
+      "docId": "eb4da4734956",
+      "id": "eb4da4734956:0:2",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Visit Date: 20/02/2026"
+     },
+     {
+      "docId": "eb4da4734956",
+      "id": "eb4da4734956:0:3",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Card no: MW-2291"
+     },
+     {
+      "docId": "eb4da4734956",
+      "id": "eb4da4734956:0:4",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "LMP: 05/01/2026"
+     },
+     {
+      "docId": "eb4da4734956",
+      "id": "eb4da4734956:0:5",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "EDD: 12/10/2026"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       63.749997343749996,
+       311.24998703125
+      ],
+      "header": [
+       "Gravida 1, Para 0",
+       "Height: 154 cm"
+      ],
+      "mids": [
+       95.87645734468289,
+       338.8178328751358
+      ],
+      "rows": []
+     }
+    ],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     7,
+     8,
+     9
+    ],
+    "passages": [
+     {
+      "docId": "eb4da4734956",
+      "id": "eb4da4734956:1:0",
+      "lines": [
+       7
+      ],
+      "section": "EXAMINATION",
+      "text": "BP: 108/68 mmHg"
+     },
+     {
+      "docId": "eb4da4734956",
+      "id": "eb4da4734956:1:1",
+      "lines": [
+       8
+      ],
+      "section": "EXAMINATION",
+      "text": "Weight: 52 kg"
+     },
+     {
+      "docId": "eb4da4734956",
+      "id": "eb4da4734956:1:2",
+      "lines": [
+       9
+      ],
+      "section": "EXAMINATION",
+      "text": "Pulse 82 per minute"
+     }
+    ],
+    "tables": [],
+    "title": "EXAMINATION"
+   },
+   {
+    "lines": [
+     11
+    ],
+    "passages": [
+     {
+      "docId": "eb4da4734956",
+      "id": "eb4da4734956:2:0",
+      "lines": [
+       11
+      ],
+      "section": "ALLERGIES",
+      "text": "None known"
+     }
+    ],
+    "tables": [],
+    "title": "ALLERGIES"
+   },
+   {
+    "lines": [
+     13
+    ],
+    "passages": [
+     {
+      "docId": "eb4da4734956",
+      "id": "eb4da4734956:3:0",
+      "lines": [
+       13
+      ],
+      "section": "FAMILY HISTORY",
+      "text": "Mother has type 2 diabetes."
+     },
+     {
+      "docId": "eb4da4734956",
+      "id": "eb4da4734956:3:1",
+      "lines": [
+       13
+      ],
+      "section": "FAMILY HISTORY",
+      "text": "Elder sister takes a thyroid tablet."
+     }
+    ],
+    "tables": [],
+    "title": "FAMILY HISTORY"
+   },
+   {
+    "lines": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "passages": [
+     {
+      "docId": "eb4da4734956",
+      "id": "eb4da4734956:4:0",
+      "lines": [
+       15
+      ],
+      "section": "PLAN",
+      "text": "Booking blood tests this week."
+     },
+     {
+      "docId": "eb4da4734956",
+      "id": "eb4da4734956:4:1",
+      "lines": [
+       16
+      ],
+      "section": "PLAN",
+      "text": "Folic acid 400 mcg every day until 12 weeks."
+     },
+     {
+      "docId": "eb4da4734956",
+      "id": "eb4da4734956:4:2",
+      "lines": [
+       17
+      ],
+      "section": "PLAN",
+      "text": "Dating scan at 12 weeks."
+     },
+     {
+      "docId": "eb4da4734956",
+      "id": "eb4da4734956:4:3",
+      "lines": [
+       18
+      ],
+      "section": "PLAN",
+      "text": "Avoid raw meat, alcohol and tobacco."
+     },
+     {
+      "docId": "eb4da4734956",
+      "id": "eb4da4734956:4:4",
+      "lines": [
+       19
+      ],
+      "section": "PLAN",
+      "text": "Dr. P. Pretend, Obstetrics"
+     }
+    ],
+    "tables": [],
+    "title": "PLAN"
+   }
+  ],
+  "title": "ANTENATAL BOOKING CARD"
+ },
+ {
+  "author": "",
+  "date": "2026-02-22",
+  "file": "02_booking_bloods_2026-02-22.pdf",
+  "id": "e0ff0d3b47a9",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 14.999999375,
+      "text": "Lakeside Pretend Diagnostics",
+      "w": 250.6713761053589,
+      "x": 55.4999976875
+     }
+    ],
+    "h": 14.999999375,
+    "page": 1,
+    "text": "Lakeside Pretend Diagnostics",
+    "w": 250.6713761053589,
+    "x": 55.4999976875,
+    "y": 54.74999771875004
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "L A B O R AT O RY R E P O RT",
+      "w": 171.03514916853513,
+      "x": 211.47655368847657
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "L A B O R AT O RY R E P O RT",
+    "w": 171.03514916853513,
+    "x": 211.47655368847657,
+    "y": 84.74999646875
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Patient Name: Sita Example",
+      "w": 132.68829004213583,
+      "x": 47.999998
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Age/Sex: 28 Y / F",
+      "w": 80.67589247067491,
+      "x": 307.4999871875
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Patient Name: Sita Example Age/Sex: 28 Y / F",
+    "w": 340.1758816581749,
+    "x": 47.999998,
+    "y": 106.75499570187506
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Reported on: 22 Feb 2026",
+      "w": 123.46483504784705,
+      "x": 47.999998
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Ref. by: Dr. P. Pretend",
+      "w": 101.2118295194753,
+      "x": 307.4999871875
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Reported on: 22 Feb 2026 Ref. by: Dr. P. Pretend",
+    "w": 360.7118187069753,
+    "x": 47.999998,
+    "y": 120.25499513937498
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "HAEMATOLOGY",
+      "w": 89.16796522966796,
+      "x": 52.4999978125
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "HAEMATOLOGY",
+    "w": 89.16796522966797,
+    "x": 52.4999978125,
+    "y": 142.4999940625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Test",
+      "w": 21.840412811578634,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Result",
+      "w": 33.94703695713598,
+      "x": 153.86718108886717
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Unit",
+      "w": 22.2579275941822,
+      "x": 213.21092861621094
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Reference Range",
+      "w": 91.26687635218008,
+      "x": 273.3163986118162
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Test Result Unit Reference Range",
+    "w": 309.83327724524634,
+    "x": 54.749997718749995,
+    "y": 168.254993139375
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Haemoglobin",
+      "w": 62.99875842968324,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "10.4 L",
+      "w": 29.442178465123174,
+      "x": 153.86718108886717
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "g/dL",
+      "w": 20.538618111104903,
+      "x": 213.21092861621094
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "11.0 - 15.0",
+      "w": 51.73142816173901,
+      "x": 273.3163986118162
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Haemoglobin 10.4 L g/dL 11.0 - 15.0",
+    "w": 270.2978290548052,
+    "x": 54.749997718749995,
+    "y": 186.25499238937496
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "MCV",
+      "w": 21.312996284196156,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "74 L",
+      "w": 20.385667917477804,
+      "x": 153.86718108886717
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "fL",
+      "w": 8.631670582227702,
+      "x": 213.21092861621094
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "80 - 96",
+      "w": 33.61840706644838,
+      "x": 273.3163986118162
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "MCV 74 L fL 80 - 96",
+    "w": 252.1848079595146,
+    "x": 54.749997718749995,
+    "y": 204.25499163937505
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Platelet count",
+      "w": 65.73727923293316,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "238",
+      "w": 18.11944531223852,
+      "x": 153.86718108886717
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "10^9/L",
+      "w": 34.5590606019197,
+      "x": 213.21092861621094
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "150 - 400",
+      "w": 45.69684441318009,
+      "x": 273.3163986118162
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Platelet count 238 10^9/L 150 - 400",
+    "w": 264.2632453062463,
+    "x": 54.749997718749995,
+    "y": 222.25499088937502
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Ferritin",
+      "w": 33.432811286597804,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "9 L",
+      "w": 14.346449244111918,
+      "x": 153.86718108886717
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "ng/mL",
+      "w": 29.775888101218612,
+      "x": 213.21092861621094
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "15 - 150",
+      "w": 39.657625739814264,
+      "x": 273.3163986118162
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Ferritin 9 L ng/mL 15 - 150",
+    "w": 258.2240266328805,
+    "x": 54.749997718749995,
+    "y": 240.254990139375
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "THYROID",
+      "w": 53.187009528874505,
+      "x": 52.4999978125
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "THYROID",
+    "w": 53.18700952887451,
+    "x": 52.4999978125,
+    "y": 266.24998890624994
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Test",
+      "w": 21.840412811578634,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Result",
+      "w": 33.94703695713598,
+      "x": 124.91015104541015
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Unit",
+      "w": 22.257927594182256,
+      "x": 193.5468669355469
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Reference Range",
+      "w": 91.26687635217985,
+      "x": 252.8203019658203
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Test Result Unit Reference Range",
+    "w": 289.33718059925013,
+    "x": 54.749997718749995,
+    "y": 292.0049879831249
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "TSH",
+      "w": 18.963314716418875,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "6.8 H",
+      "w": 25.252815654356326,
+      "x": 124.91015104541015
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "mIU/L",
+      "w": 27.481633921812577,
+      "x": 193.5468669355469
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "0.1 - 4.0",
+      "w": 39.65299081500731,
+      "x": 252.8203019658203
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "TSH 6.8 H mIU/L 0.1 - 4.0",
+    "w": 237.7232950620776,
+    "x": 54.749997718749995,
+    "y": 310.0049872331249
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Free T4",
+      "w": 34.99933123390989,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "0.9",
+      "w": 15.097518513152128,
+      "x": 124.91015104541015
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "ng/dL",
+      "w": 26.554662460436315,
+      "x": 193.5468669355469
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "0.8 - 1.7",
+      "w": 39.65299081500731,
+      "x": 252.8203019658203
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Free T4 0.9 ng/dL 0.8 - 1.7",
+    "w": 237.7232950620776,
+    "x": 54.749997718749995,
+    "y": 328.004986483125
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "BLOOD GROUP AND SCREENING",
+      "w": 187.13378100275872,
+      "x": 52.4999978125
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "BLOOD GROUP AND SCREENING",
+    "w": 187.13378100275872,
+    "x": 52.4999978125,
+    "y": 353.99998524999995
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Test",
+      "w": 21.840412811578634,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Result",
+      "w": 33.94703695713589,
+      "x": 233.9882752504881
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Test Result",
+    "w": 213.185314488874,
+    "x": 54.749997718749995,
+    "y": 380.50498429562504
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Blood group",
+      "w": 57.37662244594245,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "B Rh NEGATIVE",
+      "w": 72.45827876142943,
+      "x": 233.9882752504881
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Blood group B Rh NEGATIVE",
+    "w": 251.69655629316756,
+    "x": 54.749997718749995,
+    "y": 398.504983545625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Antibody screen",
+      "w": 76.91717677474908,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Negative",
+      "w": 42.600700845785504,
+      "x": 233.9882752504881
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Antibody screen Negative",
+    "w": 221.8389783775236,
+    "x": 54.749997718749995,
+    "y": 416.504982795625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "HIV 1 and 2",
+      "w": 55.42077415801642,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Non-reactive",
+      "w": 60.73683904011294,
+      "x": 233.9882752504881
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "HIV 1 and 2 Non-reactive",
+    "w": 239.97511657185103,
+    "x": 54.749997718749995,
+    "y": 434.50498204562496
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "HBsAg",
+      "w": 31.115580090152577,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Non-reactive",
+      "w": 60.73683904011294,
+      "x": 233.9882752504881
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "HBsAg Non-reactive",
+    "w": 239.97511657185103,
+    "x": 54.749997718749995,
+    "y": 452.50498129562493
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "VDRL",
+      "w": 25.6879442715496,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Non-reactive",
+      "w": 60.73683904011294,
+      "x": 233.9882752504881
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "VDRL Non-reactive",
+    "w": 239.97511657185103,
+    "x": 54.749997718749995,
+    "y": 470.504980545625
+   }
+  ],
+  "org": "",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2,
+     3
+    ],
+    "passages": [
+     {
+      "docId": "e0ff0d3b47a9",
+      "id": "e0ff0d3b47a9:0:0",
+      "lines": [
+       2
+      ],
+      "section": "L A B O R AT O RY R E P O RT",
+      "text": "Patient Name: Sita Example"
+     },
+     {
+      "docId": "e0ff0d3b47a9",
+      "id": "e0ff0d3b47a9:0:1",
+      "lines": [
+       2
+      ],
+      "section": "L A B O R AT O RY R E P O RT",
+      "text": "Age/Sex: 28 Y / F"
+     },
+     {
+      "docId": "e0ff0d3b47a9",
+      "id": "e0ff0d3b47a9:0:2",
+      "lines": [
+       3
+      ],
+      "section": "L A B O R AT O RY R E P O RT",
+      "text": "Reported on: 22 Feb 2026"
+     },
+     {
+      "docId": "e0ff0d3b47a9",
+      "id": "e0ff0d3b47a9:0:3",
+      "lines": [
+       3
+      ],
+      "section": "L A B O R AT O RY R E P O RT",
+      "text": "Ref. by: Dr. P. Pretend"
+     }
+    ],
+    "tables": [],
+    "title": "L A B O R AT O RY R E P O RT"
+   },
+   {
+    "lines": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "passages": [
+     {
+      "docId": "e0ff0d3b47a9",
+      "id": "e0ff0d3b47a9:1:0",
+      "lines": [
+       6
+      ],
+      "section": "HAEMATOLOGY",
+      "text": "Haemoglobin; Result: 10.4 L; Unit: g/dL; Reference Range: 11.0 - 15.0"
+     },
+     {
+      "docId": "e0ff0d3b47a9",
+      "id": "e0ff0d3b47a9:1:1",
+      "lines": [
+       7
+      ],
+      "section": "HAEMATOLOGY",
+      "text": "MCV; Result: 74 L; Unit: fL; Reference Range: 80 - 96"
+     },
+     {
+      "docId": "e0ff0d3b47a9",
+      "id": "e0ff0d3b47a9:1:2",
+      "lines": [
+       8
+      ],
+      "section": "HAEMATOLOGY",
+      "text": "Platelet count; Result: 238; Unit: 10^9/L; Reference Range: 150 - 400"
+     },
+     {
+      "docId": "e0ff0d3b47a9",
+      "id": "e0ff0d3b47a9:1:3",
+      "lines": [
+       9
+      ],
+      "section": "HAEMATOLOGY",
+      "text": "Ferritin; Result: 9 L; Unit: ng/mL; Reference Range: 15 - 150"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       54.749997718749995,
+       153.86718108886717,
+       213.21092861621094,
+       273.3163986118162
+      ],
+      "header": [
+       "Test",
+       "Result",
+       "Unit",
+       "Reference Range"
+      ],
+      "mids": [
+       65.67020412453931,
+       170.84069956743517,
+       224.33989241330204,
+       318.9498367879063
+      ],
+      "rows": [
+       {
+        "cells": [
+         "Haemoglobin",
+         "10.4 L",
+         "g/dL",
+         "11.0 - 15.0"
+        ],
+        "lines": [
+         6
+        ]
+       },
+       {
+        "cells": [
+         "MCV",
+         "74 L",
+         "fL",
+         "80 - 96"
+        ],
+        "lines": [
+         7
+        ]
+       },
+       {
+        "cells": [
+         "Platelet count",
+         "238",
+         "10^9/L",
+         "150 - 400"
+        ],
+        "lines": [
+         8
+        ]
+       },
+       {
+        "cells": [
+         "Ferritin",
+         "9 L",
+         "ng/mL",
+         "15 - 150"
+        ],
+        "lines": [
+         9
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "HAEMATOLOGY"
+   },
+   {
+    "lines": [
+     11,
+     12,
+     13
+    ],
+    "passages": [
+     {
+      "docId": "e0ff0d3b47a9",
+      "id": "e0ff0d3b47a9:2:0",
+      "lines": [
+       12
+      ],
+      "section": "THYROID",
+      "text": "TSH; Result: 6.8 H; Unit: mIU/L; Reference Range: 0.1 - 4.0"
+     },
+     {
+      "docId": "e0ff0d3b47a9",
+      "id": "e0ff0d3b47a9:2:1",
+      "lines": [
+       13
+      ],
+      "section": "THYROID",
+      "text": "Free T4; Result: 0.9; Unit: ng/dL; Reference Range: 0.8 - 1.7"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       54.749997718749995,
+       124.91015104541015,
+       193.5468669355469,
+       252.8203019658203
+      ],
+      "header": [
+       "Test",
+       "Result",
+       "Unit",
+       "Reference Range"
+      ],
+      "mids": [
+       65.67020412453931,
+       141.88366952397814,
+       204.67583073263802,
+       298.4537401419102
+      ],
+      "rows": [
+       {
+        "cells": [
+         "TSH",
+         "6.8 H",
+         "mIU/L",
+         "0.1 - 4.0"
+        ],
+        "lines": [
+         12
+        ]
+       },
+       {
+        "cells": [
+         "Free T4",
+         "0.9",
+         "ng/dL",
+         "0.8 - 1.7"
+        ],
+        "lines": [
+         13
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "THYROID"
+   },
+   {
+    "lines": [
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "passages": [
+     {
+      "docId": "e0ff0d3b47a9",
+      "id": "e0ff0d3b47a9:3:0",
+      "lines": [
+       16
+      ],
+      "section": "BLOOD GROUP AND SCREENING",
+      "text": "Blood group; Result: B Rh NEGATIVE"
+     },
+     {
+      "docId": "e0ff0d3b47a9",
+      "id": "e0ff0d3b47a9:3:1",
+      "lines": [
+       17
+      ],
+      "section": "BLOOD GROUP AND SCREENING",
+      "text": "Antibody screen; Result: Negative"
+     },
+     {
+      "docId": "e0ff0d3b47a9",
+      "id": "e0ff0d3b47a9:3:2",
+      "lines": [
+       18
+      ],
+      "section": "BLOOD GROUP AND SCREENING",
+      "text": "HIV 1 and 2; Result: Non-reactive"
+     },
+     {
+      "docId": "e0ff0d3b47a9",
+      "id": "e0ff0d3b47a9:3:3",
+      "lines": [
+       19
+      ],
+      "section": "BLOOD GROUP AND SCREENING",
+      "text": "HBsAg; Result: Non-reactive"
+     },
+     {
+      "docId": "e0ff0d3b47a9",
+      "id": "e0ff0d3b47a9:3:4",
+      "lines": [
+       20
+      ],
+      "section": "BLOOD GROUP AND SCREENING",
+      "text": "VDRL; Result: Non-reactive"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       54.749997718749995,
+       233.9882752504881
+      ],
+      "header": [
+       "Test",
+       "Result"
+      ],
+      "mids": [
+       65.67020412453931,
+       250.96179372905604
+      ],
+      "rows": [
+       {
+        "cells": [
+         "Blood group",
+         "B Rh NEGATIVE"
+        ],
+        "lines": [
+         16
+        ]
+       },
+       {
+        "cells": [
+         "Antibody screen",
+         "Negative"
+        ],
+        "lines": [
+         17
+        ]
+       },
+       {
+        "cells": [
+         "HIV 1 and 2",
+         "Non-reactive"
+        ],
+        "lines": [
+         18
+        ]
+       },
+       {
+        "cells": [
+         "HBsAg",
+         "Non-reactive"
+        ],
+        "lines": [
+         19
+        ]
+       },
+       {
+        "cells": [
+         "VDRL",
+         "Non-reactive"
+        ],
+        "lines": [
+         20
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "BLOOD GROUP AND SCREENING"
+   }
+  ],
+  "title": "Lakeside Pretend Diagnostics"
+ },
+ {
+  "author": "Dr. R. Madeup",
+  "date": "2026-03-30",
+  "file": "04_dating_scan_2026-03-30.pdf",
+  "id": "d12203ee082c",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Phewa Example Imaging",
+      "w": 117.25497951437559,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Phewa Example Imaging",
+    "w": 117.25497951437558,
+    "x": 47.999998,
+    "y": 48.254998139374955
+   },
+   {
+    "cells": [
+     {
+      "h": 14.999999375,
+      "text": "Obstetric ultrasound report",
+      "w": 161.62352851568605,
+      "x": 47.999998
+     }
+    ],
+    "h": 14.999999375,
+    "page": 1,
+    "text": "Obstetric ultrasound report",
+    "w": 161.62352851568605,
+    "x": 47.999998,
+    "y": 68.99999712499995
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Name: Sita Example",
+      "w": 90.96588986487723,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Name: Sita Example",
+    "w": 90.96588986487723,
+    "x": 47.999998,
+    "y": 98.50499604562503
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Date: 30 March 2026",
+      "w": 93.71409449524589,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Date: 30 March 2026",
+    "w": 93.71409449524589,
+    "x": 47.999998,
+    "y": 118.00499523312499
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Single live intrauterine pregnancy. Crown-rump length 54 mm, which corresponds to 12 weeks 0 days. Fetal",
+      "w": 476.73302723929805,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Single live intrauterine pregnancy. Crown-rump length 54 mm, which corresponds to 12 weeks 0 days. Fetal",
+    "w": 476.73302723929805,
+    "x": 47.999998,
+    "y": 136.75499445187495
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "heart activity seen, 158 beats per minute. Nuchal translucency 1.3 mm. The due date of 12 October 2026 is",
+      "w": 469.87947387251364,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "heart activity seen, 158 beats per minute. Nuchal translucency 1.3 mm. The due date of 12 October 2026 is",
+    "w": 469.8794738725136,
+    "x": 47.999998,
+    "y": 152.50499379562496
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "unchanged.",
+      "w": 50.36188031408824,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "unchanged.",
+    "w": 50.361880314088246,
+    "x": 47.999998,
+    "y": 168.25499313937496
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Both ovaries appear normal. No fluid collection seen.",
+      "w": 235.34514515645188,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Both ovaries appear normal. No fluid collection seen.",
+    "w": 235.34514515645185,
+    "x": 47.999998,
+    "y": 187.75499232687503
+   },
+   {
+    "cells": [
+     {
+      "h": 11.497499445937503,
+      "text": "Impression",
+      "w": 53.02430675309237,
+      "x": 47.999998
+     }
+    ],
+    "h": 11.497499445937503,
+    "page": 1,
+    "text": "Impression",
+    "w": 53.02430675309237,
+    "x": 47.999998,
+    "y": 212.7524912103125
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Normal early pregnancy scan at 12 weeks.",
+      "w": 186.486805942216,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Normal early pregnancy scan at 12 weeks.",
+    "w": 186.486805942216,
+    "x": 47.999998,
+    "y": 232.00499048312497
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Dr. R. Madeup, Radiology",
+      "w": 116.63221479032418,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Dr. R. Madeup, Radiology",
+    "w": 116.63221479032418,
+    "x": 47.999998,
+    "y": 267.25498901437504
+   }
+  ],
+  "org": "Phewa Example Imaging",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "passages": [
+     {
+      "docId": "d12203ee082c",
+      "id": "d12203ee082c:0:0",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Name: Sita Example"
+     },
+     {
+      "docId": "d12203ee082c",
+      "id": "d12203ee082c:0:1",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Date: 30 March 2026"
+     },
+     {
+      "docId": "d12203ee082c",
+      "id": "d12203ee082c:0:2",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Single live intrauterine pregnancy."
+     },
+     {
+      "docId": "d12203ee082c",
+      "id": "d12203ee082c:0:3",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Crown-rump length 54 mm, which corresponds to 12 weeks 0 days."
+     },
+     {
+      "docId": "d12203ee082c",
+      "id": "d12203ee082c:0:4",
+      "lines": [
+       4,
+       5
+      ],
+      "section": "About this paper",
+      "text": "Fetal heart activity seen, 158 beats per minute."
+     },
+     {
+      "docId": "d12203ee082c",
+      "id": "d12203ee082c:0:5",
+      "lines": [
+       5
+      ],
+      "section": "About this paper",
+      "text": "Nuchal translucency 1.3 mm."
+     },
+     {
+      "docId": "d12203ee082c",
+      "id": "d12203ee082c:0:6",
+      "lines": [
+       5,
+       6
+      ],
+      "section": "About this paper",
+      "text": "The due date of 12 October 2026 is unchanged."
+     },
+     {
+      "docId": "d12203ee082c",
+      "id": "d12203ee082c:0:7",
+      "lines": [
+       7
+      ],
+      "section": "About this paper",
+      "text": "Both ovaries appear normal."
+     },
+     {
+      "docId": "d12203ee082c",
+      "id": "d12203ee082c:0:8",
+      "lines": [
+       7
+      ],
+      "section": "About this paper",
+      "text": "No fluid collection seen."
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     9,
+     10
+    ],
+    "passages": [
+     {
+      "docId": "d12203ee082c",
+      "id": "d12203ee082c:1:0",
+      "lines": [
+       9
+      ],
+      "section": "Impression",
+      "text": "Normal early pregnancy scan at 12 weeks."
+     },
+     {
+      "docId": "d12203ee082c",
+      "id": "d12203ee082c:1:1",
+      "lines": [
+       10
+      ],
+      "section": "Impression",
+      "text": "Dr. R. Madeup, Radiology"
+     }
+    ],
+    "tables": [],
+    "title": "Impression"
+   }
+  ],
+  "title": "Obstetric ultrasound report"
+ },
+ {
+  "author": "",
+  "date": "2026-05-25",
+  "file": "05_anomaly_scan_short_2026-05-25.pdf",
+  "id": "385554268f0c",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 16.994999291875,
+      "text": "Scan summary",
+      "w": 120.896658905939,
+      "x": 47.999998
+     }
+    ],
+    "h": 16.994999291875,
+    "page": 1,
+    "text": "Scan summary",
+    "w": 120.896658905939,
+    "x": 47.999998,
+    "y": 51.254997864375056
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Sita Example",
+      "w": 61.861813697424324,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Sita Example",
+    "w": 61.86181369742432,
+    "x": 47.999998,
+    "y": 79.49999668749999
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "25 May 2026",
+      "w": 60.708249095489506,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "25 May 2026",
+    "w": 60.7082490954895,
+    "x": 47.999998,
+    "y": 94.4999960625
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "20 weeks. Growth normal. No abnormality seen. Placenta low, 14 mm from the cervix. Rescan at 32 weeks.",
+      "w": 498.9653089947777,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "20 weeks. Growth normal. No abnormality seen. Placenta low, 14 mm from the cervix. Rescan at 32 weeks.",
+    "w": 498.9653089947776,
+    "x": 47.999998,
+    "y": 109.49999543750002
+   }
+  ],
+  "org": "",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     1,
+     2,
+     3
+    ],
+    "passages": [
+     {
+      "docId": "385554268f0c",
+      "id": "385554268f0c:0:0",
+      "lines": [
+       1
+      ],
+      "section": "About this paper",
+      "text": "Sita Example"
+     },
+     {
+      "docId": "385554268f0c",
+      "id": "385554268f0c:0:1",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "25 May 2026"
+     },
+     {
+      "docId": "385554268f0c",
+      "id": "385554268f0c:0:2",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "20 weeks."
+     },
+     {
+      "docId": "385554268f0c",
+      "id": "385554268f0c:0:3",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Growth normal."
+     },
+     {
+      "docId": "385554268f0c",
+      "id": "385554268f0c:0:4",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "No abnormality seen."
+     },
+     {
+      "docId": "385554268f0c",
+      "id": "385554268f0c:0:5",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Placenta low, 14 mm from the cervix."
+     },
+     {
+      "docId": "385554268f0c",
+      "id": "385554268f0c:0:6",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Rescan at 32 weeks."
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   }
+  ],
+  "title": "Scan summary"
+ },
+ {
+  "author": "",
+  "date": "2026-06-29",
+  "file": "06_glucose_tolerance_test_2026-06-29.pdf",
+  "id": "7d6ba9b5ee36",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "LAKESIDE PRETEND DIAGNOSTICS",
+      "w": 167.9626993623965,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "LAKESIDE PRETEND DIAGNOSTICS",
+    "w": 167.9626993623965,
+    "x": 47.999998,
+    "y": 54.5024978040625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "TEST REPORT",
+      "w": 65.98585506143192,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "TEST REPORT",
+    "w": 65.98585506143192,
+    "x": 47.999998,
+    "y": 74.75249696031256
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Name: Sita Example",
+      "w": 107.97632036182915,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Name: Sita Example",
+    "w": 107.97632036182915,
+    "x": 47.999998,
+    "y": 91.25249627281255
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Reported on: 29-Jun-2026",
+      "w": 143.9681477621696,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Reported on: 29-Jun-2026",
+    "w": 143.9681477621696,
+    "x": 47.999998,
+    "y": 107.00249561656256
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Sample: 75 g oral glucose tolerance test, 25 weeks",
+      "w": 299.9327216886456,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Sample: 75 g oral glucose tolerance test, 25 weeks",
+    "w": 299.9327216886456,
+    "x": 47.999998,
+    "y": 122.75249496031256
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "BIOCHEMISTRY",
+      "w": 71.98449296148866,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "BIOCHEMISTRY",
+    "w": 71.98449296148866,
+    "x": 47.999998,
+    "y": 143.7524940853125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Investigation",
+      "w": 77.98313086154539,
+      "x": 47.999998
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Value",
+      "w": 29.99402766109144,
+      "x": 182.90624237890626
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Units",
+      "w": 29.99402766109161,
+      "x": 241.81639992431624
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Ref. Range",
+      "w": 59.98721716137528,
+      "x": 300.72654996972653
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Investigation Value Units Ref. Range",
+    "w": 312.7137691311018,
+    "x": 47.999998,
+    "y": 161.75249333531247
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Glucose, fasting",
+      "w": 95.9790445617156,
+      "x": 47.999998
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "5.4 H",
+      "w": 29.994027661091454,
+      "x": 182.90624237890626
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "mmol/L",
+      "w": 35.992665561148414,
+      "x": 241.81639992431624
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "< 5.1",
+      "w": 29.994027661091476,
+      "x": 300.72654996972653
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Glucose, fasting 5.4 H mmol/L < 5.1",
+    "w": 282.720579630818,
+    "x": 47.999998,
+    "y": 176.75249271031248
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Glucose, 1 hour",
+      "w": 89.98040666165888,
+      "x": 47.999998
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "10.6 H",
+      "w": 35.99266556114818,
+      "x": 182.90624237890626
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "mmol/L",
+      "w": 35.992665561148414,
+      "x": 241.81639992431624
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "< 10.0",
+      "w": 35.99266556114823,
+      "x": 300.72654996972653
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Glucose, 1 hour 10.6 H mmol/L < 10.0",
+    "w": 288.71921753087474,
+    "x": 47.999998,
+    "y": 191.7524920853125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Glucose, 2 hours",
+      "w": 95.97904456171563,
+      "x": 47.999998
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "8.9 H",
+      "w": 29.994027661091454,
+      "x": 182.90624237890626
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "mmol/L",
+      "w": 35.992665561148414,
+      "x": 241.81639992431624
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "< 8.5",
+      "w": 29.994027661091476,
+      "x": 300.72654996972653
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Glucose, 2 hours 8.9 H mmol/L < 8.5",
+    "w": 282.720579630818,
+    "x": 47.999998,
+    "y": 206.00249149156252
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "TSH",
+      "w": 17.99675186097798,
+      "x": 47.999998
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "4.4 H",
+      "w": 29.994027661091454,
+      "x": 182.90624237890626
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "mIU/L",
+      "w": 29.99402766109161,
+      "x": 241.81639992431624
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "0.2 - 3.0",
+      "w": 53.98857926131848,
+      "x": 300.72654996972653
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "TSH 4.4 H mIU/L 0.2 - 3.0",
+    "w": 306.715131231045,
+    "x": 47.999998,
+    "y": 220.25249089781255
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Haemoglobin",
+      "w": 65.98585506143193,
+      "x": 47.999998
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "10.9 L",
+      "w": 35.99266556114818,
+      "x": 182.90624237890626
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "g/dL",
+      "w": 23.99538976103486,
+      "x": 241.81639992431624
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "11.0 - 15.0",
+      "w": 65.98585506143206,
+      "x": 300.72654996972653
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Haemoglobin 10.9 L g/dL 11.0 - 15.0",
+    "w": 318.7124070311586,
+    "x": 47.999998,
+    "y": 234.50249030406246
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "*** END OF REPORT ***",
+      "w": 125.97223406199937,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "*** END OF REPORT ***",
+    "w": 125.97223406199936,
+    "x": 47.999998,
+    "y": 256.2524893978125
+   }
+  ],
+  "org": "LAKESIDE PRETEND DIAGNOSTICS",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2,
+     3,
+     4
+    ],
+    "passages": [
+     {
+      "docId": "7d6ba9b5ee36",
+      "id": "7d6ba9b5ee36:0:0",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Name: Sita Example"
+     },
+     {
+      "docId": "7d6ba9b5ee36",
+      "id": "7d6ba9b5ee36:0:1",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Reported on: 29-Jun-2026"
+     },
+     {
+      "docId": "7d6ba9b5ee36",
+      "id": "7d6ba9b5ee36:0:2",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Sample: 75 g oral glucose tolerance test, 25 weeks"
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "passages": [
+     {
+      "docId": "7d6ba9b5ee36",
+      "id": "7d6ba9b5ee36:1:0",
+      "lines": [
+       7
+      ],
+      "section": "BIOCHEMISTRY",
+      "text": "Glucose, fasting; Value: 5.4 H; Units: mmol/L; Ref. Range: < 5.1"
+     },
+     {
+      "docId": "7d6ba9b5ee36",
+      "id": "7d6ba9b5ee36:1:1",
+      "lines": [
+       8
+      ],
+      "section": "BIOCHEMISTRY",
+      "text": "Glucose, 1 hour; Value: 10.6 H; Units: mmol/L; Ref. Range: < 10.0"
+     },
+     {
+      "docId": "7d6ba9b5ee36",
+      "id": "7d6ba9b5ee36:1:2",
+      "lines": [
+       9
+      ],
+      "section": "BIOCHEMISTRY",
+      "text": "Glucose, 2 hours; Value: 8.9 H; Units: mmol/L; Ref. Range: < 8.5"
+     },
+     {
+      "docId": "7d6ba9b5ee36",
+      "id": "7d6ba9b5ee36:1:3",
+      "lines": [
+       10
+      ],
+      "section": "BIOCHEMISTRY",
+      "text": "TSH; Value: 4.4 H; Units: mIU/L; Ref. Range: 0.2 - 3.0"
+     },
+     {
+      "docId": "7d6ba9b5ee36",
+      "id": "7d6ba9b5ee36:1:4",
+      "lines": [
+       11
+      ],
+      "section": "BIOCHEMISTRY",
+      "text": "Haemoglobin; Value: 10.9 L; Units: g/dL; Ref. Range: 11.0 - 15.0"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       47.999998,
+       182.90624237890626,
+       241.81639992431624,
+       300.72654996972653
+      ],
+      "header": [
+       "Investigation",
+       "Value",
+       "Units",
+       "Ref. Range"
+      ],
+      "mids": [
+       86.99156343077269,
+       197.90325620945197,
+       256.81341375486204,
+       330.72015855041417
+      ],
+      "rows": [
+       {
+        "cells": [
+         "Glucose, fasting",
+         "5.4 H",
+         "mmol/L",
+         "< 5.1"
+        ],
+        "lines": [
+         7
+        ]
+       },
+       {
+        "cells": [
+         "Glucose, 1 hour",
+         "10.6 H",
+         "mmol/L",
+         "< 10.0"
+        ],
+        "lines": [
+         8
+        ]
+       },
+       {
+        "cells": [
+         "Glucose, 2 hours",
+         "8.9 H",
+         "mmol/L",
+         "< 8.5"
+        ],
+        "lines": [
+         9
+        ]
+       },
+       {
+        "cells": [
+         "TSH",
+         "4.4 H",
+         "mIU/L",
+         "0.2 - 3.0"
+        ],
+        "lines": [
+         10
+        ]
+       },
+       {
+        "cells": [
+         "Haemoglobin",
+         "10.9 L",
+         "g/dL",
+         "11.0 - 15.0"
+        ],
+        "lines": [
+         11
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "BIOCHEMISTRY"
+   },
+   {
+    "lines": [],
+    "passages": [],
+    "tables": [],
+    "title": "*** END OF REPORT ***"
+   }
+  ],
+  "title": "TEST REPORT"
+ },
+ {
+  "author": "Dr. P. Pretend",
+  "date": "2026-07-20",
+  "file": "07_diabetes_in_pregnancy_visit_2026-07-20.pdf",
+  "id": "dd7157ef3af1",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 17.99999925,
+      "text": "Marigold Women's Clinic",
+      "w": 220.64336320652617,
+      "x": 47.999998
+     }
+    ],
+    "h": 17.99999925,
+    "page": 1,
+    "text": "Marigold Women's Clinic",
+    "w": 220.64336320652615,
+    "x": 47.999998,
+    "y": 49.499997937499955
+   },
+   {
+    "cells": [
+     {
+      "h": 12.997499458437499,
+      "text": "Visit note",
+      "w": 61.75793195175273,
+      "x": 47.999998
+     }
+    ],
+    "h": 12.997499458437499,
+    "page": 1,
+    "text": "Visit note",
+    "w": 61.75793195175273,
+    "x": 47.999998,
+    "y": 78.50249672906246
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Patient: Sita Example",
+      "w": 103.56113305995267,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Patient: Sita Example",
+    "w": 103.56113305995265,
+    "x": 47.999998,
+    "y": 103.49999568749999
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Date: 2026-07-20",
+      "w": 83.62166951576364,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Date: 2026-07-20",
+    "w": 83.62166951576364,
+    "x": 47.999998,
+    "y": 120.74999496874997
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "28 weeks today.",
+      "w": 78.44519560645004,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "28 weeks today.",
+    "w": 78.44519560645003,
+    "x": 47.999998,
+    "y": 137.99999424999996
+   },
+   {
+    "cells": [
+     {
+      "h": 11.497499445937503,
+      "text": "Assessment",
+      "w": 68.20710950048696,
+      "x": 56.249997656249995
+     }
+    ],
+    "h": 11.497499445937503,
+    "page": 1,
+    "text": "Assessment",
+    "w": 68.20710950048695,
+    "x": 56.249997656249995,
+    "y": 161.75249333531244
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Diabetes of pregnancy. Two weeks of diet changes were not enough: fasting readings are still 5.6 to",
+      "w": 489.56057865164195,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Diabetes of pregnancy. Two weeks of diet changes were not enough: fasting readings are still 5.6 to",
+    "w": 489.5605786516419,
+    "x": 47.999998,
+    "y": 185.99999224999996
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "6.1 mmol/L.",
+      "w": 58.474272113571885,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "6.1 mmol/L.",
+    "w": 58.47427211357189,
+    "x": 47.999998,
+    "y": 200.24999165625
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Thyroid tablet needs a higher dose.",
+      "w": 174.22583146559003,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Thyroid tablet needs a higher dose.",
+    "w": 174.22583146559003,
+    "x": 47.999998,
+    "y": 217.49999093749997
+   },
+   {
+    "cells": [
+     {
+      "h": 11.497499445937503,
+      "text": "Medicines",
+      "w": 57.895170925426086,
+      "x": 56.249997656249995
+     }
+    ],
+    "h": 11.497499445937503,
+    "page": 1,
+    "text": "Medicines",
+    "w": 57.89517092542608,
+    "x": 56.249997656249995,
+    "y": 241.25249002281245
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Medicine",
+      "w": 47.65935161419361,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Dose",
+      "w": 25.693425354440553,
+      "x": 152.96483737646483
+     },
+     {
+      "h": 10.4999995625,
+      "text": "How often",
+      "w": 54.26381983900739,
+      "x": 204.2460889897459
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Notes",
+      "w": 31.016903382628904,
+      "x": 272.7656136347656
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Medicine Dose How often Notes",
+    "w": 248.2825193298945,
+    "x": 55.4999976875,
+    "y": 269.99998875
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Metformin",
+      "w": 52.552325685319666,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "500 mg",
+      "w": 37.02287095738029,
+      "x": 152.96483737646483
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Twice daily",
+      "w": 53.4027998498833,
+      "x": 204.2460889897459
+     },
+     {
+      "h": 10.4999995625,
+      "text": "With breakfast and dinner",
+      "w": 128.50901059545774,
+      "x": 272.7656136347656
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Metformin 500 mg Twice daily With breakfast and dinner",
+    "w": 345.77462654272335,
+    "x": 55.4999976875,
+    "y": 290.99998787499993
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Levothyroxine",
+      "w": 69.47824863007288,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "75 mcg",
+      "w": 36.056875197630134,
+      "x": 152.96483737646483
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Once daily",
+      "w": 51.502313954070175,
+      "x": 204.2460889897459
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Was 50 mcg. Empty stomach",
+      "w": 141.20347556652146,
+      "x": 272.7656136347656
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Levothyroxine 75 mcg Once daily Was 50 mcg. Empty stomach",
+    "w": 358.469091513787,
+    "x": 55.4999976875,
+    "y": 311.999987
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Ferrous sulphate",
+      "w": 83.21221115782431,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "200 mg",
+      "w": 37.02287095738029,
+      "x": 152.96483737646483
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Twice daily",
+      "w": 53.4027998498833,
+      "x": 204.2460889897459
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Not with the thyroid tablet",
+      "w": 130.3255059447702,
+      "x": 272.7656136347656
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Ferrous sulphate 200 mg Twice daily Not with the thyroid tablet",
+    "w": 347.5911218920358,
+    "x": 55.4999976875,
+    "y": 332.99998612499996
+   },
+   {
+    "cells": [
+     {
+      "h": 11.497499445937503,
+      "text": "Given today",
+      "w": 68.57516320002641,
+      "x": 56.249997656249995
+     }
+    ],
+    "h": 11.497499445937503,
+    "page": 1,
+    "text": "Given today",
+    "w": 68.5751632000264,
+    "x": 56.249997656249995,
+    "y": 360.5024850540625
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Anti-D injection, because the blood group is Rh negative.",
+      "w": 278.85788783092084,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Anti-D injection, because the blood group is Rh negative.",
+    "w": 278.85788783092084,
+    "x": 47.999998,
+    "y": 384.74998396875
+   },
+   {
+    "cells": [
+     {
+      "h": 11.497499445937503,
+      "text": "Vitals",
+      "w": 32.13234687387716,
+      "x": 56.249997656249995
+     }
+    ],
+    "h": 11.497499445937503,
+    "page": 1,
+    "text": "Vitals",
+    "w": 32.13234687387716,
+    "x": 56.249997656249995,
+    "y": 408.5024830540625
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "BP 116/74 mmHg, weight 61 kg.",
+      "w": 157.96136281827629,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "BP 116/74 mmHg, weight 61 kg.",
+    "w": 157.96136281827629,
+    "x": 47.999998,
+    "y": 433.49998193749997
+   },
+   {
+    "cells": [
+     {
+      "h": 11.497499445937503,
+      "text": "Advice",
+      "w": 37.961013698966,
+      "x": 56.249997656249995
+     }
+    ],
+    "h": 11.497499445937503,
+    "page": 1,
+    "text": "Advice",
+    "w": 37.96101369896599,
+    "x": 56.249997656249995,
+    "y": 456.5024810540625
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Check sugar four times a day: fasting, and one hour after each meal.",
+      "w": 337.2271937738661,
+      "x": 62.999997375
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Check sugar four times a day: fasting, and one hour after each meal.",
+    "w": 337.2271937738661,
+    "x": 62.999997375,
+    "y": 481.4999799375
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Walk for 15 minutes after meals.",
+      "w": 159.70437819565072,
+      "x": 62.999997375
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Walk for 15 minutes after meals.",
+    "w": 159.70437819565072,
+    "x": 62.999997375,
+    "y": 495.74997934374994
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Come the same day if the baby moves less, or for bleeding, bad headache or blurred vision.",
+      "w": 449.6502389395727,
+      "x": 62.999997375
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Come the same day if the baby moves less, or for bleeding, bad headache or blurred vision.",
+    "w": 449.65023893957266,
+    "x": 62.999997375,
+    "y": 509.9999787499999
+   },
+   {
+    "cells": [
+     {
+      "h": 11.497499445937503,
+      "text": "Follow-up",
+      "w": 55.69958403170887,
+      "x": 56.249997656249995
+     }
+    ],
+    "h": 11.497499445937503,
+    "page": 1,
+    "text": "Follow-up",
+    "w": 55.69958403170887,
+    "x": 56.249997656249995,
+    "y": 533.7524778353126
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Next visit: 3 August 2026",
+      "w": 121.33753789426903,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Next visit: 3 August 2026",
+    "w": 121.33753789426902,
+    "x": 47.999998,
+    "y": 558.74997671875
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Dr. P. Pretend",
+      "w": 65.45674564763544,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Dr. P. Pretend",
+    "w": 65.45674564763544,
+    "x": 47.999998,
+    "y": 592.4999753125
+   }
+  ],
+  "org": "Marigold Women's Clinic",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2,
+     3,
+     4
+    ],
+    "passages": [
+     {
+      "docId": "dd7157ef3af1",
+      "id": "dd7157ef3af1:0:0",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Patient: Sita Example"
+     },
+     {
+      "docId": "dd7157ef3af1",
+      "id": "dd7157ef3af1:0:1",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Date: 2026-07-20"
+     },
+     {
+      "docId": "dd7157ef3af1",
+      "id": "dd7157ef3af1:0:2",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "28 weeks today."
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8
+    ],
+    "passages": [
+     {
+      "docId": "dd7157ef3af1",
+      "id": "dd7157ef3af1:1:0",
+      "lines": [
+       6
+      ],
+      "section": "Assessment",
+      "text": "Diabetes of pregnancy."
+     },
+     {
+      "docId": "dd7157ef3af1",
+      "id": "dd7157ef3af1:1:1",
+      "lines": [
+       6,
+       7
+      ],
+      "section": "Assessment",
+      "text": "Two weeks of diet changes were not enough: fasting readings are still 5.6 to 6.1 mmol/L."
+     },
+     {
+      "docId": "dd7157ef3af1",
+      "id": "dd7157ef3af1:1:2",
+      "lines": [
+       8
+      ],
+      "section": "Assessment",
+      "text": "Thyroid tablet needs a higher dose."
+     }
+    ],
+    "tables": [],
+    "title": "Assessment"
+   },
+   {
+    "lines": [
+     10,
+     11,
+     12,
+     13
+    ],
+    "passages": [
+     {
+      "docId": "dd7157ef3af1",
+      "id": "dd7157ef3af1:2:0",
+      "lines": [
+       11
+      ],
+      "section": "Medicines",
+      "text": "Metformin; Dose: 500 mg; How often: Twice daily; Notes: With breakfast and dinner"
+     },
+     {
+      "docId": "dd7157ef3af1",
+      "id": "dd7157ef3af1:2:1",
+      "lines": [
+       12
+      ],
+      "section": "Medicines",
+      "text": "Levothyroxine; Dose: 75 mcg; How often: Once daily; Notes: Was 50 mcg. Empty stomach"
+     },
+     {
+      "docId": "dd7157ef3af1",
+      "id": "dd7157ef3af1:2:2",
+      "lines": [
+       13
+      ],
+      "section": "Medicines",
+      "text": "Ferrous sulphate; Dose: 200 mg; How often: Twice daily; Notes: Not with the thyroid tablet"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       55.4999976875,
+       152.96483737646483,
+       204.2460889897459,
+       272.7656136347656
+      ],
+      "header": [
+       "Medicine",
+       "Dose",
+       "How often",
+       "Notes"
+      ],
+      "mids": [
+       79.3296734945968,
+       165.8115500536851,
+       231.3779989092496,
+       288.27406532608006
+      ],
+      "rows": [
+       {
+        "cells": [
+         "Metformin",
+         "500 mg",
+         "Twice daily",
+         "With breakfast and dinner"
+        ],
+        "lines": [
+         11
+        ]
+       },
+       {
+        "cells": [
+         "Levothyroxine",
+         "75 mcg",
+         "Once daily",
+         "Was 50 mcg. Empty stomach"
+        ],
+        "lines": [
+         12
+        ]
+       },
+       {
+        "cells": [
+         "Ferrous sulphate",
+         "200 mg",
+         "Twice daily",
+         "Not with the thyroid tablet"
+        ],
+        "lines": [
+         13
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "Medicines"
+   },
+   {
+    "lines": [
+     15
+    ],
+    "passages": [
+     {
+      "docId": "dd7157ef3af1",
+      "id": "dd7157ef3af1:3:0",
+      "lines": [
+       15
+      ],
+      "section": "Given today",
+      "text": "Anti-D injection, because the blood group is Rh negative."
+     }
+    ],
+    "tables": [],
+    "title": "Given today"
+   },
+   {
+    "lines": [
+     17
+    ],
+    "passages": [
+     {
+      "docId": "dd7157ef3af1",
+      "id": "dd7157ef3af1:4:0",
+      "lines": [
+       17
+      ],
+      "section": "Vitals",
+      "text": "BP 116/74 mmHg, weight 61 kg."
+     }
+    ],
+    "tables": [],
+    "title": "Vitals"
+   },
+   {
+    "lines": [
+     19,
+     20,
+     21
+    ],
+    "passages": [
+     {
+      "docId": "dd7157ef3af1",
+      "id": "dd7157ef3af1:5:0",
+      "lines": [
+       19
+      ],
+      "section": "Advice",
+      "text": "Check sugar four times a day: fasting, and one hour after each meal."
+     },
+     {
+      "docId": "dd7157ef3af1",
+      "id": "dd7157ef3af1:5:1",
+      "lines": [
+       20
+      ],
+      "section": "Advice",
+      "text": "Walk for 15 minutes after meals."
+     },
+     {
+      "docId": "dd7157ef3af1",
+      "id": "dd7157ef3af1:5:2",
+      "lines": [
+       21
+      ],
+      "section": "Advice",
+      "text": "Come the same day if the baby moves less, or for bleeding, bad headache or blurred vision."
+     }
+    ],
+    "tables": [],
+    "title": "Advice"
+   },
+   {
+    "lines": [
+     23,
+     24
+    ],
+    "passages": [
+     {
+      "docId": "dd7157ef3af1",
+      "id": "dd7157ef3af1:6:0",
+      "lines": [
+       23
+      ],
+      "section": "Follow-up",
+      "text": "Next visit: 3 August 2026"
+     },
+     {
+      "docId": "dd7157ef3af1",
+      "id": "dd7157ef3af1:6:1",
+      "lines": [
+       24
+      ],
+      "section": "Follow-up",
+      "text": "Dr. P. Pretend"
+     }
+    ],
+    "tables": [],
+    "title": "Follow-up"
+   }
+  ],
+  "title": "Visit note"
+ },
+ {
+  "author": "Dr. S. Fictional",
+  "date": "2026-10-07",
+  "file": "09_delivery_discharge_2026-10-07.pdf",
+  "id": "d4130eb3aaf1",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Annapurna Pretend Hospital, Maternity",
+      "w": 151.66508628469217,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Annapurna Pretend Hospital, Maternity",
+    "w": 151.66508628469217,
+    "x": 59.9999975,
+    "y": 58.25249764781256
+   },
+   {
+    "cells": [
+     {
+      "h": 13.994999416875,
+      "text": "DISCHARGE SUMMARY",
+      "w": 130.86393234733595,
+      "x": 232.3124903203125
+     }
+    ],
+    "h": 13.994999416875,
+    "page": 1,
+    "text": "DISCHARGE SUMMARY",
+    "w": 130.86393234733598,
+    "x": 232.3124903203125,
+    "y": 76.75499680187497
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Patient Name: Sita Example",
+      "w": 102.51923795743576,
+      "x": 63.749997343749996
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Hospital No: 88-1042",
+      "w": 77.00671897045761,
+      "x": 311.24998703125
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Patient Name: Sita Example Hospital No: 88-1042",
+    "w": 324.5067086579576,
+    "x": 63.749997343749996,
+    "y": 107.75249558531254
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Admitted on: 04/10/2026",
+      "w": 89.33589645674175,
+      "x": 63.749997343749996
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Discharged on: 07/10/2026",
+      "w": 98.44365360225217,
+      "x": 311.24998703125
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Admitted on: 04/10/2026 Discharged on: 07/10/2026",
+    "w": 345.9436432897521,
+    "x": 63.749997343749996,
+    "y": 128.75249471031248
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Ward: Maternity",
+      "w": 57.55621948043735,
+      "x": 63.749997343749996
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Consultant: Dr. S. Fictional",
+      "w": 97.052187720224,
+      "x": 311.24998703125
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Ward: Maternity Consultant: Dr. S. Fictional",
+    "w": 344.552177407724,
+    "x": 63.749997343749996,
+    "y": 149.75249383531252
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "DIAGNOSIS",
+      "w": 50.58277363535309,
+      "x": 59.9999975
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "DIAGNOSIS",
+    "w": 50.582773635353085,
+    "x": 59.9999975,
+    "y": 178.75499270187493
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Emergency caesarean section at 38 weeks 6 days for slow progress and fetal distress. Diabetes of pregnancy.",
+      "w": 399.95157749989806,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Emergency caesarean section at 38 weeks 6 days for slow progress and fetal distress. Diabetes of pregnancy.",
+    "w": 399.95157749989806,
+    "x": 59.9999975,
+    "y": 200.0024917415625
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "BABY",
+      "w": 25.52831600428888,
+      "x": 59.9999975
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "BABY",
+    "w": 25.528316004288875,
+    "x": 59.9999975,
+    "y": 226.00499073312494
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Girl, 3.1 kg, born 04/10/2026 at 03:42. Blood group B Rh positive. Breastfeeding.",
+      "w": 292.59126102324484,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Girl, 3.1 kg, born 04/10/2026 at 03:42. Blood group B Rh positive. Breastfeeding.",
+    "w": 292.59126102324484,
+    "x": 59.9999975,
+    "y": 247.2524897728125
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "HOSPITAL COURSE",
+      "w": 85.8133857924108,
+      "x": 59.9999975
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "HOSPITAL COURSE",
+    "w": 85.8133857924108,
+    "x": 59.9999975,
+    "y": 272.50498879562497
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Blood loss 700 mL. Haemoglobin 9.1 g/dL on day 1. Second anti-D injection given on 05/10/2026.",
+      "w": 353.3633682660734,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Blood loss 700 mL. Haemoglobin 9.1 g/dL on day 1. Second anti-D injection given on 05/10/2026.",
+    "w": 353.3633682660734,
+    "x": 59.9999975,
+    "y": 293.75248783531254
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "MEDICATION ON DISCHARGE",
+      "w": 129.02001459213463,
+      "x": 59.9999975
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "MEDICATION ON DISCHARGE",
+    "w": 129.02001459213463,
+    "x": 59.9999975,
+    "y": 319.004986858125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "1. Tab. Paracetamol 1000 mg QID x 5 days",
+      "w": 156.61900940282098,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "1. Tab. Paracetamol 1000 mg QID x 5 days",
+    "w": 156.61900940282098,
+    "x": 59.9999975,
+    "y": 340.2524858978125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "2. Tab. Ibuprofen 400 mg TDS x 5 days",
+      "w": 142.3569706970725,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "2. Tab. Ibuprofen 400 mg TDS x 5 days",
+    "w": 142.3569706970725,
+    "x": 59.9999975,
+    "y": 354.5024853040625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "3. Tab. Levothyroxine 50 mcg OD",
+      "w": 121.5304104746479,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "3. Tab. Levothyroxine 50 mcg OD",
+    "w": 121.53041047464788,
+    "x": 59.9999975,
+    "y": 368.7524847103125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "4. Tab. Ferrous sulphate 200 mg BD x 3 months",
+      "w": 173.9315850064634,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "4. Tab. Ferrous sulphate 200 mg BD x 3 months",
+    "w": 173.9315850064634,
+    "x": 59.9999975,
+    "y": 383.00248411656247
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "ADVICE",
+      "w": 34.04618752437756,
+      "x": 59.9999975
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "ADVICE",
+    "w": 34.046187524377565,
+    "x": 59.9999975,
+    "y": 409.004983108125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Metformin stopped after delivery.",
+      "w": 118.78202956529651,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Metformin stopped after delivery.",
+    "w": 118.78202956529651,
+    "x": 59.9999975,
+    "y": 430.2524821478125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Repeat glucose tolerance test 6 weeks after birth.",
+      "w": 180.00332933940894,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Repeat glucose tolerance test 6 weeks after birth.",
+    "w": 180.00332933940894,
+    "x": 59.9999975,
+    "y": 444.5024815540625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Come back at once for fever, heavy bleeding, a swollen painful leg, or if the wound opens.",
+      "w": 325.8496900624767,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Come back at once for fever, heavy bleeding, a swollen painful leg, or if the wound opens.",
+    "w": 325.8496900624767,
+    "x": 59.9999975,
+    "y": 458.7524809603125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Dr. S. Fictional",
+      "w": 53.30460786803992,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Dr. S. Fictional",
+    "w": 53.304607868039916,
+    "x": 59.9999975,
+    "y": 489.5024796790625
+   }
+  ],
+  "org": "Annapurna Pretend Hospital, Maternity",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2,
+     3,
+     4
+    ],
+    "passages": [
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:0:0",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Patient Name: Sita Example"
+     },
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:0:1",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Hospital No: 88-1042"
+     },
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:0:2",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Admitted on: 04/10/2026"
+     },
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:0:3",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Discharged on: 07/10/2026"
+     },
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:0:4",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Ward: Maternity"
+     },
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:0:5",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Consultant: Dr. S. Fictional"
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     6
+    ],
+    "passages": [
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:1:0",
+      "lines": [
+       6
+      ],
+      "section": "DIAGNOSIS",
+      "text": "Emergency caesarean section at 38 weeks 6 days for slow progress and fetal distress."
+     },
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:1:1",
+      "lines": [
+       6
+      ],
+      "section": "DIAGNOSIS",
+      "text": "Diabetes of pregnancy."
+     }
+    ],
+    "tables": [],
+    "title": "DIAGNOSIS"
+   },
+   {
+    "lines": [
+     8
+    ],
+    "passages": [
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:2:0",
+      "lines": [
+       8
+      ],
+      "section": "BABY",
+      "text": "Girl, 3.1 kg, born 04/10/2026 at 03:42."
+     },
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:2:1",
+      "lines": [
+       8
+      ],
+      "section": "BABY",
+      "text": "Blood group B Rh positive."
+     },
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:2:2",
+      "lines": [
+       8
+      ],
+      "section": "BABY",
+      "text": "Breastfeeding."
+     }
+    ],
+    "tables": [],
+    "title": "BABY"
+   },
+   {
+    "lines": [
+     10
+    ],
+    "passages": [
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:3:0",
+      "lines": [
+       10
+      ],
+      "section": "HOSPITAL COURSE",
+      "text": "Blood loss 700 mL."
+     },
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:3:1",
+      "lines": [
+       10
+      ],
+      "section": "HOSPITAL COURSE",
+      "text": "Haemoglobin 9.1 g/dL on day 1."
+     },
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:3:2",
+      "lines": [
+       10
+      ],
+      "section": "HOSPITAL COURSE",
+      "text": "Second anti-D injection given on 05/10/2026."
+     }
+    ],
+    "tables": [],
+    "title": "HOSPITAL COURSE"
+   },
+   {
+    "lines": [
+     12,
+     13,
+     14,
+     15
+    ],
+    "passages": [
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:4:0",
+      "lines": [
+       12
+      ],
+      "section": "MEDICATION ON DISCHARGE",
+      "text": "Tab. Paracetamol 1000 mg QID x 5 days"
+     },
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:4:1",
+      "lines": [
+       13
+      ],
+      "section": "MEDICATION ON DISCHARGE",
+      "text": "Tab. Ibuprofen 400 mg TDS x 5 days"
+     },
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:4:2",
+      "lines": [
+       14
+      ],
+      "section": "MEDICATION ON DISCHARGE",
+      "text": "Tab. Levothyroxine 50 mcg OD"
+     },
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:4:3",
+      "lines": [
+       15
+      ],
+      "section": "MEDICATION ON DISCHARGE",
+      "text": "Tab. Ferrous sulphate 200 mg BD x 3 months"
+     }
+    ],
+    "tables": [],
+    "title": "MEDICATION ON DISCHARGE"
+   },
+   {
+    "lines": [
+     17,
+     18,
+     19,
+     20
+    ],
+    "passages": [
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:5:0",
+      "lines": [
+       17
+      ],
+      "section": "ADVICE",
+      "text": "Metformin stopped after delivery."
+     },
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:5:1",
+      "lines": [
+       18
+      ],
+      "section": "ADVICE",
+      "text": "Repeat glucose tolerance test 6 weeks after birth."
+     },
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:5:2",
+      "lines": [
+       19
+      ],
+      "section": "ADVICE",
+      "text": "Come back at once for fever, heavy bleeding, a swollen painful leg, or if the wound opens."
+     },
+     {
+      "docId": "d4130eb3aaf1",
+      "id": "d4130eb3aaf1:5:3",
+      "lines": [
+       20
+      ],
+      "section": "ADVICE",
+      "text": "Dr. S. Fictional"
+     }
+    ],
+    "tables": [],
+    "title": "ADVICE"
+   }
+  ],
+  "title": "DISCHARGE SUMMARY",
+  "unsure": true
+ },
+ {
+  "author": "Dr. P. Pretend",
+  "date": "2026-11-16",
+  "file": "10_six_week_check_2026-11-16.pdf",
+  "id": "4d5fa99380e8",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Marigold Women's Clinic",
+      "w": 120.716510400268,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Marigold Women's Clinic",
+    "w": 120.71651040026799,
+    "x": 47.999998,
+    "y": 48.254998139374955
+   },
+   {
+    "cells": [
+     {
+      "h": 14.999999375,
+      "text": "Postnatal visit note",
+      "w": 114.1625929932251,
+      "x": 47.999998
+     }
+    ],
+    "h": 14.999999375,
+    "page": 1,
+    "text": "Postnatal visit note",
+    "w": 114.1625929932251,
+    "x": 47.999998,
+    "y": 68.99999712499995
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Name: Sita Example",
+      "w": 90.96588986487723,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Name: Sita Example",
+    "w": 90.96588986487723,
+    "x": 47.999998,
+    "y": 98.50499604562503
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Date: 16 November 2026",
+      "w": 111.42074738246859,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Date: 16 November 2026",
+    "w": 111.42074738246859,
+    "x": 47.999998,
+    "y": 118.00499523312499
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Six weeks after caesarean. Wound healed. Baby feeding well. Sleeps about four hours a night, cries most days",
+      "w": 483.3457362114193,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Six weeks after caesarean. Wound healed. Baby feeding well. Sleeps about four hours a night, cries most days",
+    "w": 483.3457362114193,
+    "x": 47.999998,
+    "y": 136.75499445187495
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "and has lost interest in things she liked. No thoughts of harming herself or the baby. Edinburgh score 14 out of",
+      "w": 485.10074698346654,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "and has lost interest in things she liked. No thoughts of harming herself or the baby. Edinburgh score 14 out of",
+    "w": 485.1007469834665,
+    "x": 47.999998,
+    "y": 152.50499379562496
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "30.",
+      "w": 13.74093688996094,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "30.",
+    "w": 13.740936889960942,
+    "x": 47.999998,
+    "y": 168.25499313937496
+   },
+   {
+    "cells": [
+     {
+      "h": 11.497499445937503,
+      "text": "Results",
+      "w": 34.500082272909495,
+      "x": 47.999998
+     }
+    ],
+    "h": 11.497499445937503,
+    "page": 1,
+    "text": "Results",
+    "w": 34.50008227290949,
+    "x": 47.999998,
+    "y": 194.00249199156244
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Test",
+      "w": 19.140400998482097,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 10.994999391875005,
+      "text": "Result",
+      "w": 29.92351594918557,
+      "x": 225.03515062353497
+     },
+     {
+      "h": 10.994999391875005,
+      "text": "Unit",
+      "w": 20.766938305709623,
+      "x": 309.3632721098631
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Test Result Unit",
+    "w": 275.3802126968227,
+    "x": 54.749997718749995,
+    "y": 217.75499107687494
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Glucose, fasting",
+      "w": 71.43452004856155,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 10.994999391875005,
+      "text": "4.8",
+      "w": 13.741639977431639,
+      "x": 225.03515062353497
+     },
+     {
+      "h": 10.994999391875005,
+      "text": "mmol/L",
+      "w": 35.420390823324325,
+      "x": 309.3632721098631
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Glucose, fasting 4.8 mmol/L",
+    "w": 290.0336652144374,
+    "x": 54.749997718749995,
+    "y": 240.25499013937497
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Glucose, 2 hours",
+      "w": 74.18762245967493,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 10.994999391875005,
+      "text": "6.9",
+      "w": 13.741639977431639,
+      "x": 225.03515062353497
+     },
+     {
+      "h": 10.994999391875005,
+      "text": "mmol/L",
+      "w": 35.420390823324325,
+      "x": 309.3632721098631
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Glucose, 2 hours 6.9 mmol/L",
+    "w": 290.0336652144374,
+    "x": 54.749997718749995,
+    "y": 262.754989201875
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Haemoglobin",
+      "w": 59.83583053184029,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 10.994999391875005,
+      "text": "11.6",
+      "w": 18.829717315428397,
+      "x": 225.03515062353497
+     },
+     {
+      "h": 10.994999391875005,
+      "text": "g/dL",
+      "w": 20.76235235907587,
+      "x": 309.3632721098631
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Haemoglobin 11.6 g/dL",
+    "w": 275.375626750189,
+    "x": 54.749997718749995,
+    "y": 286.004988233125
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "TSH",
+      "w": 20.768032831490057,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 10.994999391875005,
+      "text": "2.1",
+      "w": 13.741639977431639,
+      "x": 225.03515062353497
+     },
+     {
+      "h": 10.994999391875005,
+      "text": "mIU/L",
+      "w": 29.918930077551977,
+      "x": 309.3632721098631
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "TSH 2.1 mIU/L",
+    "w": 284.5322044686651,
+    "x": 54.749997718749995,
+    "y": 308.5049872956249
+   },
+   {
+    "cells": [
+     {
+      "h": 11.497499445937503,
+      "text": "Impression",
+      "w": 53.02430675309237,
+      "x": 47.999998
+     }
+    ],
+    "h": 11.497499445937503,
+    "page": 1,
+    "text": "Impression",
+    "w": 53.02430675309237,
+    "x": 47.999998,
+    "y": 337.2524860228125
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Diabetes of pregnancy has gone. Probable postnatal depression.",
+      "w": 279.9150286493733,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Diabetes of pregnancy has gone. Probable postnatal depression.",
+    "w": 279.9150286493733,
+    "x": 47.999998,
+    "y": 356.504985295625
+   },
+   {
+    "cells": [
+     {
+      "h": 11.497499445937503,
+      "text": "Plan",
+      "w": 22.35867403082711,
+      "x": 47.999998
+     }
+    ],
+    "h": 11.497499445937503,
+    "page": 1,
+    "text": "Plan",
+    "w": 22.35867403082711,
+    "x": 47.999998,
+    "y": 382.25248414781254
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Referred to the counsellor, first session this week. Husband and mother to take one night feed.",
+      "w": 414.10226380823826,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Referred to the counsellor, first session this week. Husband and mother to take one night feed.",
+    "w": 414.10226380823826,
+    "x": 47.999998,
+    "y": 401.50498342062497
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Yearly blood sugar test for life.",
+      "w": 136.87139440952495,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Yearly blood sugar test for life.",
+    "w": 136.87139440952495,
+    "x": 47.999998,
+    "y": 420.254982639375
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Next appointment: 30 November 2026.",
+      "w": 172.48357550068403,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Next appointment: 30 November 2026.",
+    "w": 172.48357550068403,
+    "x": 47.999998,
+    "y": 439.00498185812495
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Dr. P. Pretend",
+      "w": 60.45796570591802,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Dr. P. Pretend",
+    "w": 60.45796570591802,
+    "x": 47.999998,
+    "y": 475.00498035812495
+   }
+  ],
+  "org": "Marigold Women's Clinic",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "passages": [
+     {
+      "docId": "4d5fa99380e8",
+      "id": "4d5fa99380e8:0:0",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Name: Sita Example"
+     },
+     {
+      "docId": "4d5fa99380e8",
+      "id": "4d5fa99380e8:0:1",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Date: 16 November 2026"
+     },
+     {
+      "docId": "4d5fa99380e8",
+      "id": "4d5fa99380e8:0:2",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Six weeks after caesarean."
+     },
+     {
+      "docId": "4d5fa99380e8",
+      "id": "4d5fa99380e8:0:3",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Wound healed."
+     },
+     {
+      "docId": "4d5fa99380e8",
+      "id": "4d5fa99380e8:0:4",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Baby feeding well."
+     },
+     {
+      "docId": "4d5fa99380e8",
+      "id": "4d5fa99380e8:0:5",
+      "lines": [
+       4,
+       5
+      ],
+      "section": "About this paper",
+      "text": "Sleeps about four hours a night, cries most days and has lost interest in things she liked."
+     },
+     {
+      "docId": "4d5fa99380e8",
+      "id": "4d5fa99380e8:0:6",
+      "lines": [
+       5
+      ],
+      "section": "About this paper",
+      "text": "No thoughts of harming herself or the baby."
+     },
+     {
+      "docId": "4d5fa99380e8",
+      "id": "4d5fa99380e8:0:7",
+      "lines": [
+       5,
+       6
+      ],
+      "section": "About this paper",
+      "text": "Edinburgh score 14 out of 30."
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "passages": [
+     {
+      "docId": "4d5fa99380e8",
+      "id": "4d5fa99380e8:1:0",
+      "lines": [
+       9
+      ],
+      "section": "Results",
+      "text": "Glucose, fasting; Result: 4.8; Unit: mmol/L"
+     },
+     {
+      "docId": "4d5fa99380e8",
+      "id": "4d5fa99380e8:1:1",
+      "lines": [
+       10
+      ],
+      "section": "Results",
+      "text": "Glucose, 2 hours; Result: 6.9; Unit: mmol/L"
+     },
+     {
+      "docId": "4d5fa99380e8",
+      "id": "4d5fa99380e8:1:2",
+      "lines": [
+       11
+      ],
+      "section": "Results",
+      "text": "Haemoglobin; Result: 11.6; Unit: g/dL"
+     },
+     {
+      "docId": "4d5fa99380e8",
+      "id": "4d5fa99380e8:1:3",
+      "lines": [
+       12
+      ],
+      "section": "Results",
+      "text": "TSH; Result: 2.1; Unit: mIU/L"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       54.749997718749995,
+       225.03515062353497,
+       309.3632721098631
+      ],
+      "header": [
+       "Test",
+       "Result",
+       "Unit"
+      ],
+      "mids": [
+       64.32019821799105,
+       239.99690859812776,
+       319.7467412627179
+      ],
+      "rows": [
+       {
+        "cells": [
+         "Glucose, fasting",
+         "4.8",
+         "mmol/L"
+        ],
+        "lines": [
+         9
+        ]
+       },
+       {
+        "cells": [
+         "Glucose, 2 hours",
+         "6.9",
+         "mmol/L"
+        ],
+        "lines": [
+         10
+        ]
+       },
+       {
+        "cells": [
+         "Haemoglobin",
+         "11.6",
+         "g/dL"
+        ],
+        "lines": [
+         11
+        ]
+       },
+       {
+        "cells": [
+         "TSH",
+         "2.1",
+         "mIU/L"
+        ],
+        "lines": [
+         12
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "Results"
+   },
+   {
+    "lines": [
+     14
+    ],
+    "passages": [
+     {
+      "docId": "4d5fa99380e8",
+      "id": "4d5fa99380e8:2:0",
+      "lines": [
+       14
+      ],
+      "section": "Impression",
+      "text": "Diabetes of pregnancy has gone."
+     },
+     {
+      "docId": "4d5fa99380e8",
+      "id": "4d5fa99380e8:2:1",
+      "lines": [
+       14
+      ],
+      "section": "Impression",
+      "text": "Probable postnatal depression."
+     }
+    ],
+    "tables": [],
+    "title": "Impression"
+   },
+   {
+    "lines": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "passages": [
+     {
+      "docId": "4d5fa99380e8",
+      "id": "4d5fa99380e8:3:0",
+      "lines": [
+       16
+      ],
+      "section": "Plan",
+      "text": "Referred to the counsellor, first session this week."
+     },
+     {
+      "docId": "4d5fa99380e8",
+      "id": "4d5fa99380e8:3:1",
+      "lines": [
+       16
+      ],
+      "section": "Plan",
+      "text": "Husband and mother to take one night feed."
+     },
+     {
+      "docId": "4d5fa99380e8",
+      "id": "4d5fa99380e8:3:2",
+      "lines": [
+       17
+      ],
+      "section": "Plan",
+      "text": "Yearly blood sugar test for life."
+     },
+     {
+      "docId": "4d5fa99380e8",
+      "id": "4d5fa99380e8:3:3",
+      "lines": [
+       18
+      ],
+      "section": "Plan",
+      "text": "Next appointment: 30 November 2026."
+     },
+     {
+      "docId": "4d5fa99380e8",
+      "id": "4d5fa99380e8:3:4",
+      "lines": [
+       19
+      ],
+      "section": "Plan",
+      "text": "Dr. P. Pretend"
+     }
+    ],
+    "tables": [],
+    "title": "Plan"
+   }
+  ],
+  "title": "Postnatal visit note"
+ }
+]

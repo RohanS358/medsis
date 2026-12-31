@@ -1,0 +1,116 @@
+[
+ {
+  "by": "Lakeshore Pretend Cancer Center",
+  "date": "2026-08-10",
+  "icon": "doctor",
+  "id": "424e647ac39d-7-0",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "424e647ac39d",
+    "kind": "paper",
+    "lines": [
+     7
+    ],
+    "quote": "Plain moisturizer twice a day."
+   }
+  ],
+  "text": "Plain moisturizer twice a day."
+ },
+ {
+  "by": "Lakeshore Pretend Cancer Center",
+  "date": "2026-08-10",
+  "icon": "doctor",
+  "id": "424e647ac39d-7-1",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "424e647ac39d",
+    "kind": "paper",
+    "lines": [
+     7
+    ],
+    "quote": "No sun on the area for a year."
+   }
+  ],
+  "text": "No sun on the area for a year."
+ },
+ {
+  "by": "Dr. O. Mirage",
+  "date": "2026-03-26",
+  "icon": "doctor",
+  "id": "ddc9688c335a-18-0",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "ddc9688c335a",
+    "kind": "paper",
+    "lines": [
+     18
+    ],
+    "quote": "Cycle 2 delayed by one week."
+   }
+  ],
+  "text": "Cycle 2 delayed by one week."
+ },
+ {
+  "by": "Dr. O. Mirage",
+  "date": "2026-03-26",
+  "icon": "doctor",
+  "id": "ddc9688c335a-18-1",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "ddc9688c335a",
+    "kind": "paper",
+    "lines": [
+     18
+    ],
+    "quote": "Filgrastim injections after every later cycle."
+   }
+  ],
+  "text": "Filgrastim injections after every later cycle."
+ },
+ {
+  "by": "Lakeshore Pretend Cancer Center, Infusion",
+  "date": "2026-03-09",
+  "icon": "doctor",
+  "id": "d6d2b8a203e9-20-1",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "d6d2b8a203e9",
+    "kind": "paper",
+    "lines": [
+     20
+    ],
+    "quote": "Hair loss starts in about 2 to 3 weeks."
+   }
+  ],
+  "text": "Hair loss starts in about 2 to 3 weeks."
+ },
+ {
+  "by": "Lakeshore Pretend Cancer Center, Infusion",
+  "date": "2026-03-09",
+  "icon": "doctor",
+  "id": "d6d2b8a203e9-20-2",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "d6d2b8a203e9",
+    "kind": "paper",
+    "lines": [
+     20
+    ],
+    "quote": "Next cycle: 03/30/2026."
+   }
+  ],
+  "text": "Next cycle: 03/30/2026."
+ }
+]

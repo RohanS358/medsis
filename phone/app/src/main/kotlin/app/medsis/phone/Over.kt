@@ -68,13 +68,16 @@ class Over : Service(), LifecycleOwner, SavedStateRegistryOwner {
         try { getSystemService(WindowManager::class.java).addView(view, at) } catch (_: RuntimeException) { view = null; stopSelf() }
         return START_NOT_STICKY
     }
-    private fun done(slot: String, day: String) { Buzz.still(this); sendBroadcast(Intent(this, Bell::class.java).setAction("done").putExtra("key", "dose:$day:$slot").putExtra("what", slot).putExtra("day", day)); leave() }
-    private fun later(slot: String, day: String, until: String) { Buzz.still(this); Home.get(this).later("dose:$day:$slot", until); Alerts.quiet(this, "dose:$day:$slot"); leave() }
+    /** Felt and heard together. */
+    private fun beat() { Buzz.heart(this); Sounds.ring(this) }
+    private fun quiet() { Buzz.still(this); Sounds.still() }
+    private fun done(slot: String, day: String) { quiet(); sendBroadcast(Intent(this, Bell::class.java).setAction("done").putExtra("key", "dose:$day:$slot").putExtra("what", slot).putExtra("day", day)); leave() }
+    private fun later(slot: String, day: String, until: String) { quiet(); Home.get(this).later("dose:$day:$slot", until); Alerts.quiet(this, "dose:$day:$slot"); leave() }
 
     @Composable private fun Card(seen: MutableTransitionState<Boolean>, slot: String, day: String) {
         LaunchedEffect(Unit) { delay(LATE * 60_000L); leave() }
         // The heart beats while the card stands there. After two minutes it only comes back now and then: an hour without a pause would empty the battery, and nobody may be near.
-        LaunchedEffect(Unit) { try { Buzz.heart(this@Over); delay(Buzz.BEATING); while (true) { Buzz.still(this@Over); delay(Buzz.AGAIN); Buzz.heart(this@Over); delay(Buzz.SHORT) } } finally { Buzz.still(this@Over) } }
+        LaunchedEffect(Unit) { try { beat(); delay(Buzz.BEATING); while (true) { quiet(); delay(Buzz.AGAIN); beat(); delay(Buzz.SHORT) } } finally { quiet() } }
         LaunchedEffect(seen.isIdle, seen.currentState) { if (seen.isIdle && !seen.currentState) stopSelf() }
         var choose by remember { mutableStateOf(false) }
         val m = remember { Home.get(this@Over) }
@@ -82,14 +85,14 @@ class Over : Service(), LifecycleOwner, SavedStateRegistryOwner {
         AnimatedVisibility(seen, enter = slideInVertically(bounce) { -it * 2 } + fadeIn(), exit = slideOutVertically { -it * 2 } + fadeOut()) {
             Surface(Modifier.padding(16.dp).fillMaxWidth().soft(RoundedCornerShape(26.dp), 12.dp), RoundedCornerShape(26.dp), colours.raised, colours.ink) {
                 Column(Modifier.padding(18.dp), Arrangement.spacedBy(14.dp)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) { Tablets(m.now.slots.find { it.id == slot }?.medicines ?: emptyList(), 52.dp); m.now.slots.find { it.id == slot }.let { s -> Column(Modifier.weight(1f)) { Text("Time for ${s?.called ?: "your medicine"}", style = Type.title); if (s != null) Small(s.small) } }; Round(Icons.bell, "Remind me later", false, 46.dp) { choose = !choose; Buzz.still(this@Over) }; Round(Icons.check, "I took it", size = 56.dp) { done(slot, day) } }
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) { Tablets(m.now.slots.find { it.id == slot }?.medicines ?: emptyList(), 52.dp); m.now.slots.find { it.id == slot }.let { s -> Column(Modifier.weight(1f)) { Text("Time for ${s?.called ?: "your medicine"}", style = Type.title); if (s != null) Small(s.small) } }; Round(Icons.bell, "Remind me later", false, 46.dp) { choose = !choose; quiet() }; Round(Icons.check, "I took it", size = 56.dp) { done(slot, day) } }
                     AnimatedVisibility(choose) { LaterChoices(m.at(), m.latest("dose:$day:$slot")) { later(slot, day, it) } }
                 }
             }
         }
     }
     private fun remove() { view?.let { runCatching { getSystemService(WindowManager::class.java).removeView(it) } }; view = null }
-    override fun onDestroy() { Buzz.still(this); remove(); shown = ""; leave = {}; one = null; life.currentState = Lifecycle.State.DESTROYED; super.onDestroy() }
+    override fun onDestroy() { quiet(); remove(); shown = ""; leave = {}; one = null; life.currentState = Lifecycle.State.DESTROYED; super.onDestroy() }
 
     companion object {
         private var one: Over? = null
@@ -98,6 +101,6 @@ class Over : Service(), LifecycleOwner, SavedStateRegistryOwner {
         fun can(c: Context) = Alerts.canDraw(c) && !Alerts.busy(c) && !MainActivity.open
         fun show(c: Context, n: Notice, day: String) { if (!can(c)) return; try { c.startForegroundService(Intent(c, Over::class.java).putExtra("slot", n.slot).putExtra("day", day)) } catch (_: IllegalStateException) {} }
         /** Ticked somewhere else, for example in the app or on the laptop. */
-        fun answered(slot: String) { if (shown == slot) { one?.let(Buzz::still); leave() } }
+        fun answered(slot: String) { if (shown == slot) { one?.quiet(); leave() } }
     }
 }

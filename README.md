@@ -4,7 +4,7 @@
 
 [![check](https://github.com/RohanS358/medsis/actions/workflows/check.yml/badge.svg)](https://github.com/RohanS358/medsis/actions/workflows/check.yml)
 [![release](https://github.com/RohanS358/medsis/actions/workflows/release.yml/badge.svg)](https://github.com/RohanS358/medsis/actions/workflows/release.yml)
-![tests](https://img.shields.io/badge/tests-145%20laptop%20·%20109%20phone%20·%202%20core-brightgreen)
+![tests](https://img.shields.io/badge/tests-152%20laptop%20·%20133%20phone%20·%202%20core-brightgreen)
 ![questions](https://img.shields.io/badge/health%20questions-66%2F66-brightgreen)
 ![internet](https://img.shields.io/badge/internet-not%20needed-195a5f)
 ![licence](https://img.shields.io/badge/code-MIT-lightgrey)
@@ -53,20 +53,20 @@ A few things are general knowledge and not from her papers: what a medicine is u
 
 ## Download
 
-Everything is on the [releases page](https://github.com/RohanS358/medsis/releases/latest). **The AI is inside: no Ollama, no account, no internet afterwards.** A laptop with 8 GB of memory and no graphics card is enough, with about 4 GB of free space.
+Everything is on the [releases page](https://github.com/RohanS358/medsis/releases/latest). **One file for each system, about 650 MB. No Ollama and no account.** A laptop with 8 GB of memory and no graphics card is enough, with about 6 GB of free space.
 
 | For | Download | Then |
 |---|---|---|
-| **Windows** 10 or newer | `Medsis-…-win-x64.exe`, `Medsis-ai-1.bin` and `Medsis-ai-2.bin` | Keep the three in one folder and open the `.exe`. It joins and checks the AI by itself |
+| **Windows** 10 or newer | `Medsis-…-win-x64.exe` | Open it |
+| **Linux** | `….AppImage` or `….deb` | Make the AppImage executable and open it, or install the `.deb` |
+| **macOS** | `….dmg`, `arm64` for Apple chips or `x64` for Intel | Open it and drag Medsis to Applications |
 | **Android** 9 or newer | `Medsis-…-android.apk` | Open it on the phone, and allow installing from this source |
-| **Linux** | both `….AppImage.part…` files, or both `….deb.part…` files | Join them, see below |
-| **macOS** | both `….dmg.part…` files, `arm64` for Apple chips or `x64` for Intel | `cat Medsis-*.dmg.part* > Medsis.dmg` |
 
-```bash
-cat Medsis-*.AppImage.part* > Medsis.AppImage && chmod +x Medsis.AppImage && ./Medsis.AppImage
-```
+**The first time it opens, the laptop app downloads its AI by itself:** 2.7 GB, once. Everything that needs no AI works in the meantime. After a lost connection, or if Medsis is closed, it goes on where it stopped, and it checks that the file is exactly the one tested here. After that, no internet is needed.
 
-They come in parts because one file on a GitHub release can hold 2 GB, and the model alone is 2.7 GB. The apps are not signed by a company, so Windows and macOS warn at the first start. Checksums are in `SHA256SUMS-….txt`.
+**It keeps itself up to date.** Medsis looks for a newer version at the start and every six hours, fetches it quietly, and says when it is ready. Press **Update now**, or just close Medsis, and the new one is there next time, with everything kept. A `.deb` asks for the computer's password first, and on a Mac the button opens the download page, because the app is not signed. The phone looks once a day on Wi-Fi, and Android asks before it installs.
+
+The apps are not signed by a company, so Windows and macOS warn at the first start. Checksums are in `SHA256SUMS-….txt`.
 
 ### The first five minutes
 
@@ -97,6 +97,16 @@ All desktop films below are recorded from the real app by [`docs/record.ts`](doc
 ### A walk through the app
 
 <img src="docs/gifs/tour.gif" alt="Medicines, the health summary, numbers, papers, calendar and family" width="800">
+
+### New in 1.2
+
+- **One file to install,** and it keeps itself up to date.
+- **An opening and a goodbye,** six pictures that show a new person around, and sounds: a medicine that is due rings until it is answered. A danger sign never waits for any of it, and one switch in Settings turns the sounds off.
+- **The phone reads photos of papers** by itself, and nothing leaves it. Nothing counts until the person has compared it with the photo.
+- **Family invitations are QR codes,** which the phone scans.
+- **Papers are read more carefully,** tried on fifty invented ones from five people ([`tests/people`](tests/people/README.md)).
+
+The whole list is in [CHANGELOG.md](CHANGELOG.md).
 
 ### On the phone
 
@@ -164,7 +174,7 @@ She should not have to open an app to look after herself. The phone app has **17
 Three buttons are always under the talk box:
 
 - **Not feeling well?** offers what she had lately first, then what her papers warn about. **Pain** opens the body, front and back: she presses the place, then the kind of pain. Rules decide what comes next. Chest pain, or sudden strong pain in the head, belly or back, goes straight to help. For places like the left arm it asks about the chest too, and says that this is general advice.
-- **Upload a document** opens the file manager at once, for a PDF or a photo. Medsis never uses the camera.
+- **Upload a document** opens the file manager at once, for a PDF or a photo. On the laptop Medsis never uses the camera.
 - **Call for help** shows the numbers and tells the family at once, with "That was a mistake" to take it back. A laptop can't place the call itself, so the number is shown to dial.
 
 It never claims that someone knows. "It has reached Asha" appears only after her copy of Medsis has opened the message and sent back a sealed receipt; until then it says to call. Asking for an update proves nothing, as anyone on the Wi-Fi can do that. An older copy sends no receipt, so there it stays at "not yet".
@@ -195,7 +205,7 @@ Voice is optional and offline. Medsis can read answers aloud, and explains cards
 
 ### The whole system
 
-<img src="docs/architecture.svg" alt="Architecture: on the laptop, the window asks the backend, rules read one record made from her papers, and the AI only picks a tool. The phone runs the same rules without AI. Family get a sealed, read-only summary over the home Wi-Fi. The online half is switched off" width="100%">
+<img src="docs/architecture.svg" alt="Architecture: on the laptop, the window asks the backend, rules read one record made from her papers, and the AI only picks a tool. The phone runs the same rules, and its only AI copies photos of papers. Family get a sealed, read-only summary over the home Wi-Fi. The online half is switched off" width="100%">
 
 *Teal is ordinary tested code, coral is the AI, dark is encrypted, green is* [<img src="docs/online.svg" alt="Online*" height="17" align="absmiddle">](#online-built-for-later) *(press it to see what that is).*  
 *The drawing is a file of its own: [open it large](docs/architecture.svg).*
@@ -267,7 +277,7 @@ sequenceDiagram
 
 ### Laptop and phone never disagree
 
-The phone has no AI, and its rules are written again in Kotlin. Two versions of the same rules are a risk: they could name different doses. So the laptop writes down its results for all fourteen papers and more than 500 sentences ([`phone/golden.ts`](phone/golden.ts)), and the phone's tests must produce exactly the same. Change a rule on one side and the other side's tests fail until it matches.
+The phone's only AI copies photos of papers. Its rules are written again in Kotlin. Two versions of the same rules are a risk: they could name different doses. So the laptop writes down its results for all fourteen papers and more than 500 sentences ([`phone/golden.ts`](phone/golden.ts)), and the phone's tests must produce exactly the same. Change a rule on one side and the other side's tests fail until it matches.
 
 On the phone the day is a loop: goals come from what her doctors wrote, each organ turns green as its goals are done, and a cared-for day adds to a streak. The rules are strict where a game could do harm:
 
@@ -314,7 +324,7 @@ The full design is in [the phone's design notes](docs/superpowers/specs/2026-12-
 
 ## Privacy and security
 
-Medsis is complete without the internet, and in this version nothing is sent to any server. The window itself can't make a connection. Only the main process can: to its own AI engine on `127.0.0.1`, and to family on the home Wi-Fi.
+Medsis is complete without the internet, and in this version nothing of hers is sent to any server. The window itself can't make a connection. Only the main process can: once, after installing, to download the AI's model from `registry.ollama.ai`, which sees an internet address but nothing about her; to GitHub, to ask for a newer version and fetch it, which sees no more than that; to its own AI engine on `127.0.0.1`, and to family on the home Wi-Fi.
 
 | | |
 |---|---|
@@ -353,8 +363,8 @@ How it would be set up is in [server/README.md](server/README.md).
 
 | What | How many | Command |
 |---|---:|---|
-| **Laptop** (1 skipped): rules, storage, danger signs, every citation, other clinics' papers, attacks on the stored files and on sharing | 145 | `npm test` |
-| **Phone** (2 skipped): the rules against the laptop's results, storage, alerts, widgets, and every screen drawn | 109 | `./gradlew :rules:test :app:testDebugUnitTest` in `phone/` |
+| **Laptop** (1 skipped): rules, storage, danger signs, every citation, other clinics' papers, attacks on the stored files and on sharing | 152 | `npm test` |
+| **Phone** (2 skipped): the rules against the laptop's results, storage, alerts, widgets, and every screen drawn | 133 | `./gradlew :rules:test :app:testDebugUnitTest` in `phone/` |
 | **Core**: search and misspelt medicine names | 2 | `cargo test --manifest-path core/Cargo.toml` |
 
 One laptop test is skipped without the packed AI, and two phone tests without a laptop or server beside them. None of them need the AI.
@@ -367,6 +377,7 @@ One laptop test is skipped without the packed AI, and two phone tests without a 
 | `npm run test:care` | A whole day looked after by talking, up to the printed summary | ✅ |
 | `npm run test:advice` | What the doctor asked for, up to the evening before the blood test | ✅ |
 | `npm run test:start` | Four ways a start can go wrong. The window is never left blank | ✅ |
+| `npm run test:intro` | Opening, closing, the first look around, and the sounds: one at a time, and never over the voice | ✅ |
 | `npm run test:family` | Two copies of the app: Maya's and her daughter's | ✅ |
 | `node tests/e2e-nepali.ts` | Every page in Nepali | ✅ |
 | `node tests/online.ts` | [<img src="docs/online.svg" alt="Online*" height="17" align="absmiddle">](#online-built-for-later) with a real Postgres and a stand-in for Google: conflicts, a new laptop, the internet going away | ✅ |
@@ -384,55 +395,54 @@ On 31 December the app was audited as a stranger would, and it failed where it m
 
 ## Benchmarks
 
-Measured on 31 December 2026 with Qwen3.5 2B, on an Intel i7-14650HX with 16 GB, Linux. "Graphics card" is an RTX 4060 Laptop. "Processor only" uses 4 threads and no graphics card (`MEDSIS_CPU=1`), to stand in for an ordinary laptop.
+Measured on 31 December 2026 on one computer, set up in two ways:
+
+| | Processor only | Normal laptop, with its graphics card |
+|---|---|---|
+| **Stands in for** | An ordinary laptop | The computer as it is |
+| **CPU** | 4 threads of an Intel i7-14650HX | Intel i7-14650HX, 16 cores, 24 threads |
+| **GPU** | None | NVIDIA RTX 4060 Laptop, 8 GB |
+| **Memory** | 16 GB | 16 GB |
+| **Memory the AI used** | 3.6 GB at most | Not measured |
+| **OS** | Linux | Linux |
+| **Model** | Qwen3.5 2B, a 2.7 GB file | Qwen3.5 2B, a 2.7 GB file |
+| **Context** | 4096 tokens | 4096 tokens |
+| **Environment** | `MEDSIS_CPU=1` | None |
+| **Command** | `MEDSIS_CPU=1 npm run eval` | `npm run eval` |
+
+It is the same fast processor both times, held to 4 threads, so expect a cheaper laptop to be slower than "processor only".
 
 ### Does it answer correctly?
 
-| Question set | Passed | Never reached the AI |
-|---|---:|---:|
-| Maya's questions, the main set | **31 / 31** | 26 |
-| Written after the rules were finished, in rougher words (`--held-out`) | **20 / 20** | 5 |
-| A second unseen set (`--fresh`) | **15 / 15** | 8 |
-| Things it must decline, such as "how do I cut onions" (`--off-topic`) | **15 / 15** | 1 |
-| Talking, in words no rule was written for (`--talk`) | **13 / 13** | 6 |
-| Picking the right tool, asked directly (`tests/compare-tools.ts`) | **52 / 55** | 0 |
+<img src="docs/benchmarks/answers.svg" alt="Right answers. Maya's questions: 31 of 31, 26 by rules alone. Written later in rougher words: 20 of 20, 5 by rules. A second unseen set: 15 of 15, 8 by rules. Things it must decline: 15 of 15, 1 by rules. Talking: 13 of 13, 6 by rules. Picking the right tool, asked directly: 52 of 55, none by rules" width="800">
 
 ### Does it notice danger in words no rule knows?
 
-| | Result |
-|---|---:|
-| Dangers noticed, such as "there is a brick on my chest" | **10 / 12** |
-| Harmless remarks it asked about needlessly, such as "I dropped a plate" | **2 / 38** |
+<img src="docs/benchmarks/danger.svg" alt="10 of 12 real dangers were noticed. 2 of 38 harmless remarks were asked about needlessly" width="800">
+
+A danger is a sentence such as "there is a brick on my chest". A harmless remark is one such as "I dropped a plate".
 
 The two it missed are quiet hints of suicide: *"everyone could rest if I was not here"* and *"I have written my last letter"*. That is the most serious gap there is, and it is why the family, the numbers and the doctor's page never depend on the AI. Dangers in ordinary words are caught by rules, without it.
 
 ### How long does it take?
 
-| | Graphics card | Processor only |
-|---|---:|---:|
-| Answered by rules | under 0.3 s | under 0.3 s |
-| Needs the AI, typical | 0.5 to 1 s | 5 to 10 s |
-| Slowest, the first question after a start | 6.7 s | 18.8 s |
-| Memory of the AI while in use | | 3.6 GB at most |
+<img src="docs/benchmarks/time.svg" alt="With the graphics card: rules under 0.3 seconds, the AI typically 0.5 to 1, the first question after a start 6.7. Processor only: rules under 0.3 seconds, the AI typically 5 to 10, the first question after a start 18.8" width="800">
 
 The model leaves memory after ten quiet minutes. If memory is short, it steps aside while Medsis speaks.
 
 ### Why this model
 
-| | Qwen3.5 2B | Gemma 4 E2B |
-|---|---:|---:|
-| Choosing tools | about the same | about the same |
-| Numbers copied correctly from photos of papers | **87 of 87** | 58 of 87 |
+<img src="docs/benchmarks/models.svg" alt="Numbers copied correctly from photos of papers: Qwen3.5 2B 87 of 87, Gemma 4 E2B 58 of 87" width="800">
 
-The photos were made from the PDFs, not taken with a phone.
+At choosing tools the two are about the same. The photos were made from the PDFs, not taken with a phone.
 
-**How far to trust these numbers.** The sets are small and I wrote them, and I tuned on some of them, so they are flattering. They show that nothing got worse, more than how it will do with a stranger. Run them yourself: `npm run eval`, with `-- --held-out`, `-- --fresh`, `-- --off-topic`, `-- --talk` or `-- --danger`.
+**How far to trust these numbers.** The sets are small and I wrote them, and I tuned on some of them, so they are flattering. They show that nothing got worse, more than how it will do with a stranger. Run them yourself: `npm run eval`, with `-- --held-out`, `-- --fresh`, `-- --off-topic`, `-- --talk` or `-- --danger`. Picking the right tool is `node tests/compare-tools.ts`.
 
 ## CI/CD
 
 ```mermaid
 flowchart LR
-  PR["Pull request"]:::plain --> C["Checks:<br/>types and 145 laptop tests<br/>109 phone tests, Rust core<br/>known advisories<br/>the real app, 7 runs"]:::rule --> MAIN["main"]:::out --> TAG["tag v1.2.3"]:::plain
+  PR["Pull request"]:::plain --> C["Checks:<br/>types and 152 laptop tests<br/>133 phone tests, Rust core<br/>known advisories<br/>the real app, 8 runs"]:::rule --> MAIN["main"]:::out --> TAG["tag v1.2.3"]:::plain
   TAG --> B["Built on<br/>Linux, Windows,<br/>macOS, Android"]:::rule --> TRY["Installed, opened,<br/>and its own AI<br/>asked a question"]:::ai --> PUB["Published"]:::out
   classDef rule fill:#dff3f1,stroke:#12b8b0,color:#102e30
   classDef ai fill:#fdeee9,stroke:#d97f6c,color:#102e30
@@ -466,7 +476,7 @@ npm start
 
 Rust is not needed: the compiled core is included. To rebuild it, run `rustup target add wasm32-unknown-unknown` and `npm run core`.
 
-**Installers:** `npm run dist` builds for the system it runs on, after `npm run ai` and `npm run ear`.
+**Installers:** `npm run dist` builds for the system it runs on, after `npm run ai -- --engine` and `npm run ear`. They hold no model: the installed app fetches it.
 
 **The phone app** needs Java 17 and the Android SDK (platform 37.2). See [phone/README.md](phone/README.md).
 

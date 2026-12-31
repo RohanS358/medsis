@@ -1,0 +1,233 @@
+[
+ {
+  "by": "Dr. G. Phantom",
+  "date": "2026-06-08",
+  "icon": "doctor",
+  "id": "e0be3b5f995c-13-0",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "e0be3b5f995c",
+    "kind": "paper",
+    "lines": [
+     13
+    ],
+    "quote": "Liver test every two weeks for two months."
+   }
+  ],
+  "text": "Liver test every two weeks for two months."
+ },
+ {
+  "by": "Dr. G. Phantom",
+  "date": "2026-06-08",
+  "icon": "doctor",
+  "id": "e0be3b5f995c-13-1",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "e0be3b5f995c",
+    "kind": "paper",
+    "lines": [
+     13
+    ],
+    "quote": "Weigh monthly."
+   }
+  ],
+  "text": "Weigh monthly."
+ },
+ {
+  "by": "Dr. G. Phantom",
+  "date": "2026-06-08",
+  "icon": "doctor",
+  "id": "e0be3b5f995c-14-2",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "e0be3b5f995c",
+    "kind": "paper",
+    "lines": [
+     14
+    ],
+    "quote": "Dr. G. Phantom"
+   }
+  ],
+  "text": "Dr. G. Phantom"
+ },
+ {
+  "by": "Dr. G. Phantom",
+  "date": "2026-05-19",
+  "icon": "doctor",
+  "id": "deaef4d74654-15-0",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "deaef4d74654",
+    "kind": "paper",
+    "lines": [
+     15
+    ],
+    "quote": "Medicines will be given back one at a time, with a liver test between each."
+   }
+  ],
+  "text": "Medicines will be given back one at a time, with a liver test between each."
+ },
+ {
+  "by": "Dr. G. Phantom",
+  "date": "2026-05-19",
+  "icon": "doctor",
+  "id": "deaef4d74654-15-1",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "deaef4d74654",
+    "kind": "paper",
+    "lines": [
+     15,
+     16
+    ],
+    "quote": "Do not restart the old packets at home."
+   }
+  ],
+  "text": "Do not restart the old packets at home."
+ },
+ {
+  "by": "Dr. G. Phantom",
+  "date": "2026-05-19",
+  "icon": "doctor",
+  "id": "deaef4d74654-16-2",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "deaef4d74654",
+    "kind": "paper",
+    "lines": [
+     16
+    ],
+    "quote": "Pyrazinamide will not be used again."
+   }
+  ],
+  "text": "Pyrazinamide will not be used again."
+ },
+ {
+  "by": "District Example Hospital, TB Clinic",
+  "date": "2026-03-18",
+  "icon": "doctor",
+  "id": "7c254c363e36-12-0",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "7c254c363e36",
+    "kind": "paper",
+    "lines": [
+     12
+    ],
+    "quote": "Swallow the tablets in front of your treatment supporter every day."
+   }
+  ],
+  "text": "Swallow the tablets in front of your treatment supporter every day."
+ },
+ {
+  "by": "District Example Hospital, TB Clinic",
+  "date": "2026-03-18",
+  "icon": "doctor",
+  "id": "7c254c363e36-13-1",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "7c254c363e36",
+    "kind": "paper",
+    "lines": [
+     13
+    ],
+    "quote": "Urine turns orange."
+   }
+  ],
+  "text": "Urine turns orange."
+ },
+ {
+  "by": "District Example Hospital, TB Clinic",
+  "date": "2026-03-18",
+  "icon": "doctor",
+  "id": "7c254c363e36-14-3",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "7c254c363e36",
+    "kind": "paper",
+    "lines": [
+     14
+    ],
+    "quote": "Come at once for yellow eyes, vomiting, or trouble seeing colours."
+   }
+  ],
+  "text": "Come at once for yellow eyes, vomiting, or trouble seeing colours."
+ },
+ {
+  "by": "District Example Hospital, TB Clinic",
+  "date": "2026-03-18",
+  "icon": "doctor",
+  "id": "7c254c363e36-16-5",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "7c254c363e36",
+    "kind": "paper",
+    "lines": [
+     16
+    ],
+    "quote": "Wear a mask for the first 2 weeks."
+   }
+  ],
+  "text": "Wear a mask for the first 2 weeks."
+ },
+ {
+  "by": "District Example Hospital, TB Clinic",
+  "date": "2026-03-18",
+  "icon": "doctor",
+  "id": "7c254c363e36-16-6",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "7c254c363e36",
+    "kind": "paper",
+    "lines": [
+     16
+    ],
+    "quote": "Test family at home."
+   }
+  ],
+  "text": "Test family at home."
+ },
+ {
+  "by": "District Example Hospital, TB Clinic",
+  "date": "2026-03-18",
+  "habit": "drink",
+  "icon": "water",
+  "id": "7c254c363e36-15-4",
+  "kind": "habit",
+  "more": "",
+  "own": false,
+  "refs": [
+   {
+    "docId": "7c254c363e36",
+    "kind": "paper",
+    "lines": [
+     15
+    ],
+    "quote": "No alcohol."
+   }
+  ],
+  "text": "No alcohol."
+ }
+]

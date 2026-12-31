@@ -1,5 +1,5 @@
-# A tag such as v1.2.3 builds both apps with the AI inside, tries each one, and only then publishes the release.
-# By hand it does the same and keeps the release as a draft. Each desktop build fetches about 4.6 GB.
+# A tag such as v1.2.3 builds both apps, tries each one (the desktop app fetches its AI by itself), and only then publishes the release.
+# By hand it does the same and keeps the release as a draft. Each desktop build fetches about 4.6 GB, 2.7 of them by the installed app.
 name: release
 on:
   push:
@@ -65,7 +65,7 @@ jobs:
       - if: env.WANTED == 'true' && runner.os == 'macOS'
         run: npm install --no-save --force sherpa-onnx-darwin-x64@1.13.8 sherpa-onnx-darwin-arm64@1.13.8
       - if: env.WANTED == 'true'
-        run: npm test && npm run ear && npm run ai && npm run dist -- --publish never && ls -l dist && df -h .
+        run: npm test && npm run ear && npm run ai -- --engine && npm run dist -- --publish never && ls -l dist && df -h .
         env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
       - if: env.WANTED == 'true'
         name: Try it as it will be installed
@@ -75,17 +75,15 @@ jobs:
             Windows) dir="$(cygpath -w "$RUNNER_TEMP")\\Medsis"; powershell -Command "Start-Process -Wait -FilePath (Get-Item dist/*.exe).FullName -ArgumentList '/S','/D=$dir'"; npm run test:package -- "$dir" ;;
             macOS) npm run test:package -- dist/mac-arm64 ;;
           esac
-      # A file on a release can hold 2 GB at most.
+      # One file for each system. A file on a release can hold 2 GB at most, so a bigger one stops the release.
       - if: env.WANTED == 'true'
-        name: Split and add to the draft
+        name: Add to the draft
         env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ needs.draft.outputs.tag }}' }
         run: |
-          cd dist; rm -rf ./*-unpacked ./mac ./mac-arm64 ./*.blockmap ./*.yml ./*.yaml
+          cd dist; rm -rf ./*-unpacked ./mac ./mac-arm64 ./builder-*.y*ml # latest*.yml and the .blockmap files are for the updates
           sum() { if command -v sha256sum > /dev/null; then sha256sum "$@"; else shasum -a 256 "$@"; fi; }
-          sum Medsis-* | sed 's/ \*/  /' > "SHA256SUMS-${{ matrix.name }}.txt"
-          for f in Medsis-*; do
-            if [ "$(wc -c < "$f")" -gt 2000000000 ]; then split -b 1900000000 "$f" "$f.part"; rm "$f"; fi
-          done
+          sum $(ls Medsis-* | grep -v blockmap) | sed 's/ \*/  /' > "SHA256SUMS-${{ matrix.name }}.txt"
+          for f in Medsis-*; do if [ "$(wc -c < "$f")" -gt 2000000000 ]; then echo "$f is too big for one file"; exit 1; fi; done
           ls -l; gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber ./*
 
   phone:
@@ -101,6 +99,9 @@ jobs:
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with: { distribution: temurin, java-version: 17 }
       - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" > /dev/null || true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
+      - run: node ../get-eye.ts
       - run: ./gradlew --no-daemon :rules:test :app:testDebugUnitTest
       # Without a key it is still built, to show that it can be. See docs/RELEASING.md.
       - name: Build, and sign if there is a key

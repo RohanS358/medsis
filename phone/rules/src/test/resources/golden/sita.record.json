@@ -1,0 +1,448 @@
+{
+ "allergies": [],
+ "disagreements": [],
+ "listed": [],
+ "medicines": [
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. P. Pretend",
+     "date": "2026-07-20",
+     "how": "twice daily, not with the thyroid tablet",
+     "mg": 200,
+     "ref": {
+      "docId": "dd7157ef3af1",
+      "kind": "paper",
+      "lines": [
+       13
+      ],
+      "quote": "Ferrous sulphate; Dose: 200 mg; How often: Twice daily; Notes: Not with the thyroid tablet"
+     }
+    },
+    {
+     "action": "started",
+     "by": "Dr. S. Fictional",
+     "date": "2026-10-07",
+     "how": "twice daily x 3 months",
+     "mg": 200,
+     "ref": {
+      "docId": "d4130eb3aaf1",
+      "kind": "paper",
+      "lines": [
+       15
+      ],
+      "quote": "Tab. Ferrous sulphate 200 mg BD x 3 months"
+     }
+    }
+   ],
+   "how": "twice daily x 3 months",
+   "mg": 200,
+   "name": "Ferrous sulphate",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-07-20",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. P. Pretend",
+     "date": "2026-07-20",
+     "how": "75 mcg, once daily, was 50 mcg. Empty stomach",
+     "mg": null,
+     "ref": {
+      "docId": "dd7157ef3af1",
+      "kind": "paper",
+      "lines": [
+       12
+      ],
+      "quote": "Levothyroxine; Dose: 75 mcg; How often: Once daily; Notes: Was 50 mcg. Empty stomach"
+     }
+    },
+    {
+     "action": "started",
+     "by": "Dr. S. Fictional",
+     "date": "2026-10-07",
+     "how": "50 mcg once daily",
+     "mg": null,
+     "ref": {
+      "docId": "d4130eb3aaf1",
+      "kind": "paper",
+      "lines": [
+       14
+      ],
+      "quote": "Tab. Levothyroxine 50 mcg OD"
+     }
+    }
+   ],
+   "how": "50 mcg once daily",
+   "mg": null,
+   "name": "Levothyroxine",
+   "oldDoses": [],
+   "purpose": "for the thyroid",
+   "since": "2026-07-20",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. P. Pretend",
+     "date": "2026-07-20",
+     "how": "twice daily, with breakfast and dinner",
+     "mg": 500,
+     "ref": {
+      "docId": "dd7157ef3af1",
+      "kind": "paper",
+      "lines": [
+       11
+      ],
+      "quote": "Metformin; Dose: 500 mg; How often: Twice daily; Notes: With breakfast and dinner"
+     }
+    },
+    {
+     "action": "stopped",
+     "by": "Dr. S. Fictional",
+     "date": "2026-10-07",
+     "how": "",
+     "mg": null,
+     "ref": {
+      "docId": "d4130eb3aaf1",
+      "kind": "paper",
+      "lines": [
+       17
+      ],
+      "quote": "Metformin stopped after delivery."
+     }
+    }
+   ],
+   "how": "twice daily, with breakfast and dinner",
+   "mg": 500,
+   "name": "Metformin",
+   "oldDoses": [],
+   "purpose": "for blood sugar",
+   "since": "2026-10-07",
+   "status": "stopped"
+  },
+  {
+   "events": [
+    {
+     "action": "course",
+     "by": "Dr. S. Fictional",
+     "date": "2026-10-07",
+     "how": "three times daily x 5 days",
+     "mg": 400,
+     "ref": {
+      "docId": "d4130eb3aaf1",
+      "kind": "paper",
+      "lines": [
+       13
+      ],
+      "quote": "Tab. Ibuprofen 400 mg TDS x 5 days"
+     }
+    }
+   ],
+   "how": "three times daily x 5 days",
+   "mg": 400,
+   "name": "Ibuprofen",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-10-07",
+   "status": "finished"
+  },
+  {
+   "events": [
+    {
+     "action": "course",
+     "by": "Dr. S. Fictional",
+     "date": "2026-10-07",
+     "how": "four times daily x 5 days",
+     "mg": 1000,
+     "ref": {
+      "docId": "d4130eb3aaf1",
+      "kind": "paper",
+      "lines": [
+       12
+      ],
+      "quote": "Tab. Paracetamol 1000 mg QID x 5 days"
+     }
+    }
+   ],
+   "how": "four times daily x 5 days",
+   "mg": 1000,
+   "name": "Paracetamol",
+   "oldDoses": [],
+   "purpose": "for pain or fever",
+   "since": "2026-10-07",
+   "status": "finished"
+  }
+ ],
+ "series": [
+  {
+   "key": "bp",
+   "label": "Blood pressure",
+   "points": [
+    {
+     "date": "2026-02-20",
+     "ref": {
+      "docId": "eb4da4734956",
+      "kind": "paper",
+      "lines": [
+       7
+      ],
+      "quote": "BP: 108/68 mmHg"
+     },
+     "value": 108,
+     "value2": 68,
+     "where": "ANTENATAL BOOKING CARD"
+    },
+    {
+     "date": "2026-07-20",
+     "ref": {
+      "docId": "dd7157ef3af1",
+      "kind": "paper",
+      "lines": [
+       17
+      ],
+      "quote": "BP 116/74 mmHg, weight 61 kg."
+     },
+     "value": 116,
+     "value2": 74,
+     "where": "Visit note"
+    }
+   ],
+   "range": "",
+   "unit": "mmHg"
+  },
+  {
+   "key": "weight",
+   "label": "Weight",
+   "points": [
+    {
+     "date": "2026-02-20",
+     "ref": {
+      "docId": "eb4da4734956",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "Weight: 52 kg"
+     },
+     "value": 52,
+     "where": "ANTENATAL BOOKING CARD"
+    },
+    {
+     "date": "2026-07-20",
+     "ref": {
+      "docId": "dd7157ef3af1",
+      "kind": "paper",
+      "lines": [
+       17
+      ],
+      "quote": "BP 116/74 mmHg, weight 61 kg."
+     },
+     "value": 61,
+     "where": "Visit note"
+    }
+   ],
+   "range": "",
+   "unit": "kg"
+  },
+  {
+   "key": "glucose",
+   "label": "Fasting glucose",
+   "points": [
+    {
+     "date": "2026-06-29",
+     "flag": "H",
+     "ref": {
+      "docId": "7d6ba9b5ee36",
+      "kind": "paper",
+      "lines": [
+       7
+      ],
+      "quote": "Glucose, fasting; Value: 5.4 H; Units: mmol/L; Ref. Range: < 5.1"
+     },
+     "value": 5.4,
+     "where": "TEST REPORT"
+    },
+    {
+     "date": "2026-11-16",
+     "ref": {
+      "docId": "4d5fa99380e8",
+      "kind": "paper",
+      "lines": [
+       9
+      ],
+      "quote": "Glucose, fasting; Result: 4.8; Unit: mmol/L"
+     },
+     "value": 4.8,
+     "where": "Postnatal visit note"
+    }
+   ],
+   "range": "below 5.1",
+   "unit": "mmol/L"
+  },
+  {
+   "key": "hb",
+   "label": "Haemoglobin",
+   "points": [
+    {
+     "date": "2026-02-22",
+     "flag": "L",
+     "ref": {
+      "docId": "e0ff0d3b47a9",
+      "kind": "paper",
+      "lines": [
+       6
+      ],
+      "quote": "Haemoglobin; Result: 10.4 L; Unit: g/dL; Reference Range: 11.0 - 15.0"
+     },
+     "value": 10.4,
+     "where": "Lakeside Pretend Diagnostics"
+    },
+    {
+     "date": "2026-06-29",
+     "flag": "L",
+     "ref": {
+      "docId": "7d6ba9b5ee36",
+      "kind": "paper",
+      "lines": [
+       11
+      ],
+      "quote": "Haemoglobin; Value: 10.9 L; Units: g/dL; Ref. Range: 11.0 - 15.0"
+     },
+     "value": 10.9,
+     "where": "TEST REPORT"
+    },
+    {
+     "date": "2026-11-16",
+     "ref": {
+      "docId": "4d5fa99380e8",
+      "kind": "paper",
+      "lines": [
+       11
+      ],
+      "quote": "Haemoglobin; Result: 11.6; Unit: g/dL"
+     },
+     "value": 11.6,
+     "where": "Postnatal visit note"
+    }
+   ],
+   "range": "11.0 - 15.0",
+   "unit": "g/dL"
+  },
+  {
+   "key": "tsh",
+   "label": "TSH (thyroid)",
+   "points": [
+    {
+     "date": "2026-02-22",
+     "flag": "H",
+     "ref": {
+      "docId": "e0ff0d3b47a9",
+      "kind": "paper",
+      "lines": [
+       12
+      ],
+      "quote": "TSH; Result: 6.8 H; Unit: mIU/L; Reference Range: 0.1 - 4.0"
+     },
+     "value": 6.8,
+     "where": "Lakeside Pretend Diagnostics"
+    },
+    {
+     "date": "2026-06-29",
+     "flag": "H",
+     "ref": {
+      "docId": "7d6ba9b5ee36",
+      "kind": "paper",
+      "lines": [
+       10
+      ],
+      "quote": "TSH; Value: 4.4 H; Units: mIU/L; Ref. Range: 0.2 - 3.0"
+     },
+     "value": 4.4,
+     "where": "TEST REPORT"
+    },
+    {
+     "date": "2026-11-16",
+     "ref": {
+      "docId": "4d5fa99380e8",
+      "kind": "paper",
+      "lines": [
+       12
+      ],
+      "quote": "TSH; Result: 2.1; Unit: mIU/L"
+     },
+     "value": 2.1,
+     "where": "Postnatal visit note"
+    }
+   ],
+   "range": "0.2 - 3.0",
+   "unit": "mIU/L"
+  },
+  {
+   "key": "ferritin",
+   "label": "Ferritin (iron)",
+   "points": [
+    {
+     "date": "2026-02-22",
+     "flag": "L",
+     "ref": {
+      "docId": "e0ff0d3b47a9",
+      "kind": "paper",
+      "lines": [
+       9
+      ],
+      "quote": "Ferritin; Result: 9 L; Unit: ng/mL; Reference Range: 15 - 150"
+     },
+     "value": 9,
+     "where": "Lakeside Pretend Diagnostics"
+    }
+   ],
+   "range": "15 - 150",
+   "unit": "ng/mL"
+  },
+  {
+   "key": "platelets",
+   "label": "Platelets",
+   "points": [
+    {
+     "date": "2026-02-22",
+     "ref": {
+      "docId": "e0ff0d3b47a9",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "Platelet count; Result: 238; Unit: 10^9/L; Reference Range: 150 - 400"
+     },
+     "value": 238,
+     "where": "Lakeside Pretend Diagnostics"
+    }
+   ],
+   "range": "150 - 400",
+   "unit": "10^9/L"
+  }
+ ],
+ "upcoming": [
+  {
+   "date": "2026-11-30",
+   "id": "visit",
+   "note": "",
+   "ref": {
+    "docId": "4d5fa99380e8",
+    "kind": "paper",
+    "lines": [
+     18
+    ],
+    "quote": "Next appointment: 30 November 2026."
+   },
+   "title": "Visit to Dr. P. Pretend",
+   "when": "30 November 2026"
+  }
+ ],
+ "watches": []
+}

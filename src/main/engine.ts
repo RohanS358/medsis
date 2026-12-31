@@ -3,13 +3,14 @@ import { type ChildProcess, spawn, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync } from 'node:fs'
 import { createServer } from 'node:net'
 import { join } from 'node:path'
+import { hasModel } from './model.ts'
 
 const OS = process.platform === 'win32' ? 'win' : process.platform === 'darwin' ? 'mac' : 'linux'
 const freePort = () => new Promise<number>((yes, no) => { const s = createServer().on('error', no).listen(0, '127.0.0.1', () => { const { port } = s.address() as { port: number }; s.close(() => yes(port)) }) })
 
 export interface Engine { up(): Promise<string>; stop(): void }
 
-/** `dir` holds the engine and the model and may be read-only. `home` is where the engine keeps its few files of its own. Null if the AI was not packed in. */
+/** `dir` holds the engine and may be read-only. `home` is where the engine keeps its own few files, and the model, unless that is in `dir` too. Null if the engine was not packed in. */
 export function createEngine(dir: string, home: string, patience = 40000): Engine | null {
   const program = join(dir, OS, OS === 'win' ? 'ollama.exe' : OS === 'linux' ? 'bin/ollama' : 'ollama')
   if (!existsSync(program)) return null
@@ -21,7 +22,7 @@ export function createEngine(dir: string, home: string, patience = 40000): Engin
     mkdirSync(home, { recursive: true })
     // Settings meant for another Ollama on this computer must not reach this one.
     const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^OLLAMA_/i.test(k)))
-    const p = child = spawn(program, ['serve'], { stdio: 'ignore', windowsHide: true, env: { ...env, HOME: home, USERPROFILE: home, OLLAMA_HOST: host, OLLAMA_MODELS: join(dir, 'models'), OLLAMA_NOPRUNE: '1', OLLAMA_NO_CLOUD: '1' } })
+    const p = child = spawn(program, ['serve'], { stdio: 'ignore', windowsHide: true, env: { ...env, HOME: home, USERPROFILE: home, OLLAMA_HOST: host, OLLAMA_MODELS: join(hasModel(join(dir, 'models')) ? dir : home, 'models'), OLLAMA_NOPRUNE: '1', OLLAMA_NO_CLOUD: '1' } })
     let gone = false
     const ended = () => { gone = true; if (child === p) { child = null; running = null } } // the next question starts it again
     p.on('error', ended).on('exit', ended)

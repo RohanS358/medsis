@@ -1,0 +1,32 @@
+{
+ "slots": [
+  {
+   "food": [
+    "Calcium carbonate 500 mg"
+   ],
+   "id": "meal1",
+   "medicines": [
+    "Calcium carbonate 500 mg"
+   ],
+   "name": "With your first main meal",
+   "part": "morning",
+   "time": "08:30"
+  },
+  {
+   "food": [
+    "Calcium carbonate 500 mg"
+   ],
+   "id": "meal2",
+   "medicines": [
+    "Calcium carbonate 500 mg"
+   ],
+   "name": "With your second main meal",
+   "part": "evening",
+   "time": "19:00"
+  }
+ ],
+ "unclear": [
+  "Letrozole 2.5 mg once daily, 5 years",
+  "Vitamin D3 50 mcg, once daily"
+ ]
+}

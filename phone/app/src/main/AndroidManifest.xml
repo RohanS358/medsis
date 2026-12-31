@@ -24,18 +24,33 @@
     <!-- Sharing with family at home, and the online copy where there is one. Everything is locked before it leaves. -->
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- A newer Medsis: fetched on Wi-Fi, and put in by Android. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <uses-feature android:name="android.hardware.sensor.stepcounter" android:required="false" />
+    <!-- Only while scanning the QR code of an invitation, or taking a photo of a paper. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
     <uses-feature android:name="android.hardware.telephony" android:required="false" />
     <queries><package android:name="com.google.android.apps.healthdata" /></queries>
     <application android:label="Medsis" android:icon="@drawable/icon" android:theme="@style/Medsis" android:allowBackup="false" android:dataExtractionRules="@xml/no_backup" android:networkSecurityConfig="@xml/network" android:supportsRtl="true">
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
             <intent-filter><action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" /></intent-filter>
+            <!-- The QR code of an invitation, read by any scanner. -->
+            <intent-filter><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="medsis" android:host="join" /></intent-filter>
         </activity>
         <activity-alias android:name="WhyHealth" android:exported="true" android:permission="android.permission.START_VIEW_PERMISSION_USAGE" android:targetActivity=".MainActivity">
             <intent-filter><action android:name="android.intent.action.VIEW_PERMISSION_USAGE" /><category android:name="android.intent.category.HEALTH_PERMISSIONS" /></intent-filter>
         </activity-alias>
         <activity android:name=".LaterActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@style/Medsis.Over" />
+        <!-- ONNX Runtime, which runs the AI for photos, would report its use to Microsoft from the moment the app opens. Without this part it can not. -->
+        <provider android:name="ai.onnxruntime.TelemetryInitializer" android:authorities="${applicationId}.onnxruntime_telemetry_initializer" tools:node="remove" />
+        <!-- Lets the camera app put one picture of a paper into a folder of ours, and nothing else. -->
+        <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.photos" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/photos" /></provider>
+        <receiver android:name=".Updating" android:exported="false" />
         <receiver android:name=".Bell" android:exported="false">
             <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /><action android:name="android.intent.action.TIME_SET" /><action android:name="android.intent.action.TIMEZONE_CHANGED" /></intent-filter>
         </receiver>

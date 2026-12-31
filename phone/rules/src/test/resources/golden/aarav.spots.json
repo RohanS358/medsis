@@ -1,0 +1,75 @@
+[
+ {
+  "id": "lungs",
+  "label": "Lungs",
+  "mark": null,
+  "more": "11 months ago",
+  "refs": [
+   {
+    "docId": "3b17d93173c7",
+    "kind": "paper",
+    "lines": [
+     9
+    ],
+    "quote": "Asthma, moderate attack."
+   }
+  ],
+  "value": "Asthma, moderate attack"
+ },
+ {
+  "id": "heart",
+  "label": "Blood pressure",
+  "mark": null,
+  "more": "7 months ago",
+  "refs": [
+   {
+    "docId": "cb17a2551bcc",
+    "kind": "paper",
+    "lines": [
+     8
+    ],
+    "quote": "Pulse 148, oxygen 91 %, BP 84/50 mmHg"
+   }
+  ],
+  "series": {
+   "key": "bp",
+   "label": "Blood pressure",
+   "points": [
+    {
+     "date": "2026-05-30",
+     "ref": {
+      "docId": "cb17a2551bcc",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "Pulse 148, oxygen 91 %, BP 84/50 mmHg"
+     },
+     "value": 84,
+     "value2": 50,
+     "where": "EMERGENCY DEPARTMENT DISCHARGE SUMMARY"
+    }
+   ],
+   "range": "",
+   "unit": "mmHg"
+  },
+  "value": "84/50 mmHg"
+ },
+ {
+  "id": "ears",
+  "label": "Ears",
+  "mark": null,
+  "more": "4 months ago",
+  "refs": [
+   {
+    "docId": "1fbea87ec27e",
+    "kind": "paper",
+    "lines": [
+     5
+    ],
+    "quote": "Ear infection, right"
+   }
+  ],
+  "value": "Ear infection"
+ }
+]

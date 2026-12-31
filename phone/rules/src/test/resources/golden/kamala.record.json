@@ -1,0 +1,389 @@
+{
+ "allergies": [
+  {
+   "name": "Penicillin",
+   "reaction": "hives and throat swelling",
+   "ref": {
+    "docId": "e182ecf75fda",
+    "kind": "paper",
+    "lines": [
+     6
+    ],
+    "quote": "Penicillin (hives and throat swelling)"
+   }
+  }
+ ],
+ "disagreements": [],
+ "listed": [],
+ "medicines": [
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Lakeshore Pretend Cancer Center",
+     "date": "2026-09-01",
+     "how": "twice daily with food",
+     "mg": 500,
+     "ref": {
+      "docId": "5dc81df0078f",
+      "kind": "paper",
+      "lines": [
+       13
+      ],
+      "quote": "Calcium carbonate; Dose: 500 mg; How often: Twice daily with food"
+     }
+    }
+   ],
+   "how": "twice daily with food",
+   "mg": 500,
+   "name": "Calcium carbonate",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-09-01",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Lakeshore Pretend Cancer Center",
+     "date": "2026-09-01",
+     "how": "once daily, 5 years",
+     "mg": 2.5,
+     "ref": {
+      "docId": "5dc81df0078f",
+      "kind": "paper",
+      "lines": [
+       12
+      ],
+      "quote": "Letrozole; Dose: 2.5 mg; How often: Once daily; Duration: 5 years"
+     }
+    }
+   ],
+   "how": "once daily, 5 years",
+   "mg": 2.5,
+   "name": "Letrozole",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-09-01",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Lakeshore Pretend Cancer Center",
+     "date": "2026-09-01",
+     "how": "50 mcg, once daily",
+     "mg": null,
+     "ref": {
+      "docId": "5dc81df0078f",
+      "kind": "paper",
+      "lines": [
+       14
+      ],
+      "quote": "Vitamin D3; Dose: 50 mcg; How often: Once daily"
+     }
+    }
+   ],
+   "how": "50 mcg, once daily",
+   "mg": null,
+   "name": "Vitamin D3",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-09-01",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "course",
+     "by": "Lakeshore Pretend Medical Center",
+     "date": "2026-02-07",
+     "how": "every 6 hours if needed, for 5 days",
+     "mg": 650,
+     "ref": {
+      "docId": "e182ecf75fda",
+      "kind": "paper",
+      "lines": [
+       9
+      ],
+      "quote": "Acetaminophen; Dose: 650 mg; How often: Every 6 hours if needed; Notes: For 5 days"
+     }
+    }
+   ],
+   "how": "every 6 hours if needed, for 5 days",
+   "mg": 650,
+   "name": "Acetaminophen",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-02-07",
+   "status": "finished"
+  },
+  {
+   "events": [
+    {
+     "action": "course",
+     "by": "Lakeshore Pretend Cancer Center, Infusion",
+     "date": "2026-03-09",
+     "how": "once daily with breakfast, 3 days",
+     "mg": 4,
+     "ref": {
+      "docId": "d6d2b8a203e9",
+      "kind": "paper",
+      "lines": [
+       18
+      ],
+      "quote": "Dexamethasone; Dose: 4 mg; How often: Once daily with breakfast; Duration: 3 days"
+     }
+    }
+   ],
+   "how": "once daily with breakfast, 3 days",
+   "mg": 4,
+   "name": "Dexamethasone",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-03-09",
+   "status": "finished"
+  },
+  {
+   "events": [
+    {
+     "action": "course",
+     "by": "Lakeshore Pretend Cancer Center, Infusion",
+     "date": "2026-03-09",
+     "how": "twice daily, 3 days",
+     "mg": 8,
+     "ref": {
+      "docId": "d6d2b8a203e9",
+      "kind": "paper",
+      "lines": [
+       17
+      ],
+      "quote": "Ondansetron; Dose: 8 mg; How often: Twice daily; Duration: 3 days"
+     }
+    }
+   ],
+   "how": "twice daily, 3 days",
+   "mg": 8,
+   "name": "Ondansetron",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-03-09",
+   "status": "finished"
+  },
+  {
+   "events": [
+    {
+     "action": "course",
+     "by": "Lakeshore Pretend Medical Center",
+     "date": "2026-02-07",
+     "how": "every 6 hours if needed, for 3 days",
+     "mg": 50,
+     "ref": {
+      "docId": "e182ecf75fda",
+      "kind": "paper",
+      "lines": [
+       10
+      ],
+      "quote": "Tramadol; Dose: 50 mg; How often: Every 6 hours if needed; Notes: For 3 days, for strong pain only"
+     }
+    }
+   ],
+   "how": "every 6 hours if needed, for 3 days",
+   "mg": 50,
+   "name": "Tramadol",
+   "oldDoses": [],
+   "purpose": "",
+   "since": "2026-02-07",
+   "status": "finished"
+  }
+ ],
+ "series": [
+  {
+   "key": "bp",
+   "label": "Blood pressure",
+   "points": [
+    {
+     "date": "2026-03-09",
+     "ref": {
+      "docId": "d6d2b8a203e9",
+      "kind": "paper",
+      "lines": [
+       4
+      ],
+      "quote": "BP: 132/78 mmHg"
+     },
+     "value": 132,
+     "value2": 78,
+     "where": "CHEMOTHERAPY RECORD: CYCLE 1 OF 4"
+    },
+    {
+     "date": "2026-09-01",
+     "ref": {
+      "docId": "5dc81df0078f",
+      "kind": "paper",
+      "lines": [
+       4
+      ],
+      "quote": "BP 136/82 mmHg, weight 58 kg"
+     },
+     "value": 136,
+     "value2": 82,
+     "where": "Prescription and bone scan result"
+    }
+   ],
+   "range": "",
+   "unit": "mmHg"
+  },
+  {
+   "key": "weight",
+   "label": "Weight",
+   "points": [
+    {
+     "date": "2026-03-09",
+     "ref": {
+      "docId": "d6d2b8a203e9",
+      "kind": "paper",
+      "lines": [
+       3
+      ],
+      "quote": "Weight: 60.5 kg (133 lb)"
+     },
+     "value": 60.5,
+     "where": "CHEMOTHERAPY RECORD: CYCLE 1 OF 4"
+    },
+    {
+     "date": "2026-09-01",
+     "ref": {
+      "docId": "5dc81df0078f",
+      "kind": "paper",
+      "lines": [
+       4
+      ],
+      "quote": "BP 136/82 mmHg, weight 58 kg"
+     },
+     "value": 58,
+     "where": "Prescription and bone scan result"
+    }
+   ],
+   "range": "",
+   "unit": "kg"
+  },
+  {
+   "key": "hb",
+   "label": "Haemoglobin",
+   "points": [
+    {
+     "date": "2026-03-09",
+     "ref": {
+      "docId": "d6d2b8a203e9",
+      "kind": "paper",
+      "lines": [
+       13
+      ],
+      "quote": "Hemoglobin; Result: 12.4; Unit: g/dL; Reference Range: 12.0 - 16.0"
+     },
+     "value": 12.4,
+     "where": "CHEMOTHERAPY RECORD: CYCLE 1 OF 4"
+    },
+    {
+     "date": "2026-03-26",
+     "flag": "L",
+     "ref": {
+      "docId": "ddc9688c335a",
+      "kind": "paper",
+      "lines": [
+       15
+      ],
+      "quote": "Hemoglobin; On admission: 9.1 (L); At discharge: 9.3 (L)"
+     },
+     "value": 9.3,
+     "where": "Discharge summary"
+    }
+   ],
+   "range": "12.0 - 16.0",
+   "unit": "g/dL"
+  },
+  {
+   "key": "vitd",
+   "label": "Vitamin D",
+   "points": [
+    {
+     "date": "2026-09-01",
+     "flag": "L",
+     "ref": {
+      "docId": "5dc81df0078f",
+      "kind": "paper",
+      "lines": [
+       7
+      ],
+      "quote": "Vitamin D, 25-OH; Result: 17 L; Unit: ng/mL; Reference Range: 30 - 100"
+     },
+     "value": 17,
+     "where": "Prescription and bone scan result"
+    }
+   ],
+   "range": "30 - 100",
+   "unit": "ng/mL"
+  },
+  {
+   "key": "calcium",
+   "label": "Calcium",
+   "points": [
+    {
+     "date": "2026-09-01",
+     "ref": {
+      "docId": "5dc81df0078f",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "Calcium; Result: 9.2; Unit: mg/dL; Reference Range: 8.6 - 10.3"
+     },
+     "value": 9.2,
+     "where": "Prescription and bone scan result"
+    }
+   ],
+   "range": "8.6 - 10.3",
+   "unit": "mg/dL"
+  },
+  {
+   "key": "platelets",
+   "label": "Platelets",
+   "points": [
+    {
+     "date": "2026-03-09",
+     "ref": {
+      "docId": "d6d2b8a203e9",
+      "kind": "paper",
+      "lines": [
+       14
+      ],
+      "quote": "Platelets; Result: 262; Unit: K/uL; Reference Range: 150 - 400"
+     },
+     "value": 262,
+     "where": "CHEMOTHERAPY RECORD: CYCLE 1 OF 4"
+    },
+    {
+     "date": "2026-03-26",
+     "flag": "L",
+     "ref": {
+      "docId": "ddc9688c335a",
+      "kind": "paper",
+      "lines": [
+       16
+      ],
+      "quote": "Platelets; On admission: 71 (L); At discharge: 134 (L)"
+     },
+     "value": 134,
+     "where": "Discharge summary"
+    }
+   ],
+   "range": "150 - 400",
+   "unit": "K/uL"
+  }
+ ],
+ "upcoming": [],
+ "watches": []
+}

@@ -1,0 +1,19 @@
+{
+ "slots": [
+  {
+   "food": [],
+   "id": "morning",
+   "medicines": [
+    "Bisoprolol 5 mg",
+    "Dapagliflozin 10 mg",
+    "Furosemide 40 mg"
+   ],
+   "name": "Morning",
+   "part": "morning",
+   "time": "08:00"
+  }
+ ],
+ "unclear": [
+  "Apixaban 2.5 mg twice daily, start only when INR is below 2. Low dose because of weight and kidneys"
+ ]
+}

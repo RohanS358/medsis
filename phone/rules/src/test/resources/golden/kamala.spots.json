@@ -1,0 +1,152 @@
+[
+ {
+  "id": "heart",
+  "label": "Blood pressure",
+  "mark": null,
+  "more": "up from 132/78, 3 months ago",
+  "refs": [
+   {
+    "docId": "5dc81df0078f",
+    "kind": "paper",
+    "lines": [
+     4
+    ],
+    "quote": "BP 136/82 mmHg, weight 58 kg"
+   }
+  ],
+  "series": {
+   "key": "bp",
+   "label": "Blood pressure",
+   "points": [
+    {
+     "date": "2026-03-09",
+     "ref": {
+      "docId": "d6d2b8a203e9",
+      "kind": "paper",
+      "lines": [
+       4
+      ],
+      "quote": "BP: 132/78 mmHg"
+     },
+     "value": 132,
+     "value2": 78,
+     "where": "CHEMOTHERAPY RECORD: CYCLE 1 OF 4"
+    },
+    {
+     "date": "2026-09-01",
+     "ref": {
+      "docId": "5dc81df0078f",
+      "kind": "paper",
+      "lines": [
+       4
+      ],
+      "quote": "BP 136/82 mmHg, weight 58 kg"
+     },
+     "value": 136,
+     "value2": 82,
+     "where": "Prescription and bone scan result"
+    }
+   ],
+   "range": "",
+   "unit": "mmHg"
+  },
+  "value": "136/82 mmHg"
+ },
+ {
+  "id": "blood",
+  "label": "Blood, haemoglobin",
+  "mark": {
+   "critical": false,
+   "is": "Lower"
+  },
+  "more": "9 months ago",
+  "refs": [
+   {
+    "docId": "ddc9688c335a",
+    "kind": "paper",
+    "lines": [
+     15
+    ],
+    "quote": "Hemoglobin; On admission: 9.1 (L); At discharge: 9.3 (L)"
+   }
+  ],
+  "series": {
+   "key": "hb",
+   "label": "Haemoglobin",
+   "points": [
+    {
+     "date": "2026-03-09",
+     "ref": {
+      "docId": "d6d2b8a203e9",
+      "kind": "paper",
+      "lines": [
+       13
+      ],
+      "quote": "Hemoglobin; Result: 12.4; Unit: g/dL; Reference Range: 12.0 - 16.0"
+     },
+     "value": 12.4,
+     "where": "CHEMOTHERAPY RECORD: CYCLE 1 OF 4"
+    },
+    {
+     "date": "2026-03-26",
+     "flag": "L",
+     "ref": {
+      "docId": "ddc9688c335a",
+      "kind": "paper",
+      "lines": [
+       15
+      ],
+      "quote": "Hemoglobin; On admission: 9.1 (L); At discharge: 9.3 (L)"
+     },
+     "value": 9.3,
+     "where": "Discharge summary"
+    }
+   ],
+   "range": "12.0 - 16.0",
+   "unit": "g/dL"
+  },
+  "value": "9.3 g/dL"
+ },
+ {
+  "id": "bones",
+  "label": "Bones, vitamin D",
+  "mark": {
+   "critical": false,
+   "is": "Lower"
+  },
+  "more": "3 months ago",
+  "refs": [
+   {
+    "docId": "5dc81df0078f",
+    "kind": "paper",
+    "lines": [
+     7
+    ],
+    "quote": "Vitamin D, 25-OH; Result: 17 L; Unit: ng/mL; Reference Range: 30 - 100"
+   }
+  ],
+  "series": {
+   "key": "vitd",
+   "label": "Vitamin D",
+   "points": [
+    {
+     "date": "2026-09-01",
+     "flag": "L",
+     "ref": {
+      "docId": "5dc81df0078f",
+      "kind": "paper",
+      "lines": [
+       7
+      ],
+      "quote": "Vitamin D, 25-OH; Result: 17 L; Unit: ng/mL; Reference Range: 30 - 100"
+     },
+     "value": 17,
+     "where": "Prescription and bone scan result"
+    }
+   ],
+   "range": "30 - 100",
+   "unit": "ng/mL"
+  },
+  "value": "17 ng/mL"
+ }
+]

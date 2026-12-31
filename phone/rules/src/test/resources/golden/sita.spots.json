@@ -1,0 +1,169 @@
+[
+ {
+  "id": "heart",
+  "label": "Blood pressure",
+  "mark": null,
+  "more": "up from 108/68, 5 months ago",
+  "refs": [
+   {
+    "docId": "dd7157ef3af1",
+    "kind": "paper",
+    "lines": [
+     17
+    ],
+    "quote": "BP 116/74 mmHg, weight 61 kg."
+   }
+  ],
+  "series": {
+   "key": "bp",
+   "label": "Blood pressure",
+   "points": [
+    {
+     "date": "2026-02-20",
+     "ref": {
+      "docId": "eb4da4734956",
+      "kind": "paper",
+      "lines": [
+       7
+      ],
+      "quote": "BP: 108/68 mmHg"
+     },
+     "value": 108,
+     "value2": 68,
+     "where": "ANTENATAL BOOKING CARD"
+    },
+    {
+     "date": "2026-07-20",
+     "ref": {
+      "docId": "dd7157ef3af1",
+      "kind": "paper",
+      "lines": [
+       17
+      ],
+      "quote": "BP 116/74 mmHg, weight 61 kg."
+     },
+     "value": 116,
+     "value2": 74,
+     "where": "Visit note"
+    }
+   ],
+   "range": "",
+   "unit": "mmHg"
+  },
+  "value": "116/74 mmHg"
+ },
+ {
+  "id": "sugar",
+  "label": "Blood sugar",
+  "mark": {
+   "critical": false,
+   "is": "Inside"
+  },
+  "more": "down from 5.4, 6 weeks ago",
+  "refs": [
+   {
+    "docId": "4d5fa99380e8",
+    "kind": "paper",
+    "lines": [
+     9
+    ],
+    "quote": "Glucose, fasting; Result: 4.8; Unit: mmol/L"
+   }
+  ],
+  "series": {
+   "key": "glucose",
+   "label": "Fasting glucose",
+   "points": [
+    {
+     "date": "2026-06-29",
+     "flag": "H",
+     "ref": {
+      "docId": "7d6ba9b5ee36",
+      "kind": "paper",
+      "lines": [
+       7
+      ],
+      "quote": "Glucose, fasting; Value: 5.4 H; Units: mmol/L; Ref. Range: < 5.1"
+     },
+     "value": 5.4,
+     "where": "TEST REPORT"
+    },
+    {
+     "date": "2026-11-16",
+     "ref": {
+      "docId": "4d5fa99380e8",
+      "kind": "paper",
+      "lines": [
+       9
+      ],
+      "quote": "Glucose, fasting; Result: 4.8; Unit: mmol/L"
+     },
+     "value": 4.8,
+     "where": "Postnatal visit note"
+    }
+   ],
+   "range": "below 5.1",
+   "unit": "mmol/L"
+  },
+  "value": "4.8 mmol/L"
+ },
+ {
+  "id": "blood",
+  "label": "Blood, ferritin",
+  "mark": {
+   "critical": false,
+   "is": "Lower"
+  },
+  "more": "10 months ago",
+  "refs": [
+   {
+    "docId": "e0ff0d3b47a9",
+    "kind": "paper",
+    "lines": [
+     9
+    ],
+    "quote": "Ferritin; Result: 9 L; Unit: ng/mL; Reference Range: 15 - 150"
+   }
+  ],
+  "series": {
+   "key": "ferritin",
+   "label": "Ferritin (iron)",
+   "points": [
+    {
+     "date": "2026-02-22",
+     "flag": "L",
+     "ref": {
+      "docId": "e0ff0d3b47a9",
+      "kind": "paper",
+      "lines": [
+       9
+      ],
+      "quote": "Ferritin; Result: 9 L; Unit: ng/mL; Reference Range: 15 - 150"
+     },
+     "value": 9,
+     "where": "Lakeside Pretend Diagnostics"
+    }
+   ],
+   "range": "15 - 150",
+   "unit": "ng/mL"
+  },
+  "value": "9 ng/mL"
+ },
+ {
+  "id": "thyroid",
+  "label": "Thyroid",
+  "mark": null,
+  "more": "5 months ago",
+  "refs": [
+   {
+    "docId": "dd7157ef3af1",
+    "kind": "paper",
+    "lines": [
+     8
+    ],
+    "quote": "Thyroid tablet needs a higher dose."
+   }
+  ],
+  "value": "Thyroid tablet needs a higher dose"
+ }
+]

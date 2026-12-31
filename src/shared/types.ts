@@ -11,7 +11,7 @@ export interface Section { title: string; lines: number[]; passages: Passage[]; 
 export interface Doc {
   id: string; file: string; title: string; org: string; date: string; author: string
   /** False for general leaflets that carry no patient name. */
-  personal: boolean; /** Its date could be read two ways, like 3/4/2026. */ unsure?: boolean
+  personal: boolean; /** Its date could be read two ways, like 3/4/2026. */ unsure?: boolean; /** This paper, or all her others, write 03/14/2026. */ monthFirst?: boolean
   /** Read from a photo by the AI and checked by Maya. */
   photo?: boolean
   pages: { w: number; h: number }[]
@@ -108,7 +108,7 @@ export interface Chat { id: number; title: string; updatedAt: string }
 
 export interface StripResult { id: number; typed: string; verdict: 'current' | 'old-dose' | 'stopped' | 'finished' | 'unknown'; name: string; title: string; body: string; refs: Ref[]; guessed: boolean }
 
-export interface AiStatus { state: 'ready' | 'no-model' | 'no-ollama'; model: string; vision: boolean; voice: boolean }
+export interface AiStatus { state: 'ready' | 'no-model' | 'no-ollama'; model: string; vision: boolean; voice: boolean; /** The model is being fetched, once, after installing. */ coming?: { percent: number; problem?: 'waiting' | 'full' } }
 
 /** How a day ended. '' is not over yet, or from before the phone. */
 export type End = 'kept' | 'rest' | 'forgiven' | 'missed' | ''
@@ -261,6 +261,7 @@ export interface Api {
   savePdf(html: string, name: string, onePage?: boolean): Promise<boolean>
   aiStatus(): Promise<AiStatus>
 }
+export type Bye = 'hidden' | 'closed' | 'stopped'
 export type Stream =
   | { type: 'speech'; samples?: Float32Array; rate?: number; done?: boolean; failed?: boolean }
   /** Everything heard so far, not only the newest words. */
@@ -268,6 +269,12 @@ export type Stream =
   | { type: 'open'; page: Place }
   | { type: 'changed' }
   | { type: 'look'; size?: 'up' | 'down'; theme?: 'light' | 'dark' }
-  | { type: 'nudge'; title: string; body: string; page: Place }
+  | { type: 'nudge'; title: string; body: string; page: Place; /** The time of day of a medicine that is due, "morning": this one rings. */ medicine?: string }
+  /** The window comes back from the clock. `now`: for something that waits, so without the opening. */
+  | { type: 'hello'; now: boolean }
+  /** The window is about to go: only out of sight, for good, or for good although it was reminding her. */
+  | { type: 'bye'; how: Bye }
+  /** She closed the reminder that the computer showed. */
+  | { type: 'dismissed' }
   | { type: 'chat'; chatId: number }
   | { type: 'thinking'; chatId: number; label: string }

@@ -1,0 +1,3950 @@
+[
+ {
+  "author": "",
+  "date": "",
+  "file": "04_asthma_action_plan.pdf",
+  "id": "84d47c331522",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 12.997499458437499,
+      "text": "My Asthma Plan",
+      "w": 105.13873706921912,
+      "x": 47.999998
+     }
+    ],
+    "h": 12.997499458437499,
+    "page": 1,
+    "text": "My Asthma Plan",
+    "w": 105.1387370692191,
+    "x": 47.999998,
+    "y": 53.752497760312465
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Name: Aarav Example",
+      "w": 108.02360759901615,
+      "x": 47.999998
+     },
+     {
+      "h": 10.4999995625,
+      "text": "My best peak flow: 210",
+      "w": 112.42306009070569,
+      "x": 169.6735196052697
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Name: Aarav Example My best peak flow: 210",
+    "w": 234.09658169597537,
+    "x": 47.999998,
+    "y": 78.74999671875
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "GREEN: I am well",
+      "w": 88.34665364388928,
+      "x": 55.4999976875
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "GREEN: I am well",
+    "w": 88.3466536438893,
+    "x": 55.4999976875,
+    "y": 104.24999565624998
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "No cough, I can run and play. Peak flow above 170.",
+      "w": 250.27700212179099,
+      "x": 55.4999976875
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "No cough, I can run and play. Peak flow above 170.",
+    "w": 250.27700212179099,
+    "x": 55.4999976875,
+    "y": 121.49999493749996
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Budesonide inhaler 100 mcg, 2 puffs morning and night, every day, even when well. Rinse mouth",
+      "w": 477.12858254464186,
+      "x": 55.4999976875
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Budesonide inhaler 100 mcg, 2 puffs morning and night, every day, even when well. Rinse mouth",
+    "w": 477.12858254464186,
+    "x": 55.4999976875,
+    "y": 138.74999421875006
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "after.",
+      "w": 24.685409346441244,
+      "x": 55.4999976875
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "after.",
+    "w": 24.685409346441247,
+    "x": 55.4999976875,
+    "y": 152.99999362499997
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "YELLOW: I am getting worse",
+      "w": 147.53494620271033,
+      "x": 55.4999976875
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "YELLOW: I am getting worse",
+    "w": 147.53494620271033,
+    "x": 55.4999976875,
+    "y": 186.74999221875007
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Cough, wheeze or waking at night. Peak flow 105 to 170.",
+      "w": 277.88138637160836,
+      "x": 55.4999976875
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Cough, wheeze or waking at night. Peak flow 105 to 170.",
+    "w": 277.88138637160836,
+    "x": 55.4999976875,
+    "y": 203.99999150000005
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Salbutamol 2 to 4 puffs with spacer, up to every 4 hours. See the clinic if this goes on for 24 hours.",
+      "w": 480.1421045440777,
+      "x": 55.4999976875
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Salbutamol 2 to 4 puffs with spacer, up to every 4 hours. See the clinic if this goes on for 24 hours.",
+    "w": 480.1421045440777,
+    "x": 55.4999976875,
+    "y": 221.24999078125003
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "RED: Emergency",
+      "w": 84.48268275488797,
+      "x": 55.4999976875
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "RED: Emergency",
+    "w": 84.48268275488796,
+    "x": 55.4999976875,
+    "y": 254.999989375
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Hard to breathe or talk, lips blue, or peak flow under 105.",
+      "w": 281.6299212404195,
+      "x": 55.4999976875
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Hard to breathe or talk, lips blue, or peak flow under 105.",
+    "w": 281.6299212404195,
+    "x": 55.4999976875,
+    "y": 272.24998865624997
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Salbutamol 10 puffs with spacer, one at a time. Call an ambulance. Repeat after 10 minutes if no",
+      "w": 471.25914203920127,
+      "x": 55.4999976875
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Salbutamol 10 puffs with spacer, one at a time. Call an ambulance. Repeat after 10 minutes if no",
+    "w": 471.25914203920127,
+    "x": 55.4999976875,
+    "y": 289.49998793749995
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "better.",
+      "w": 31.352885743629702,
+      "x": 55.4999976875
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "better.",
+    "w": 31.3528857436297,
+    "x": 55.4999976875,
+    "y": 303.74998734375
+   }
+  ],
+  "org": "",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "passages": [
+     {
+      "docId": "84d47c331522",
+      "id": "84d47c331522:0:0",
+      "lines": [
+       1
+      ],
+      "section": "About this paper",
+      "text": "Name: Aarav Example"
+     },
+     {
+      "docId": "84d47c331522",
+      "id": "84d47c331522:0:1",
+      "lines": [
+       1
+      ],
+      "section": "About this paper",
+      "text": "My best peak flow: 210"
+     },
+     {
+      "docId": "84d47c331522",
+      "id": "84d47c331522:0:2",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "GREEN: I am well"
+     },
+     {
+      "docId": "84d47c331522",
+      "id": "84d47c331522:0:3",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "No cough, I can run and play."
+     },
+     {
+      "docId": "84d47c331522",
+      "id": "84d47c331522:0:4",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Peak flow above 170."
+     },
+     {
+      "docId": "84d47c331522",
+      "id": "84d47c331522:0:5",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Budesonide inhaler 100 mcg, 2 puffs morning and night, every day, even when well."
+     },
+     {
+      "docId": "84d47c331522",
+      "id": "84d47c331522:0:6",
+      "lines": [
+       4,
+       5
+      ],
+      "section": "About this paper",
+      "text": "Rinse mouth after."
+     },
+     {
+      "docId": "84d47c331522",
+      "id": "84d47c331522:0:7",
+      "lines": [
+       6
+      ],
+      "section": "About this paper",
+      "text": "YELLOW: I am getting worse"
+     },
+     {
+      "docId": "84d47c331522",
+      "id": "84d47c331522:0:8",
+      "lines": [
+       7
+      ],
+      "section": "About this paper",
+      "text": "Cough, wheeze or waking at night."
+     },
+     {
+      "docId": "84d47c331522",
+      "id": "84d47c331522:0:9",
+      "lines": [
+       7
+      ],
+      "section": "About this paper",
+      "text": "Peak flow 105 to 170."
+     },
+     {
+      "docId": "84d47c331522",
+      "id": "84d47c331522:0:10",
+      "lines": [
+       8
+      ],
+      "section": "About this paper",
+      "text": "Salbutamol 2 to 4 puffs with spacer, up to every 4 hours."
+     },
+     {
+      "docId": "84d47c331522",
+      "id": "84d47c331522:0:11",
+      "lines": [
+       8
+      ],
+      "section": "About this paper",
+      "text": "See the clinic if this goes on for 24 hours."
+     },
+     {
+      "docId": "84d47c331522",
+      "id": "84d47c331522:0:12",
+      "lines": [
+       9
+      ],
+      "section": "About this paper",
+      "text": "RED: Emergency"
+     },
+     {
+      "docId": "84d47c331522",
+      "id": "84d47c331522:0:13",
+      "lines": [
+       10
+      ],
+      "section": "About this paper",
+      "text": "Hard to breathe or talk, lips blue, or peak flow under 105."
+     },
+     {
+      "docId": "84d47c331522",
+      "id": "84d47c331522:0:14",
+      "lines": [
+       11
+      ],
+      "section": "About this paper",
+      "text": "Salbutamol 10 puffs with spacer, one at a time."
+     },
+     {
+      "docId": "84d47c331522",
+      "id": "84d47c331522:0:15",
+      "lines": [
+       11
+      ],
+      "section": "About this paper",
+      "text": "Call an ambulance."
+     },
+     {
+      "docId": "84d47c331522",
+      "id": "84d47c331522:0:16",
+      "lines": [
+       11,
+       12
+      ],
+      "section": "About this paper",
+      "text": "Repeat after 10 minutes if no better."
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   }
+  ],
+  "title": "My Asthma Plan"
+ },
+ {
+  "author": "",
+  "date": "2025-09-14",
+  "file": "01_vaccination_card_2025-09-14.pdf",
+  "id": "02077bb46de2",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Little Steps Pretend Child Clinic",
+      "w": 124.34666727295948,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Little Steps Pretend Child Clinic",
+    "w": 124.34666727295948,
+    "x": 59.9999975,
+    "y": 58.25249764781256
+   },
+   {
+    "cells": [
+     {
+      "h": 13.994999416875,
+      "text": "IMMUNISATION RECORD",
+      "w": 137.4569654582262,
+      "x": 229.01952545751936
+     }
+    ],
+    "h": 13.994999416875,
+    "page": 1,
+    "text": "IMMUNISATION RECORD",
+    "w": 137.4569654582262,
+    "x": 229.01952545751936,
+    "y": 76.75499680187497
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Child's name: Aarav Example",
+      "w": 106.8241273780654,
+      "x": 63.749997343749996
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Date of birth: 03/11/2018",
+      "w": 89.64331904393246,
+      "x": 311.24998703125
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Child's name: Aarav Example Date of birth: 03/11/2018",
+    "w": 337.14330873143246,
+    "x": 63.749997343749996,
+    "y": 107.75249558531254
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Date: 14/09/2025",
+      "w": 62.900892208200226,
+      "x": 63.749997343749996
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Sex: M",
+      "w": 25.513462297031097,
+      "x": 311.24998703125
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Date: 14/09/2025 Sex: M",
+    "w": 273.01345198453106,
+    "x": 63.749997343749996,
+    "y": 128.75249471031248
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Vaccine",
+      "w": 30.540412106553653,
+      "x": 67.4999971875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Given on",
+      "w": 35.07978543436897,
+      "x": 166.66405555566405
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Next due",
+      "w": 34.61603058673626,
+      "x": 321.7382715942381
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Vaccine Given on Next due",
+    "w": 288.85430499347433,
+    "x": 67.4999971875,
+    "y": 155.00249361656256
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "BCG",
+      "w": 17.76251047805659,
+      "x": 67.4999971875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "2018-11-05",
+      "w": 41.32718915710463,
+      "x": 166.66405555566405
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "BCG 2018-11-05",
+    "w": 140.49124752526865,
+    "x": 67.4999971875,
+    "y": 173.00249286656253
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Pentavalent 1, 2, 3",
+      "w": 68.3724039552206,
+      "x": 67.4999971875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "2018-12-15, 2019-01-12, 2019-02-09",
+      "w": 134.899149733273,
+      "x": 166.66405555566405
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Pentavalent 1, 2, 3 2018-12-15, 2019-01-12, 2019-02-09",
+    "w": 234.06320810143706,
+    "x": 67.4999971875,
+    "y": 191.0024921165625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Polio 1, 2, 3",
+      "w": 43.299189424937914,
+      "x": 67.4999971875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "2018-12-15, 2019-01-12, 2019-02-09",
+      "w": 134.899149733273,
+      "x": 166.66405555566405
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Polio 1, 2, 3 2018-12-15, 2019-01-12, 2019-02-09",
+    "w": 234.06320810143706,
+    "x": 67.4999971875,
+    "y": 209.00249136656248
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Pneumococcal 1, 2, 3",
+      "w": 78.8419393439899,
+      "x": 67.4999971875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "2018-12-15, 2019-01-12, 2019-08-05",
+      "w": 134.899149733273,
+      "x": 166.66405555566405
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Pneumococcal 1, 2, 3 2018-12-15, 2019-01-12, 2019-08-05",
+    "w": 234.06320810143706,
+    "x": 67.4999971875,
+    "y": 227.00249061656245
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Measles-rubella 1, 2",
+      "w": 73.81461860346161,
+      "x": 67.4999971875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "2019-08-05, 2020-02-10",
+      "w": 88.4133880201797,
+      "x": 166.66405555566405
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Measles-rubella 1, 2 2019-08-05, 2020-02-10",
+    "w": 187.57744638834373,
+    "x": 67.4999971875,
+    "y": 245.00248986656243
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Japanese encephalitis",
+      "w": 81.12612687335786,
+      "x": 67.4999971875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "2019-11-10",
+      "w": 41.32718915710463,
+      "x": 166.66405555566405
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Japanese encephalitis 2019-11-10",
+    "w": 140.49124752526865,
+    "x": 67.4999971875,
+    "y": 263.0024891165625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Influenza",
+      "w": 33.273787667663015,
+      "x": 67.4999971875
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "2025-09-14",
+      "w": 41.9276263070864,
+      "x": 166.66405555566405
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "September 2026",
+      "w": 60.611742003581696,
+      "x": 321.7382715942381
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Influenza 2025-09-14 September 2026",
+    "w": 314.85001641031977,
+    "x": 67.4999971875,
+    "y": 281.0024883665625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Typhoid: card lost, parent not sure.",
+      "w": 126.24007530454465,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Typhoid: card lost, parent not sure.",
+    "w": 126.24007530454463,
+    "x": 59.9999975,
+    "y": 303.5024874290625
+   }
+  ],
+  "org": "Little Steps Pretend Child Clinic",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "passages": [
+     {
+      "docId": "02077bb46de2",
+      "id": "02077bb46de2:0:0",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Child's name: Aarav Example"
+     },
+     {
+      "docId": "02077bb46de2",
+      "id": "02077bb46de2:0:1",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Date of birth: 03/11/2018"
+     },
+     {
+      "docId": "02077bb46de2",
+      "id": "02077bb46de2:0:2",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Date: 14/09/2025"
+     },
+     {
+      "docId": "02077bb46de2",
+      "id": "02077bb46de2:0:3",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Sex: M"
+     },
+     {
+      "docId": "02077bb46de2",
+      "id": "02077bb46de2:0:4",
+      "lines": [
+       12
+      ],
+      "section": "About this paper",
+      "text": "Typhoid: card lost, parent not sure."
+     },
+     {
+      "docId": "02077bb46de2",
+      "id": "02077bb46de2:0:5",
+      "lines": [
+       5
+      ],
+      "section": "About this paper",
+      "text": "BCG; Given on: 2018-11-05"
+     },
+     {
+      "docId": "02077bb46de2",
+      "id": "02077bb46de2:0:6",
+      "lines": [
+       6
+      ],
+      "section": "About this paper",
+      "text": "Pentavalent 1, 2, 3; Given on: 2018-12-15, 2019-01-12, 2019-02-09"
+     },
+     {
+      "docId": "02077bb46de2",
+      "id": "02077bb46de2:0:7",
+      "lines": [
+       7
+      ],
+      "section": "About this paper",
+      "text": "Polio 1, 2, 3; Given on: 2018-12-15, 2019-01-12, 2019-02-09"
+     },
+     {
+      "docId": "02077bb46de2",
+      "id": "02077bb46de2:0:8",
+      "lines": [
+       8
+      ],
+      "section": "About this paper",
+      "text": "Pneumococcal 1, 2, 3; Given on: 2018-12-15, 2019-01-12, 2019-08-05"
+     },
+     {
+      "docId": "02077bb46de2",
+      "id": "02077bb46de2:0:9",
+      "lines": [
+       9
+      ],
+      "section": "About this paper",
+      "text": "Measles-rubella 1, 2; Given on: 2019-08-05, 2020-02-10"
+     },
+     {
+      "docId": "02077bb46de2",
+      "id": "02077bb46de2:0:10",
+      "lines": [
+       10
+      ],
+      "section": "About this paper",
+      "text": "Japanese encephalitis; Given on: 2019-11-10"
+     },
+     {
+      "docId": "02077bb46de2",
+      "id": "02077bb46de2:0:11",
+      "lines": [
+       11
+      ],
+      "section": "About this paper",
+      "text": "Influenza; Given on: 2025-09-14; Next due: September 2026"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       67.4999971875,
+       166.66405555566405,
+       321.7382715942381
+      ],
+      "header": [
+       "Vaccine",
+       "Given on",
+       "Next due"
+      ],
+      "mids": [
+       82.77020324077682,
+       184.20394827284855,
+       339.04628688760624
+      ],
+      "rows": [
+       {
+        "cells": [
+         "BCG",
+         "2018-11-05",
+         ""
+        ],
+        "lines": [
+         5
+        ]
+       },
+       {
+        "cells": [
+         "Pentavalent 1, 2, 3",
+         "2018-12-15, 2019-01-12, 2019-02-09",
+         ""
+        ],
+        "lines": [
+         6
+        ]
+       },
+       {
+        "cells": [
+         "Polio 1, 2, 3",
+         "2018-12-15, 2019-01-12, 2019-02-09",
+         ""
+        ],
+        "lines": [
+         7
+        ]
+       },
+       {
+        "cells": [
+         "Pneumococcal 1, 2, 3",
+         "2018-12-15, 2019-01-12, 2019-08-05",
+         ""
+        ],
+        "lines": [
+         8
+        ]
+       },
+       {
+        "cells": [
+         "Measles-rubella 1, 2",
+         "2019-08-05, 2020-02-10",
+         ""
+        ],
+        "lines": [
+         9
+        ]
+       },
+       {
+        "cells": [
+         "Japanese encephalitis",
+         "2019-11-10",
+         ""
+        ],
+        "lines": [
+         10
+        ]
+       },
+       {
+        "cells": [
+         "Influenza",
+         "2025-09-14",
+         "September 2026"
+        ],
+        "lines": [
+         11
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "About this paper"
+   }
+  ],
+  "title": "IMMUNISATION RECORD"
+ },
+ {
+  "author": "",
+  "date": "2026-01-17",
+  "file": "02_wheeze_visit_2026-01-17.pdf",
+  "id": "3b17d93173c7",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Little Steps Pretend Child Clinic",
+      "w": 159.26879154879998,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Little Steps Pretend Child Clinic",
+    "w": 159.26879154879998,
+    "x": 47.999998,
+    "y": 47.24999803124998
+   },
+   {
+    "cells": [
+     {
+      "h": 16.994999291875,
+      "text": "Visit note",
+      "w": 76.16766824464703,
+      "x": 47.999998
+     }
+    ],
+    "h": 16.994999291875,
+    "page": 1,
+    "text": "Visit note",
+    "w": 76.16766824464702,
+    "x": 47.999998,
+    "y": 63.254997364375
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Patient: Aarav Example",
+      "w": 109.14257305239258,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Patient: Aarav Example",
+    "w": 109.14257305239258,
+    "x": 47.999998,
+    "y": 91.49999618750005
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Date: 2026-01-17",
+      "w": 81.72362893484866,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Date: 2026-01-17",
+    "w": 81.72362893484865,
+    "x": 47.999998,
+    "y": 106.49999556250006
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "7 years, brought by mother. Third time wheezing this winter. Coughs at night. Wakes twice a week. Father",
+      "w": 490.2341126885778,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "7 years, brought by mother. Third time wheezing this winter. Coughs at night. Wakes twice a week. Father",
+    "w": 490.23411268857774,
+    "x": 47.999998,
+    "y": 121.49999493749996
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "smokes on the balcony.",
+      "w": 109.53222175115721,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "smokes on the balcony.",
+    "w": 109.53222175115721,
+    "x": 47.999998,
+    "y": 133.49999443750002
+   },
+   {
+    "cells": [
+     {
+      "h": 12.494999329375007,
+      "text": "Examination",
+      "w": 74.27777301426667,
+      "x": 47.999998
+     }
+    ],
+    "h": 12.494999329375007,
+    "page": 1,
+    "text": "Examination",
+    "w": 74.27777301426667,
+    "x": 47.999998,
+    "y": 155.504993670625
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Weight 21 kg. Temperature 37.2 C. Oxygen 95 % on room air. Wheeze on both sides.",
+      "w": 396.49803344424777,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Weight 21 kg. Temperature 37.2 C. Oxygen 95 % on room air. Wheeze on both sides.",
+    "w": 396.49803344424777,
+    "x": 47.999998,
+    "y": 173.99999275000002
+   },
+   {
+    "cells": [
+     {
+      "h": 12.494999329375007,
+      "text": "Diagnosis",
+      "w": 59.69933449240477,
+      "x": 47.999998
+     }
+    ],
+    "h": 12.494999329375007,
+    "page": 1,
+    "text": "Diagnosis",
+    "w": 59.69933449240478,
+    "x": 47.999998,
+    "y": 196.004991983125
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Asthma, moderate attack. Better after two rounds of salbutamol.",
+      "w": 297.0607773124668,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Asthma, moderate attack. Better after two rounds of salbutamol.",
+    "w": 297.0607773124668,
+    "x": 47.999998,
+    "y": 214.49999106250002
+   },
+   {
+    "cells": [
+     {
+      "h": 12.494999329375007,
+      "text": "Medicines",
+      "w": 60.40080016317703,
+      "x": 47.999998
+     }
+    ],
+    "h": 12.494999329375007,
+    "page": 1,
+    "text": "Medicines",
+    "w": 60.40080016317703,
+    "x": 47.999998,
+    "y": 236.504990295625
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Medicine",
+      "w": 44.92748811302125,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Dose",
+      "w": 25.675780075175787,
+      "x": 156.72655596972655
+     },
+     {
+      "h": 10.4999995625,
+      "text": "How often",
+      "w": 50.74145274077271,
+      "x": 211.25390119775375
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Notes",
+      "w": 29.17236193448487,
+      "x": 322.8163965493162
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Medicine Dose How often Notes",
+    "w": 296.48876079630105,
+    "x": 55.4999976875,
+    "y": 260.2499891562499
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Salbutamol inhaler",
+      "w": 86.96850188131228,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "100 mcg",
+      "w": 40.27221492199096,
+      "x": 156.72655596972655
+     },
+     {
+      "h": 10.4999995625,
+      "text": "2 puffs when needed",
+      "w": 97.30443920564826,
+      "x": 211.25390119775375
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Always through the spacer",
+      "w": 123.73388106442141,
+      "x": 322.8163965493162
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Salbutamol inhaler 100 mcg 2 puffs when needed Always through the spacer",
+    "w": 391.05027992623764,
+    "x": 55.4999976875,
+    "y": 278.999988375
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Prednisolone",
+      "w": 61.292721806136484,
+      "x": 55.4999976875
+     },
+     {
+      "h": 10.4999995625,
+      "text": "20 mg",
+      "w": 29.18261581405761,
+      "x": 156.72655596972655
+     },
+     {
+      "h": 10.4999995625,
+      "text": "Once daily",
+      "w": 49.60839621298339,
+      "x": 211.25390119775375
+     },
+     {
+      "h": 10.4999995625,
+      "text": "For 3 days, then stop",
+      "w": 98.63744655010628,
+      "x": 322.8163965493162
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Prednisolone 20 mg Once daily For 3 days, then stop",
+    "w": 365.9538454119225,
+    "x": 55.4999976875,
+    "y": 297.74998759374995
+   },
+   {
+    "cells": [
+     {
+      "h": 12.494999329375007,
+      "text": "Follow-up",
+      "w": 58.973623901939575,
+      "x": 47.999998
+     }
+    ],
+    "h": 12.494999329375007,
+    "page": 1,
+    "text": "Follow-up",
+    "w": 58.97362390193957,
+    "x": 47.999998,
+    "y": 323.504986670625
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Follow up on: 24 January 2026",
+      "w": 143.59569640684563,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Follow up on: 24 January 2026",
+    "w": 143.59569640684563,
+    "x": 47.999998,
+    "y": 341.99998574999995
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Dr. M. Makebelieve, Child health",
+      "w": 151.15282518196528,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Dr. M. Makebelieve, Child health",
+    "w": 151.15282518196528,
+    "x": 47.999998,
+    "y": 373.49998443749996
+   }
+  ],
+  "org": "Little Steps Pretend Child Clinic",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     4,
+     5
+    ],
+    "passages": [
+     {
+      "docId": "3b17d93173c7",
+      "id": "3b17d93173c7:0:0",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "7 years, brought by mother."
+     },
+     {
+      "docId": "3b17d93173c7",
+      "id": "3b17d93173c7:0:1",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Third time wheezing this winter."
+     },
+     {
+      "docId": "3b17d93173c7",
+      "id": "3b17d93173c7:0:2",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Coughs at night."
+     },
+     {
+      "docId": "3b17d93173c7",
+      "id": "3b17d93173c7:0:3",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Wakes twice a week."
+     },
+     {
+      "docId": "3b17d93173c7",
+      "id": "3b17d93173c7:0:4",
+      "lines": [
+       4,
+       5
+      ],
+      "section": "About this paper",
+      "text": "Father smokes on the balcony."
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     7
+    ],
+    "passages": [
+     {
+      "docId": "3b17d93173c7",
+      "id": "3b17d93173c7:1:0",
+      "lines": [
+       7
+      ],
+      "section": "Examination",
+      "text": "Weight 21 kg."
+     },
+     {
+      "docId": "3b17d93173c7",
+      "id": "3b17d93173c7:1:1",
+      "lines": [
+       7
+      ],
+      "section": "Examination",
+      "text": "Temperature 37.2 C. Oxygen 95 % on room air."
+     },
+     {
+      "docId": "3b17d93173c7",
+      "id": "3b17d93173c7:1:2",
+      "lines": [
+       7
+      ],
+      "section": "Examination",
+      "text": "Wheeze on both sides."
+     }
+    ],
+    "tables": [],
+    "title": "Examination"
+   },
+   {
+    "lines": [
+     9
+    ],
+    "passages": [
+     {
+      "docId": "3b17d93173c7",
+      "id": "3b17d93173c7:2:0",
+      "lines": [
+       9
+      ],
+      "section": "Diagnosis",
+      "text": "Asthma, moderate attack."
+     },
+     {
+      "docId": "3b17d93173c7",
+      "id": "3b17d93173c7:2:1",
+      "lines": [
+       9
+      ],
+      "section": "Diagnosis",
+      "text": "Better after two rounds of salbutamol."
+     }
+    ],
+    "tables": [],
+    "title": "Diagnosis"
+   },
+   {
+    "lines": [
+     11,
+     12,
+     13
+    ],
+    "passages": [
+     {
+      "docId": "3b17d93173c7",
+      "id": "3b17d93173c7:3:0",
+      "lines": [
+       12
+      ],
+      "section": "Medicines",
+      "text": "Salbutamol inhaler; Dose: 100 mcg; How often: 2 puffs when needed; Notes: Always through the spacer"
+     },
+     {
+      "docId": "3b17d93173c7",
+      "id": "3b17d93173c7:3:1",
+      "lines": [
+       13
+      ],
+      "section": "Medicines",
+      "text": "Prednisolone; Dose: 20 mg; How often: Once daily; Notes: For 3 days, then stop"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       55.4999976875,
+       156.72655596972655,
+       211.25390119775375,
+       322.8163965493162
+      ],
+      "header": [
+       "Medicine",
+       "Dose",
+       "How often",
+       "Notes"
+      ],
+      "mids": [
+       77.96374174401062,
+       169.56444600731444,
+       236.6246275681401,
+       337.40257751655867
+      ],
+      "rows": [
+       {
+        "cells": [
+         "Salbutamol inhaler",
+         "100 mcg",
+         "2 puffs when needed",
+         "Always through the spacer"
+        ],
+        "lines": [
+         12
+        ]
+       },
+       {
+        "cells": [
+         "Prednisolone",
+         "20 mg",
+         "Once daily",
+         "For 3 days, then stop"
+        ],
+        "lines": [
+         13
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "Medicines"
+   },
+   {
+    "lines": [
+     15,
+     16
+    ],
+    "passages": [
+     {
+      "docId": "3b17d93173c7",
+      "id": "3b17d93173c7:4:0",
+      "lines": [
+       15,
+       16
+      ],
+      "section": "Follow-up",
+      "text": "Follow up on: 24 January 2026 Dr. M. Makebelieve, Child health"
+     }
+    ],
+    "tables": [],
+    "title": "Follow-up"
+   }
+  ],
+  "title": "Visit note"
+ },
+ {
+  "author": "",
+  "date": "2026-03-02",
+  "file": "03_allergy_skin_test_2026-03-02.pdf",
+  "id": "2c14ec3b8e02",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 14.999999375,
+      "text": "Pretend Allergy and Chest Centre",
+      "w": 284.28953880460205,
+      "x": 55.4999976875
+     }
+    ],
+    "h": 14.999999375,
+    "page": 1,
+    "text": "Pretend Allergy and Chest Centre",
+    "w": 284.28953880460205,
+    "x": 55.4999976875,
+    "y": 54.74999771875004
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "S K I N P R I C K T E S T R E P O RT",
+      "w": 203.61913218586918,
+      "x": 195.1874918671875
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "S K I N P R I C K T E S T R E P O RT",
+    "w": 203.61913218586918,
+    "x": 195.1874918671875,
+    "y": 84.74999646875
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Patient Name: Aarav Example",
+      "w": 142.13412864855928,
+      "x": 47.999998
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Report Date: 02 Mar 2026",
+      "w": 123.56695076859184,
+      "x": 307.4999871875
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Patient Name: Aarav Example Report Date: 02 Mar 2026",
+    "w": 383.0669399560918,
+    "x": 47.999998,
+    "y": 106.75499570187506
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Allergen",
+      "w": 44.96474974438158,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Wheal (mm)",
+      "w": 65.08858193817098,
+      "x": 207.035151373535
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Reading",
+      "w": 43.75506303794929,
+      "x": 321.199209116699
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Allergen Wheal (mm) Reading",
+    "w": 310.20427443589836,
+    "x": 54.749997718749995,
+    "y": 128.50499479562498
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Peanut",
+      "w": 32.797247680434495,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "9",
+      "w": 6.041007965506753,
+      "x": 207.035151373535
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "POSITIVE",
+      "w": 43.110581759250344,
+      "x": 321.199209116699
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Peanut 9 POSITIVE",
+    "w": 309.55979315719935,
+    "x": 54.749997718749995,
+    "y": 146.50499404562495
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "House dust mite",
+      "w": 77.93685037344596,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "6",
+      "w": 6.041007965506753,
+      "x": 207.035151373535
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "POSITIVE",
+      "w": 43.110581759250344,
+      "x": 321.199209116699
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "House dust mite 6 POSITIVE",
+    "w": 309.55979315719935,
+    "x": 54.749997718749995,
+    "y": 164.50499329562504
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Cat hair",
+      "w": 37.55740230438824,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "1",
+      "w": 6.041007965506753,
+      "x": 207.035151373535
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Negative",
+      "w": 42.60070084578542,
+      "x": 321.199209116699
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Cat hair 1 Negative",
+    "w": 309.0499122437344,
+    "x": 54.749997718749995,
+    "y": 182.50499254562502
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Egg white",
+      "w": 47.04552856058442,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "0",
+      "w": 6.041007965506753,
+      "x": 207.035151373535
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Negative",
+      "w": 42.60070084578542,
+      "x": 321.199209116699
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Egg white 0 Negative",
+    "w": 309.0499122437344,
+    "x": 54.749997718749995,
+    "y": 200.504991795625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Cow milk",
+      "w": 43.23557447385239,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "0",
+      "w": 6.041007965506753,
+      "x": 207.035151373535
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Negative",
+      "w": 42.60070084578542,
+      "x": 321.199209116699
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Cow milk 0 Negative",
+    "w": 309.0499122437344,
+    "x": 54.749997718749995,
+    "y": 218.50499104562496
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Histamine (control)",
+      "w": 91.3262618426184,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "5",
+      "w": 6.041007965506753,
+      "x": 207.035151373535
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Valid",
+      "w": 22.874586958527356,
+      "x": 321.199209116699
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Histamine (control) 5 Valid",
+    "w": 289.32379835647635,
+    "x": 54.749997718749995,
+    "y": 236.50499029562505
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Saline (control)",
+      "w": 72.30017391037207,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "0",
+      "w": 6.041007965506753,
+      "x": 207.035151373535
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Valid",
+      "w": 22.874586958527356,
+      "x": 321.199209116699
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Saline (control) 0 Valid",
+    "w": 289.32379835647635,
+    "x": 54.749997718749995,
+    "y": 254.50498954562502
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "COMMENT",
+      "w": 60.651853072839344,
+      "x": 52.4999978125
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "COMMENT",
+    "w": 60.651853072839344,
+    "x": 52.4999978125,
+    "y": 280.49998831249997
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "A wheal of 3 mm or more counts as positive. A positive test must be read together with what happens in",
+      "w": 498.4249411369246,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "A wheal of 3 mm or more counts as positive. A positive test must be read together with what happens in",
+    "w": 498.42494113692453,
+    "x": 47.999998,
+    "y": 303.254987514375
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "real life.",
+      "w": 38.47941929856009,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "real life.",
+    "w": 38.479419298560096,
+    "x": 47.999998,
+    "y": 314.50498704562494
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "ALLERGIES",
+      "w": 64.0253878522754,
+      "x": 52.4999978125
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "ALLERGIES",
+    "w": 64.0253878522754,
+    "x": 52.4999978125,
+    "y": 336.74998596874997
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Peanut (hives and vomiting after a peanut sweet), house dust mite",
+      "w": 318.61555494516625,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Peanut (hives and vomiting after a peanut sweet), house dust mite",
+    "w": 318.61555494516625,
+    "x": 47.999998,
+    "y": 359.504985170625
+   }
+  ],
+  "org": "",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "passages": [
+     {
+      "docId": "2c14ec3b8e02",
+      "id": "2c14ec3b8e02:0:0",
+      "lines": [
+       2
+      ],
+      "section": "S K I N P R I C K T E S T R E P O RT",
+      "text": "Patient Name: Aarav Example"
+     },
+     {
+      "docId": "2c14ec3b8e02",
+      "id": "2c14ec3b8e02:0:1",
+      "lines": [
+       2
+      ],
+      "section": "S K I N P R I C K T E S T R E P O RT",
+      "text": "Report Date: 02 Mar 2026"
+     },
+     {
+      "docId": "2c14ec3b8e02",
+      "id": "2c14ec3b8e02:0:2",
+      "lines": [
+       4
+      ],
+      "section": "S K I N P R I C K T E S T R E P O RT",
+      "text": "Peanut; Wheal (mm): 9; Reading: POSITIVE"
+     },
+     {
+      "docId": "2c14ec3b8e02",
+      "id": "2c14ec3b8e02:0:3",
+      "lines": [
+       5
+      ],
+      "section": "S K I N P R I C K T E S T R E P O RT",
+      "text": "House dust mite; Wheal (mm): 6; Reading: POSITIVE"
+     },
+     {
+      "docId": "2c14ec3b8e02",
+      "id": "2c14ec3b8e02:0:4",
+      "lines": [
+       6
+      ],
+      "section": "S K I N P R I C K T E S T R E P O RT",
+      "text": "Cat hair; Wheal (mm): 1; Reading: Negative"
+     },
+     {
+      "docId": "2c14ec3b8e02",
+      "id": "2c14ec3b8e02:0:5",
+      "lines": [
+       7
+      ],
+      "section": "S K I N P R I C K T E S T R E P O RT",
+      "text": "Egg white; Wheal (mm): 0; Reading: Negative"
+     },
+     {
+      "docId": "2c14ec3b8e02",
+      "id": "2c14ec3b8e02:0:6",
+      "lines": [
+       8
+      ],
+      "section": "S K I N P R I C K T E S T R E P O RT",
+      "text": "Cow milk; Wheal (mm): 0; Reading: Negative"
+     },
+     {
+      "docId": "2c14ec3b8e02",
+      "id": "2c14ec3b8e02:0:7",
+      "lines": [
+       9
+      ],
+      "section": "S K I N P R I C K T E S T R E P O RT",
+      "text": "Histamine (control); Wheal (mm): 5; Reading: Valid"
+     },
+     {
+      "docId": "2c14ec3b8e02",
+      "id": "2c14ec3b8e02:0:8",
+      "lines": [
+       10
+      ],
+      "section": "S K I N P R I C K T E S T R E P O RT",
+      "text": "Saline (control); Wheal (mm): 0; Reading: Valid"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       54.749997718749995,
+       207.035151373535,
+       321.199209116699
+      ],
+      "header": [
+       "Allergen",
+       "Wheal (mm)",
+       "Reading"
+      ],
+      "mids": [
+       77.23237259094078,
+       239.5794423426205,
+       343.0767406356737
+      ],
+      "rows": [
+       {
+        "cells": [
+         "Peanut",
+         "9",
+         "POSITIVE"
+        ],
+        "lines": [
+         4
+        ]
+       },
+       {
+        "cells": [
+         "House dust mite",
+         "6",
+         "POSITIVE"
+        ],
+        "lines": [
+         5
+        ]
+       },
+       {
+        "cells": [
+         "Cat hair",
+         "1",
+         "Negative"
+        ],
+        "lines": [
+         6
+        ]
+       },
+       {
+        "cells": [
+         "Egg white",
+         "0",
+         "Negative"
+        ],
+        "lines": [
+         7
+        ]
+       },
+       {
+        "cells": [
+         "Cow milk",
+         "0",
+         "Negative"
+        ],
+        "lines": [
+         8
+        ]
+       },
+       {
+        "cells": [
+         "Histamine (control)",
+         "5",
+         "Valid"
+        ],
+        "lines": [
+         9
+        ]
+       },
+       {
+        "cells": [
+         "Saline (control)",
+         "0",
+         "Valid"
+        ],
+        "lines": [
+         10
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "S K I N P R I C K T E S T R E P O RT"
+   },
+   {
+    "lines": [
+     12,
+     13
+    ],
+    "passages": [
+     {
+      "docId": "2c14ec3b8e02",
+      "id": "2c14ec3b8e02:1:0",
+      "lines": [
+       12
+      ],
+      "section": "COMMENT",
+      "text": "A wheal of 3 mm or more counts as positive."
+     },
+     {
+      "docId": "2c14ec3b8e02",
+      "id": "2c14ec3b8e02:1:1",
+      "lines": [
+       12,
+       13
+      ],
+      "section": "COMMENT",
+      "text": "A positive test must be read together with what happens in real life."
+     }
+    ],
+    "tables": [],
+    "title": "COMMENT"
+   },
+   {
+    "lines": [
+     15
+    ],
+    "passages": [
+     {
+      "docId": "2c14ec3b8e02",
+      "id": "2c14ec3b8e02:2:0",
+      "lines": [
+       15
+      ],
+      "section": "ALLERGIES",
+      "text": "Peanut (hives and vomiting after a peanut sweet), house dust mite"
+     }
+    ],
+    "tables": [],
+    "title": "ALLERGIES"
+   }
+  ],
+  "title": "Pretend Allergy and Chest Centre"
+ },
+ {
+  "author": "Dr. J. Fabricated",
+  "date": "2026-05-30",
+  "file": "06_emergency_allergic_reaction_2026-05-30.pdf",
+  "id": "cb17a2551bcc",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Valley Pretend Hospital",
+      "w": 90.66311856191787,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Valley Pretend Hospital",
+    "w": 90.66311856191786,
+    "x": 59.9999975,
+    "y": 58.25249764781256
+   },
+   {
+    "cells": [
+     {
+      "h": 13.994999416875,
+      "text": "EMERGENCY DEPARTMENT DISCHARGE SUMMARY",
+      "w": 289.7993921250251,
+      "x": 152.84764988134765
+     }
+    ],
+    "h": 13.994999416875,
+    "page": 1,
+    "text": "EMERGENCY DEPARTMENT DISCHARGE SUMMARY",
+    "w": 289.7993921250251,
+    "x": 152.84764988134765,
+    "y": 76.75499680187497
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Patient Name: Aarav Example",
+      "w": 109.35732277251553,
+      "x": 63.749997343749996
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Age/Sex: 7 Y / M",
+      "w": 61.23679998355863,
+      "x": 311.24998703125
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Patient Name: Aarav Example Age/Sex: 7 Y / M",
+    "w": 308.7367896710586,
+    "x": 63.749997343749996,
+    "y": 107.75249558531254
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Visit Date: 30/05/2026",
+      "w": 80.52584579882718,
+      "x": 63.749997343749996
+     },
+     {
+      "h": 9.997499508437503,
+      "text": "Time in: 16:05",
+      "w": 51.76753087209044,
+      "x": 311.24998703125
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Visit Date: 30/05/2026 Time in: 16:05",
+    "w": 299.2675205595904,
+    "x": 63.749997343749996,
+    "y": 128.75249471031248
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "PRESENTING COMPLAINT",
+      "w": 114.66795352422193,
+      "x": 59.9999975
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "PRESENTING COMPLAINT",
+    "w": 114.66795352422193,
+    "x": 59.9999975,
+    "y": 157.754993576875
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Ate a biscuit at a birthday party. Within 10 minutes: hives, swollen lips, vomiting, noisy breathing.",
+      "w": 349.3659476326328,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Ate a biscuit at a birthday party. Within 10 minutes: hives, swollen lips, vomiting, noisy breathing.",
+    "w": 349.3659476326328,
+    "x": 59.9999975,
+    "y": 179.00249261656245
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "VITALS",
+      "w": 31.389212885084824,
+      "x": 59.9999975
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "VITALS",
+    "w": 31.389212885084824,
+    "x": 59.9999975,
+    "y": 205.004991608125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Weight: 22 kg",
+      "w": 49.98600629632055,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Weight: 22 kg",
+    "w": 49.98600629632055,
+    "x": 59.9999975,
+    "y": 226.25249064781246
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Pulse 148, oxygen 91 %, BP 84/50 mmHg",
+      "w": 152.97314675518953,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Pulse 148, oxygen 91 %, BP 84/50 mmHg",
+    "w": 152.97314675518953,
+    "x": 59.9999975,
+    "y": 240.5024900540625
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "DIAGNOSIS",
+      "w": 50.58277363535309,
+      "x": 59.9999975
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "DIAGNOSIS",
+    "w": 50.582773635353085,
+    "x": 59.9999975,
+    "y": 265.75498907687495
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Anaphylaxis. Peanut.",
+      "w": 77.02102968033823,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Anaphylaxis. Peanut.",
+    "w": 77.02102968033822,
+    "x": 59.9999975,
+    "y": 287.0024881165625
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "TREATMENT GIVEN IN HOSPITAL",
+      "w": 144.39696768551292,
+      "x": 59.9999975
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "TREATMENT GIVEN IN HOSPITAL",
+    "w": 144.39696768551292,
+    "x": 59.9999975,
+    "y": 312.254987139375
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Adrenaline 0.2 mg into the thigh at 16:08, repeated at 16:14. Oxygen, salbutamol through a mask, fluids by drip. Watched for 8",
+      "w": 458.18126056318425,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Adrenaline 0.2 mg into the thigh at 16:08, repeated at 16:14. Oxygen, salbutamol through a mask, fluids by drip. Watched for 8",
+    "w": 458.18126056318425,
+    "x": 59.9999975,
+    "y": 333.5024861790625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "hours.",
+      "w": 22.784390665198327,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "hours.",
+    "w": 22.784390665198323,
+    "x": 59.9999975,
+    "y": 344.7524857103125
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "MEDICATION ON DISCHARGE",
+      "w": 129.02001459213463,
+      "x": 59.9999975
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "MEDICATION ON DISCHARGE",
+    "w": 129.02001459213463,
+    "x": 59.9999975,
+    "y": 370.754984701875
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "1. Syp. Cetirizine 5 mg OD x 3 days",
+      "w": 129.85715066789845,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "1. Syp. Cetirizine 5 mg OD x 3 days",
+    "w": 129.85715066789845,
+    "x": 59.9999975,
+    "y": 392.0024837415625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "2. Tab. Prednisolone 20 mg OD x 3 days",
+      "w": 147.0524242514286,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "2. Tab. Prednisolone 20 mg OD x 3 days",
+    "w": 147.0524242514286,
+    "x": 59.9999975,
+    "y": 406.2524831478125
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "ADVICE",
+      "w": 34.04618752437756,
+      "x": 59.9999975
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "ADVICE",
+    "w": 34.046187524377565,
+    "x": 59.9999975,
+    "y": 431.504982170625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Strictly no peanuts. Read every label.",
+      "w": 135.79694450634167,
+      "x": 74.999996875
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Strictly no peanuts. Read every label.",
+    "w": 135.79694450634167,
+    "x": 74.999996875,
+    "y": 452.7524812103125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Get two adrenaline pens: one for home, one for school.",
+      "w": 200.06875815334936,
+      "x": 74.999996875
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Get two adrenaline pens: one for home, one for school.",
+    "w": 200.06875815334936,
+    "x": 74.999996875,
+    "y": 464.00248074156247
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "After using a pen always call an ambulance, even if better.",
+      "w": 211.4607332786836,
+      "x": 74.999996875
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "After using a pen always call an ambulance, even if better.",
+    "w": 211.4607332786836,
+    "x": 74.999996875,
+    "y": 475.2524802728125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Dr. J. Fabricated",
+      "w": 60.14314082310655,
+      "x": 59.9999975
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Dr. J. Fabricated",
+    "w": 60.14314082310654,
+    "x": 59.9999975,
+    "y": 506.0024789915625
+   }
+  ],
+  "org": "Valley Pretend Hospital",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2,
+     3
+    ],
+    "passages": [
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:0:0",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Patient Name: Aarav Example"
+     },
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:0:1",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Age/Sex: 7 Y / M"
+     },
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:0:2",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Visit Date: 30/05/2026"
+     },
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:0:3",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Time in: 16:05"
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     5
+    ],
+    "passages": [
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:1:0",
+      "lines": [
+       5
+      ],
+      "section": "PRESENTING COMPLAINT",
+      "text": "Ate a biscuit at a birthday party."
+     },
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:1:1",
+      "lines": [
+       5
+      ],
+      "section": "PRESENTING COMPLAINT",
+      "text": "Within 10 minutes: hives, swollen lips, vomiting, noisy breathing."
+     }
+    ],
+    "tables": [],
+    "title": "PRESENTING COMPLAINT"
+   },
+   {
+    "lines": [
+     7,
+     8
+    ],
+    "passages": [
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:2:0",
+      "lines": [
+       7
+      ],
+      "section": "VITALS",
+      "text": "Weight: 22 kg"
+     },
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:2:1",
+      "lines": [
+       8
+      ],
+      "section": "VITALS",
+      "text": "Pulse 148, oxygen 91 %, BP 84/50 mmHg"
+     }
+    ],
+    "tables": [],
+    "title": "VITALS"
+   },
+   {
+    "lines": [
+     10
+    ],
+    "passages": [
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:3:0",
+      "lines": [
+       10
+      ],
+      "section": "DIAGNOSIS",
+      "text": "Anaphylaxis."
+     },
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:3:1",
+      "lines": [
+       10
+      ],
+      "section": "DIAGNOSIS",
+      "text": "Peanut."
+     }
+    ],
+    "tables": [],
+    "title": "DIAGNOSIS"
+   },
+   {
+    "lines": [
+     12,
+     13
+    ],
+    "passages": [
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:4:0",
+      "lines": [
+       12
+      ],
+      "section": "TREATMENT GIVEN IN HOSPITAL",
+      "text": "Adrenaline 0.2 mg into the thigh at 16:08, repeated at 16:14."
+     },
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:4:1",
+      "lines": [
+       12
+      ],
+      "section": "TREATMENT GIVEN IN HOSPITAL",
+      "text": "Oxygen, salbutamol through a mask, fluids by drip."
+     },
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:4:2",
+      "lines": [
+       12,
+       13
+      ],
+      "section": "TREATMENT GIVEN IN HOSPITAL",
+      "text": "Watched for 8 hours."
+     }
+    ],
+    "tables": [],
+    "title": "TREATMENT GIVEN IN HOSPITAL"
+   },
+   {
+    "lines": [
+     15,
+     16
+    ],
+    "passages": [
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:5:0",
+      "lines": [
+       15
+      ],
+      "section": "MEDICATION ON DISCHARGE",
+      "text": "Syp. Cetirizine 5 mg OD x 3 days"
+     },
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:5:1",
+      "lines": [
+       16
+      ],
+      "section": "MEDICATION ON DISCHARGE",
+      "text": "Tab. Prednisolone 20 mg OD x 3 days"
+     }
+    ],
+    "tables": [],
+    "title": "MEDICATION ON DISCHARGE"
+   },
+   {
+    "lines": [
+     18,
+     19,
+     20,
+     21
+    ],
+    "passages": [
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:6:0",
+      "lines": [
+       18
+      ],
+      "section": "ADVICE",
+      "text": "Strictly no peanuts."
+     },
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:6:1",
+      "lines": [
+       18
+      ],
+      "section": "ADVICE",
+      "text": "Read every label."
+     },
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:6:2",
+      "lines": [
+       19
+      ],
+      "section": "ADVICE",
+      "text": "Get two adrenaline pens: one for home, one for school."
+     },
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:6:3",
+      "lines": [
+       20
+      ],
+      "section": "ADVICE",
+      "text": "After using a pen always call an ambulance, even if better."
+     },
+     {
+      "docId": "cb17a2551bcc",
+      "id": "cb17a2551bcc:6:4",
+      "lines": [
+       21
+      ],
+      "section": "ADVICE",
+      "text": "Dr. J. Fabricated"
+     }
+    ],
+    "tables": [],
+    "title": "ADVICE"
+   }
+  ],
+  "title": "EMERGENCY DEPARTMENT DISCHARGE SUMMARY"
+ },
+ {
+  "author": "Dr. H. Nonesuch",
+  "date": "2026-06-05",
+  "file": "07_adrenaline_pen_prescription_2026-06-05.pdf",
+  "id": "840f909a0e3a",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Pretend Allergy and Chest Centre",
+      "w": 167.0668873788793,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Pretend Allergy and Chest Centre",
+    "w": 167.0668873788793,
+    "x": 47.999998,
+    "y": 47.24999803124998
+   },
+   {
+    "cells": [
+     {
+      "h": 16.994999291875,
+      "text": "Prescription",
+      "w": 99.15046407453048,
+      "x": 47.999998
+     }
+    ],
+    "h": 16.994999291875,
+    "page": 1,
+    "text": "Prescription",
+    "w": 99.15046407453048,
+    "x": 47.999998,
+    "y": 63.254997364375
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Patient: Aarav Example",
+      "w": 109.14257305239258,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Patient: Aarav Example",
+    "w": 109.14257305239258,
+    "x": 47.999998,
+    "y": 91.49999618750005
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Date: 5 June 2026",
+      "w": 85.81493738437746,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Date: 5 June 2026",
+    "w": 85.81493738437746,
+    "x": 47.999998,
+    "y": 106.49999556250006
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Weight 22 kg",
+      "w": 61.092770629467786,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Weight 22 kg",
+    "w": 61.092770629467786,
+    "x": 47.999998,
+    "y": 121.49999493749996
+   },
+   {
+    "cells": [
+     {
+      "h": 12.494999329375007,
+      "text": "Allergy",
+      "w": 42.35178586521934,
+      "x": 47.999998
+     }
+    ],
+    "h": 12.494999329375007,
+    "page": 1,
+    "text": "Allergy",
+    "w": 42.35178586521935,
+    "x": 47.999998,
+    "y": 143.50499417062494
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Peanut (anaphylaxis)",
+      "w": 98.6425735948926,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Peanut (anaphylaxis)",
+    "w": 98.64257359489258,
+    "x": 47.999998,
+    "y": 161.99999324999996
+   },
+   {
+    "cells": [
+     {
+      "h": 12.494999329375007,
+      "text": "Rx",
+      "w": 15.970580389436273,
+      "x": 47.999998
+     }
+    ],
+    "h": 12.494999329375007,
+    "page": 1,
+    "text": "Rx",
+    "w": 15.970580389436272,
+    "x": 47.999998,
+    "y": 184.00499248312494
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "1. Adrenaline auto-injector 0.15 mg, into the outer thigh in an emergency. Supply 2.",
+      "w": 385.0444157764819,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "1. Adrenaline auto-injector 0.15 mg, into the outer thigh in an emergency. Supply 2.",
+    "w": 385.0444157764819,
+    "x": 47.999998,
+    "y": 202.49999156250007
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "2. Budesonide inhaler 100 mcg, 2 puffs BD with spacer",
+      "w": 255.45555276601806,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "2. Budesonide inhaler 100 mcg, 2 puffs BD with spacer",
+    "w": 255.45555276601806,
+    "x": 47.999998,
+    "y": 217.49999093749997
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "3. Salbutamol inhaler 100 mcg, 2 puffs SOS",
+      "w": 204.08861643130726,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "3. Salbutamol inhaler 100 mcg, 2 puffs SOS",
+    "w": 204.08861643130726,
+    "x": 47.999998,
+    "y": 232.4999903125
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Pens expire: check the date every 6 months.",
+      "w": 207.1955471018517,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Pens expire: check the date every 6 months.",
+    "w": 207.1955471018517,
+    "x": 47.999998,
+    "y": 247.4999896875
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "Dr. H. Nonesuch",
+      "w": 77.03246727031373,
+      "x": 47.999998
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "Dr. H. Nonesuch",
+    "w": 77.03246727031373,
+    "x": 47.999998,
+    "y": 278.999988375
+   }
+  ],
+  "org": "Pretend Allergy and Chest Centre",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2,
+     3,
+     4
+    ],
+    "passages": [
+     {
+      "docId": "840f909a0e3a",
+      "id": "840f909a0e3a:0:0",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Patient: Aarav Example"
+     },
+     {
+      "docId": "840f909a0e3a",
+      "id": "840f909a0e3a:0:1",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Date: 5 June 2026"
+     },
+     {
+      "docId": "840f909a0e3a",
+      "id": "840f909a0e3a:0:2",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Weight 22 kg"
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     6
+    ],
+    "passages": [
+     {
+      "docId": "840f909a0e3a",
+      "id": "840f909a0e3a:1:0",
+      "lines": [
+       6
+      ],
+      "section": "Allergy",
+      "text": "Peanut (anaphylaxis)"
+     }
+    ],
+    "tables": [],
+    "title": "Allergy"
+   },
+   {
+    "lines": [
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "passages": [
+     {
+      "docId": "840f909a0e3a",
+      "id": "840f909a0e3a:2:0",
+      "lines": [
+       8
+      ],
+      "section": "Rx",
+      "text": "Adrenaline auto-injector 0.15 mg, into the outer thigh in an emergency."
+     },
+     {
+      "docId": "840f909a0e3a",
+      "id": "840f909a0e3a:2:1",
+      "lines": [
+       8
+      ],
+      "section": "Rx",
+      "text": "Supply 2."
+     },
+     {
+      "docId": "840f909a0e3a",
+      "id": "840f909a0e3a:2:2",
+      "lines": [
+       9
+      ],
+      "section": "Rx",
+      "text": "Budesonide inhaler 100 mcg, 2 puffs BD with spacer"
+     },
+     {
+      "docId": "840f909a0e3a",
+      "id": "840f909a0e3a:2:3",
+      "lines": [
+       10
+      ],
+      "section": "Rx",
+      "text": "Salbutamol inhaler 100 mcg, 2 puffs SOS"
+     },
+     {
+      "docId": "840f909a0e3a",
+      "id": "840f909a0e3a:2:4",
+      "lines": [
+       11
+      ],
+      "section": "Rx",
+      "text": "Pens expire: check the date every 6 months."
+     },
+     {
+      "docId": "840f909a0e3a",
+      "id": "840f909a0e3a:2:5",
+      "lines": [
+       12
+      ],
+      "section": "Rx",
+      "text": "Dr. H. Nonesuch"
+     }
+    ],
+    "tables": [],
+    "title": "Rx"
+   }
+  ],
+  "title": "Prescription"
+ },
+ {
+  "author": "",
+  "date": "2026-08-19",
+  "file": "08_ear_infection_2026-08-19.pdf",
+  "id": "1fbea87ec27e",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "OPD SLIP",
+      "w": 47.98994136126169,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "OPD SLIP",
+    "w": 47.98994136126169,
+    "x": 47.999998,
+    "y": 54.5024978040625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "NAME: AARAV EXAMPLE 7/M",
+      "w": 137.96950986211283,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "NAME: AARAV EXAMPLE 7/M",
+    "w": 137.96950986211283,
+    "x": 47.999998,
+    "y": 70.2524971478125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "DATE: 19-08-2026",
+      "w": 95.97904456171563,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "DATE: 19-08-2026",
+    "w": 95.97904456171563,
+    "x": 47.999998,
+    "y": 86.7524964603125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "WT: 22 KG TEMP: 38.6 C",
+      "w": 131.97087196205612,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "WT: 22 KG TEMP: 38.6 C",
+    "w": 131.97087196205612,
+    "x": 47.999998,
+    "y": 102.5024958040625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "DIAGNOSIS",
+      "w": 53.98857926131844,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "DIAGNOSIS",
+    "w": 53.98857926131844,
+    "x": 47.999998,
+    "y": 122.75249496031256
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Ear infection, right",
+      "w": 119.97359616194261,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Ear infection, right",
+    "w": 119.9735961619426,
+    "x": 47.999998,
+    "y": 139.25249427281256
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "RX",
+      "w": 11.998113960921238,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "RX",
+    "w": 11.998113960921238,
+    "x": 47.999998,
+    "y": 159.5024934290625
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "1. Syp. Amoxicillin 250 mg/5 ml, 10 ml BD x 7 days",
+      "w": 299.93272168864524,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "1. Syp. Amoxicillin 250 mg/5 ml, 10 ml BD x 7 days",
+    "w": 299.93272168864524,
+    "x": 47.999998,
+    "y": 175.2524927728125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "2. Syp. Paracetamol 250 mg/5 ml, 6 ml SOS",
+      "w": 245.94499206313412,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "2. Syp. Paracetamol 250 mg/5 ml, 6 ml SOS",
+    "w": 245.94499206313412,
+    "x": 47.999998,
+    "y": 191.7524920853125
+   }
+  ],
+  "org": "",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     1,
+     2,
+     3
+    ],
+    "passages": [
+     {
+      "docId": "1fbea87ec27e",
+      "id": "1fbea87ec27e:0:0",
+      "lines": [
+       1
+      ],
+      "section": "About this paper",
+      "text": "NAME: AARAV EXAMPLE 7/M"
+     },
+     {
+      "docId": "1fbea87ec27e",
+      "id": "1fbea87ec27e:0:1",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "DATE: 19-08-2026"
+     },
+     {
+      "docId": "1fbea87ec27e",
+      "id": "1fbea87ec27e:0:2",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "WT: 22 KG TEMP: 38.6 C"
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     5
+    ],
+    "passages": [
+     {
+      "docId": "1fbea87ec27e",
+      "id": "1fbea87ec27e:1:0",
+      "lines": [
+       5
+      ],
+      "section": "DIAGNOSIS",
+      "text": "Ear infection, right"
+     }
+    ],
+    "tables": [],
+    "title": "DIAGNOSIS"
+   },
+   {
+    "lines": [
+     7,
+     8
+    ],
+    "passages": [
+     {
+      "docId": "1fbea87ec27e",
+      "id": "1fbea87ec27e:2:0",
+      "lines": [
+       7
+      ],
+      "section": "RX",
+      "text": "Syp. Amoxicillin 250 mg/5 ml, 10 ml BD x 7 days"
+     },
+     {
+      "docId": "1fbea87ec27e",
+      "id": "1fbea87ec27e:2:1",
+      "lines": [
+       8
+      ],
+      "section": "RX",
+      "text": "Syp. Paracetamol 250 mg/5 ml, 6 ml SOS"
+     }
+    ],
+    "tables": [],
+    "title": "RX"
+   }
+  ],
+  "title": "OPD SLIP"
+ },
+ {
+  "author": "Dr. H. Nonesuch",
+  "date": "2026-12-01",
+  "file": "10_breathing_test_2026-12-01.pdf",
+  "id": "2b1a51cf0d70",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 14.999999375,
+      "text": "Pretend Allergy and Chest Centre",
+      "w": 284.28953880460205,
+      "x": 55.4999976875
+     }
+    ],
+    "h": 14.999999375,
+    "page": 1,
+    "text": "Pretend Allergy and Chest Centre",
+    "w": 284.28953880460205,
+    "x": 55.4999976875,
+    "y": 54.74999771875004
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "S P I R O M E T RY R E P O RT",
+      "w": 168.4394461516895,
+      "x": 212.77733863427719
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "S P I R O M E T RY R E P O RT",
+    "w": 168.4394461516895,
+    "x": 212.77733863427719,
+    "y": 84.74999646875
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Patient Name: Aarav Example",
+      "w": 142.13412864855928,
+      "x": 47.999998
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Age: 8 years",
+      "w": 59.75404145664857,
+      "x": 307.4999871875
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Patient Name: Aarav Example Age: 8 years",
+    "w": 319.25403064414854,
+    "x": 47.999998,
+    "y": 106.75499570187506
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Report Date: 01 Dec 2026",
+      "w": 124.02580164947344,
+      "x": 47.999998
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Height: 124 cm, Weight: 23 kg",
+      "w": 145.13290168943035,
+      "x": 307.4999871875
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Report Date: 01 Dec 2026 Height: 124 cm, Weight: 23 kg",
+    "w": 404.63289087693033,
+    "x": 47.999998,
+    "y": 120.25499513937498
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Parameter",
+      "w": 56.180408309874906,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Before",
+      "w": 35.444658803105725,
+      "x": 150.17577499267577
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "% predicted",
+      "w": 64.17624286206664,
+      "x": 199.124991703125
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "After salbutamol",
+      "w": 89.90791986522049,
+      "x": 276.8085859663084
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "Change",
+      "w": 40.121229533248695,
+      "x": 380.22654665722655
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Parameter Before % predicted After salbutamol Change",
+    "w": 365.5977784717253,
+    "x": 54.749997718749995,
+    "y": 142.00499423312502
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "FVC (L)",
+      "w": 34.29440399394595,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "1.58",
+      "w": 21.136737186518037,
+      "x": 150.17577499267577
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "96",
+      "w": 12.080226638872634,
+      "x": 199.124991703125
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "1.61",
+      "w": 21.13673718651795,
+      "x": 276.8085859663084
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "+2 %",
+      "w": 26.0320290662528,
+      "x": 380.22654665722655
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "FVC (L) 1.58 96 1.61 +2 %",
+    "w": 351.5085780047293,
+    "x": 54.749997718749995,
+    "y": 160.004993483125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "FEV1 (L)",
+      "w": 39.703282118576006,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "1.28",
+      "w": 21.136737186518037,
+      "x": 150.17577499267577
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "88",
+      "w": 12.080226638872634,
+      "x": 199.124991703125
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "1.41",
+      "w": 21.13673718651795,
+      "x": 276.8085859663084
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "+10 %",
+      "w": 32.07124773961868,
+      "x": 380.22654665722655
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "FEV1 (L) 1.28 88 1.41 +10 %",
+    "w": 357.5477966780952,
+    "x": 54.749997718749995,
+    "y": 178.00499273312496
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "FEV1/FVC",
+      "w": 45.77117650718122,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "0.81",
+      "w": 21.136737186518037,
+      "x": 150.17577499267577
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "0.88",
+      "w": 21.13673718651795,
+      "x": 276.8085859663084
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "FEV1/FVC 0.81 0.88",
+    "w": 243.19532543407635,
+    "x": 54.749997718749995,
+    "y": 196.00499198312494
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Peak flow (L/min)",
+      "w": 81.91745643465202,
+      "x": 54.749997718749995
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "196",
+      "w": 18.11944531223852,
+      "x": 150.17577499267577
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "90",
+      "w": 12.080226638872634,
+      "x": 199.124991703125
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "222",
+      "w": 18.119445312238458,
+      "x": 276.8085859663084
+     },
+     {
+      "h": 9.494999454375005,
+      "text": "+13 %",
+      "w": 32.07124773961868,
+      "x": 380.22654665722655
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Peak flow (L/min) 196 90 222 +13 %",
+    "w": 357.5477966780952,
+    "x": 54.749997718749995,
+    "y": 214.00499123312503
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "IMPRESSION",
+      "w": 73.58202831908201,
+      "x": 52.4999978125
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "IMPRESSION",
+    "w": 73.58202831908201,
+    "x": 52.4999978125,
+    "y": 239.99999
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Nearly normal. Mild narrowing that opens with salbutamol. One attack since June.",
+      "w": 388.5871546857374,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Nearly normal. Mild narrowing that opens with salbutamol. One attack since June.",
+    "w": 388.5871546857374,
+    "x": 47.999998,
+    "y": 262.754989201875
+   },
+   {
+    "cells": [
+     {
+      "h": 10.4999995625,
+      "text": "PLAN",
+      "w": 31.3000475108313,
+      "x": 52.4999978125
+     }
+    ],
+    "h": 10.4999995625,
+    "page": 1,
+    "text": "PLAN",
+    "w": 31.30004751083129,
+    "x": 52.4999978125,
+    "y": 284.999988125
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Keep the same inhalers through winter. Flu vaccine is overdue.",
+      "w": 299.1340716129488,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Keep the same inhalers through winter. Flu vaccine is overdue.",
+    "w": 299.1340716129488,
+    "x": 47.999998,
+    "y": 307.7549873268749
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Next visit: 2 March 2027",
+      "w": 116.07240973086486,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Next visit: 2 March 2027",
+    "w": 116.07240973086485,
+    "x": 47.999998,
+    "y": 322.00498673312495
+   },
+   {
+    "cells": [
+     {
+      "h": 9.494999454375005,
+      "text": "Dr. H. Nonesuch",
+      "w": 76.34221427370588,
+      "x": 47.999998
+     }
+    ],
+    "h": 9.494999454375005,
+    "page": 1,
+    "text": "Dr. H. Nonesuch",
+    "w": 76.34221427370588,
+    "x": 47.999998,
+    "y": 352.754985451875
+   }
+  ],
+  "org": "",
+  "pages": [
+   {
+    "h": 841.91998,
+    "w": 594.95996
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "passages": [
+     {
+      "docId": "2b1a51cf0d70",
+      "id": "2b1a51cf0d70:0:0",
+      "lines": [
+       2
+      ],
+      "section": "S P I R O M E T RY R E P O RT",
+      "text": "Patient Name: Aarav Example"
+     },
+     {
+      "docId": "2b1a51cf0d70",
+      "id": "2b1a51cf0d70:0:1",
+      "lines": [
+       2
+      ],
+      "section": "S P I R O M E T RY R E P O RT",
+      "text": "Age: 8 years"
+     },
+     {
+      "docId": "2b1a51cf0d70",
+      "id": "2b1a51cf0d70:0:2",
+      "lines": [
+       3
+      ],
+      "section": "S P I R O M E T RY R E P O RT",
+      "text": "Report Date: 01 Dec 2026"
+     },
+     {
+      "docId": "2b1a51cf0d70",
+      "id": "2b1a51cf0d70:0:3",
+      "lines": [
+       3
+      ],
+      "section": "S P I R O M E T RY R E P O RT",
+      "text": "Height: 124 cm, Weight: 23 kg"
+     },
+     {
+      "docId": "2b1a51cf0d70",
+      "id": "2b1a51cf0d70:0:4",
+      "lines": [
+       5
+      ],
+      "section": "S P I R O M E T RY R E P O RT",
+      "text": "FVC (L); Before: 1.58; % predicted: 96; After salbutamol: 1.61; Change: +2 %"
+     },
+     {
+      "docId": "2b1a51cf0d70",
+      "id": "2b1a51cf0d70:0:5",
+      "lines": [
+       6
+      ],
+      "section": "S P I R O M E T RY R E P O RT",
+      "text": "FEV1 (L); Before: 1.28; % predicted: 88; After salbutamol: 1.41; Change: +10 %"
+     },
+     {
+      "docId": "2b1a51cf0d70",
+      "id": "2b1a51cf0d70:0:6",
+      "lines": [
+       7
+      ],
+      "section": "S P I R O M E T RY R E P O RT",
+      "text": "FEV1/FVC; Before: 0.81; After salbutamol: 0.88"
+     },
+     {
+      "docId": "2b1a51cf0d70",
+      "id": "2b1a51cf0d70:0:7",
+      "lines": [
+       8
+      ],
+      "section": "S P I R O M E T RY R E P O RT",
+      "text": "Peak flow (L/min); Before: 196; % predicted: 90; After salbutamol: 222; Change: +13 %"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       54.749997718749995,
+       150.17577499267577,
+       199.124991703125,
+       276.8085859663084,
+       380.22654665722655
+      ],
+      "header": [
+       "Parameter",
+       "Before",
+       "% predicted",
+       "After salbutamol",
+       "Change"
+      ],
+      "mids": [
+       82.84020187368745,
+       167.89810439422862,
+       231.21311313415833,
+       321.76254589891863,
+       400.2871614238509
+      ],
+      "rows": [
+       {
+        "cells": [
+         "FVC (L)",
+         "1.58",
+         "96",
+         "1.61",
+         "+2 %"
+        ],
+        "lines": [
+         5
+        ]
+       },
+       {
+        "cells": [
+         "FEV1 (L)",
+         "1.28",
+         "88",
+         "1.41",
+         "+10 %"
+        ],
+        "lines": [
+         6
+        ]
+       },
+       {
+        "cells": [
+         "FEV1/FVC",
+         "0.81",
+         "",
+         "0.88",
+         ""
+        ],
+        "lines": [
+         7
+        ]
+       },
+       {
+        "cells": [
+         "Peak flow (L/min)",
+         "196",
+         "90",
+         "222",
+         "+13 %"
+        ],
+        "lines": [
+         8
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "S P I R O M E T RY R E P O RT"
+   },
+   {
+    "lines": [
+     10
+    ],
+    "passages": [
+     {
+      "docId": "2b1a51cf0d70",
+      "id": "2b1a51cf0d70:1:0",
+      "lines": [
+       10
+      ],
+      "section": "IMPRESSION",
+      "text": "Nearly normal."
+     },
+     {
+      "docId": "2b1a51cf0d70",
+      "id": "2b1a51cf0d70:1:1",
+      "lines": [
+       10
+      ],
+      "section": "IMPRESSION",
+      "text": "Mild narrowing that opens with salbutamol."
+     },
+     {
+      "docId": "2b1a51cf0d70",
+      "id": "2b1a51cf0d70:1:2",
+      "lines": [
+       10
+      ],
+      "section": "IMPRESSION",
+      "text": "One attack since June."
+     }
+    ],
+    "tables": [],
+    "title": "IMPRESSION"
+   },
+   {
+    "lines": [
+     12,
+     13,
+     14
+    ],
+    "passages": [
+     {
+      "docId": "2b1a51cf0d70",
+      "id": "2b1a51cf0d70:2:0",
+      "lines": [
+       12
+      ],
+      "section": "PLAN",
+      "text": "Keep the same inhalers through winter."
+     },
+     {
+      "docId": "2b1a51cf0d70",
+      "id": "2b1a51cf0d70:2:1",
+      "lines": [
+       12
+      ],
+      "section": "PLAN",
+      "text": "Flu vaccine is overdue."
+     },
+     {
+      "docId": "2b1a51cf0d70",
+      "id": "2b1a51cf0d70:2:2",
+      "lines": [
+       13
+      ],
+      "section": "PLAN",
+      "text": "Next visit: 2 March 2027"
+     },
+     {
+      "docId": "2b1a51cf0d70",
+      "id": "2b1a51cf0d70:2:3",
+      "lines": [
+       14
+      ],
+      "section": "PLAN",
+      "text": "Dr. H. Nonesuch"
+     }
+    ],
+    "tables": [],
+    "title": "PLAN"
+   }
+  ],
+  "title": "Pretend Allergy and Chest Centre"
+ }
+]

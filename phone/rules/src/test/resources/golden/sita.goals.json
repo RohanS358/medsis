@@ -1,0 +1,17 @@
+[
+ {
+  "id": "habit:sugar",
+  "slots": [],
+  "title": "Easy on sugar"
+ },
+ {
+  "id": "habit:walk",
+  "slots": [],
+  "title": "Walk"
+ },
+ {
+  "id": "habit:smoke",
+  "slots": [],
+  "title": "No smoking"
+ }
+]

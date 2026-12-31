@@ -6,14 +6,35 @@ import kotlin.math.min
 /** Port of buildDoc in src/main/pdf.ts: lines with positions -> title, date, sections, tables and citable passages. */
 private enum class Kind { SKIP, HEADING, TEXT }
 private val M = RegexOption.MULTILINE
-private val HEADING = Regex("""^(rx|℞|(provisional |final )?diagnos[ie]s|(known |drug )*allerg(y|ies)|(current |regular |discharge |new |home )?(medicines?|medications?|drugs|treatment|prescription)|advice|plan|vitals?|vital signs|(past |medical |family |social )*history|investigations?|(on |physical )?examination|findings|assessment|impression|results?|follow[- ]?up|(chief |presenting )?complaints?|summary|procedures?|recommendations?)( (list|given|advised|signs|on discharge|at discharge|started|stopped|on admission|notes?))?\s*:?$""", I)
-private val NAMED = Regex("""^(patient('?s)?( name| id| no\.?)?|pt\.? name|name( of patient)?|mrn|uhid|hospital no\.?|reg(istration|d)?\.? no\.?|age ?/ ?sex)\s*[:\-]""", I)
-private val KIND_OF_PAPER = Regex("""\b(prescription|report|summary|letter|visit note|consultation|certificate|record|referral|discharge)\b""", I)
+internal val HEADING = Regex("""^(rx|℞|(provisional |final )?diagnos[ie]s|(known |drug )*allerg(y|ies)|(current |regular |discharge |new |home )?(medicines?|medications?|drugs|treatment|prescription)|advice|plan|vitals?|vital signs|(past |medical |family |social )*history|investigations?|(on |physical )?examination|findings|assessment|impression|results?|follow[- ]?up|(chief |presenting )?complaints?|summary|procedures?|recommendations?)( (list|given|advised|signs|on discharge|at discharge|started|stopped|on admission|notes?))?\s*:?$""", I)
+private val NAMED = Regex("""^(patient('?s)?( name| id| no\.?)?|pt\.? name|child'?s name|name( of patient)?|mrn|uhid|hospital no\.?|reg(istration|d)?\.? no\.?|age ?/ ?sex)\s*[:\-]""", I)
+internal val KIND_OF_PAPER = Regex("""\b(prescription|report|summary|letter|visit note|consultation|certificate|record|referral|discharge)\b""", I)
 
 fun buildDoc(lines: List<Line>, pages: List<Page>, id: String, file: String): Doc {
     val all = lines.joinToString("\n") { it.text }
-    // Papers that name their parts plainly need no guessing. Everyone else's are worked out from how a paper usually looks.
-    return if (Regex("""^Date: \d{4}-\d{2}-\d{2}""", M).containsMatchIn(all) && lines.any { it.h >= 16 } && lines.any { it.h >= 11.5 && it.h < 16 }) plainDoc(lines, pages, id, file) else anyDoc(lines, pages, id, file)
+    // Papers that name their parts plainly, in larger letters, need no guessing. Everyone else's are worked out from how a paper usually looks.
+    return if (Regex("""^Date: \d{4}-\d{2}-\d{2}""", M).containsMatchIn(all) && lines.any { it.h >= 16 } && lines.any { it.h >= 11.5 && it.h < 16 } && lines.none { it.h < 11.5 && one(it) && HEADING.containsMatchIn(it.text.trim()) }) plainDoc(lines, pages, id, file) else anyDoc(lines, pages, id, file)
+}
+
+private fun one(l: Line) = l.cells.size == 1
+
+private val WHOSE = Regex("""^(?:patient(?:'?s)?(?: name)?|pt\.? name|child'?s name|name(?: of patient)?)\s*[:\-]\s*([A-Za-z][A-Za-z.'-]+(?: [A-Za-z][A-Za-z.'-]+)+)""", I)
+private val NUMERIC = Regex("""\b(\d{1,2})[-/.](\d{1,2})[-/.]\d{4}\b""")
+/**
+ * What one paper alone can't tell, the others may. 02/07/2026 is February if there is a paper that says 01/13/2026, and none that says 13/01/2026.
+ * A slip with only a name on it belongs to the person whose name the other papers carry.
+ */
+fun together(docs: List<Doc>): List<Doc> {
+    class Order(val month: Boolean, val day: Boolean)
+    val own = docs.map { d -> val n = NUMERIC.findAll(d.lines.joinToString("\n") { it.text }).map { it.groupValues[1].toInt() to it.groupValues[2].toInt() }.toList(); Order(n.any { (a, b) -> a <= 12 && b in 13..31 }, n.any { (a, b) -> a in 13..31 && b <= 12 }) }
+    val all = own.filterIndexed { i, _ -> docs[i].personal }
+    val abroad = all.any { it.month } && all.none { it.day }
+    val names = docs.filter { it.personal }.flatMap { d -> d.lines.flatMap { l -> l.cells.mapNotNull { WHOSE.find(it.text)?.groupValues?.get(1)?.replace(Regex("""\s+(age|sex|dob|mrn|id|patient)\b.*$""", I), "")?.trim()?.lowercase() } } }.toSet().filter { ' ' in it }
+    fun theirs(d: Doc) = d.date.isNotEmpty() && d.lines.any { l -> val t = " " + l.text.lowercase().replace(Regex("""[^\p{L}]+"""), " ") + " "; names.any { " $it " in t } }
+    return docs.mapIndexed { i, d ->
+        val flip = if (own[i].month) !own[i].day else !own[i].day && abroad
+        d.copy(monthFirst = flip, date = if (flip && d.unsure) d.date.split('-').let { (y, m, day) -> "$y-$day-$m" } else d.date, personal = d.personal || theirs(d))
+    }.sortedWith(compareBy({ it.date }, { it.file }))
 }
 
 private fun plainDoc(lines: List<Line>, pages: List<Page>, id: String, file: String): Doc {
@@ -33,7 +54,6 @@ private fun plainDoc(lines: List<Line>, pages: List<Page>, id: String, file: Str
 
 /** A paper from any clinic. What can't be told for certain is left empty, and the app says so. */
 private fun anyDoc(lines: List<Line>, pages: List<Page>, id: String, file: String): Doc {
-    fun one(l: Line) = l.cells.size == 1
     fun letters(s: String) = s.replace(Regex("[^A-Za-z]"), "")
     fun at(l: Line) = lines.indexOfFirst { it === l }
     val cells = lines.flatMap { l -> l.cells.map { it.text } }
@@ -81,6 +101,8 @@ private fun sections(doc: Doc, kinds: List<Kind>, any: Boolean): Doc {
 
 private class Growing(val header: MutableList<String>, val cols: List<Double>, val mids: List<Double>, val rows: MutableList<Pair<MutableList<String>, MutableList<Int>>> = mutableListOf())
 private class Part(val text: String, val line: Int)
+/** What a result begins with. A heading or the rest of a long line does not. */
+private val RESULT = Regex("""^([<>]?\s?\d|(positive|negative|detected|not detected|reactive|non-reactive|normal|nil|absent|present)\b)""", I)
 private val BULLET = Regex("""^[•\-–]\s*""")
 private val NUMBERED = Regex("""^\(?\d{1,2}[.)]\s+(?=\S)""")
 private val PAIR = Regex("""^[^:]{2,30}\s*:\s*\S""")
@@ -110,7 +132,9 @@ private fun fillSection(doc: Doc, title: String, at: List<Int>, n: Int, any: Boo
         // "Name: ...   Date: ..." side by side is not a table.
         if (any && l.cells.size >= 2 && l.cells.all { PAIR.containsMatchIn(it.text) }) { flush(); table = null; for (c in l.cells) add(c.text, listOf(i)); return@forEachIndexed }
         table?.let { t ->
-            if (gap < 16 && !bullet && l.x >= t.cols[0] - 1) { // a wrapped cell
+            // Lines this close are one row that was too long, unless a new one plainly begins: something in the first column, and a result in the second.
+            val begins = l.cells.size >= 2 && place(t, l.cells[0]) == 0 && place(t, l.cells[1]) == 1 && RESULT.containsMatchIn(l.cells[1].text)
+            if (gap < 16 && !bullet && !begins && l.x >= t.cols[0] - 1) { // a wrapped cell
                 val row = t.rows.lastOrNull()
                 fill(t, row?.first ?: t.header, l)
                 row?.second?.add(i)
@@ -124,10 +148,12 @@ private fun fillSection(doc: Doc, title: String, at: List<Int>, n: Int, any: Boo
             if (t == null) {
                 val next = at.getOrNull(k + 1)?.let { doc.lines[it] }
                 val cols = l.cells.map { it.x }.toMutableList()
-                val header = l.cells.map { it.text }.toMutableList()
-                if (next != null && next.x < cols[0] - 5) { cols.add(0, next.x); header.add(0, "") }
+                // "ALT  28" with no headings above: already a row.
+                val bare = any && l.cells.size == 2 && Regex("^[A-Za-z]").containsMatchIn(l.cells[0].text) && Regex("""^\d""").containsMatchIn(l.cells[1].text) && datesIn(l.cells[1].text).isEmpty()
+                val header = l.cells.map { if (bare) "" else it.text }.toMutableList()
+                if (!bare && next != null && next.x < cols[0] - 5) { cols.add(0, next.x); header.add(0, "") }
                 val more = cols.size - l.cells.size
-                table = Growing(header, cols, cols.mapIndexed { j, x -> l.cells.getOrNull(j - more)?.let { it.x + it.w / 2 } ?: x }).also { tables += it }
+                table = Growing(header, cols, cols.mapIndexed { j, x -> l.cells.getOrNull(j - more)?.let { it.x + it.w / 2 } ?: x }).also { tables += it; if (bare) it.rows += l.cells.map { c -> c.text }.toMutableList() to mutableListOf(i) }
             } else {
                 val cells = MutableList(t.cols.size) { "" }
                 fill(t, cells, l)
@@ -144,7 +170,7 @@ private fun fillSection(doc: Doc, title: String, at: List<Int>, n: Int, any: Boo
         }
     }
     flush()
-    for (t in tables) for ((cells, lines) in t.rows) add(cells.mapIndexed { j, c -> if (j == 0 || c.isEmpty()) c else "${t.header[j]}: $c" }.filter { it.isNotEmpty() }.joinToString("; "), lines)
+    for (t in tables) for ((cells, lines) in t.rows) add(cells.mapIndexed { j, c -> if (j == 0 || c.isEmpty() || t.header[j].isEmpty()) c else "${t.header[j]}: $c" }.filter { it.isNotEmpty() }.joinToString("; "), lines)
     return Section(title, at.toList(), passages, tables.map { t -> Table(t.header, t.rows.map { Row(it.first, it.second) }, t.cols, t.mids) })
 }
 

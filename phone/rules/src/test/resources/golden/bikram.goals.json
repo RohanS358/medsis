@@ -1,0 +1,33 @@
+[
+ {
+  "id": "med:Bisoprolol",
+  "slots": [
+   "morning"
+  ],
+  "title": "Bisoprolol 5 mg"
+ },
+ {
+  "id": "med:Dapagliflozin",
+  "slots": [
+   "morning"
+  ],
+  "title": "Dapagliflozin 10 mg"
+ },
+ {
+  "id": "med:Furosemide",
+  "slots": [
+   "morning"
+  ],
+  "title": "Furosemide 40 mg"
+ },
+ {
+  "id": "habit:salt",
+  "slots": [],
+  "title": "Easy on salt"
+ },
+ {
+  "id": "habit:own-ff886e976270-20-1",
+  "slots": [],
+  "title": "Weigh every morning and phone if up by 2 kg in 3 days"
+ }
+]

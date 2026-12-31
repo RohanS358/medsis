@@ -1,0 +1,236 @@
+[
+ {
+  "by": "Dr. P. Pretend",
+  "date": "2026-11-16",
+  "icon": "doctor",
+  "id": "4d5fa99380e8-16-0",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "4d5fa99380e8",
+    "kind": "paper",
+    "lines": [
+     16
+    ],
+    "quote": "Referred to the counsellor, first session this week."
+   }
+  ],
+  "text": "Referred to the counsellor, first session this week."
+ },
+ {
+  "by": "Dr. P. Pretend",
+  "date": "2026-11-16",
+  "icon": "doctor",
+  "id": "4d5fa99380e8-16-1",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "4d5fa99380e8",
+    "kind": "paper",
+    "lines": [
+     16
+    ],
+    "quote": "Husband and mother to take one night feed."
+   }
+  ],
+  "text": "Husband and mother to take one night feed."
+ },
+ {
+  "by": "Dr. P. Pretend",
+  "date": "2026-11-16",
+  "icon": "doctor",
+  "id": "4d5fa99380e8-19-4",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "4d5fa99380e8",
+    "kind": "paper",
+    "lines": [
+     19
+    ],
+    "quote": "Dr. P. Pretend"
+   }
+  ],
+  "text": "Dr. P. Pretend"
+ },
+ {
+  "by": "Dr. S. Fictional",
+  "date": "2026-10-07",
+  "icon": "doctor",
+  "id": "d4130eb3aaf1-18-1",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "d4130eb3aaf1",
+    "kind": "paper",
+    "lines": [
+     18
+    ],
+    "quote": "Repeat glucose tolerance test 6 weeks after birth."
+   }
+  ],
+  "text": "Repeat glucose tolerance test 6 weeks after birth."
+ },
+ {
+  "by": "Dr. S. Fictional",
+  "date": "2026-10-07",
+  "icon": "doctor",
+  "id": "d4130eb3aaf1-20-3",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "d4130eb3aaf1",
+    "kind": "paper",
+    "lines": [
+     20
+    ],
+    "quote": "Dr. S. Fictional"
+   }
+  ],
+  "text": "Dr. S. Fictional"
+ },
+ {
+  "by": "Dr. P. Pretend",
+  "date": "2026-07-20",
+  "icon": "doctor",
+  "id": "dd7157ef3af1-21-2",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "dd7157ef3af1",
+    "kind": "paper",
+    "lines": [
+     21
+    ],
+    "quote": "Come the same day if the baby moves less, or for bleeding, bad headache or blurred vision."
+   }
+  ],
+  "text": "Come the same day if the baby moves less, or for bleeding, bad headache or blurred vision."
+ },
+ {
+  "by": "Dr. P. Pretend",
+  "date": "2026-02-20",
+  "icon": "doctor",
+  "id": "eb4da4734956-15-0",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "eb4da4734956",
+    "kind": "paper",
+    "lines": [
+     15
+    ],
+    "quote": "Booking blood tests this week."
+   }
+  ],
+  "text": "Booking blood tests this week."
+ },
+ {
+  "by": "Dr. P. Pretend",
+  "date": "2026-02-20",
+  "icon": "doctor",
+  "id": "eb4da4734956-17-2",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "eb4da4734956",
+    "kind": "paper",
+    "lines": [
+     17
+    ],
+    "quote": "Dating scan at 12 weeks."
+   }
+  ],
+  "text": "Dating scan at 12 weeks."
+ },
+ {
+  "by": "Dr. P. Pretend",
+  "date": "2026-02-20",
+  "icon": "doctor",
+  "id": "eb4da4734956-19-4",
+  "kind": "other",
+  "more": "",
+  "refs": [
+   {
+    "docId": "eb4da4734956",
+    "kind": "paper",
+    "lines": [
+     19
+    ],
+    "quote": "Dr. P. Pretend, Obstetrics"
+   }
+  ],
+  "text": "Dr. P. Pretend, Obstetrics"
+ },
+ {
+  "by": "Dr. P. Pretend",
+  "date": "2026-11-16",
+  "habit": "sugar",
+  "icon": "leaf",
+  "id": "4d5fa99380e8-17-2",
+  "kind": "habit",
+  "more": "",
+  "own": false,
+  "refs": [
+   {
+    "docId": "4d5fa99380e8",
+    "kind": "paper",
+    "lines": [
+     17
+    ],
+    "quote": "Yearly blood sugar test for life."
+   }
+  ],
+  "text": "Yearly blood sugar test for life."
+ },
+ {
+  "by": "Dr. P. Pretend",
+  "date": "2026-07-20",
+  "habit": "walk",
+  "icon": "feet",
+  "id": "dd7157ef3af1-20-1",
+  "kind": "habit",
+  "more": "",
+  "own": false,
+  "refs": [
+   {
+    "docId": "dd7157ef3af1",
+    "kind": "paper",
+    "lines": [
+     20
+    ],
+    "quote": "Walk for 15 minutes after meals."
+   }
+  ],
+  "text": "Walk for 15 minutes after meals."
+ },
+ {
+  "by": "Dr. P. Pretend",
+  "date": "2026-02-20",
+  "habit": "smoke",
+  "icon": "wind",
+  "id": "eb4da4734956-18-3",
+  "kind": "habit",
+  "more": "",
+  "own": false,
+  "refs": [
+   {
+    "docId": "eb4da4734956",
+    "kind": "paper",
+    "lines": [
+     18
+    ],
+    "quote": "Avoid raw meat, alcohol and tobacco."
+   }
+  ],
+  "text": "Avoid raw meat, alcohol and tobacco."
+ }
+]

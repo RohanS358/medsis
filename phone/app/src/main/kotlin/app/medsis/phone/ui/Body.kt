@@ -119,6 +119,8 @@ internal fun DrawScope.region(b: Build, x: Float, y: Float, w: Float, organs: Li
     for (o in organs) organ(o, SORE)
     for ((at, r) in sore) glow(at, r * 1.15f, SORE, .7f)
 }
+/** The figure with a few organs looked after, for the tour. */
+internal fun DrawScope.cared(a: Float) { skin(PERSON); features(PERSON); val ink = lerp(skinTone, Light.cared, a); for (o in listOf(Organ.LUNGS, Organ.KIDNEYS, Organ.HEART)) organ(o, ink) }
 private fun DrawScope.body(b: Build, list: List<UOrgan>, between: DrawScope.() -> Unit = {}, ink: (Organ) -> Color) = person(b, list.mapNotNull { it.organ }, between, ink)
 private val bounds = mutableMapOf<Organ, androidx.compose.ui.geometry.Rect>()
 /** One organ alone, cut out of the figure and as large as fits. Of a long one only its beginning. */

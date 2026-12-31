@@ -1,11 +1,17 @@
 /** Speech in and out, both on this laptop. */
 import { api, onStream } from './api.ts'
+import { quietFor } from './sound.ts'
 
 /** Chromium hands over the microphone's sound piece by piece; TypeScript does not know this yet. */
 declare const MediaStreamTrackProcessor: new (o: { track: MediaStreamTrack }) => { readable: ReadableStream<AudioData> }
 
 /** Listen until she goes quiet, or stopListening(). `heard` gets everything said so far, each time there is more. Nothing is recorded. */
 export async function listen(heard: (text: string) => void, gone: AbortSignal): Promise<string> {
+  const me = {}
+  quietFor(me, true) // or it would write down an alert
+  try { return await hear(heard, gone) } finally { quietFor(me, false) }
+}
+async function hear(heard: (text: string) => void, gone: AbortSignal): Promise<string> {
   hush() // or it would write down its own voice
   const mic = await navigator.mediaDevices.getUserMedia({ audio: true }), close = () => mic.getTracks().forEach(t => t.stop())
   if (gone.aborted) { close(); return '' }
@@ -41,6 +47,7 @@ let player: AudioContext | null = null, onDone: (() => void) | null = null, at =
 export function speak(lines: string[], done: (failed: boolean) => void) {
   onDone?.() // these lines replace the ones being said; a separate stop would come back late and end the new ones
   const ctx = player = new AudioContext()
+  quietFor(ctx, true)
   at = 0
   const off = onStream(s => {
     if (s.type !== 'speech' || player !== ctx) return
@@ -51,7 +58,7 @@ export function speak(lines: string[], done: (failed: boolean) => void) {
     }
     if (s.done) setTimeout(() => { if (player === ctx) { finish(); done(!!s.failed) } }, Math.max(0, at - ctx.currentTime) * 1000)
   })
-  const finish = () => { off(); void ctx.close(); if (player === ctx) { player = null; onDone = null } }
+  const finish = () => { off(); void ctx.close(); quietFor(ctx, false); if (player === ctx) { player = null; onDone = null } }
   onDone = finish
   api.speak(lines).catch(() => { finish(); done(true) })
 }

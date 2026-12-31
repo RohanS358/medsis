@@ -1,3 +1,4 @@
+import { Invite } from './Invite.tsx'
 import { Copy, Eye, FileDown, FolderOpen, Pencil, Phone, Plus, Trash2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { Contact, Person, Shares, Update } from '../../shared/types.ts'
@@ -86,7 +87,7 @@ function Card({ c, onEdit, onPreview, run }: { c: Contact; onEdit(): void; onPre
         <button className="icon small" aria-label={`Change ${c.name}`} onClick={onEdit}><Pencil size={15} /></button><button className="icon small" aria-label={`Remove ${c.name}`} onClick={() => setSure(true)}><Trash2 size={15} /></button></header>
       <p className="sees"><Eye size={18} />{seen.length === SHARES.length ? 'Sees everything' : seen.length ? `Sees ${seen.join(', ')}` : 'Sees nothing yet'}{c.seenAt && <small>Last update {human(c.seenAt.slice(0, 10), false)}</small>}</p>
       {sure && <p className="row" ref={grow}>Stop sharing with {c.name}? What they already have can't be taken back. <button className="btn danger" onClick={() => run(() => api.deleteContact(c.id))}>Stop</button><button className="btn" onClick={() => setSure(false)}>Keep</button></p>}
-      {code && <div className="invite" ref={grow}><p>{c.name} types this in their Medsis. Tell them in person or on a call.</p><output className="big-code">{c.code}</output><button className="btn small" onClick={() => navigator.clipboard.writeText(c.code).then(() => say('Copied'))}><Copy size={14} />Copy</button></div>}
+      {code && <div className="invite" ref={grow}><p>{c.name} scans this with their phone, or types the code in their Medsis. Show it only to them.</p><Invite code={c.code} name={c.name} /><output className="big-code">{c.code}</output><button className="btn small" onClick={() => navigator.clipboard.writeText(c.code).then(() => say('Copied'))}><Copy size={14} />Copy</button></div>}
       <div className="row"><button className="btn" onClick={onPreview}>See what they see</button><button className="btn" onClick={() => setCode(!code)}>{code ? 'Hide the code' : 'Invitation code'}</button>
         <button className="btn" onClick={async () => { let ok = false; await run(async () => { ok = await api.saveUpdateFile(c.id) }); if (ok) say(`Saved. Now send it to ${c.name}.`) }}><FileDown size={18} />Save an update file</button></div>
     </section>

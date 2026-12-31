@@ -20,6 +20,8 @@ import kotlinx.serialization.Serializable
     val personal: Boolean,
     /** Its date could be read two ways, like 3/4/2026. */
     val unsure: Boolean = false, val photo: Boolean = false,
+    /** This paper, or all the others, write 03/14/2026. */
+    val monthFirst: Boolean = false,
     val pages: List<Page>, val lines: List<Line>, val sections: List<Section>,
 )
 

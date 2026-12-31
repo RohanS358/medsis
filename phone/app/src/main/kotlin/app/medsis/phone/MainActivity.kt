@@ -63,7 +63,10 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var locked by mutableStateOf(false)
     /** A sheet that a widget asked for. */
     private var wanted by mutableStateOf("")
-    private fun to(open: String) { if (open.startsWith("sheet:")) { place = "today"; wanted = open.drop(6) } else place = open }
+    /** "open" or "bye" while Medsis opens or closes. What she comes for from a widget or an alert never waits for it, nor does a danger sign. */
+    private var scene by mutableStateOf("")
+    private fun opening() { if (medsis?.now?.episodes?.any { it.urgent && it.over == null } != true) scene = "open" }
+    private fun to(open: String) { scene = ""; if (open.startsWith("sheet:")) { place = "today"; wanted = open.drop(6) } else place = open }
     private val sensors by lazy { getSystemService(SensorManager::class.java) }
     private val counter by lazy { sensors.getDefaultSensor(Sensor.TYPE_STEP_COUNTER) }
     private fun has(p: String) = checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED
@@ -73,23 +76,31 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         try { medsis = Home.get(this) } catch (e: Exception) { problem = e.message ?: "Your records could not be opened" }
-        intent?.getStringExtra("open")?.let(::to)
+        Sounds.ready(this)
+        if (savedInstanceState == null) opening()
+        if (savedInstanceState == null) intent?.let(::from)
         locked = (medsis?.now?.local?.lock ?: 0) > 0
         setContent {
             val l = medsis?.now?.local ?: Local()
             val d = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(d.density, d.fontScale * l.size)) {
-                MedsisTheme(if (l.theme == "system") isSystemInDarkTheme() else l.theme == "dark") { problem?.let { Text(it, Modifier.safeDrawingPadding().padding(24.dp), style = Type.title) } ?: medsis?.let { m -> key(l.lang) { App(m) } } }
+                MedsisTheme(if (l.theme == "system") isSystemInDarkTheme() else l.theme == "dark") { problem?.let { Text(it, Modifier.safeDrawingPadding().padding(24.dp), style = Type.title) } ?: medsis?.let { m -> key(l.lang) { Box(Modifier.fillMaxSize()) { App(m); if (scene.isNotEmpty()) key(scene) { Intro(scene == "bye", m.now.reminding.run { tablets || visits || checkins || habits } || m.now.own.isNotEmpty()) { val bye = scene == "bye"; if (bye) finish() else scene = "" } } } } } }
             }
         }
     }
-    override fun onNewIntent(i: Intent) { super.onNewIntent(i); i.getStringExtra("open")?.let(::to) }
+    /** Back from another page of Android, like the file picker, is not an opening. */
+    override fun onRestart() { super.onRestart(); if (left > 0 && SystemClock.elapsedRealtime() - left > 5 * 60_000L) opening() }
+    override fun onNewIntent(i: Intent) { super.onNewIntent(i); from(i) }
+    /** A widget or alert says which page. A scanner hands over an invitation. */
+    private fun from(i: Intent) { val link = i.data?.takeIf { i.action == Intent.ACTION_VIEW }?.toString(); if (link != null) { if (inviteCode(link).length == 32) to("sheet:join:${inviteCode(link)}") } else i.getStringExtra("open")?.let(::to) }
     override fun onResume() {
         super.onResume()
         open = true
+        Alerts.hush(this)
         val lock = medsis?.now?.local?.lock ?: 0
         if (lock > 0 && left > 0 && SystemClock.elapsedRealtime() - left > lock * 60_000L) locked = true
         medsis?.refresh(); listen()
+        kotlin.concurrent.thread { NewVersion.look(applicationContext) }
     }
     override fun onPause() { open = false; left = SystemClock.elapsedRealtime(); sensors.unregisterListener(this); super.onPause() }
     private fun listen() { if (counter != null && counts()) sensors.registerListener(this, counter, SensorManager.SENSOR_DELAY_UI) }
@@ -101,15 +112,20 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     @Composable private fun App(m: Medsis) {
         val scope = rememberCoroutineScope()
         var busy by remember { mutableStateOf(false) }
-        var sheet by rememberSaveable { mutableStateOf("") } // "organ:HEART", "list", "unwell", "help", "talk", "trouble:5", "source", "restore", "look:Metformin", "day:2026-12-29", "theirs:<Seal.addressee>:HEART"
+        var sheet by rememberSaveable { mutableStateOf("") } // "organ:HEART", "list", "unwell", "help", "talk", "trouble:5", "source", "add", "photo", "scan", "join:<code>", "restore", "look:Metformin", "day:2026-12-29", "theirs:<Seal.addressee>:HEART"
         var refs by remember { mutableStateOf(listOf<Ref>()) }
         val run: (suspend () -> Unit) -> Unit = { f -> scope.launch { try { f() } catch (e: java.io.IOException) { say(e.message ?: "There is no internet now") } } }
         var asked by remember { mutableIntStateOf(0) }
         val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { asked++; listen(); Alerts.changed(this, m) }
         val health = rememberLauncherForActivityResult(PermissionController.createRequestPermissionResultContract()) { run { Watch.read(this, m) } }
-        val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) scope.launch { busy = true; val t = withContext(Dispatchers.IO) { add(m, uri) }; busy = false; say(t) } }
+        val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) scope.launch { busy = true; val t = withContext(Dispatchers.IO) { add(m, uri) }; busy = false; sheet = if (m.shot != null) "photo" else ""; if (t.isNotEmpty()) say(t) } }
+        val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> scope.launch { busy = true; val t = withContext(Dispatchers.IO) { taken(m, ok) }; busy = false; if (m.shot != null) sheet = "photo"; if (t.isNotEmpty()) say(t) } }
         val face = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) scope.launch { try { withContext(Dispatchers.IO) { m.face(small(uri)) } } catch (_: Exception) { say("I could not open this picture") } } }
-        val upload = { if (!busy) pick.launch(arrayOf("application/pdf")) }
+        val shoot = { try { camera.launch(androidx.core.content.FileProvider.getUriForFile(this, "$packageName.photos", photoFile())) } catch (_: ActivityNotFoundException) { say("This phone has no camera app") } }
+        // Since Medsis scans QR codes itself, Android lets it open the camera app only with the same permission.
+        val lens = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) shoot() else say("Medsis may not use the camera. You can allow it in Android's settings.") }
+        val upload = { if (!busy) sheet = "add" }
+        val join: (String) -> String = { code -> m.join(code).also { if (it.isEmpty()) { sheet = ""; place = "family"; say("Connected. I look for them on this Wi-Fi."); run { Wifi.collect(this, m, true) } } } }
 
         if (locked) return Locked(m.now.name)
         if (m.fresh) { if (sheet != "restore") return Welcome(busy, Home.online?.let { o -> { run { busy = true; try { sheet = o.link().let { if (it == "restore") it else "" }; if (sheet.isEmpty()) say("There is no Medsis record in this Google account yet") } finally { busy = false } } } }, { m.look { it.copy(lang = if (it.lang == "ne") "en" else "ne") } }) { name, samples -> scope.launch { busy = true; try { withContext(Dispatchers.IO) { m.start(name, samples) } } finally { busy = false } } } }
@@ -143,8 +159,9 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         var wifi by rememberSaveable { mutableStateOf(false) }
         LaunchedEffect(m.now.contacts.size, m.now.people.size) { if (!wifi && !Wifi.may(this@MainActivity) && (m.now.contacts.isNotEmpty() || m.now.people.isNotEmpty())) { wifi = true; ask.launch(arrayOf(Wifi.LOCAL)) } }
         // Once in the evening the day comes up by itself.
-        LaunchedEffect(m.now.at, sheet) { val k = "howday:${m.now.today}"; if (sheet.isEmpty() && !m.now.noPapers && m.now.reminding.checkins && m.now.at.drop(11) >= CLOSING && k !in m.now.local.said) { m.look { it.copy(said = it.said.andSaid(k)) }; sheet = "day:${m.now.today}" } }
-        BackHandler(place != "today") { place = "today" }
+        LaunchedEffect(m.now.at, sheet) { val k = "howday:${m.now.today}"; if (sheet.isEmpty() && !m.now.noPapers && m.now.reminding.checkins && m.now.at.drop(11) >= CLOSING && k !in m.now.local.said) { m.look { it.copy(said = it.said.andSaid(k)) }; sheet = "day:${m.now.today}"; Sounds.popup(this@MainActivity) } }
+        BackHandler { if (place != "today") place = "today" else scene = "bye" }
+        if (m.now.local.tour && scene.isEmpty() && sheet.isEmpty() && m.now.cards.none { it.level == "urgent" }) { val seen = { m.look { it.copy(tour = false) } }; androidx.compose.ui.window.Dialog(seen, androidx.compose.ui.window.DialogProperties(dismissOnClickOutside = false, usePlatformDefaultWidth = false)) { TourCard(m.now.name, m.now.local.ambulance, seen) } }
         val tell: (String) -> Unit = { s -> if (s.isEmpty()) { m.feel("bad"); sheet = ""; say("Rest today. Your streak is safe.") } else { val e = m.tell(s); sheet = if (e == null) "" else if (e.urgent) "help:${e.id}" else "trouble:${e.id}" } }
         val act = Actions(m::tablet, m::habit, { sheet = "organ:${it.name}" }, { sheet = "list" }, { sheet = "unwell" }, upload, { sheet = "help:${m.help()}" }, { m.feel(null) },
             samples = { if (!busy) scope.launch { busy = true; try { withContext(Dispatchers.IO) { m.samples() } } finally { busy = false } } }, busy = busy)
@@ -165,6 +182,10 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                     sheet_.startsWith("theirs:") -> sheet_.split(':').let { (_, p, o) -> m.now.update(p)?.let { TheirSheet(it.second, Organ.valueOf(o)) } }
                     sheet_ == "night" -> NightSheet(m.now) { sheet = "" }
                     sheet_ == "source" -> SourceSheet(refs)
+                    sheet_ == "add" -> AddSheet({ if (has(Manifest.permission.CAMERA)) shoot() else lens.launch(Manifest.permission.CAMERA) }, { pick.launch(arrayOf("image/*")) }) { pick.launch(arrayOf("application/pdf")) }
+                    sheet_ == "scan" -> ScanSheet(join)
+                    sheet_.startsWith("join:") -> JoinSheet({ join(sheet_.drop(5)).let { if (it.isNotEmpty()) { sheet = ""; say(it) } } }) { sheet = "" }
+                    sheet_ == "photo" -> PhotoSheet(m, { m.shot = null; sheet = "" }) { m.shot = null; sheet = ""; say(it) }
                     sheet_ == "restore" -> Restore(busy) { code -> run { busy = true; try { Home.online!!.restore(code); sheet = ""; say("Everything is here") } finally { busy = false } } }
                     sheet_.startsWith("trouble:") && e != null -> TroubleSheet(e)
                     else -> HelpSheet(e, sheet_ == "talk")
@@ -184,7 +205,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         val k = getSystemService(KeyguardManager::class.java)
         val ask = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { if (it.resultCode == RESULT_OK) locked = false }
         @Suppress("DEPRECATION") val open = { val i = k.createConfirmDeviceCredentialIntent("Medsis", "Open your papers"); if (i != null) ask.launch(i) else locked = false }
-        LaunchedEffect(Unit) { open() }
+        LaunchedEffect(scene) { if (scene.isEmpty()) open() }
         Column(Modifier.fillMaxSize().background(colours.page).arrive().padding(24.dp), Arrangement.spacedBy(16.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) { Avatar(name, 72.dp); Text("Hello, $name", style = Type.big, color = colours.ink); Big("Open Medsis", Modifier.fillMaxWidth(), Icons.lock, onClick = open) }
     }
     /** Opens the phone with the number in it. She presses call herself. */
@@ -193,10 +214,18 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     /** Android's own print page, which can also save a PDF. */
     private fun print(m: Medsis) { paper = WebView(this).apply { settings.javaScriptEnabled = false; webViewClient = object : WebViewClient() { override fun onPageFinished(v: WebView, u: String?) { val t = "Health summary ${m.now.name} ${m.now.today}"; getSystemService(PrintManager::class.java).print(t, v.createPrintDocumentAdapter(t), PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build()) } }; loadDataWithBaseURL(null, sheet(m.now), "text/html", "utf-8", null) } }
     private fun add(m: Medsis, uri: Uri): String = try {
+        m.shot = null // one that was not saved
         val name = contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null } ?: "Paper.pdf"
         val bytes = contentResolver.openInputStream(uri)!!.use { readUpTo(it, BIGGEST + 1) }
-        if (bytes.size > BIGGEST) "This file is too large for me." else m.addPaper(name, bytes)
-    } catch (_: Exception) { "I could not open this file. Please try again." }
+        when {
+            bytes.size > BIGGEST -> "This file is too large for me."
+            contentResolver.getType(uri)?.startsWith("image/") == true || !bytes.take(1024).toByteArray().toString(Charsets.ISO_8859_1).contains("%PDF") -> { m.shot = shotOf(android.graphics.ImageDecoder.createSource(java.nio.ByteBuffer.wrap(bytes))); "" }
+            else -> try { m.addPaper(name, bytes) } catch (_: Scanned) { m.shot = shotOf(bytes, cacheDir); "" }
+        }
+    } catch (e: Unreadable) { e.message!! } catch (_: Exception) { "I could not open this file. Please try again." }
+    /** Where the camera puts its picture. It is gone as soon as it has been read into memory. */
+    private fun photoFile() = java.io.File(cacheDir, "photos").apply { mkdirs() }.resolve("paper.jpg")
+    private fun taken(m: Medsis, ok: Boolean): String = try { m.shot = null; if (ok) m.shot = shotOf(android.graphics.ImageDecoder.createSource(java.nio.ByteBuffer.wrap(photoFile().readBytes()))); "" } catch (_: Exception) { "I could not open this picture" } finally { photoFile().delete() }
     /** A square of 512 from the middle, turned the right way up. */
     private fun small(uri: Uri): ByteArray {
         val b = android.graphics.ImageDecoder.decodeBitmap(android.graphics.ImageDecoder.createSource(contentResolver, uri)) { d, i, _ -> d.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE; val k = 512f / minOf(i.size.width, i.size.height); if (k < 1) d.setTargetSize((i.size.width * k).toInt().coerceAtLeast(1), (i.size.height * k).toInt().coerceAtLeast(1)) }

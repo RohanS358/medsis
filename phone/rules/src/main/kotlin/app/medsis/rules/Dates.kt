@@ -57,15 +57,15 @@ fun fromToday(text: String, today: String): String = Regex("""\b(?:(\d{1,2}) )?(
 @kotlinx.serialization.Serializable data class Found(val iso: String, val at: Int, val unsure: Boolean)
 private fun real(y: Int, m: Int, d: Int): String = if (y !in 1900..2069) "" else runCatching { LocalDate.of(y, m, d).toString() }.getOrDefault("")
 private val DATE = Regex("""\b(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})\b|\b(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})\b|\b(\d{1,2})(?:st|nd|rd|th)?[-\s]+([A-Za-z]{3,9})\.?,?[-\s]+(\d{4})\b|\b([A-Za-z]{3,9})\.? (\d{1,2})(?:st|nd|rd|th)?,? (\d{4})\b""")
-/** Dates as papers write them. 3/4/2026 is read day first and marked unsure. A Nepali year such as 2083 is left out. */
-fun datesIn(text: String): List<Found> = DATE.findAll(text).mapNotNull { m ->
+/** Dates as papers write them. 3/4/2026 is read day first (unless the paper is known to put the month first) and marked unsure. A Nepali year such as 2083 is left out. */
+fun datesIn(text: String, monthFirst: Boolean = false): List<Found> = DATE.findAll(text).mapNotNull { m ->
     val g = m.groupValues
     fun n(i: Int) = g[i].toIntOrNull() ?: 0
     fun month(s: String): Int { val l = s.lowercase().let { if (it == "sept") "sep" else it }; return MONTHS.indexOfFirst { it.lowercase().startsWith(l) } + 1 }
     val numeric = g[4].isNotEmpty()
     val iso = when {
         g[1].isNotEmpty() -> real(n(1), n(2), n(3))
-        numeric -> if (n(4) > 12 || n(5) <= 12) real(n(6), n(5), n(4)) else real(n(6), n(4), n(5))
+        numeric -> if (n(4) > 12 || (n(5) <= 12 && !monthFirst)) real(n(6), n(5), n(4)) else real(n(6), n(4), n(5))
         g[7].isNotEmpty() -> real(n(9), month(g[8]), n(7))
         else -> real(n(12), month(g[10]), n(11))
     }

@@ -20,7 +20,7 @@ import app.medsis.phone.R
 @Composable fun Welcome(busy: Boolean, google: (() -> Unit)?, language: (() -> Unit)? = null, start: (String, Boolean) -> Unit) {
     var name by rememberSaveable { mutableStateOf("") }
     Column(Modifier.fillMaxSize().background(colours.page).arrive().verticalScroll(rememberScrollState()).safeDrawingPadding().padding(24.dp), Arrangement.spacedBy(16.dp, Alignment.CenterVertically)) {
-        Column(Modifier.fillMaxWidth().padding(bottom = 12.dp), Arrangement.spacedBy(10.dp), Alignment.CenterHorizontally) { Icon(painterResource(R.drawable.mark), null, Modifier.size(72.dp), tint = Color.Unspecified); Text("Medsis", Modifier.semantics { heading() }, style = Type.big, color = colours.ink) }
+        Column(Modifier.fillMaxWidth().padding(bottom = 12.dp), Arrangement.spacedBy(10.dp), Alignment.CenterHorizontally) { Icon(painterResource(R.drawable.mark), null, Modifier.size(72.dp).logoPlace(), tint = Color.Unspecified); Text("Medsis", Modifier.semantics { heading() }, style = Type.big, color = colours.ink) }
         if (language != null) Quiet(if (app.medsis.rules.Nepali.on) "Show in English" else "नेपालीमा हेर्नुहोस्", Modifier.fillMaxWidth(), language)
         Field("Your first name", name) { name = it }
         if (busy) Text("One moment…", style = Type.strong, color = colours.main)

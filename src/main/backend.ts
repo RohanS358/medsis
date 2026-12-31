@@ -16,10 +16,10 @@ import { openDb } from './db.ts'
 import { dark } from './harm.ts'
 import { buildFacts, changedSince } from './facts.ts'
 import { findAlerts, judgeStrip, suggest, summary } from './history.ts'
-import { openAccount, plainCode, readable } from './account.ts'
+import { openAccount, inviteCode, plainCode, readable } from './account.ts'
 import { addressee, buildUpdate, CODE_LENGTH, find, homeAddress, openUpdate, PORT, REPLIES, sealUpdate, sendReply, sendSeen, startSharing } from './family.ts'
 import { Answer, createOnline, unwrapKey, wrapKey, type Login } from './online.ts'
-import { readPaper } from './pdf.ts'
+import { readPaper, together } from './pdf.ts'
 import { COPY_PROMPT, readPhotoText, tidy } from './photo.ts'
 import { buildRecord } from './record.ts'
 import { progress } from './game.ts'
@@ -47,7 +47,8 @@ export async function createBackend(o: Setup) {
 
   const core = loadCore(join(o.resourcesDir, 'core.wasm'))
   const db = openDb()
-  let docs: Doc[] = []
+  /** As each paper reads by itself, and as they read together. */
+  let kept: Doc[] = [], docs: Doc[] = []
   /** Each paper is one locked file whose name says nothing. */
   const files = new Map<string, { file: string; path: string }>()
   const paperId = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex').slice(0, 12)
@@ -60,13 +61,13 @@ export async function createBackend(o: Setup) {
   function unsureOf(d: Doc): string {
     if (!d.personal) return 'I saw no patient name on it, so I keep it as general reading. Nothing in it changes your medicines or results.'
     if (!d.date) return "I couldn't find a date I am sure of, so I added it to your papers but not to your medicines or results."
-    const r = buildRecord([d]), sure = d.unsure ? `I read its date as ${human(d.date)}. If that is wrong, please remove it, as the newest dose is the one I show. ` : ''
+    const r = buildRecord([d], o.today()), sure = d.unsure ? `I read its date as ${human(d.date)}. If that is wrong, please remove it, as the newest dose is the one I show. ` : ''
     return sure + (r.medicines.length || r.series.length || r.allergies.length || r.upcoming.length ? '' : 'I kept it, but I found no medicines or results in it that I am sure of. Please read it yourself.')
   }
   function dropPaper(docId: string) {
     const f = files.get(docId)
     if (!f) return
-    rmSync(f.path); files.delete(docId); docs = docs.filter(d => d.id !== docId); db.forgetExplanation(docId)
+    rmSync(f.path); files.delete(docId); kept = kept.filter(d => d.id !== docId); docs = together(kept); db.forgetExplanation(docId)
   }
   /** `text` is what she checked on a photo. Returns null if the paper is already here. Nothing is stored unless it can be read. */
   async function keepPaper(name: string, bytes: Buffer, text: string | null, stored?: string): Promise<Doc | null> {
@@ -77,8 +78,8 @@ export async function createBackend(o: Setup) {
     const path = stored ?? join(papersDir, nameFor(account.key()!, id) + '.sealed')
     if (!stored) { const head = Buffer.from(JSON.stringify({ file, text })), size = Buffer.alloc(4); size.writeUInt32BE(head.length); mkdirSync(papersDir, { recursive: true, mode: 0o700 }); writeSafely(path, lock(account.key()!, Buffer.concat([size, head, bytes]), 'medsis-paper-v1:' + basename(path))) }
     files.set(id, { file, path })
-    docs = [...docs, doc].sort((a, b) => a.date.localeCompare(b.date) || a.file.localeCompare(b.file))
-    return doc
+    kept.push(doc); docs = together(kept)
+    return docs.find(d => d.id === id)!
   }
   async function addPdf(from: string, read: () => Buffer): Promise<{ added: number; problems: string[] }> {
     const name = from.replace(/(\.pdf)?$/i, '.pdf')
@@ -123,7 +124,7 @@ export async function createBackend(o: Setup) {
   const openOrLock = async () => { try { await openRecords() } catch (e) { account.signOut(); throw e } }
 
   function world(): World {
-    const entries = db.entries(), record = buildRecord(docs), today = o.today()
+    const entries = db.entries(), record = buildRecord(docs, o.today()), today = o.today()
     return { docs, record, entries, core, today, advice: readAdvice(record, docs, today, db.answers()), now: clock(), facts: buildFacts(record, docs, entries, today), me: { name: account.state().name, mood: db.answers().get(`feel:${clock().slice(0, 10)}`)?.answer ?? '', settings: settings(), taken: db.taken(clock().slice(0, 10)), contacts: db.contacts(), episodes: db.episodes(), own: db.reminders() } }
   }
 
@@ -293,7 +294,7 @@ export async function createBackend(o: Setup) {
       if (a.do === 'tick') { const s = api.overview().reminders.slots.find(x => x.id === a.slot)!, was = db.taken(day).includes(a.slot); db.setTaken(day, a.slot, a.taken); done.push({ icon: sign(s), text: `Ticked: ${s.medicines.join(' and ')}`, undo: { do: 'dose', slot: a.slot, day, was } }) }
       else if (a.do === 'reading') {
         api.saveEntry({ category: 'reading', data: { kind: a.kind, value: a.value, when: day, note: a.note ?? '' } })
-        const e = db.entries().at(-1)!, alert = findAlerts(core, [e], buildRecord(docs), docs)[0]
+        const e = db.entries().at(-1)!, alert = findAlerts(core, [e], buildRecord(docs, o.today()), docs)[0]
         done.push({ icon: 'chart', text: `Saved: ${a.kind.toLowerCase()} ${a.value}`, undo: { do: 'entry', id: e.id } }); if (alert) alerts.push(alert)
       }
       else if (a.do === 'mood') { db.saveAnswer(`feel:${day}`, a.mood, now); if (a.quiet) db.saveAnswer(`where:${day}`, 'talk', now) }
@@ -353,9 +354,9 @@ export async function createBackend(o: Setup) {
     for (const e of db.episodes()) if (!e.over && e.checkAt && e.checkAt <= now) for (const [key, title] of [[`check:${e.id}:${e.checkAt}`, 'How are you now?'], ...isQuiet(e, now) ? [[`quiet:${e.id}:${e.checkAt}`, 'Are you all right?']] : []]) if (!shown.has(key)) {
       db.markShown(key); o.notify?.({ key, title, body: 'Tap to tell me.', page: 'home' }); o.send({ type: 'nudge', title, body: 'Tap to tell me.', page: 'home' })
     }
-    for (const n of due(now, buildRecord(docs), { settings: settings(), own: db.reminders(), shown: db.shown(), taken: new Set(db.taken(day).map(x => `${day}:${x}`)), felt: db.answers().has(`feel:${day}`), testAt: d => db.answers().get(`test:${d}`)?.answer, question: now.slice(11, 13) >= '16' && cardsNow().some(c => c.key.startsWith('q:')), habit: now.slice(11, 13) >= '16' && cardsNow().some(c => c.key.startsWith('habit:')) })) {
+    for (const n of due(now, buildRecord(docs, o.today()), { settings: settings(), own: db.reminders(), shown: db.shown(), taken: new Set(db.taken(day).map(x => `${day}:${x}`)), felt: db.answers().has(`feel:${day}`), testAt: d => db.answers().get(`test:${d}`)?.answer, question: now.slice(11, 13) >= '16' && cardsNow().some(c => c.key.startsWith('q:')), habit: now.slice(11, 13) >= '16' && cardsNow().some(c => c.key.startsWith('habit:')) })) {
       db.markShown(n.key); if (n.also) db.markShown(n.also)
-      o.notify?.(n); o.send({ type: 'nudge', title: n.title, body: n.body, page: n.page })
+      o.notify?.(n); o.send({ type: 'nudge', title: n.title, body: n.body, page: n.page, medicine: n.key.match(/^(?:dose|again):[^:]+:(.+)$/)?.[1] })
     }
   }
 
@@ -527,7 +528,7 @@ export async function createBackend(o: Setup) {
     checkStrip(typed) {
       const t = text(typed, 120)
       if (!t) throw new Error('Type what is printed on the strip')
-      return { ...judgeStrip(core, t, buildRecord(docs)), id: db.addStrip(t) }
+      return { ...judgeStrip(core, t, buildRecord(docs, o.today())), id: db.addStrip(t) }
     },
     removeStrip: id => db.removeStrip(id),
     addQuestion: (q, why = '', ref = null) => { const t = text(q, 500); if (t && !db.questions().some(x => x.text === t)) db.addQuestion(t, why, ref) },
@@ -634,7 +635,7 @@ export async function createBackend(o: Setup) {
     async saveUpdateFile(id) { const c = db.contacts().find(x => x.id === id); if (!c) throw new Error('No such contact'); return (await o.saveFile?.(sealUpdate(updateFor(id), c.code), `Update for ${c.name.replace(/[^\w ]/g, '')} ${clock().slice(0, 10)}.medsis`)) ?? false },
     people: () => db.people().map(({ code: _, ...p }) => p),
     async addPerson(raw, address) {
-      const code = plainCode(String(raw)), at = text(address, 40)
+      const code = inviteCode(String(raw)), at = text(address, 40)
       if (code.length !== CODE_LENGTH) throw new Error(`The code has ${CODE_LENGTH} letters and numbers. This one has ${code.length}.`)
       if (db.contacts().some(c => plainCode(c.code) === code)) throw new Error('That is a code you gave to someone. Ask them for theirs.')
       let why = ''

@@ -75,13 +75,14 @@ val PLACES_TO_GO = listOf(Triple("today", "Today", Icons.home), Triple("meds", "
 
 /** Who made this and whose it is, always in the same two corners. */
 @Composable private fun Top(name: String, go: (String) -> Unit) = Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 4.dp, bottom = 4.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-    Row(Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClickLabel = "Go to Today") { go("today") }.padding(vertical = 6.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Icon(painterResource(R.drawable.mark), null, Modifier.size(30.dp), tint = Color.Unspecified); Text("Medsis", style = Type.title, color = colours.ink) }
+    Row(Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClickLabel = "Go to Today") { go("today") }.padding(vertical = 6.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Icon(painterResource(R.drawable.mark), null, Modifier.size(30.dp).logoPlace(), tint = Color.Unspecified); Text("Medsis", style = Type.title, color = colours.ink) }
     Box(Modifier.clip(CircleShape).clickable(role = Role.Button) { go("settings") }.semantics { contentDescription = tr("$name, settings") }.padding(6.dp)) { Avatar(name) }
 }
 
 /** A floating pill. The chosen place grows and shows its name; the marker slides to it. */
 @Composable private fun Pill(at: String, dot: Boolean, go: (String) -> Unit, modifier: Modifier) {
     val touch = LocalHapticFeedback.current
+    val c = LocalContext.current
     Surface(modifier.padding(horizontal = 14.dp, vertical = 10.dp).widthIn(max = 520.dp).fillMaxWidth().soft(CircleShape, 16.dp), CircleShape, colours.teal.copy(alpha = .1f).compositeOver(colours.raised), colours.ink2) {
         BoxWithConstraints(Modifier.padding(6.dp)) {
             val one = maxWidth / PLACES_TO_GO.size
@@ -92,7 +93,7 @@ val PLACES_TO_GO = listOf(Triple("today", "Today", Icons.home), Triple("meds", "
                 val on = id == at
                 val tint by animateColorAsState(if (on) colours.main else colours.ink2, label = "tint")
                 val size by animateFloatAsState(if (on) 1.08f else 1f, spring(Spring.DampingRatioMediumBouncy), label = "size")
-                Column(Modifier.weight(1f).height(56.dp).clip(CircleShape).selectable(on, remember { MutableInteractionSource() }, null, role = Role.Tab) { if (!on) touch.performHapticFeedback(HapticFeedbackType.SegmentTick); go(id) }, Arrangement.Center, Alignment.CenterHorizontally) {
+                Column(Modifier.weight(1f).height(56.dp).clip(CircleShape).selectable(on, remember { MutableInteractionSource() }, null, role = Role.Tab) { if (!on) touch.performHapticFeedback(HapticFeedbackType.SegmentTick); app.medsis.phone.Sounds.click(c); go(id) }, Arrangement.Center, Alignment.CenterHorizontally) {
                     Box { Icon(icon, null, Modifier.size(23.dp).scale(size), tint = tint); if (dot && id == "today" && !on) Box(Modifier.align(Alignment.TopEnd).size(8.dp).background(colours.coral, CircleShape)) }
                     Text(label, style = Type.small.copy(fontSize = androidx.compose.ui.unit.TextUnit(11.5f, androidx.compose.ui.unit.TextUnitType.Sp), lineHeight = androidx.compose.ui.unit.TextUnit(14f, androidx.compose.ui.unit.TextUnitType.Sp)), color = tint, maxLines = 1, overflow = TextOverflow.Clip)
                 }
@@ -131,7 +132,7 @@ val PLACES_TO_GO = listOf(Triple("today", "Today", Icons.home), Triple("meds", "
             if (d == null) { Small("This paper is no longer here."); continue }
             Head(d.title); Small(listOf(if (d.date.isEmpty()) "" else human(d.date), d.author.ifEmpty { d.org }).filter { it.isNotEmpty() }.joinToString(", "))
             val pages = if (r.lines.isEmpty()) d.pages.indices.toList() else r.lines.map { d.lines[it].page - 1 }.distinct()
-            for (p in pages) PageView(d, p, r.lines.map { d.lines[it] }.filter { it.page == p + 1 }.map { Offset(it.x.toFloat(), it.y.toFloat()) to Size(it.w.toFloat(), it.h.toFloat()) }) { sh.m.store.pdf(d.id)?.let { render(c.cacheDir, it, p) } }
+            for (p in pages) PageView(d, p, if (d.photo) emptyList() else r.lines.map { d.lines[it] }.filter { it.page == p + 1 }.map { Offset(it.x.toFloat(), it.y.toFloat()) to Size(it.w.toFloat(), it.h.toFloat()) }) { sh.m.store.pdf(d.id)?.let { if (d.photo) android.graphics.BitmapFactory.decodeByteArray(it, 0, it.size) else render(c.cacheDir, it, p) } }
         }
     }
 }

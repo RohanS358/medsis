@@ -1,11 +1,11 @@
 
-### Which files do I need?
+### Which file do I need?
 
 | For | Download | Then |
 |---|---|---|
-| **Windows** 10 or newer | `Medsis-…-win-x64.exe`, `Medsis-ai-1.bin` and `Medsis-ai-2.bin` | Keep the three together and open the `.exe`. It puts the AI in by itself |
+| **Windows** 10 or newer | `Medsis-…-win-x64.exe` | Open it |
+| **Linux** | `….AppImage` or `….deb` | Make the AppImage executable and open it, or install the `.deb` |
+| **macOS** | `….dmg` (`arm64` for Apple chips, `x64` for Intel) | Open it and drag Medsis to Applications |
 | **Android** 9 or newer | `Medsis-…-android.apk` | Open it, and allow installing from this source |
-| **Linux** | both `….AppImage.part…` files, or both `….deb.part…` files | Join them: `cat Medsis-*.AppImage.part* > Medsis.AppImage && chmod +x Medsis.AppImage` |
-| **macOS** | both `….dmg.part…` files for your Mac (`arm64` for Apple chips, `x64` for Intel) | Join them: `cat Medsis-*.dmg.part* > Medsis.dmg` |
 
-They come in parts because GitHub takes at most 2 GB in one file, and the AI is 2.7 GB. Nothing else has to be installed, and Medsis then works with the internet off. The laptop apps are not signed by a company, so Windows and macOS warn at the first start. `SHA256SUMS-….txt` has the checksums of the joined files.
+One file is all you need. The first time it opens, the laptop app downloads its AI by itself: 2.7 GB, once. After that it works with the internet off, and only asks for newer versions of itself, which it fetches and puts in. The laptop apps are not signed by a company, so Windows and macOS warn at the first start. `SHA256SUMS-….txt` has the checksums.

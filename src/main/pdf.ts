@@ -33,16 +33,33 @@ export async function readPaper(bytes: Uint8Array, id: string, file: string): Pr
   return buildDoc(lines, pages, id, file)
 }
 
+/**
+ * What one paper alone can't tell, the others may. 02/07/2026 is February if she has a paper that says 01/13/2026, and none that says 13/01/2026.
+ * A slip with only a name on it is hers if her other papers carry that name.
+ */
+export function together(docs: Doc[]): Doc[] {
+  const order = (d: Doc) => { const n = [...d.lines.map(l => l.text).join('\n').matchAll(/\b(\d{1,2})[-/.](\d{1,2})[-/.]\d{4}\b/g)].map(m => [Number(m[1]), Number(m[2])]); return { month: n.some(([a, b]) => a <= 12 && b > 12 && b <= 31), day: n.some(([a, b]) => a > 12 && a <= 31 && b <= 12) } }
+  const own = docs.map(order), all = own.filter((_, i) => docs[i].personal), abroad = all.some(o => o.month) && !all.some(o => o.day)
+  const names = [...new Set(docs.filter(d => d.personal).flatMap(d => d.lines.flatMap(l => l.cells.map(c => c.text.match(WHOSE)?.[1].replace(/\s+(age|sex|dob|mrn|id|patient)\b.*$/i, '').trim().toLowerCase() ?? ''))))].filter(n => n.includes(' '))
+  const hers = (d: Doc) => !!d.date && d.lines.some(l => names.some(n => (' ' + l.text.toLowerCase().replace(/[^\p{L}]+/gu, ' ') + ' ').includes(` ${n} `)))
+  return docs.map((d, i) => {
+    const flip = own[i].month ? !own[i].day : !own[i].day && abroad, [y, m, day] = d.date.split('-')
+    return { ...d, ...(flip ? { monthFirst: true } : {}), ...(flip && d.unsure ? { date: `${y}-${day}-${m}` } : {}), personal: d.personal || hers(d) }
+  }).sort((a, b) => a.date.localeCompare(b.date) || a.file.localeCompare(b.file))
+}
+const WHOSE = /^(?:patient(?:'?s)?(?: name)?|pt\.? name|child'?s name|name(?: of patient)?)\s*[:\-]\s*([A-Za-z][A-Za-z.'-]+(?: [A-Za-z][A-Za-z.'-]+)+)/i
+
+const one = (l: Line) => l.cells.length === 1
 type Kind = 'skip' | 'title' | 'heading' | 'text'
 const HEADING = /^(rx|℞|(provisional |final )?diagnos[ie]s|(known |drug )*allerg(y|ies)|(current |regular |discharge |new |home )?(medicines?|medications?|drugs|treatment|prescription)|advice|plan|vitals?|vital signs|(past |medical |family |social )*history|investigations?|(on |physical )?examination|findings|assessment|impression|results?|follow[- ]?up|(chief |presenting )?complaints?|summary|procedures?|recommendations?)( (list|given|advised|signs|on discharge|at discharge|started|stopped|on admission|notes?))?\s*:?$/i
-const NAMED = /^(patient('?s)?( name| id| no\.?)?|pt\.? name|name( of patient)?|mrn|uhid|hospital no\.?|reg(istration|d)?\.? no\.?|age ?\/ ?sex)\s*[:\-]/i
-const KIND_OF_PAPER = /\b(prescription|report|summary|letter|visit note|consultation|certificate|record|referral|discharge)\b/i
+const NAMED = /^(patient('?s)?( name| id| no\.?)?|pt\.? name|child'?s name|name( of patient)?|mrn|uhid|hospital no\.?|reg(istration|d)?\.? no\.?|age ?\/ ?sex)\s*[:\-]/i
+export const KIND_OF_PAPER = /\b(prescription|report|summary|letter|visit note|consultation|certificate|record|referral|discharge)\b/i
 
 /** Lines with positions -> title, date, sections, tables and citable passages. Used for PDFs and for photos she has checked. */
 export function buildDoc(lines: Line[], pages: Doc['pages'], id: string, file: string): Doc {
   const all = lines.map(l => l.text).join('\n')
-  // Papers that name their parts plainly need no guessing. Everyone else's are worked out from how a paper usually looks.
-  return /^Date: \d{4}-\d{2}-\d{2}/m.test(all) && lines.some(l => l.h >= 16) && lines.some(l => l.h >= 11.5 && l.h < 16) ? plainDoc(lines, pages, id, file) : anyDoc(lines, pages, id, file)
+  // Papers that name their parts plainly, in larger letters, need no guessing. Everyone else's are worked out from how a paper usually looks.
+  return /^Date: \d{4}-\d{2}-\d{2}/m.test(all) && lines.some(l => l.h >= 16) && lines.some(l => l.h >= 11.5 && l.h < 16) && !lines.some(l => l.h < 11.5 && one(l) && HEADING.test(l.text.trim())) ? plainDoc(lines, pages, id, file) : anyDoc(lines, pages, id, file)
 }
 
 function plainDoc(lines: Line[], pages: Doc['pages'], id: string, file: string): Doc {
@@ -61,7 +78,7 @@ function plainDoc(lines: Line[], pages: Doc['pages'], id: string, file: string):
 
 /** A paper from any clinic. What can't be told for certain is left empty, and the app says so. */
 function anyDoc(lines: Line[], pages: Doc['pages'], id: string, file: string): Doc {
-  const one = (l: Line) => l.cells.length === 1, letters = (s: string) => s.replace(/[^A-Za-z]/g, '')
+  const letters = (s: string) => s.replace(/[^A-Za-z]/g, '')
   const cells = lines.flatMap(l => l.cells.map(c => c.text)), top = lines.slice(0, 8).filter(l => one(l) && l.text.length < 70)
   const largest = top.reduce<Line | undefined>((a, l) => (!a || l.h > a.h ? l : a), undefined), titled = top.find(l => KIND_OF_PAPER.test(l.text)) ?? largest
   // The day it was written: named as such, or the only date near the top. Never a birthday or a coming visit.
@@ -93,6 +110,8 @@ function sections(doc: Doc, kinds: Kind[], any = false): Doc {
   return doc
 }
 
+/** What a result begins with. A heading or the rest of a long line does not. */
+const RESULT = /^([<>]?\s?\d|(positive|negative|detected|not detected|reactive|non-reactive|normal|nil|absent|present)\b)/i
 const BULLET = /^[•\-–]\s*/
 
 function fillSection(doc: Doc, s: Section, n: number, any: boolean) {
@@ -112,7 +131,9 @@ function fillSection(doc: Doc, s: Section, n: number, any: boolean) {
     const bullet = BULLET.test(l.text)
     // "Name: ...   Date: ..." side by side is not a table.
     if (any && l.cells.length >= 2 && l.cells.every(c => pair.test(c.text))) { flush(); table = null; for (const c of l.cells) add(c.text, [i]); return }
-    if (table && gap < 16 && !bullet && l.x >= table.cols[0] - 1) { // a wrapped cell
+    // Lines this close are one row that was too long, unless a new one plainly begins: something in the first column, and a result in the second.
+    const begins = table && l.cells.length >= 2 && place(table, l.cells[0]) === 0 && place(table, l.cells[1]) === 1 && RESULT.test(l.cells[1].text)
+    if (table && gap < 16 && !bullet && !begins && l.x >= table.cols[0] - 1) { // a wrapped cell
       const row = table.rows[table.rows.length - 1]
       const cells = row?.cells ?? table.header
       for (const c of l.cells) { const at = place(table, c); cells[at] = `${cells[at]} ${c.text}`.trim() }
@@ -124,10 +145,13 @@ function fillSection(doc: Doc, s: Section, n: number, any: boolean) {
       flush()
       if (!table) {
         const next = doc.lines[s.lines[k + 1]]
-        const cols = l.cells.map(c => c.x), header = l.cells.map(c => c.text)
-        if (next && next.x < cols[0] - 5) { cols.unshift(next.x); header.unshift('') }
+        // "ALT  28" with no headings above: already a row.
+        const bare = any && l.cells.length === 2 && /^[A-Za-z]/.test(l.cells[0].text) && /^\d/.test(l.cells[1].text) && !datesIn(l.cells[1].text).length
+        const cols = l.cells.map(c => c.x), header = l.cells.map(c => bare ? '' : c.text)
+        if (!bare && next && next.x < cols[0] - 5) { cols.unshift(next.x); header.unshift('') }
         table = { header, rows: [], cols, mids: cols.map((x, i) => { const c = l.cells[i - (cols.length - l.cells.length)]; return c ? c.x + (c.w ?? 0) / 2 : x }) }
         s.tables.push(table)
+        if (bare) table.rows.push({ cells: l.cells.map(c => c.text), lines: [i] })
       } else {
         const cells = table.cols.map(() => '')
         for (const c of l.cells) { const at = place(table, c); cells[at] = `${cells[at]} ${c.text}`.trim() }
@@ -145,7 +169,7 @@ function fillSection(doc: Doc, s: Section, n: number, any: boolean) {
   })
   flush()
   for (const t of s.tables) for (const r of t.rows) {
-    add(r.cells.map((c, j) => (j === 0 ? c : c && `${t.header[j]}: ${c}`)).filter(Boolean).join('; '), r.lines)
+    add(r.cells.map((c, j) => (j === 0 || !t.header[j] ? c : c && `${t.header[j]}: ${c}`)).filter(Boolean).join('; '), r.lines)
   }
 }
 

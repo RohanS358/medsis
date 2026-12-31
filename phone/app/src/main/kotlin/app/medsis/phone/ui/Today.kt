@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.medsis.phone.Now
+import app.medsis.phone.NewVersion
 import app.medsis.rules.*
 
 /** What the screen can ask for. */
@@ -81,6 +82,7 @@ class Actions(
         Shown(now.tip, { it.id }) { TipCard(it) }
     }
     Shown(note?.takeIf { it.level != "urgent" }, { it.key }) { NoteCard(it) }
+    Shown(NewVersion.ready.takeIf { !busy && note == null }, { it }) { Newer(it) }
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
         if (now.resting) Picture("I feel better", Modifier.weight(1f), go = act.better) { Pic(Icons.unwell, size = 44.dp) } else Picture("Not well", Modifier.weight(1f), go = act.unwell) { Pic(Icons.unwell, colours.coral, size = 44.dp) }
         Picture("Add paper", Modifier.weight(1f), go = act.upload) { Pic(Icons.paper, size = 44.dp) }
@@ -88,6 +90,12 @@ class Actions(
     }
 }
 @Composable private fun Theirs(l: List<app.medsis.rules.Card>?) = Shown(l?.takeIf { it.isNotEmpty() }, { x -> x.map { it.key } }) { for (c in it) NoteCard(c) }
+/** A newer Medsis waits. It comes after everything about her. */
+@Composable private fun Newer(version: String) = Panel {
+    val c = androidx.compose.ui.platform.LocalContext.current
+    Text("A newer Medsis is ready", Modifier.semantics { heading() }, style = Type.strong, color = colours.ink); Small("Version $version. Your papers and settings stay.")
+    Big("Update now", Modifier.fillMaxWidth()) { try { NewVersion.install(c) } catch (_: Exception) {} }
+}
 /** One short note at a time, answered with a tap. */
 @Composable private fun NoteCard(c: app.medsis.rules.Card) {
     val sh = LocalShell.current
@@ -213,7 +221,7 @@ private class Said(val key: String, val tone: Tone, val title: String, val word:
     val whole = now.done == now.goals.size
     val c = androidx.compose.ui.platform.LocalContext.current
     var was by remember { mutableStateOf(whole) }
-    LaunchedEffect(whole) { if (whole && !was) app.medsis.phone.Buzz.joy(c); was = whole }
+    LaunchedEffect(whole) { if (whole && !was) { app.medsis.phone.Buzz.joy(c); app.medsis.phone.Sounds.done(c) }; was = whole }
     val tone = said?.tone ?: if (dose != null || habit != null) Tone.PLAIN else if (whole) Tone.GREEN else if (next != null) Tone.FORNOW else Tone.PLAIN
     AnimatedContent(key, transitionSpec = { (slideInHorizontally(spring(.8f, 380f)) { it } + fadeIn()) togetherWith (slideOutHorizontally { -it } + fadeOut()) }, label = "next") { shown -> if (shown == key) Card(tone) {
         val told = said
@@ -271,5 +279,5 @@ internal fun tickDose(sh: Shell, x: Dose) { val s = x.slot ?: return; val done =
 
 @Composable private fun NoGoals(now: Now, act: Actions) = Card {
     Told(Icons.paper, if (now.noPapers) "Papers from a doctor?" else "Nothing to do yet", "")
-    if (!act.busy) { Big("Add a PDF", Modifier.fillMaxWidth(), Icons.paper, onClick = act.upload); if (now.noPapers) Quiet("Just try it, with Maya's sample papers", Modifier.fillMaxWidth(), act.samples) }
+    if (!act.busy) { Big("Add a paper", Modifier.fillMaxWidth(), Icons.paper, onClick = act.upload); if (now.noPapers) Quiet("Just try it, with Maya's sample papers", Modifier.fillMaxWidth(), act.samples) }
 }

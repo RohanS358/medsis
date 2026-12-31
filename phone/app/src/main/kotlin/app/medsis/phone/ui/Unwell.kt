@@ -72,7 +72,7 @@ private fun read(s: String, flip: Boolean = false) = s.split(' ').map { val (x, 
     val now = sh.now
     val people = now.contacts.filter { it.phone.isNotEmpty() }
     val c = androidx.compose.ui.platform.LocalContext.current
-    LaunchedEffect(e?.id) { app.medsis.phone.Buzz.alarm(c) }
+    LaunchedEffect(e?.id) { app.medsis.phone.Alerts.hush(c); app.medsis.phone.Sounds.still(); app.medsis.phone.Buzz.alarm(c) }
     Sheet(if (talk) "You are not alone" else if (e != null && e.what != "Asked for help") "Call now" else "Call for help") {
         if (e != null && e.what != "Asked for help") Text("${e.what} can be serious. Don't wait, and don't go alone.", style = Type.text, color = colours.red)
         if (talk) { Text(DARK_WORDS, style = Type.text, color = colours.ink); Big("Someone who listens, 1166", Modifier.fillMaxWidth().heightIn(min = 64.dp), Icons.phone, main = false) { sh.call("1166") } }

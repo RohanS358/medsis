@@ -31,10 +31,12 @@ private fun nepali(c: Context, s: TextStyle): TextStyle {
     if (larger == 0f) larger = setting(c).optDouble("larger", 1.0).toFloat()
     return s.copy(fontFamily = letters(c, s.fontWeight ?: FontWeight.Normal), fontSize = if (s.fontSize.isSp) s.fontSize * larger else s.fontSize, lineHeight = if (s.lineHeight.isSp) s.lineHeight * larger else s.lineHeight)
 }
-private fun letters(c: Context, w: FontWeight): FontFamily? = if (Build.VERSION.SDK_INT < 29) null else made.getOrPut(w.weight) {
-    val name = setting(c).getString(if (w.weight >= 600) "bold" else "regular")
-    val latin = Font.Builder(c.resources, R.font.rethink_sans).setWeight(w.weight).setFontVariationSettings("'wght' ${w.weight}").build()
-    FontFamily(Typeface.CustomFallbackBuilder(android.graphics.fonts.FontFamily.Builder(latin).build()).addCustomFallback(android.graphics.fonts.FontFamily.Builder(Font.Builder(c.assets, name).build()).build()).setSystemFallback("sans-serif").build())
+private fun letters(c: Context, w: FontWeight): FontFamily? = if (Build.VERSION.SDK_INT < 29) null else made.getOrPut(w.weight) { FontFamily(typeface(c, w.weight)) }
+/** The same letters for what is drawn outside any screen, like the widgets. */
+internal fun typeface(c: Context, weight: Int): Typeface = if (Build.VERSION.SDK_INT < 29) Typeface.create(c.resources.getFont(R.font.rethink_sans), weight, false) else {
+    val name = setting(c).getString(if (weight >= 600) "bold" else "regular")
+    val latin = Font.Builder(c.resources, R.font.rethink_sans).setWeight(weight).setFontVariationSettings("'wght' $weight").build()
+    Typeface.CustomFallbackBuilder(android.graphics.fonts.FontFamily.Builder(latin).build()).addCustomFallback(android.graphics.fonts.FontFamily.Builder(Font.Builder(c.assets, name).build()).build()).setSystemFallback("sans-serif").build()
 }
 /** Monday is 0. */
 fun weekday(i: Int) = if (Nepali.on) listOf("सो", "मं", "बु", "बि", "शु", "श", "आ")[i] else "MTWTFSS"[i].toString()

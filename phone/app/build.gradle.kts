@@ -3,6 +3,7 @@ android {
     namespace = "app.medsis.phone"
     compileSdk { version = release(37) { minorApiLevel = 2 } }
     defaultConfig { applicationId = "app.medsis.phone"; minSdk = 28; targetSdk = 37
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") } // real phones. The reading engine is large, once for each kind of processor
         // One version for both apps, from the laptop's package.json: 1.2.3 is number 10203.
         versionName = Regex("\"version\"\\s*:\\s*\"([^\"]*)\"").find(rootDir.resolve("../package.json").readText())!!.groupValues[1]
         versionCode = versionName!!.split(".").fold(0) { all, n -> all * 100 + n.toInt() }
@@ -16,13 +17,20 @@ android {
     }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     buildFeatures { compose = true; buildConfig = true }
+    packaging { jniLibs.useLegacyPackaging = true } // the reading engine packed small: less than half to download
     packaging { resources.excludes += listOf("META-INF/versions/9/OSGI-INF/MANIFEST.MF", "META-INF/LICENSE*", "META-INF/NOTICE*") }
     // The Nepali font, named in font.json there. The laptop uses the same files.
     sourceSets["main"].assets.directories += "../../resources/nepali"
+    // The AI that reads photos: npm run eye.
+    sourceSets["main"].assets.directories += "../../resources/eye"
+    androidResources { noCompress += "onnx" }
     // The tests read the laptop's results and the invented papers of other clinics.
     sourceSets["test"].resources.directories += listOf("../rules/src/test/resources", "../../tests/papers")
     testOptions { unitTests { isIncludeAndroidResources = true; all { it.maxHeapSize = "2g"; it.maxParallelForks = 2; it.systemProperty("robolectric.graphicsMode", "NATIVE"); it.systemProperty("shots", rootDir.resolve("build/shots").path) } } }
 }
+// Without the models the app would build and then not read a single photo.
+tasks.named("preBuild") { doFirst { require(rootDir.resolve("../resources/eye/nepali.yml").exists()) { "The AI that reads photos is missing. In the project folder, while online: npm run eye" } } }
+configurations.matching { it.name.endsWith("UnitTestRuntimeClasspath") }.configureEach { exclude("com.microsoft.onnxruntime", "onnxruntime-android") }
 dependencies {
     implementation(project(":rules"))
     implementation(platform("androidx.compose:compose-bom:2026.12.00"))
@@ -31,6 +39,12 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
     implementation("androidx.health.connect:connect-client:1.1.0")
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
+    // QR codes of invitations: ZXing makes and reads them, CameraX shows what the camera sees.
+    implementation("com.google.zxing:core:3.5.4")
+    for (part in listOf("camera2", "lifecycle", "view")) implementation("androidx.camera:camera-$part:1.7.0")
+    // The same engine for this computer, so that the tests read real photos.
+    testImplementation("com.microsoft.onnxruntime:onnxruntime:1.32.0")
     testImplementation(kotlin("test-junit"))
     testImplementation("org.robolectric:robolectric:4.18.1")
     testImplementation("androidx.compose.ui:ui-test-junit4")

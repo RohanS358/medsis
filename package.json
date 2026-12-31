@@ -1,7 +1,7 @@
 {
   "name": "medsis",
   "productName": "Medsis",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A companion that works offline and helps you understand your medical papers",
   "author": "Medsis",
   "license": "MIT",
@@ -25,11 +25,13 @@
     "test:start": "npm run build && node tests/e2e-start.ts",
     "test:quick": "npm run build && node tests/e2e-quick.ts",
     "test:streak": "npm run build && node tests/e2e-streak.ts",
+    "test:intro": "npm run build && node tests/e2e-intro.ts",
     "test:advice": "npm run build && node tests/e2e-advice.ts",
     "test:online": "npm run build && node tests/online.ts && node tests/e2e-online.ts",
     "server:local": "node server/local.ts",
     "server": "rolldown server/main.ts --format cjs --platform node --external pg-native --file server/dist/app.js",
     "ear": "node get-ear.ts",
+    "eye": "node get-eye.ts",
     "ai": "node get-ai.ts",
     "test:package": "node tests/package.ts",
     "gifs": "npm run build && node docs/record.ts",
@@ -38,8 +40,10 @@
     "dist": "npm run build && electron-builder"
   },
   "dependencies": {
+    "electron-updater": "^6.8.11",
     "lucide-react": "^1.96.0",
     "pdfjs-dist": "^6.5.438",
+    "qrcode-generator": "2.0.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sherpa-onnx-node": "1.13.8"
