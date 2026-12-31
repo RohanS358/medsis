@@ -15,7 +15,7 @@ import { keychain } from './app.ts'
 
 const ai = { model: 'fake', status: async () => ({ state: 'ready', model: 'fake', vision: false, voice: false }), json: async () => ({ tool: 'medicines_now' }) } as unknown as Ai
 const dir = () => mkdtempSync(join(tmpdir(), 'medsis-one-')), all: Shares = { warnings: true, medicines: true, reminders: true, results: true, visits: true, history: true }, none: Shares = { warnings: false, medicines: false, reminders: false, results: false, visits: false, history: false }
-let port = 45000 + Math.floor(Math.random() * 500), now = '2026-12-28T12:00', file: Buffer | null = null
+let port = 25000 + Math.floor(Math.random() * 500), now = '2026-12-28T12:00', file: Buffer | null = null
 async function person(name: string, role: 'maya' | 'patient', extra: Partial<Parameters<typeof createBackend>[0]> = {}) {
   const seen: Notice[] = [], b = await createBackend({ dataDir: dir(), resourcesDir: 'resources', ai, today: () => now.slice(0, 10), now: () => now, send: () => {}, port, near: () => ['127.0.0.1'], notify: n => seen.push(n), pickUpdate: async () => file, ...extra })
   if (b.account.state().state === 'new') await b.api.signUp(name, 'a-long-password', role)
