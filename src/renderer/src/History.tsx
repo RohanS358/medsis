@@ -25,7 +25,7 @@ const reveal = (e: HTMLElement | null) => { setTimeout(() => { if (e?.isConnecte
 type Draft = { category: Category; data: Record<string, string> }
 
 export function History() {
-  const { data, refresh, say } = useShell()
+  const { data, refresh, say, ask } = useShell()
   const [words, setWords] = useState('')
   const [drafts, setDrafts] = useState<Draft[]>([])
   const [open, setOpen] = useState<Category | null>(null), [adding, setAdding] = useState(false), [mic, setMic] = useState<MicState>('off')
@@ -33,10 +33,12 @@ export function History() {
   const [undo, setUndo] = useState<Entry | null>(null)
   const [busy, run] = useBusy()
 
-  const save = async (e: Parameters<typeof api.saveEntry>[0]) => { try { await api.saveEntry(e); await refresh(); return true } catch (x) { say((x as Error).message); return false } }
+  /** Words that need a person, not a list, go on in the conversation: it has the numbers to call. */
+  const dark = (x: unknown) => /not written this down/.test((x as Error).message)
+  const save = async (e: Parameters<typeof api.saveEntry>[0]) => { try { await api.saveEntry(e); await refresh(); return true } catch (x) { if (dark(x)) ask([e.data.what, e.data.note].filter(Boolean).join('. ')); else say((x as Error).message); return false } }
   const sort = () => { if (words.trim() && !busy) run(async () => {
     try { const found = await api.readWords(words); if (found.length) { setDrafts(found); setWords('') } else say("I didn't follow. Try one thing at a time, or press a picture.") }
-    catch { say("I can't sort words right now. Press a picture to add it.") }
+    catch (x) { if (dark(x)) ask(words); else say("I can't sort words right now. Press a picture to add it.") }
   }) }
   const remove = async (e: Entry) => { await api.deleteEntry(e.id); setUndo(e); setTimeout(() => setUndo(u => (u === e ? null : u)), 8000); refresh() }
 

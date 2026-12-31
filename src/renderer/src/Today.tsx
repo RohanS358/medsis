@@ -7,7 +7,7 @@ import { api } from './api.ts'
 import { Help } from './Help.tsx'
 import { grow } from './motion.ts'
 import { Chip, Icon, Level, Mark, useShell } from './ui.tsx'
-import { MAIN, shown } from '../../shared/summary.ts'
+import { MAIN, moved, shown } from '../../shared/summary.ts'
 import { hush, speak } from './voice.ts'
 
 const greeting = () => { const h = new Date().getHours(); return h < 5 ? 'Hello' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening' }
@@ -43,7 +43,7 @@ export function Today() {
       : <aside className="glance" aria-label="At a glance">
         <section><h2>Meds today</h2><DayStrip /></section>
         {data.cards.length > 1 && <section><h2>Also for you</h2>{data.cards.filter(c => c !== card).map(c => <button key={c.key} ref={grow} className={`next tone-${c.tone}`} onClick={() => setPick(c.key)}><Icon name={c.icon} size={20} />{c.title}</button>)}</section>}
-        {view === 'technical' && <section><h2>Latest numbers</h2>{data.series.filter(x => MAIN.includes(x.key)).map(x => { const a = x.points[0], b = x.points.at(-1)!; return <button key={x.key} className="next" onClick={() => go('results')}>{x.label}<span><b>{shown(b)}</b> {x.unit}<small>from {shown(a)}</small></span></button> })}</section>}
+        {view === 'technical' && <section><h2>Latest numbers</h2>{data.series.filter(x => MAIN.includes(x.key)).map(x => { const a = x.points[0], b = x.points.at(-1)!; return <button key={x.key} className="next" onClick={() => go('results')}>{x.label}<span><b>{shown(b)}</b> {x.unit}<small>{a === b ? '' : `${moved(a, b)} ${shown(a)}`}</small></span></button> })}</section>}
       </aside>}
   </div>
 }

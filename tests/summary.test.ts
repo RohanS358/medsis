@@ -6,7 +6,7 @@ import test from 'node:test'
 import type { Ai } from '../src/main/ai.ts'
 import { createBackend } from '../src/main/backend.ts'
 import { ago, fromToday } from '../src/shared/dates.ts'
-import { against, mark, summary, who } from '../src/shared/summary.ts'
+import { against, mark, moved, summary, who } from '../src/shared/summary.ts'
 import type { Series } from '../src/shared/types.ts'
 import { keychain } from './app.ts'
 
@@ -58,4 +58,8 @@ test('later papers light up other organs, and what they rule out does not', () =
 test('the figure follows the sex on the papers', () => {
   const sex = (top: string) => who([paper(top)] as never).sex
   assert.deepEqual(['Age: 52 Sex: F', 'Age/Sex : 61 Y / M', 'Age / Sex : 33 Yrs / Female', 'Age/Sex: 40/M', 'Age/Sex : 61 Y', 'Sexual health clinic'].map(sex), ['Female', 'Male', 'Female', 'Male', '', ''])
+})
+test('falling sugar is said to fall, also when it is still above the range', async () => {
+  const { spots } = summary({ today: '2026-12-29', docs: [], medicines: [], disagreements: [], upcoming: [], history: [], alerts: [], suggestions: [], questions: [], advice: [], episodes: [], contacts: [], series: [{ key: 'hba1c', label: 'Blood sugar (HbA1c)', unit: '%', range: 'below 5.7', points: [{ date: '2026-02-10', value: 8.1 }, { date: '2026-11-10', value: 6.8 }] }] } as unknown as Parameters<typeof summary>[0])
+  assert.match(spots[0].more, /^down from 8\.1, /); assert.equal(moved({ value: 5 }, { value: 6 }), 'up from'); assert.equal(moved({ value: 126, value2: 80 }, { value: 126, value2: 78 }), 'down from')
 })

@@ -12,6 +12,8 @@ export type Sex = 'Female' | 'Male' | ''
 export const MAIN = ['hba1c', 'bp', 'ldl', 'weight']
 export const shown = (p: { value: number; value2?: number }) => p.value2 ? `${p.value}/${p.value2}` : `${p.value}`
 
+/** Which way it went. "Above range" beside a falling number would otherwise read as a rise. */
+export const moved = (a: { value: number; value2?: number }, b: { value: number; value2?: number }) => { const n = b.value - a.value || (b.value2 ?? 0) - (a.value2 ?? 0); return n < 0 ? 'down from' : n > 0 ? 'up from' : 'the same as' }
 /** The latest value beside the laboratory's own range. Null when the paper gives no range. */
 export function against(s: Series): 'Inside' | 'Higher' | 'Lower' | null {
   const v = s.points.at(-1)!.value, n = (s.range.match(/[\d.]+/g) ?? []).map(Number)
@@ -106,7 +108,7 @@ export function summary(o: Overview) {
     const all = o.series.filter(x => keys.includes(x.key)), odd = all.find(x => { const m = mark(x); return m && m.is !== 'Inside' }), x = odd ?? all[0]
     if (!x || (!always && !odd)) return
     const a = x.points[0], b = x.points.at(-1)!
-    spots.push({ id, label: keys.length > 1 ? `${label}, ${x.label.replace(/ \(.*/, '').replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase())}` : label, value: `${shown(b)} ${x.unit}`, more: `${a !== b && shown(a) !== shown(b) ? `was ${shown(a)}, ` : ''}${when(b.date)}`, series: x, refs: [b.ref] })
+    spots.push({ id, label: keys.length > 1 ? `${label}, ${x.label.replace(/ \(.*/, '').replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase())}` : label, value: `${shown(b)} ${x.unit}`, more: `${a !== b && shown(a) !== shown(b) ? `${moved(a, b)} ${shown(a)}, ` : ''}${when(b.date)}`, series: x, refs: [b.ref] })
   }
   const eye = passages.find(p => /eye|retin/i.test(p.d.title) && /^result/i.test(p.title)), foot = passages.find(p => /^Feet\b/.test(p.text) && /:/.test(p.text)), lung = conditions.find(c => /chest infection|pneumonia|lung|asthma|bronch|copd|tubercul/i.test(c.text))
   if (eye) spots.push({ id: 'eyes', label: 'Eyes', value: eye.text.replace(/\.$/, ''), more: when(eye.d.date), refs: [eye.ref] })
