@@ -12,6 +12,7 @@ const until = async (title: string) => { for (let i = 0; i < 12; i++) { await w.
 /** Moves the clock of the part that decides, not of the window. */
 const day = async (iso: string) => { await app.evaluate((_e, to) => { const g = globalThis as unknown as { Real?: DateConstructor; Date: DateConstructor }, Real = g.Real ??= Date, by = Real.parse(to) - Real.now(); g.Date = class extends Real { constructor(...a: unknown[]) { if (a.length) super(...a as [number]); else super(Real.now() + by) } static now() { return Real.now() + by } } as DateConstructor }, iso); await w.reload(); await w.waitForSelector('.hello') }
 
+await day('2026-12-29T10:00') // a fixed first day: on 31 December itself, the next step would be on the same day
 await until('Any muscle pain or weakness?'); await shot('60-report'); await w.click('.today .card >> text=No, none'); await w.waitForSelector('text=I wrote that down for your visit'); step('asks about what the doctor wants to hear of')
 await go(w, 'Summary'); const list = w.locator('.brief-sheet section', { hasText: 'What the doctor asked' }).last(); await list.scrollIntoViewIfNeeded(); await shot('61-asked')
 assert.match(await list.innerText(), /Return old and unused medicine strips[\s\S]*Report any muscle pain[\s\S]*None, on /); assert.doesNotMatch(await list.innerText(), /upset the stomach|barefoot/); step('one list, in the doctor\'s words')
