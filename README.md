@@ -13,7 +13,7 @@
 
 *One sentence, recorded from the real app with the AI switched off: numbers to call come first, her daughter is on the list of who to tell, five taps follow, and the doctor's page is filled in.*
 
-[Download](#download) · [See it work](#see-it-work) · [How it works](#how-it-works) · [Tests](#tests) · [Benchmarks](#benchmarks) · [Privacy](#privacy-and-security) · [Build it](#build-it-from-the-code) · [Limits](#known-limits)
+[Download](#download) · [See it work](#see-it-work) · [How it works](#how-it-works) · [Tests](#tests) · [Benchmarks](#benchmarks) · [Privacy](#privacy-and-security) · [Build it](#build-it-from-the-code) · [Limits](#known-limits) · [<img src="docs/online.svg" alt="Online*" height="17" align="absmiddle">](#online-built-for-later)
 
 > **Not medical advice.** Maya is invented, and so are all the papers here, including those of Hari from "other clinics" in `tests/papers`.
 
@@ -162,7 +162,8 @@ Voice is optional and offline. Medsis can read answers aloud, and explains cards
 
 <img src="docs/architecture.svg" alt="Architecture: on the laptop, the window asks the backend, rules read one record made from her papers, and the AI only picks a tool. The phone runs the same rules without AI. Family get a sealed, read-only summary over the home Wi-Fi. The online half is switched off" width="100%">
 
-*Teal is ordinary tested code, coral is the AI, dark is encrypted. The drawing is a file of its own: [open it large](docs/architecture.svg).*
+*Teal is ordinary tested code, coral is the AI, dark is encrypted, green is* [<img src="docs/online.svg" alt="Online*" height="17" align="absmiddle">](#online-built-for-later) *(press it to see what that is).*  
+*The drawing is a file of its own: [open it large](docs/architecture.svg).*
 
 ### From papers to one record
 
@@ -261,7 +262,7 @@ The full design is in [the phone's design notes](docs/superpowers/specs/2026-12-
 | Pop-ups | `src/main/reminders.ts` |
 | Sign-in | `src/main/account.ts` |
 | Family sharing | `src/main/family.ts` |
-| **Going online: Google, encryption, the queue** | `src/main/online.ts` |
+| [<img src="docs/online.svg" alt="Online*" height="17" align="absmiddle">](#online-built-for-later) Google, encryption, the queue | `src/main/online.ts` |
 | The server, for Postgres | `server/index.ts` |
 | Photos of papers | `src/main/photo.ts` |
 | What the voice says about a card or warning (its own words, not the screen's) | `src/main/saying.ts` |
@@ -296,9 +297,20 @@ What it cannot do:
 
 **Family.** Updates are sealed with AES-256-GCM, with a key made from a code only that contact has. Adding someone shares nothing the other way. Devices find each other on the home network by themselves; an update can also be saved as a sealed file. Family see a read-only summary of what was chosen, and nothing of theirs mixes into her record.
 
-**The online half** (a second laptop, family far away) is built and tested, but switched off: `resources/online.json` has no address. When on, everything is encrypted before it leaves and the server never has the key. See [server/README.md](server/README.md).
-
 To report a problem, see [SECURITY.md](SECURITY.md).
+
+### Online: built for later
+
+Wherever this page shows [<img src="docs/online.svg" alt="Online*" height="17" align="absmiddle">](#online-built-for-later), it means this: **it was built for the future and is switched off today.** `resources/online.json` has no address, so this version sends nothing.
+
+It contains only two things:
+
+- **A way to sync.** Her record could also be on a second laptop, her phone, or a new device. Every change is saved on her own device first and waits in a queue until there is internet, so nothing depends on it.
+- **Updates as they happen,** also for family far away. A change is sent about two seconds after she makes it, and other devices fetch it at their next check, about once a minute.
+
+**All of it is encrypted from end to end.** Records and family updates are locked on her device before they leave, and only her devices, or the family member she chose, can open them. The server never has the key. It would know a Google account number, how much is stored and when, but not what.
+
+How it would be set up is in [server/README.md](server/README.md).
 
 ## Tests
 
@@ -320,9 +332,9 @@ One laptop test is skipped without the packed AI, and two phone tests without a 
 | `npm run test:start` | Four ways a start can go wrong. The window is never left blank | ✅ |
 | `npm run test:family` | Two copies of the app: Maya's and her daughter's | ✅ |
 | `node tests/e2e-nepali.ts` | Every page in Nepali | ✅ |
-| `node tests/online.ts` | The online half with a real Postgres and a stand-in for Google: conflicts, a new laptop, the internet going away | ✅ |
+| `node tests/online.ts` | [<img src="docs/online.svg" alt="Online*" height="17" align="absmiddle">](#online-built-for-later) with a real Postgres and a stand-in for Google: conflicts, a new laptop, the internet going away | ✅ |
 | `npm run test:e2e`, `npm run test:senses` | Answers from the real model, a photo, a spoken question, a real notification | needs the AI |
-| `npm run test:streak`, `node tests/e2e-online.ts` | The online half in the window | [not yet](#known-limits) |
+| `npm run test:streak`, `node tests/e2e-online.ts` | [<img src="docs/online.svg" alt="Online*" height="17" align="absmiddle">](#online-built-for-later) in the window | [not yet](#known-limits) |
 | `npm run test:package -- <folder>` | An installed Medsis opens, and its own AI answers | at each release |
 
 ### An audit, and what it found
@@ -454,7 +466,7 @@ src/shared/      what both halves use: types, dates, summary, Nepali
 core/            search and spelling match, in Rust
 phone/rules/     the same rules in Kotlin          phone/app/   the Android app
 phone/ui.html    every phone screen as one page to click through
-server/          the optional online half
+server/          Online*: built for later, switched off
 resources/       sample papers, voice, fonts, phrases, the compiled core
 tests/           unit tests, runs of the real app, question sets
 docs/            design notes, audit, films, how to release, history
@@ -481,8 +493,8 @@ Saved records carry a version number (`VERSION` in `src/main/db.ts`). A release 
 - Layouts from other clinics were tested with four invented papers only. Handwriting, Nepali calendar dates and brand names are not worked out: a brand and its generic count as two medicines.
 - Reminders on the laptop come only while the app is running.
 - The phone app was tested on its real screens in software, not on many real phones.
-- With online switched on, "Connect your phone" can lie over "Call for help" in a narrow window. And the test that drives three online laptops at once has not been seen to finish since the change to one kind of account. Both have to be put right before online is switched on.
-- Online is off, so family far away get news only as a file.
+- [<img src="docs/online.svg" alt="Online*" height="17" align="absmiddle">](#online-built-for-later) If it is switched on, "Connect your phone" can lie over "Call for help" in a narrow window. And the test that drives three online laptops at once has not been seen to finish since the change to one kind of account. Both have to be put right before online is switched on.
+- [<img src="docs/online.svg" alt="Online*" height="17" align="absmiddle">](#online-built-for-later) It is off, so family far away get news only as a file.
 
 ## Licences
 
