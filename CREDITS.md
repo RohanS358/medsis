@@ -15,7 +15,11 @@ Medsis's own code is under the MIT licence, in [LICENSE](LICENSE). These parts, 
 | electron-updater, in the laptop app | `node_modules/electron-updater` | MIT |
 | qrcode-generator by Kazuhiko Arase, in the laptop app | `node_modules/qrcode-generator` | MIT |
 | Mukta font by Ek Type | `resources/nepali` | SIL Open Font License 1.1 |
-| Five sounds: click, notification, pop-up, medicine alert, all done | `src/renderer/src/sounds`, and the same files in `phone/app/src/main/res/raw` | **Origin and licence not yet written down.** To be settled before the repository or an app is made public |
+| Click sound, `denielcz-immersivecontrol-button-click-sound-463065.mp3` by denielcz | `click_sound.mp3` in `src/renderer/src/sounds` and `phone/app/src/main/res/raw` | The file is named the way Pixabay names its downloads. **To be confirmed there** before the repository or an app is made public |
+| GSAP, SplitText and Draggable by Webflow, on the web page | `site/lib` | [GSAP standard licence](https://gsap.com/standard-license), free to use |
+| Motion (from the makers of Framer Motion), on the web page | `site/lib` | MIT |
+| Apple, Linux and Android logos from Simple Icons, on the web page | `site/index.html` | CC0-1.0; the marks belong to their owners |
+| Four sounds: notification, pop-up, medicine alert, all done | `src/renderer/src/sounds`, and the same files in `phone/app/src/main/res/raw` | **Origin and licence not yet written down.** To be settled before the repository or an app is made public |
 
 So the packaged app as a whole may not be sold. Before any commercial use, replace the voice (for example with Piper's `en_GB-cori-medium`, whose recordings are public domain) and get advice on the GPL parts.
 

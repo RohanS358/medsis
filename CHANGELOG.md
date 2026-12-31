@@ -2,6 +2,11 @@
 
 The newest first. Versions follow [semantic versioning](https://semver.org).
 
+## 1.2.1
+
+- A new, shorter sound for presses, on the laptop and the phone.
+- Medsis has a web page that shows what it does, with the phone app to try and all the downloads.
+
 ## 1.2.0
 
 - Medsis keeps itself up to date. A newer version is fetched quietly, and put in with one press, or on the laptop when it is closed. On a Mac the button opens the download page.
