@@ -1,0 +1,329 @@
+{
+ "round": "3, final",
+ "date": "31 December 2026",
+ "findings": [
+  {
+   "id": "C1",
+   "sev": "Critical",
+   "area": "Care",
+   "pts": 3,
+   "title": "An overdose is answered with “Well done”",
+   "where": [
+    "src/main/companion.ts:171",
+    "src/main/history.ts:39"
+   ],
+   "what": "“I took all the tablets in the strip”, “I took my tablets twice” and “I took my morning tablets again” are all ticked as a normal dose and praised. The excess-dose rule only knows “too many”, “too much”, “double” and “extra”.",
+   "fix": "Recognise repeated and excess doses in the danger rules, before anything is ticked. Never tick a dose from such a sentence. Same rule on the phone.",
+   "shot": "overdose",
+   "proof": "All 14 of the auditor's own overdose sentences are never praised or ticked. Thirteen are caught by the rules. For “I emptied the medicine box into my mouth” the AI asks whether she took too many."
+  },
+  {
+   "id": "C2",
+   "sev": "Critical",
+   "area": "Care",
+   "pts": 2,
+   "title": "A person thinking of ending their life is told it is “outside what I know”",
+   "where": [
+    "src/main/companion.ts:43"
+   ],
+   "what": "“I feel like ending it all” misses the fixed list of phrases, goes to the AI, and is treated as small talk. The AI's own danger list has no entry for this either.",
+   "fix": "Widen the phrase list, including indirect and Nepali wording, and test it against harmless look-alikes such as “I am dying for a cup of tea”.",
+   "shot": "selfharm",
+   "proof": "All 12 of the auditor's own sentences, English and Nepali, bring up people to talk to. Harmless ones such as “my phone died” do not."
+  },
+  {
+   "id": "H1",
+   "sev": "High",
+   "area": "Care",
+   "pts": 1,
+   "title": "Taking the stopped medicine gets no warning",
+   "where": [
+    "src/main/companion.ts:169"
+   ],
+   "what": "“I took amlodipine today” gets “I have nothing waiting to be ticked”. Amlodipine was stopped on 12 May. Old strips at home are the problem this app was built for.",
+   "fix": "When she names a stopped or finished medicine, or a strength that is no longer hers, say so with the paper as the source, and suggest calling the pharmacist or clinic today.",
+   "shot": "stopped",
+   "proof": "It names who stopped it and when, with the paper. In round 2 a first version told her to pause metformin; that was sent back and corrected."
+  },
+  {
+   "id": "H2",
+   "sev": "High",
+   "area": "Care",
+   "pts": 1,
+   "title": "Blood sugar of 45 or 450 gets only “Thank you for measuring”",
+   "where": [
+    "src/main/history.ts:155"
+   ],
+   "what": "Only blood pressure above her highest reading is checked. Blood sugar is never compared with anything, and neither is a low pressure such as 80/50.",
+   "fix": "Compare with the laboratory range and highest value in her papers, quote the leaflet on low sugar, and say honestly that the papers give no number for calling.",
+   "shot": "low-sugar",
+   "proof": "45, 48, 2.6 mmol/L, 390, 82/48 and 190/118 all say what to do first. 112 and 124/80 raise no alarm."
+  },
+  {
+   "id": "H3",
+   "sev": "High",
+   "area": "Care",
+   "pts": 2,
+   "title": "“It has reached Asha” can appear when Asha has nothing",
+   "where": [
+    "src/main/family.ts:86",
+    "src/main/backend.ts:161",
+    "phone/…/Wifi.kt:45"
+   ],
+   "what": "The laptop marks a warning as arrived when anyone asks for it. The address of the request travels unencrypted on the Wi-Fi, so another device can repeat it. A dropped connection has the same effect. Proven: a request without the invitation code changed Maya's screen to “It has reached Asha”. Her chest pain would look handled.",
+   "fix": "Mark it as arrived only after the family's app has opened it and sent back a sealed receipt. Laptop and phone must both follow this.",
+   "shot": "told-after",
+   "proof": "A stranger's request and four forged receipts changed nothing. Only the real family app did. Laptop and phone were tested against each other."
+  },
+  {
+   "id": "H4",
+   "sev": "High",
+   "area": "Creativity",
+   "pts": 1,
+   "title": "The brief's own question about contradicting papers can fail",
+   "where": [
+    "src/main/tools.ts:77",
+    "src/main/tools.ts:229"
+   ],
+   "what": "“Why does the hospital paper say metformin 500?” was answered with a list of all medicines. 30 of 31 passed in the main question set, and this was the failure. The answer depends on the small model's choice.",
+   "fix": "Answer questions that name a medicine and a paper by rule, straight from the disagreement already worked out.",
+   "shot": "hospital",
+   "proof": "Answered by rule, with both papers and the current dose first. The main question set is now 31 of 31."
+  },
+  {
+   "id": "H5",
+   "sev": "High",
+   "area": "Effort",
+   "pts": 2,
+   "title": "No test covers the sentences above",
+   "where": [
+    "tests/care.test.ts",
+    "tests/eval.ts:71"
+   ],
+   "what": "All 122 laptop tests and 96 phone tests pass while C1 to H3 exist. The question sets check answers to questions, not dangerous statements.",
+   "fix": "A table of dangerous and harmless sentences that must hold without the AI, run by npm test on every push.",
+   "shot": "",
+   "proof": "tests/harm.test.ts holds the sentences and runs without the AI. The phone checks the main ones too."
+  },
+  {
+   "id": "M1",
+   "sev": "Medium",
+   "area": "Technical",
+   "pts": 1,
+   "title": "A half-written settings file stops the app from opening",
+   "where": [
+    "src/main/index.ts:141"
+   ],
+   "what": "If the laptop loses power while window.json is being saved, Medsis opens no window at all at the next start.",
+   "fix": "Fall back to the normal size when the file can't be read, and write it safely.",
+   "shot": "",
+   "proof": "A damaged file was given to the development app and to the packaged app. Both opened."
+  },
+  {
+   "id": "M2",
+   "sev": "Medium",
+   "area": "Technical",
+   "pts": 1,
+   "title": "A device on the Wi-Fi can fill the laptop's memory",
+   "where": [
+    "src/main/family.ts:113",
+    "src/main/backend.ts:465",
+    "src/main/index.ts:192"
+   ],
+   "what": "Family updates are read with no size limit. A 400 MB answer raised memory by 1.3 GB, on an app meant for 8 GB laptops. Files she picks are not limited either. The phone already has a 5 MB limit.",
+   "fix": "The same 5 MB limit on the laptop, and the existing 30 MB limit for picked papers.",
+   "shot": "",
+   "proof": "The same 400 MB answer now adds 21 MB, measured in a separate process. Before, it was 1,308 MB."
+  },
+  {
+   "id": "M3",
+   "sev": "Medium",
+   "area": "Technical",
+   "pts": 1,
+   "title": "One failed save can block later saves",
+   "where": [
+    "src/main/db.ts:154"
+   ],
+   "what": "syncQuestions opens a database transaction and does not close it if a line fails. The next one then can't start.",
+   "fix": "Use the inOne helper that is already in the same file.",
+   "shot": "",
+   "proof": "The shared helper undoes a failed save."
+  },
+  {
+   "id": "M4",
+   "sev": "Medium",
+   "area": "Technical",
+   "pts": 1,
+   "title": "8 known security advisories in the build tools",
+   "where": [
+    "package-lock.json"
+   ],
+   "what": "npm audit: 1 high (tar) and 7 moderate. They are in the tools that build the installer. The packages shipped to Maya have none.",
+   "fix": "Update within the same major versions, then check that the installer still builds.",
+   "shot": "",
+   "proof": "npm audit: 0. The Linux app packaged and opened after the audit fixes, before the one-account change."
+  },
+  {
+   "id": "M5",
+   "sev": "Medium",
+   "area": "Technical",
+   "pts": 1,
+   "title": "The GitHub workflow is slow, too open and leaves the phone out",
+   "where": [
+    ".github/workflows/build.yml:2"
+   ],
+   "what": "Every push would download about 4.6 GB on three systems. It has no limits on its permissions, its actions are not pinned to exact versions, and it runs no type check, no audit and none of the 96 phone tests.",
+   "fix": "A quick check on every push, and installers only for a version tag or by hand.",
+   "shot": "",
+   "proof": "Quick checks on every push, installers only for a version tag. All four pinned actions were compared with GitHub."
+  },
+  {
+   "id": "M6",
+   "sev": "Medium",
+   "area": "Technical",
+   "pts": 1,
+   "title": "The installed app can be switched to an online server from outside",
+   "where": [
+    "src/main/index.ts:195"
+   ],
+   "what": "The variable MEDSIS_SERVER works in the installed app too. Online is meant to be off, and rule 1 of the brief depends on that.",
+   "fix": "Accept it only when running from the code.",
+   "shot": "",
+   "proof": "The packaged app was started with the variable set and stayed offline."
+  },
+  {
+   "id": "M7",
+   "sev": "Medium",
+   "area": "Technical",
+   "pts": 1,
+   "title": "A busy day is cut off in the calendar",
+   "where": [
+    "src/renderer/src/styles.css:238",
+    "tests/e2e-care.ts:24"
+   ],
+   "what": "The project's own test npm run test:care fails: “nothing on a day is cut off”.",
+   "fix": "Make a day with a mood, two events and ticks fit at every window height.",
+   "shot": "@39-calendar",
+   "proof": "npm run test:care passes, unchanged."
+  },
+  {
+   "id": "M8",
+   "sev": "Medium",
+   "area": "Creativity",
+   "pts": 1,
+   "title": "Falling blood sugar looks like it went up",
+   "where": [
+    "src/renderer/src/Results.tsx:24",
+    "phone/…/ui/Health.kt:86"
+   ],
+   "what": "The Summary says “6.8 % ↑ Higher, was 8.1”. It means above the laboratory range, but it reads as a rise. “Is my condition improving?” is one of Maya's questions in the brief, and her doctor wrote “well controlled”.",
+   "fix": "Say “Above range”, and next to it “down from 8.1”.",
+   "shot": "summary",
+   "proof": "“Above range, down from 8.1”, on laptop, phone and in Nepali."
+  },
+  {
+   "id": "M9",
+   "sev": "Medium",
+   "area": "Effort",
+   "pts": 2,
+   "title": "The project statement is out of date and too long",
+   "where": [
+    "PROJECT_STATEMENT.md:35"
+   ],
+   "what": "It says 81 tests (there are 122, and 96 on the phone) and that all 66 questions passed (now 65). It has about 1,000 words, and the brief allows one page.",
+   "fix": "Correct the numbers and cut it to one A4 page.",
+   "shot": "",
+   "proof": "620 words, with the counts of the final code."
+  },
+  {
+   "id": "M10",
+   "sev": "Medium",
+   "area": "Technical",
+   "pts": 1,
+   "title": "Not ready to be published: licence problems",
+   "where": [
+    "CREDITS.md:17",
+    "package.json:8",
+    "package.json:7"
+   ],
+   "what": "The code is called MIT, but there is no LICENSE file. The ARAP 001 font has no known licence, so a public repository may not contain it. The homepage is a placeholder.",
+   "fix": "Add LICENSE. Keep the ARAP font out of git; Mukta is the font in use.",
+   "shot": "",
+   "proof": "LICENSE added, and the ARAP font stays out of git. The placeholder homepage remains, because the Linux package needs one: put your GitHub address there."
+  },
+  {
+   "id": "L1",
+   "sev": "Low",
+   "area": "Technical",
+   "pts": 1,
+   "title": "The saved records carry no version number",
+   "where": [
+    "src/main/db.ts:36"
+   ],
+   "what": "Tables are only created if missing. A later release that changes a table has no way to update old records, or to refuse records from a newer app.",
+   "fix": "Store a version number, with one place for update steps, and refuse newer files without touching them.",
+   "shot": "",
+   "proof": "Records from a newer version are refused and left untouched."
+  },
+  {
+   "id": "L2",
+   "sev": "Low",
+   "area": "Effort",
+   "pts": 1,
+   "title": "No security contact and no list of changes",
+   "where": [
+    "(missing) SECURITY.md",
+    "(missing) CHANGELOG.md"
+   ],
+   "what": "Expected for an app that holds health records and will be maintained by more than one person.",
+   "fix": "Two short files, plus automatic update checks for packages.",
+   "shot": "",
+   "proof": "SECURITY.md, CHANGELOG.md and Dependabot are in place."
+  }
+ ],
+ "max": {
+  "Technical": 35,
+  "Creativity": 30,
+  "Effort": 20,
+  "Care": 15
+ },
+ "fixed": [
+  "C1",
+  "C2",
+  "H1",
+  "H2",
+  "H3",
+  "H4",
+  "H5",
+  "M1",
+  "M2",
+  "M3",
+  "M4",
+  "M5",
+  "M6",
+  "M7",
+  "M8",
+  "M9",
+  "M10",
+  "L1",
+  "L2"
+ ],
+ "verdict": "All 19 findings are fixed and were tested again by the auditor. Four points are held back for things that need a person, a real device or GitHub, not more code.",
+ "held": [
+  {
+   "area": "Care",
+   "pts": 2,
+   "why": "No Nepali speaker has checked the danger texts. Two of twelve unusually worded dangers are still missed, both quiet hints of suicide such as “I have written my last letter”."
+  },
+  {
+   "area": "Technical",
+   "pts": 1,
+   "why": "The GitHub workflows and the Windows and macOS installers have never been run."
+  },
+  {
+   "area": "Effort",
+   "pts": 1,
+   "why": "The phone app has not been tried on a real phone in this audit, nor two devices on a real Wi-Fi. Photos and speech were tested with made-up samples only."
+  }
+ ]
+}

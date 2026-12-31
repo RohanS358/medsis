@@ -19,7 +19,7 @@
 - Trusting my own tests. An audit found that "I took my tablets twice" was answered with "Well done". Such sentences, and harmless ones that sound alike, now have their own test.
 - The laptop's built-in voice: too robotic. Its replacement is for non-commercial use only.
 
-**Testing.** 137 laptop tests and 96 phone tests need no AI, and the real app is driven end to end. All 66 health questions got a fitting answer, and all 15 unrelated ones were declined. Of 12 dangers in words no rule knows, the model caught 10, and asked needlessly about 2 of 38 harmless ones (`npm run eval -- --danger`). I tuned on these sets, so scores are flattering.
+**Testing.** 145 laptop tests and 107 phone tests need no AI, and the real app is driven end to end. All 66 health questions got a fitting answer, and all 15 unrelated ones were declined. Of 12 dangers in words no rule knows, the model caught 10, and asked needlessly about 2 of 38 harmless ones (`npm run eval -- --danger`). I tuned on these sets, so scores are flattering.
 
 **Known limitations**
 
