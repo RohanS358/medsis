@@ -2,6 +2,10 @@
 
 The newest first. Versions follow [semantic versioning](https://semver.org).
 
+## Next
+
+- One file to download for each system. The laptop app fetches its AI by itself the first time it opens, goes on after a lost connection, and everything else works meanwhile.
+
 ## 1.1.0
 
 The first version on GitHub.

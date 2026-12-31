@@ -7120,6 +7120,34 @@
   "ne": "फोल्डर इन्स्टलरको छेउमा राख्नुहोस्।"
  },
  {
+  "en": "The AI's files are missing. Install Medsis again.",
+  "ne": "AI का फाइल छैनन्। Medsis फेरि राख्नुहोस्।"
+ },
+ {
+  "en": "I can't chat yet. This laptop is too full.",
+  "ne": "अहिले कुराकानी चल्दैन। ल्यापटपमा ठाउँ छैन।"
+ },
+ {
+  "en": "Make 4 GB of free space. Medsis then goes on by itself.",
+  "ne": "4 GB जति ठाउँ खाली गर्नुहोस्। त्यसपछि Medsis आफैं अगाडि बढ्छ।"
+ },
+ {
+  "en": "I can't chat yet. I need the internet once.",
+  "ne": "अहिले कुराकानी चल्दैन। एकपटक इन्टरनेट चाहिन्छ।"
+ },
+ {
+  "en": "Connect this laptop to the internet. Medsis does the rest by itself, and goes on where it stopped. Everything else works now.",
+  "ne": "ल्यापटपमा इन्टरनेट जोड्नुहोस्। बाँकी काम Medsis आफैं गर्छ, जहाँ रोकिएको थियो त्यहीँबाट। अरू सबै अहिले नै चल्छ।"
+ },
+ {
+  "en": "Getting ready to chat: 12.5%. Everything else works.",
+  "ne": "कुराकानीको तयारी हुँदैछ: 12.5%। अरू सबै चल्छ।"
+ },
+ {
+  "en": "The AI is being downloaded, 2.7 GB, only this once. If you close Medsis, it goes on next time.",
+  "ne": "AI डाउनलोड हुँदैछ, 2.7 GB, यो एकपटक मात्र हो। Medsis बन्द गर्नुभयो भने अर्को पटक बाँकीबाट सुरु हुन्छ।"
+ },
+ {
   "en": "This phone sends nothing to your family by itself. Please call them when you need them.",
   "ne": "यो फोनबाट परिवारलाई आफैं खबर जाँदैन। चाहिएको बेला फोन गर्नुहोस्।"
  },

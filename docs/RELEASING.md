@@ -4,7 +4,7 @@
 2. In `CHANGELOG.md`, give the changes a heading with that number: `## 1.2.0`.
 3. Merge to `main`, then tag it: `git tag v1.2.0 && git push origin v1.2.0`.
 
-[`release.yml`](../.github/workflows/release.yml) then does the rest: it makes a draft, builds for Linux, Windows, macOS and Android, installs or unpacks each desktop app, opens it, asks its own AI a question, and publishes only when all of that worked. If the tag and `package.json` differ, or the change list says nothing about the version, it stops at once.
+[`release.yml`](../.github/workflows/release.yml) then does the rest: it makes a draft, builds for Linux, Windows, macOS and Android, installs or unpacks each desktop app, opens it, waits until it has fetched its AI, asks its own AI a question, and publishes only when all of that worked. If the tag and `package.json` differ, or the change list says nothing about the version, it stops at once.
 
 To try it without publishing, start *release* by hand on the Actions page, for all systems or one. The result stays a draft.
 
@@ -25,6 +25,6 @@ Without them the phone app is built and tested, but not added to the release. Th
 cd phone && MEDSIS_KEYSTORE=/path/to/release.jks MEDSIS_KEYSTORE_PASSWORD=... ./gradlew :app:assembleRelease
 ```
 
-## Why the installers come in parts
+## Why the AI is not in the installers
 
-A file on a GitHub release can hold 2 GB, and so can a Windows installer. The AI model alone is 2.7 GB. On Windows it is two `.bin` files that the installer joins and checks (`resources/installer.nsh`). For Linux and macOS the finished installer is cut in two and joined with `cat`.
+A file on a GitHub release can hold 2 GB, and so can a Windows installer. The AI's model alone is 2.7 GB. So each installer is one file without it, and the installed app fetches the model at the first start ([`src/main/model.ts`](../src/main/model.ts)) from `registry.ollama.ai`, pinned by its checksum. If that address ever stops working, new installations can't get the AI: change `FROM` there and make a release.

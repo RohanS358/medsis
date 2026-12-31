@@ -7,6 +7,7 @@ import type { Notice } from './reminders.ts'
 import type { Api, Stream } from '../shared/types.ts'
 import { createAi } from './ai.ts'
 import { createEngine } from './engine.ts'
+import { fetchModel, hasModel } from './model.ts'
 import { translator } from '../shared/nepali.ts'
 import { serverUrl } from './online.ts'
 import type { Setup } from './backend.ts'
@@ -38,13 +39,15 @@ let language = readSmall(languageFile).trim() === 'ne' ? 'ne' : 'en'
 const tr = (text: string) => language === 'ne' ? nepali(text) : text
 
 let win: BrowserWindow | null = null, tray: Tray | null = null, quitting = false, told = false, stayAwake = () => false
-/** The AI comes with the app, and the installed app uses nothing else. From the code, MEDSIS_MODEL tries another model with the Ollama on this computer. */
+/** The AI's engine comes with the app, which fetches the model by itself the first time. The installed app uses nothing else. From the code, MEDSIS_MODEL tries another model with the Ollama on this computer. */
 const model = app.isPackaged ? 'qwen3.5:2b' : process.env.MEDSIS_MODEL
 const engine = !app.isPackaged && model ? null : createEngine(join(resourcesDir, 'ai'), join(app.getPath('userData'), 'ai'))
-const ai = createAi(model, undefined, undefined, engine)
+const local = createAi(model, undefined, undefined, engine)
+let coming: ReturnType<typeof fetchModel> | null = null
+const ai = { ...local, status: async () => { const c = coming?.state(); return c ? { state: 'no-model' as const, model: local.model, vision: false, coming: c } : local.status() } }
 const send = (s: Stream) => win?.webContents.send('stream', s)
 
-/** Nothing in the window may reach the network. Only the main process connects: to its own AI engine on 127.0.0.1, to family on the home network, and to the Medsis server if she linked a Google account. */
+/** Nothing in the window may reach the network. Only the main process connects: once to fetch the AI's model, to its own AI engine on 127.0.0.1, to family on the home network, and to the Medsis server if she linked a Google account. */
 function sealNetwork() {
   const dev = process.env.ELECTRON_RENDERER_URL
   session.defaultSession.webRequest.onBeforeRequest((d, done) => {
@@ -186,6 +189,7 @@ else {
   app.setAppUserModelId('app.medsis.desktop') // the appId in electron-builder.yml, so Windows shows the reminders as Medsis
   app.whenReady().then(async () => {
     sealNetwork()
+    if (engine && !hasModel(join(resourcesDir, 'ai', 'models'))) coming = fetchModel(join(app.getPath('userData'), 'ai', 'models'), () => { if (win?.isVisible()) void ai.warm() })
     if (process.platform !== 'darwin') Menu.setApplicationMenu(null)
     const backend = await createHub({
       dataDir: app.getPath('userData'), resourcesDir, ai, hidden: () => !win?.isVisible(), today, send, savePdf, notify, speak, listen: existsSync(join(resourcesDir, 'ear', 'encoder.int8.onnx')) ? listen : undefined, port: Number(process.env.MEDSIS_PORT) || undefined, near: process.env.MEDSIS_NEAR ? () => [process.env.MEDSIS_NEAR!] : undefined,

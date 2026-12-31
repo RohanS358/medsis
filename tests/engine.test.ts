@@ -8,7 +8,7 @@ import { createEngine } from '../src/main/engine.ts'
 
 const home = () => mkdtempSync(join(tmpdir(), 'medsis-engine-'))
 test('without the AI packed in, there is no engine to start', () => assert.equal(createEngine('/nowhere', home()), null))
-test('Medsis runs its own AI engine, and nothing stays behind', { skip: !existsSync('resources/ai') && 'needs npm run ai' }, async () => {
+test('Medsis runs its own AI engine, and nothing stays behind', { skip: !existsSync('resources/ai/models/manifests') && 'needs npm run ai' }, async () => {
   process.env.OLLAMA_HOST = '127.0.0.1:1' // settings for another Ollama must not matter
   const engine = createEngine('resources/ai', home())!
   try {

@@ -108,7 +108,7 @@ export interface Chat { id: number; title: string; updatedAt: string }
 
 export interface StripResult { id: number; typed: string; verdict: 'current' | 'old-dose' | 'stopped' | 'finished' | 'unknown'; name: string; title: string; body: string; refs: Ref[]; guessed: boolean }
 
-export interface AiStatus { state: 'ready' | 'no-model' | 'no-ollama'; model: string; vision: boolean; voice: boolean }
+export interface AiStatus { state: 'ready' | 'no-model' | 'no-ollama'; model: string; vision: boolean; voice: boolean; /** The model is being fetched, once, after installing. */ coming?: { percent: number; problem?: 'waiting' | 'full' } }
 
 /** How a day ended. '' is not over yet, or from before the phone. */
 export type End = 'kept' | 'rest' | 'forgiven' | 'missed' | ''

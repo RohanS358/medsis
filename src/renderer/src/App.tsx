@@ -39,6 +39,15 @@ export function App() {
   return <Home key={account.id} account={account} onOut={look} />
 }
 
+/** Why she can't chat yet. The first time the AI is still on its way, which needs nothing from her. */
+function AiNotice({ ai: { state, coming } }: { ai: AiStatus }) {
+  const [title, body] = coming?.problem === 'full' ? ["I can't chat yet. This laptop is too full.", 'Make 4 GB of free space. Medsis then goes on by itself.']
+    : coming?.problem ? ["I can't chat yet. I need the internet once.", 'Connect this laptop to the internet. Medsis does the rest by itself, and goes on where it stopped. Everything else works now.']
+    : coming ? [`Getting ready to chat: ${coming.percent}%. Everything else works.`, 'The AI is being downloaded, 2.7 GB, only this once. If you close Medsis, it goes on next time.']
+    : ["I can't chat right now. Everything else works.", state === 'no-ollama' ? 'Close Medsis and open it again. If this stays, restart the laptop.' : "The AI's files are missing. Install Medsis again."]
+  return <div className="setup" role={coming && !coming.problem ? undefined : 'status'}><Fold icon={coming && !coming.problem ? 'clock' : 'alert'} title={title}>{body}</Fold></div>
+}
+
 function Home({ account, onOut }: { account: Account; onOut(): void }) {
   const [data, setData] = useState<Overview | null>(null)
   const [page, setPage] = useState<Page>('home')
@@ -89,7 +98,7 @@ function Home({ account, onOut }: { account: Account; onOut(): void }) {
         <div className="top drag"><Mark size={24} />Medsis</div>
         <div className="mid">
           <main>
-            {ai && ai.state !== 'ready' && <div className="setup" role="status"><Fold icon="alert" title="I can't chat right now. Everything else works.">{ai.state === 'no-ollama' ? <>Close Medsis and open it again. If this stays, restart the laptop.</> : <>The AI's files are missing. Install Medsis again, with the <code>ai-model</code> folder beside the installer.</>}</Fold></div>}
+            {ai && ai.state !== 'ready' && <AiNotice ai={ai} />}
             {place && place.pages.length > 1 && <div className="subnav" role="tablist">{place.pages.map(([id, label, icon]) => <button key={id} role="tab" aria-selected={page === id} onClick={() => go(id)}><Icon name={icon} size={20} />{label}</button>)}</div>}
             {page === 'home' && <Chat chatId={chatId} visit={visits} first={first} onFirst={() => setFirst(null)} earlier={chats} open={id => { setFirst(null); setChatId(id) }} forget={async id => { await api.deleteChat(id); refresh() }} />}
             {page === 'medicines' && <Medicines at={at} />}

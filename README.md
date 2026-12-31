@@ -4,7 +4,7 @@
 
 [![check](https://github.com/RohanS358/medsis/actions/workflows/check.yml/badge.svg)](https://github.com/RohanS358/medsis/actions/workflows/check.yml)
 [![release](https://github.com/RohanS358/medsis/actions/workflows/release.yml/badge.svg)](https://github.com/RohanS358/medsis/actions/workflows/release.yml)
-![tests](https://img.shields.io/badge/tests-145%20laptop%20·%20109%20phone%20·%202%20core-brightgreen)
+![tests](https://img.shields.io/badge/tests-146%20laptop%20·%20109%20phone%20·%202%20core-brightgreen)
 ![questions](https://img.shields.io/badge/health%20questions-66%2F66-brightgreen)
 ![internet](https://img.shields.io/badge/internet-not%20needed-195a5f)
 ![licence](https://img.shields.io/badge/code-MIT-lightgrey)
@@ -53,20 +53,18 @@ A few things are general knowledge and not from her papers: what a medicine is u
 
 ## Download
 
-Everything is on the [releases page](https://github.com/RohanS358/medsis/releases/latest). **The AI is inside: no Ollama, no account, no internet afterwards.** A laptop with 8 GB of memory and no graphics card is enough, with about 4 GB of free space.
+Everything is on the [releases page](https://github.com/RohanS358/medsis/releases/latest). **One file for each system, about 650 MB. No Ollama and no account.** A laptop with 8 GB of memory and no graphics card is enough, with about 6 GB of free space.
 
 | For | Download | Then |
 |---|---|---|
-| **Windows** 10 or newer | `Medsis-…-win-x64.exe`, `Medsis-ai-1.bin` and `Medsis-ai-2.bin` | Keep the three in one folder and open the `.exe`. It joins and checks the AI by itself |
+| **Windows** 10 or newer | `Medsis-…-win-x64.exe` | Open it |
+| **Linux** | `….AppImage` or `….deb` | Make the AppImage executable and open it, or install the `.deb` |
+| **macOS** | `….dmg`, `arm64` for Apple chips or `x64` for Intel | Open it and drag Medsis to Applications |
 | **Android** 9 or newer | `Medsis-…-android.apk` | Open it on the phone, and allow installing from this source |
-| **Linux** | both `….AppImage.part…` files, or both `….deb.part…` files | Join them, see below |
-| **macOS** | both `….dmg.part…` files, `arm64` for Apple chips or `x64` for Intel | `cat Medsis-*.dmg.part* > Medsis.dmg` |
 
-```bash
-cat Medsis-*.AppImage.part* > Medsis.AppImage && chmod +x Medsis.AppImage && ./Medsis.AppImage
-```
+**The first time it opens, the laptop app downloads its AI by itself:** 2.7 GB, once. Everything that needs no AI works in the meantime. After a lost connection, or if Medsis is closed, it goes on where it stopped, and it checks that the file is exactly the one tested here. After that, no internet is needed.
 
-They come in parts because one file on a GitHub release can hold 2 GB, and the model alone is 2.7 GB. The apps are not signed by a company, so Windows and macOS warn at the first start. Checksums are in `SHA256SUMS-….txt`.
+The apps are not signed by a company, so Windows and macOS warn at the first start. Checksums are in `SHA256SUMS-….txt`.
 
 ### The first five minutes
 
@@ -279,7 +277,7 @@ The full design is in [the phone's design notes](docs/superpowers/specs/2026-12-
 
 ## Privacy and security
 
-Medsis is complete without the internet, and in this version nothing is sent to any server. The window itself can't make a connection. Only the main process can: to its own AI engine on `127.0.0.1`, and to family on the home Wi-Fi.
+Medsis is complete without the internet, and in this version nothing of hers is sent to any server. The window itself can't make a connection. Only the main process can: once, after installing, to download the AI's model from `registry.ollama.ai`, which sees an internet address but nothing about her; to its own AI engine on `127.0.0.1`, and to family on the home Wi-Fi.
 
 | | |
 |---|---|
@@ -318,7 +316,7 @@ How it would be set up is in [server/README.md](server/README.md).
 
 | What | How many | Command |
 |---|---:|---|
-| **Laptop** (1 skipped): rules, storage, danger signs, every citation, other clinics' papers, attacks on the stored files and on sharing | 145 | `npm test` |
+| **Laptop** (1 skipped): rules, storage, danger signs, every citation, other clinics' papers, attacks on the stored files and on sharing | 146 | `npm test` |
 | **Phone** (2 skipped): the rules against the laptop's results, storage, alerts, widgets, and every screen drawn | 109 | `./gradlew :rules:test :app:testDebugUnitTest` in `phone/` |
 | **Core**: search and misspelt medicine names | 2 | `cargo test --manifest-path core/Cargo.toml` |
 
@@ -396,7 +394,7 @@ At choosing tools the two are about the same. The photos were made from the PDFs
 
 ```mermaid
 flowchart LR
-  PR["Pull request"]:::plain --> C["Checks:<br/>types and 145 laptop tests<br/>109 phone tests, Rust core<br/>known advisories<br/>the real app, 7 runs"]:::rule --> MAIN["main"]:::out --> TAG["tag v1.2.3"]:::plain
+  PR["Pull request"]:::plain --> C["Checks:<br/>types and 146 laptop tests<br/>109 phone tests, Rust core<br/>known advisories<br/>the real app, 7 runs"]:::rule --> MAIN["main"]:::out --> TAG["tag v1.2.3"]:::plain
   TAG --> B["Built on<br/>Linux, Windows,<br/>macOS, Android"]:::rule --> TRY["Installed, opened,<br/>and its own AI<br/>asked a question"]:::ai --> PUB["Published"]:::out
   classDef rule fill:#dff3f1,stroke:#12b8b0,color:#102e30
   classDef ai fill:#fdeee9,stroke:#d97f6c,color:#102e30
@@ -430,7 +428,7 @@ npm start
 
 Rust is not needed: the compiled core is included. To rebuild it, run `rustup target add wasm32-unknown-unknown` and `npm run core`.
 
-**Installers:** `npm run dist` builds for the system it runs on, after `npm run ai` and `npm run ear`.
+**Installers:** `npm run dist` builds for the system it runs on, after `npm run ai -- --engine` and `npm run ear`. They hold no model: the installed app fetches it.
 
 **The phone app** needs Java 17 and the Android SDK (platform 37.2). See [phone/README.md](phone/README.md).
 
