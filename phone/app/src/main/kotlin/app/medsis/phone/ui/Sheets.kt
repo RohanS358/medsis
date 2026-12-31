@@ -75,7 +75,7 @@ private val SLOT = mapOf("morning" to "Morning", "meal1" to "First meal", "after
             Column(Modifier.fillMaxWidth().background(colours.raised, RoundedCornerShape(14.dp)).padding(16.dp).semantics(true) {}) {
                 Text("Your last result", style = Type.small, color = colours.ink3)
                 Text(r.value, style = Type.title, color = colours.ink)
-                r.mark?.let { m -> Text(if (m.`is` == "Inside") "✓ In the range on the paper" else "${if (m.`is` == "Higher") "↑ Higher" else "↓ Lower"} than the range on the paper", style = Type.smallStrong, color = if (m.`is` == "Inside") colours.cared else colours.red) }
+                r.mark?.let { m -> Text(if (m.`is` == "Inside") "✓ In the range on the paper" else "${if (m.`is` == "Higher") "↑ Above" else "↓ Below"} the range on the paper", style = Type.smallStrong, color = if (m.`is` == "Inside") colours.cared else colours.red) }
                 Text("${r.label}, ${r.more}", style = Type.small, color = colours.ink2)
             }
         }

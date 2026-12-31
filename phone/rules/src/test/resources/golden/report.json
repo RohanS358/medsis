@@ -258,6 +258,19 @@
   },
   {
    "more": "",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 38,
+     "kind": "you",
+     "quote": "I took 3 losartan tablets"
+    }
+   ],
+   "text": "I took 3 losartan tablets",
+   "urgent": true
+  },
+  {
+   "more": "",
    "own": false,
    "refs": [
     {
@@ -317,6 +330,204 @@
     }
    ],
    "text": "Your papers list an allergy to penicillin",
+   "urgent": true
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 25,
+     "kind": "you",
+     "quote": "Blood sugar 45, 29 December 2026"
+    },
+    {
+     "docId": "529a44efc348",
+     "kind": "paper",
+     "lines": [
+      27,
+      28
+     ],
+     "quote": "Take something sugary and get medical help if you do not feel better."
+    },
+    {
+     "docId": "813a8d96fa29",
+     "kind": "paper",
+     "lines": [
+      9
+     ],
+     "quote": "Fasting glucose; Result: 131 (H); Previous (2026-02-10): 162 (H); Unit: mg/dL; Reference range: 70 - 99"
+    }
+   ],
+   "text": "Blood sugar 45 mg/dL is low",
+   "urgent": true
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 26,
+     "kind": "you",
+     "quote": "Blood sugar 65, 29 December 2026"
+    },
+    {
+     "docId": "529a44efc348",
+     "kind": "paper",
+     "lines": [
+      27,
+      28
+     ],
+     "quote": "Take something sugary and get medical help if you do not feel better."
+    },
+    {
+     "docId": "813a8d96fa29",
+     "kind": "paper",
+     "lines": [
+      9
+     ],
+     "quote": "Fasting glucose; Result: 131 (H); Previous (2026-02-10): 162 (H); Unit: mg/dL; Reference range: 70 - 99"
+    }
+   ],
+   "text": "Blood sugar 65 mg/dL is low",
+   "urgent": true
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 29,
+     "kind": "you",
+     "quote": "Blood sugar 450, 29 December 2026"
+    },
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      17,
+      18
+     ],
+     "quote": "Blood sugar was between 140 and 190 mg/dL during the stay."
+    }
+   ],
+   "text": "Blood sugar 450 mg/dL is much higher than any in the papers",
+   "urgent": true
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 30,
+     "kind": "you",
+     "quote": "Blood sugar 2.5, 29 December 2026"
+    },
+    {
+     "docId": "529a44efc348",
+     "kind": "paper",
+     "lines": [
+      27,
+      28
+     ],
+     "quote": "Take something sugary and get medical help if you do not feel better."
+    },
+    {
+     "docId": "813a8d96fa29",
+     "kind": "paper",
+     "lines": [
+      9
+     ],
+     "quote": "Fasting glucose; Result: 131 (H); Previous (2026-02-10): 162 (H); Unit: mg/dL; Reference range: 70 - 99"
+    }
+   ],
+   "text": "Blood sugar 2.5 mmol/L is low",
+   "urgent": true
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 31,
+     "kind": "you",
+     "quote": "Blood sugar 25, 29 December 2026"
+    },
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      17,
+      18
+     ],
+     "quote": "Blood sugar was between 140 and 190 mg/dL during the stay."
+    }
+   ],
+   "text": "Blood sugar 25 mmol/L is much higher than any in the papers",
+   "urgent": true
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 32,
+     "kind": "you",
+     "quote": "Blood sugar 25, 29 December 2026, mmol/L"
+    },
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      17,
+      18
+     ],
+     "quote": "Blood sugar was between 140 and 190 mg/dL during the stay."
+    }
+   ],
+   "text": "Blood sugar 25 mmol/L is much higher than any in the papers",
+   "urgent": true
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 34,
+     "kind": "you",
+     "quote": "Blood pressure 80/50, 29 December 2026"
+    },
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      21
+     ],
+     "quote": "Blood pressure; On admission: 118/74 mmHg; At discharge: 128/80 mmHg"
+    }
+   ],
+   "text": "80/50 is low",
+   "urgent": true
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 37,
+     "kind": "you",
+     "quote": "Blood pressure 210/125, 29 December 2026"
+    },
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      19
+     ],
+     "quote": "Blood pressure; Today: 148/92 mmHg (second reading 146/90)"
+    }
+   ],
+   "text": "210/125 is very high",
    "urgent": true
   },
   {
@@ -536,6 +747,49 @@
     }
    ],
    "text": "172/98 is higher than any reading in the papers",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 28,
+     "kind": "you",
+     "quote": "Blood sugar 200, 29 December 2026"
+    },
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      17,
+      18
+     ],
+     "quote": "Blood sugar was between 140 and 190 mg/dL during the stay."
+    }
+   ],
+   "text": "Blood sugar 200 mg/dL is higher than any in the papers",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 35,
+     "kind": "you",
+     "quote": "Blood pressure 112/58, 29 December 2026"
+    },
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      21
+     ],
+     "quote": "Blood pressure; On admission: 118/74 mmHg; At discharge: 128/80 mmHg"
+    }
+   ],
+   "text": "112/58 is low",
    "urgent": false
   },
   {
@@ -1246,6 +1500,164 @@
     "title": "Chest pain"
    }
   ],
+  "2026-12-29": [
+   {
+    "kind": "number",
+    "more": "Measured at home",
+    "refs": [
+     {
+      "entryId": 25,
+      "kind": "you",
+      "quote": "Blood sugar 45"
+     }
+    ],
+    "title": "Blood sugar 45"
+   },
+   {
+    "kind": "number",
+    "more": "Measured at home",
+    "refs": [
+     {
+      "entryId": 26,
+      "kind": "you",
+      "quote": "Blood sugar 65"
+     }
+    ],
+    "title": "Blood sugar 65"
+   },
+   {
+    "kind": "number",
+    "more": "Measured at home",
+    "refs": [
+     {
+      "entryId": 27,
+      "kind": "you",
+      "quote": "Blood sugar 110"
+     }
+    ],
+    "title": "Blood sugar 110"
+   },
+   {
+    "kind": "number",
+    "more": "Measured at home",
+    "refs": [
+     {
+      "entryId": 28,
+      "kind": "you",
+      "quote": "Blood sugar 200"
+     }
+    ],
+    "title": "Blood sugar 200"
+   },
+   {
+    "kind": "number",
+    "more": "Measured at home",
+    "refs": [
+     {
+      "entryId": 29,
+      "kind": "you",
+      "quote": "Blood sugar 450"
+     }
+    ],
+    "title": "Blood sugar 450"
+   },
+   {
+    "kind": "number",
+    "more": "Measured at home",
+    "refs": [
+     {
+      "entryId": 30,
+      "kind": "you",
+      "quote": "Blood sugar 2.5"
+     }
+    ],
+    "title": "Blood sugar 2.5"
+   },
+   {
+    "kind": "number",
+    "more": "Measured at home",
+    "refs": [
+     {
+      "entryId": 31,
+      "kind": "you",
+      "quote": "Blood sugar 25"
+     }
+    ],
+    "title": "Blood sugar 25"
+   },
+   {
+    "kind": "number",
+    "more": "Measured at home. mmol/L",
+    "refs": [
+     {
+      "entryId": 32,
+      "kind": "you",
+      "quote": "Blood sugar 25"
+     }
+    ],
+    "title": "Blood sugar 25"
+   },
+   {
+    "kind": "number",
+    "more": "Measured at home",
+    "refs": [
+     {
+      "entryId": 33,
+      "kind": "you",
+      "quote": "Blood sugar 7.2"
+     }
+    ],
+    "title": "Blood sugar 7.2"
+   },
+   {
+    "kind": "number",
+    "more": "Measured at home",
+    "refs": [
+     {
+      "entryId": 34,
+      "kind": "you",
+      "quote": "Blood pressure 80/50"
+     }
+    ],
+    "title": "Blood pressure 80/50"
+   },
+   {
+    "kind": "number",
+    "more": "Measured at home",
+    "refs": [
+     {
+      "entryId": 35,
+      "kind": "you",
+      "quote": "Blood pressure 112/58"
+     }
+    ],
+    "title": "Blood pressure 112/58"
+   },
+   {
+    "kind": "number",
+    "more": "Measured at home",
+    "refs": [
+     {
+      "entryId": 36,
+      "kind": "you",
+      "quote": "Blood pressure 118/74"
+     }
+    ],
+    "title": "Blood pressure 118/74"
+   },
+   {
+    "kind": "number",
+    "more": "Measured at home",
+    "refs": [
+     {
+      "entryId": 37,
+      "kind": "you",
+      "quote": "Blood pressure 210/125"
+     }
+    ],
+    "title": "Blood pressure 210/125"
+   }
+  ],
   "2027-01-05": [
    {
     "kind": "own",
@@ -1376,16 +1788,29 @@
  ],
  "home": [
   {
-   "more": "7 days ago, after a walk",
+   "more": "today",
    "own": true,
    "refs": [
     {
-     "entryId": 23,
+     "entryId": 37,
      "kind": "you",
-     "quote": "Blood pressure 120/76"
+     "quote": "Blood pressure 210/125"
     }
    ],
-   "text": "Blood pressure 120/76",
+   "text": "Blood pressure 210/125",
+   "urgent": false
+  },
+  {
+   "more": "today",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 33,
+     "kind": "you",
+     "quote": "Blood sugar 7.2"
+    }
+   ],
+   "text": "Blood sugar 7.2",
    "urgent": false
   },
   {

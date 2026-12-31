@@ -101,7 +101,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     @Composable private fun App(m: Medsis) {
         val scope = rememberCoroutineScope()
         var busy by remember { mutableStateOf(false) }
-        var sheet by rememberSaveable { mutableStateOf("") } // "organ:HEART", "list", "unwell", "help", "trouble:5", "source", "restore", "look:Metformin", "day:2026-12-29", "theirs:0:HEART"
+        var sheet by rememberSaveable { mutableStateOf("") } // "organ:HEART", "list", "unwell", "help", "talk", "trouble:5", "source", "restore", "look:Metformin", "day:2026-12-29", "theirs:0:HEART"
         var refs by remember { mutableStateOf(listOf<Ref>()) }
         val run: (suspend () -> Unit) -> Unit = { f -> scope.launch { try { f() } catch (e: java.io.IOException) { say(e.message ?: "There is no internet now") } } }
         var asked by remember { mutableIntStateOf(0) }
@@ -167,7 +167,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                     sheet_ == "source" -> SourceSheet(refs)
                     sheet_ == "restore" -> Restore(busy) { code -> run { busy = true; try { Home.online!!.restore(code); sheet = ""; say("Everything is here") } finally { busy = false } } }
                     sheet_.startsWith("trouble:") && e != null -> TroubleSheet(e)
-                    else -> HelpSheet(e)
+                    else -> HelpSheet(e, sheet_ == "talk")
                 }
             } }
         }

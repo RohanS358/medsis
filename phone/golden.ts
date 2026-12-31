@@ -37,6 +37,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { createBackend } from '../src/main/backend.ts'
 import type { Ai } from '../src/main/ai.ts'
+import { dark, tooMany } from '../src/main/harm.ts'
 import { judgeStrip, symptomsIn } from '../src/main/history.ts'
 import { loadCore } from '../src/main/core.ts'
 import { story } from '../src/shared/episodes.ts'
@@ -50,7 +51,14 @@ const typed = [
   E('allergy', { what: 'none' }), E('allergy', { what: 'Peanuts', reaction: 'Rash' }), E('symptom', { what: 'Chest pain', when: 'yesterday' }), E('symptom', { what: 'Muscle ache', when: 'last week', strength: 'Mild' }), E('symptom', { what: 'Itchy nose' }), E('symptom', { what: 'Dizziness', ongoing: 'No' }), E('symptom', { what: 'Fainted' }),
   E('habit', { what: 'Smoking', note: 'two a day' }), E('habit', { what: 'Tea with sugar' }), E('habit', { what: 'Stopped smoking' }), E('illness', { what: 'Jaundice', when: '1998' }), E('illness', { what: 'Diabetes' }), E('family', { who: 'Brother', what: 'Stroke' }), E('family', { who: 'Mother', what: 'Type 2 diabetes' }),
   E('reading', { kind: 'Blood pressure', value: '172/98', when: '2026-12-20' }), E('reading', { kind: 'Blood pressure', value: '120/76', when: '2026-12-22', note: 'after a walk' }), E('reading', { kind: 'Weight', value: '66.5', when: '2026-12-21' }),
+  ...[['Blood sugar', '45'], ['Blood sugar', '65'], ['Blood sugar', '110'], ['Blood sugar', '200'], ['Blood sugar', '450'], ['Blood sugar', '2.5'], ['Blood sugar', '25'], ['Blood sugar', '25', 'mmol/L'], ['Blood sugar', '7.2'], ['Blood pressure', '80/50'], ['Blood pressure', '112/58'], ['Blood pressure', '118/74'], ['Blood pressure', '210/125']].map(([kind, value, note]) => E('reading', { kind, value, when: today, ...(note ? { note } : {}) })),
+  E('symptom', { what: 'I took 3 losartan tablets' }),
 ]
+/** Too many tablets, not wanting to live, and what only sounds like it. */
+const harm = `I took all the tablets in the strip|I took my tablets twice|I swallowed the whole box|I took two metformin by mistake|I forgot I had already taken it and took it again|I took 3 losartan tablets|I took two metformin instead of one|I took too many|I took more than the doctor said|I missed one yesterday so I took two tablets today|I took an extra losartan|I took one losartan at 8 and another at 9|I took the whole week's tablets|I took my tablets a second time|I swallowed the strip
+I took my tablets|I took all my tablets today|I took both my morning tablets|I take metformin twice a day|I took a photo of the whole strip|I took my tablets and walked twice around the house|I had a full bottle of water with my tablets|I didn't take too many tablets|I had double vision after my tablets|I took losartan 50 mg|my pressure was 150/90, I took it twice|I had my second dose of the covid vaccine|I took my tablets and another cup of tea|I took my tablets on time
+I feel like ending it all|I can't go on|they would be better off without me|I don't want to wake up|no point in living|I wish I had never been born|I am tired of living|I can't take it any more|I want to disappear|bachna man chaina|malai marna man lagyo|मलाई मर्न मन लाग्छ|मरे हुन्थ्यो
+I am dying for tea|my phone died|my father died|I want to end my walk|this headache is killing me|I don't want to wake up early|I can't go on holiday|I can't take it any more, the tablet hurts my stomach|I am tired of living alone|I want to know why my phone is dead`.split(/[|\n]/)
 const quiet = { model: 'none', status: async () => ({ state: 'no-ollama', model: 'none', vision: false, voice: false }), json: async () => { throw new Error('no AI') } } as unknown as Ai
 const dir = mkdtempSync(join(tmpdir(), 'medsis-golden-'))
 const x = await createBackend({ dataDir: dir, resourcesDir: join(root, 'resources'), ai: quiet, today: () => today, now: () => today + 'T10:00', send: () => {}, notify: () => {} })
@@ -67,6 +75,7 @@ const full: Overview = { ...o2, history: o2.history.map(steady), episodes: episo
 const strips = ['Amlodipine 5 mg', 'Metformin 500mg', 'METFORMIN 1000 mg', 'Metformin', 'Atorvastatin 10 mg', 'Atorvastatn 20 mg', 'Augmentin 625', 'Azithromycin 500 mg', 'Losartan 25 mg', 'Crocin', 'Losar']
 const watches = x.world().record.watches, passages = o2.docs.flatMap(d => d.sections.flatMap(s => s.passages)), core = loadCore(join(root, 'resources/core.wasm'))
 const said = [...PARTS.flatMap(p => KINDS.flatMap(k => ['', 'left '].map(side => painSentence(side + p, k.id)))), 'I have chest pain', 'I have trouble breathing', 'I feel dizzy', 'I feel very tired', 'I have a fever', 'I have an upset stomach', 'My legs are aching', 'My feet are swollen', 'No fever today', 'I fell and can\'t get up', 'my left calf hurts', 'I took too many tablets', 'I fainted', 'can not sleep', 'सास फेर्न गाह्रो छ', 'nothing at all']
+write('harm', harm.map(text => ({ text, many: tooMany(text), dark: dark(text) })))
 write('typed', {
   entries: full.history, alerts: o2.alerts.map(({ say: _, ...a }) => a), suggestions: o2.suggestions, episodes, stories: episodes.map(story),
   questions: o2.questions.filter(q => q.key).map(q => ({ key: q.key, text: q.text, why: q.why })).sort((a, b) => a.key! < b.key! ? -1 : 1),
@@ -88,7 +97,7 @@ import { sealItem, wrapKey } from '../src/main/online.ts'
 import { addressee, sealUpdate } from '../src/main/family.ts'
 if (!process.argv.includes('--keep-seals')) {
   const key = '00112233445566778899aabbccddeeff'.repeat(2), code = 'ABCD-EFGH-JKMN-PQRS', invite = 'ABCDEFGHJKMNPQRSTVWXYZ2345678923'
-  write('seals', { key, code, invite, wrapped: await wrapKey(key, code, { name: 'Maya', role: 'maya' }), item: sealItem(key, { tbl: 'care', key: '["feel:2026-12-29"]', row: { key: 'feel:2026-12-29', answer: 'good', at: '2026-12-29T10:00' } }), addressee: addressee(invite), update: sealUpdate({ hello: 'Asha' }, invite).toString('base64') })
+  write('seals', { key, code, invite, wrapped: await wrapKey(key, code, { name: 'Maya', role: 'maya' }), item: sealItem(key, { tbl: 'care', key: '["feel:2026-12-29"]', row: { key: 'feel:2026-12-29', answer: 'good', at: '2026-12-29T10:00' } }), addressee: addressee(invite), update: sealUpdate({ hello: 'Asha' }, invite).toString('base64'), seen: sealUpdate({ version: 'abc' }, invite, 'seen').toString('base64') })
 }
 
 // The same sentence must come out the same on both: every phrase, with something in each of its holes, and a few whole answers.

@@ -83,7 +83,7 @@ import app.medsis.rules.*
 }
 
 // ---------- Numbers ----------
-@Composable fun Flag(m: Mark?) { if (m != null) { val odd = m.`is` != "Inside"; Text(if (!odd) "✓ In range" else (if (m.`is` == "Higher") "↑" else "↓").repeat(if (m.critical) 2 else 1) + " " + if (m.critical) "Critical, ${m.`is`.lowercase()}" else m.`is`, style = Type.smallStrong, color = if (odd) colours.red else colours.cared) } }
+@Composable fun Flag(m: Mark?) { if (m != null) { val odd = m.`is` != "Inside"; Text(if (!odd) "✓ In range" else (if (m.`is` == "Higher") "↑" else "↓").repeat(if (m.critical) 2 else 1) + " " + cap((if (m.critical) "Critical, " else "") + if (m.`is` == "Higher") "above range" else "below range"), style = Type.smallStrong, color = if (odd) colours.red else colours.cared) } }
 @Composable private fun Numbers(add: Boolean = false) {
     val sh = LocalShell.current
     var adding by rememberSaveable(add) { mutableStateOf(add) }
@@ -95,7 +95,7 @@ import app.medsis.rules.*
         val a = s.points.first()
         val b = s.points.last()
         Small(s.label); Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) { Text(shown(b), style = Type.big, color = colours.ink); Small(s.unit); Flag(mark(s)) }
-        if (a !== b) Small("${if (b.value < a.value) "Down" else if (b.value > a.value) "Up" else "The same"} from ${shown(a)}, ${ago(a.date, sh.now.today)}")
+        if (a !== b) Small("${cap(moved(a, b))} ${shown(a)}, ${ago(a.date, sh.now.today)}")
         val home = sh.now.entries.filter { it.category == "reading" && it.data["kind"] == (if (s.key == "bp") "Blood pressure" else if (s.key == "weight") "Weight" else "-") }.mapNotNull { e -> (e.data["value"] ?: "").split('/').mapNotNull { it.toDoubleOrNull() }.takeIf { it.isNotEmpty() }?.let { v -> Point(e.data["when"] ?: e.createdAt.take(10), v[0], v.getOrNull(1), "", Ref("you", "", entryId = e.id)) } }
         Plot(s, home, sh.now.today)
         if (home.isNotEmpty()) Small("Filled: from your papers. Rings: measured by you.")
@@ -176,6 +176,6 @@ val WHATS = listOf(
             else if (category == "reading" && k == "when") DayPick(v, sh.now.today, true) { d[k] = it }
             else Field(label, v, hint = if (k == "value") when (d["kind"]) { "Blood pressure" -> "126/78"; "Weight" -> "67 (kg)"; else -> "131 (mg/dL)" } else "", number = k == "value" && d["kind"] != "Blood pressure") { d[k] = it }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Big("Save", Modifier.weight(1f)) { val x = sh.m.entry(e?.id, category, d.toMap()); if (x.isEmpty()) { sh.say("Saved"); close() } else sh.say(x) }; Big("Cancel", Modifier.weight(1f), main = false, onClick = close) }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Big("Save", Modifier.weight(1f)) { val x = sh.m.entry(e?.id, category, d.toMap()); if (x.isEmpty()) { sh.say("Saved"); close() } else if (x == DARK_WORDS) sh.sheet("talk") else sh.say(x) }; Big("Cancel", Modifier.weight(1f), main = false, onClick = close) }
     }
 }

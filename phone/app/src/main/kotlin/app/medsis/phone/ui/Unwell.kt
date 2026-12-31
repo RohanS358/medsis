@@ -66,15 +66,16 @@ private fun read(s: String, flip: Boolean = false) = s.split(' ').map { val (x, 
     }
 }
 
-/** The numbers first. It never claims that someone knows. */
-@Composable fun HelpSheet(e: Episode?) {
+/** The numbers first. It never claims that someone knows. `talk`: someone to listen. 1166 is Nepal's suicide prevention helpline. */
+@Composable fun HelpSheet(e: Episode?, talk: Boolean = false) {
     val sh = LocalShell.current
     val now = sh.now
     val people = now.contacts.filter { it.phone.isNotEmpty() }
     val c = androidx.compose.ui.platform.LocalContext.current
     LaunchedEffect(e?.id) { app.medsis.phone.Buzz.alarm(c) }
-    Sheet(if (e != null && e.what != "Asked for help") "Call now" else "Call for help") {
+    Sheet(if (talk) "You are not alone" else if (e != null && e.what != "Asked for help") "Call now" else "Call for help") {
         if (e != null && e.what != "Asked for help") Text("${e.what} can be serious. Don't wait, and don't go alone.", style = Type.text, color = colours.red)
+        if (talk) { Text(DARK_WORDS, style = Type.text, color = colours.ink); Big("Someone who listens, 1166", Modifier.fillMaxWidth().heightIn(min = 64.dp), Icons.phone, main = false) { sh.call("1166") } }
         Big("Ambulance, ${now.local.ambulance}", Modifier.fillMaxWidth().heightIn(min = 72.dp), Icons.phone, back = colours.red, ink = colours.raised) { sh.call(now.local.ambulance) }
         for (c in people) Big("${c.name}, ${c.phone}", Modifier.fillMaxWidth().heightIn(min = 64.dp), Icons.phone, main = false) { sh.call(c.phone) }
         Small("The number opens in your phone. Press call there.")

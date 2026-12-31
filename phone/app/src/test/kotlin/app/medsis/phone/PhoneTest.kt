@@ -126,7 +126,7 @@ class PhoneTest {
         val (id, data) = Seal.item(key, "care", keyOf("feel:2026-12-29"), row)
         assertEquals((item["id"] as kotlinx.serialization.json.JsonPrimitive).content, id, "the same line has the same name on both")
         assertEquals(Seal.open(key, id, (item["data"] as kotlinx.serialization.json.JsonPrimitive).content), Seal.open(key, id, data))
-        assertEquals(g("addressee"), Seal.addressee(g("invite"))); assertEquals("{\"hello\":\"Asha\"}", Seal.openUpdate(Seal.un64(g("update")), g("invite")))
+        assertEquals(g("addressee"), Seal.addressee(g("invite"))); assertEquals("{\"hello\":\"Asha\"}", Seal.openUpdate(Seal.un64(g("update")), g("invite"))); assertEquals("{\"version\":\"abc\"}", Seal.openUpdate(Seal.un64(g("seen")), g("invite"), "seen")); assertFails { Seal.openUpdate(Seal.un64(g("seen")), g("invite")) }
         assertEquals("x", Seal.openUpdate(Seal.update("x".repeat(40), g("invite"), "reply"), g("invite"), "reply").take(1)); assertFails { Seal.openUpdate(Seal.update("x".repeat(40), g("invite"), "reply"), g("invite")) }
     }
     @Test fun `every section keeps what is typed`() {
@@ -177,6 +177,17 @@ class PhoneTest {
         m.face(jpg); assertNotNull(Mine.face); assertFalse(File(b.dir, "face").readBytes().contentEquals(jpg)); b.open(); assertNotNull(Mine.face); m.wipe(); assertNull(Mine.face); assertNull(m.store.face)
     }
 
+    @Test fun `alarming words and numbers in the forms`() {
+        val b = Bench(); val m = b.open(); m.start("Maya", true)
+        assertEquals(DARK_WORDS, m.entry(null, "symptom", mapOf("what" to "I feel like ending it all"))); assertEquals(DARK_WORDS, m.entry(null, "habit", mapOf("what" to "Walking", "note" to "मलाई मर्न मन लाग्छ"))); assertEquals(emptyList(), m.now.entries, "nothing is written down")
+        assertEquals("", m.entry(null, "symptom", mapOf("what" to "I took all the tablets in the strip"))); assertEquals("urgent", m.now.cards.first().level); m.deleteEntry(m.now.entries.single().id)
+        fun measured(kind: String, value: String, day: String = m.today()): String { m.entry(null, "reading", mapOf("kind" to kind, "value" to value, "when" to day)); return m.now.cards.first().level.also { m.deleteEntry(m.now.entries.single().id) } }
+        val calm = measured("Blood sugar", "110"); assertNotEquals("urgent", calm)
+        for ((kind, value) in listOf("Blood sugar" to "45", "Blood sugar" to "450", "Blood sugar" to "2.5", "Blood sugar" to "25", "Blood pressure" to "80/50", "Blood pressure" to "210/125")) assertEquals("urgent", measured(kind, value), "$kind $value")
+        for ((kind, value) in listOf("Blood sugar" to "5.6", "Blood pressure" to "126/78", "Blood pressure" to "118/74")) assertEquals(calm, measured(kind, value), "$kind $value")
+        assertEquals(calm, measured("Blood sugar", "45", "2026-12-20"), "last week's number is not for now")
+    }
+
     // ---------- family on the home Wi-Fi ----------
     private fun pair(shares: Shares = Shares()): Triple<Medsis, Medsis, String> {
         val m = Bench().open(); m.start("Maya", true); m.contact(Contact(0, "Asha", "Daughter", "98", shares, "", null)); m.tell("I feel dizzy")
@@ -187,9 +198,19 @@ class PhoneTest {
         Wifi.Door(app, m, 0).use { door ->
             assertNull(Wifi.find("A".repeat(32), "127.0.0.1", false, null, door.port), "a wrong code learns nothing")
             val (host, u) = Wifi.find(code, null, true, "127.0.0.77", door.port)!!; assertTrue(Wifi.isHome(host)); assertEquals("Maya", u.from); assertEquals("Dizziness", u.episodes.single().what); assertEquals("Female", u.about!!.sex); assertEquals(8, u.about!!.of); assertTrue(u.about!!.papers.isNotEmpty())
-            val item = "e${u.episodes.single().id}"; assertEquals("", m.now.told.values.single()[item], "it has reached her")
+            val item = "e${u.episodes.single().id}"
+            fun told() = m.now.told.values.single()[item]
+            assertNull(told(), "asking for it does not mean that it arrived")
+            // A stranger can repeat the request, but not make the receipt.
+            fun ask(kind: String, method: String, body: ByteArray = ByteArray(0)) = runCatching { Wifi.answer(app, m, method, "/$kind/${Seal.addressee(code)}", body) }.getOrNull()
+            val raw = ask("update", "GET")!!; assertNull(told()); val receipt = "{\"version\":\"${u.version}\"}"
+            for (x in listOf(raw, Seal.update(receipt, code), Seal.update(receipt, code, "reply"), Seal.update(receipt, "B".repeat(32), "seen"), Seal.update("{\"version\":\"0\"}", code, "seen"), ByteArray(200))) assertNull(ask("seen", "POST", x))
+            assertNull(told()); assertTrue(Wifi.seen("127.0.0.1", door.port, code, u.version!!)); assertEquals("", told(), "it has reached her")
+            // The same receipt again says nothing about what came later.
+            m.tell("I have chest pain"); assertFalse(Wifi.seen("127.0.0.1", door.port, code, u.version!!)); assertEquals(setOf(item), m.now.told.values.single().keys)
             fun reply(words: String, c: String = code) = Wifi.answer(app, m, "POST", "/reply/${Seal.addressee(c)}", Seal.update("{\"item\":\"$item\",\"words\":\"$words\"}", c, "reply"))
-            assertNull(reply("Send me money"), "only the fixed answers"); assertNull(reply(REPLIES[0], "B".repeat(32))); assertNotNull(reply(REPLIES[0])); assertEquals(REPLIES[0], m.now.told.values.single()[item])
+            assertNull(reply("Send me money"), "only the fixed answers"); assertNull(reply(REPLIES[0], "B".repeat(32))); assertNotNull(reply(REPLIES[0])); assertEquals(REPLIES[0], told())
+            val late = "e${m.now.episodes.last().id}"; assertNotNull(Wifi.answer(app, m, "POST", "/reply/${Seal.addressee(code)}", Seal.update("{\"item\":\"$late\",\"words\":\"${REPLIES[2]}\"}", code, "reply")), "an answer proves it too"); assertEquals(REPLIES[2], m.now.told.values.single()[late])
             java.net.Socket("127.0.0.1", door.port).use { s -> s.getOutputStream().write("GET /papers HTTP/1.1\r\n\r\n".toByteArray()); assertTrue(s.getInputStream().readBytes().decodeToString().startsWith("HTTP/1.1 404")) }
         }
         assertNull(Wifi.find(code, "8.8.8.8", false, null)); for (x in listOf("8.8.8.8", "172.32.0.1", "11.0.0.1")) assertFalse(Wifi.isHome(x)); for (x in listOf("192.168.1.4", "10.0.0.2", "172.20.1.1", "::ffff:192.168.0.9")) assertTrue(Wifi.isHome(x))
@@ -202,6 +223,11 @@ class PhoneTest {
     @Test fun `the laptop is found too`() {
         val port = System.getenv("MEDSIS_LAPTOP_PORT")?.toInt(); org.junit.Assume.assumeTrue(port != null)
         val (_, u) = Wifi.find(System.getenv("MEDSIS_LAPTOP_CODE"), "127.0.0.1", false, null, port!!)!!; assertEquals("Maya", u.from); assertNull(u.about); assertTrue(u.organs().any { it.id == "fats" && it.mark == "Higher" })
+        assertTrue(Wifi.seen("127.0.0.1", port, System.getenv("MEDSIS_LAPTOP_CODE"), u.version!!)); assertFalse(Wifi.seen("127.0.0.1", port, System.getenv("MEDSIS_LAPTOP_CODE"), u.version!!), "only once")
+        // The other way round: a laptop in the family's hands opens this phone's update, and confirms it.
+        val m = Bench().open(); m.start("Maya", true); m.contact(Contact(0, "Asha", "Daughter", "98", Shares(), System.getenv("MEDSIS_PHONE_CODE"), null)); m.tell("I feel dizzy")
+        Wifi.Door(app, m, System.getenv("MEDSIS_PHONE_PORT").toInt()).use { val end = System.currentTimeMillis() + 60_000; while (m.now.told.values.single().isEmpty() && System.currentTimeMillis() < end) Thread.sleep(100) }
+        assertEquals(1, m.now.told.values.single().size)
     }
     @Test fun `every alert is felt, and only the bar is still`() {
         val m = app.getSystemService(android.app.NotificationManager::class.java); m.createNotificationChannel(android.app.NotificationChannel("tablets", "old", android.app.NotificationManager.IMPORTANCE_HIGH)); Alerts.show(app, "x", "a", "b")

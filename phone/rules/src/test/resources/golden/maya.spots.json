@@ -37,7 +37,7 @@
   "id": "heart",
   "label": "Blood pressure",
   "mark": null,
-  "more": "was 148/92, 7 weeks ago",
+  "more": "down from 148/92, 7 weeks ago",
   "refs": [
    {
     "docId": "01bef81c24c2",
@@ -147,7 +147,7 @@
    "critical": false,
    "is": "Higher"
   },
-  "more": "was 8.1, 7 weeks ago",
+  "more": "down from 8.1, 7 weeks ago",
   "refs": [
    {
     "docId": "01bef81c24c2",
@@ -228,7 +228,7 @@
    "critical": false,
    "is": "Higher"
   },
-  "more": "was 148, 7 weeks ago",
+  "more": "down from 148, 7 weeks ago",
   "refs": [
    {
     "docId": "01bef81c24c2",

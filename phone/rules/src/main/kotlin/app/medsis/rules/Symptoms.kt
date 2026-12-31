@@ -1,7 +1,7 @@
 package app.medsis.rules
 
 /** Words for a symptom -> its short name, and the advice in the papers that mentions it. Made from SYMPTOMS in src/main/history.ts. */
-internal class Symptom(val name: String, said: String, advice: String?, /** Gets help at once even when the papers say nothing. */ val always: Boolean = false, val tapped: Boolean = false) { val said = Regex(said, I); val advice = advice?.let { Regex(it, I) } }
+internal class Symptom(val name: String, said: String, advice: String?, /** Gets help at once even when the papers say nothing. */ val always: Boolean = false, val tapped: Boolean = false, /** Where one pattern is not enough. */ private val told: ((String) -> Boolean)? = null) { private val said = Regex(said, I); fun saidIn(q: String) = told?.invoke(q) ?: said.containsMatchIn(q); val advice = advice?.let { Regex(it, I) } }
 internal val SYMPTOMS = listOf(
     Symptom("Chest pain", """छाती.{0,12}दुख|numbness in my chest|chh?ati.{0,12}dukh|\b(stone|weight|squeez\w*|crush\w*|heavy|pressing) .{0,20}\b(on|in|over|under|behind) my (chest|heart|ribs?|breastbone)|(chest|heart)\b.{0,25}(pain|tight|pressure|hurt|ach|heavy|squeez)|(pain|tight\w*|pressure|ache|aching|squeezing) .{0,15}(chest|heart)\b(?! medicine)""", """chest pain""", always = true),
     Symptom("Trouble breathing", """सास.{0,12}(गाह्रो|फेर्न)|sas.{0,8}ferna|suffocat|(\bno|not get|can'?t get|cannot get)( any| enough)? air\b|\bair (does not|doesn'?t|won'?t|will not) (come|go) in|(trouble|difficult\w*|hard|struggl\w*|can'?t|cannot|can not|unable|not able)( \w+){0,3} breath|breathless|short(ness)? of breath|out of breath|gasping""", """Come back.*trouble breathing""", always = true),
@@ -22,7 +22,7 @@ internal val SYMPTOMS = listOf(
     Symptom("Sudden strong pain", """sudden\w*,?( and)?( very)? (strong|severe|terrible) pain(?! in my (left |right )?(knee|elbow|hand|foot|hip|thigh|lower leg|calf|heel|arm|forearm|shoulder|ear|tooth|jaw|throat|eye))""", null, always = true, tapped = true),
     Symptom("Fainted", """\bfainted|passed out|blacked out|lost consciousness|\bi collapsed""", null, always = true),
     Symptom("Heavy bleeding", """bleed\w*.{0,20}(a lot|heavily|won'?t stop|not stop|can'?t stop)|(heavy|heavily|a lot of) (blood\b|bleed)|(vomit|cough|throw)\w* (up )?blood""", null, always = true),
-    Symptom("Took too many tablets", """\b(took|taken|swallowed|had).{0,20}(too many|too much|double|extra).{0,30}(tablet|pill|medicine|dose|insulin|metformin|losartan|atorvastatin)|swallowed (the|a) whole (strip|packet|bottle|box)""", null, always = true),
+    Symptom("Took too many tablets", "", null, always = true, told = ::tooMany),
     Symptom("Bad fall", """bad fall|\bfell\b.{0,60}(can'?t|cannot|not able to) (get up|stand|move)|(can'?t|cannot) get up (from|off)|\bhit my head""", null, always = true),
     Symptom("A fall", """\ba fall\b|\bi (fell|slipped)\b(?! (asleep|ill|sick|in love|behind))""", null),
     Symptom("Headache", """head-?ache|migraine|\bhead\b.{0,12}(hurt|ach|pain|pound)""", null),
@@ -42,7 +42,7 @@ private fun adviceFor(s: Symptom, watches: List<Watch>, passages: List<Passage>)
 /** Every symptom that is named, most serious first, each with what the papers say about it, if anything. */
 fun symptomsIn(text: String, watches: List<Watch>, passages: List<Passage>): List<Sign> {
     val said = NOT.replace(text, "")
-    val found = SYMPTOMS.filter { it.said.containsMatchIn(said) }.map { s -> adviceFor(s, watches, passages).let { Sign(s.name, s.always || it?.urgent == true, it) } }
+    val found = SYMPTOMS.filter { it.saidIn(said) }.map { s -> adviceFor(s, watches, passages).let { Sign(s.name, s.always || it?.urgent == true, it) } }
     val bad = found.any { it.name == "Bad fall" }
     val out = found.filterNot { bad && it.name == "A fall" }.sortedByDescending { it.urgent }
     val place = placeIn(said)

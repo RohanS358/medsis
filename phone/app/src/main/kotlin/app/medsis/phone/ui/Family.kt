@@ -130,7 +130,7 @@ private fun series(r: UResult) = Series("", r.label, r.unit, r.range, r.points.m
         Panel {
             if (x.value.isEmpty()) Small("No result shared.") else {
                 Small("The last result", colours.ink3); Text(x.value, style = Type.title, color = colours.ink)
-                if (x.mark != null) Text(if (!x.odd) "✓ In the range on the paper" else "${if (x.mark == "Higher") "↑ Higher" else "↓ Lower"} than the range on the paper", style = Type.smallStrong, color = if (x.odd) colours.red else colours.cared)
+                if (x.mark != null) Text(if (!x.odd) "✓ In the range on the paper" else "${if (x.mark == "Higher") "↑ Above" else "↓ Below"} the range on the paper", style = Type.smallStrong, color = if (x.odd) colours.red else colours.cared)
                 Small("${x.label}, ${x.more}")
             }
             if (r != null && r.points.size > 1) Plot(series(r), emptyList(), u.at.take(10))

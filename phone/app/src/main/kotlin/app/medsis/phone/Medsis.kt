@@ -82,7 +82,7 @@ class Medsis(private val app: Context, val store: Store, private val clock: () -
         val contacts = store.contacts()
         val own = store.reminders()
         return Now(at, store.kept.local, record, docs, entries, episodes, advice, alerts, answers, goals, slots.slots, slots.unclear, spots, day, target, streak(live, today), live,
-            warnings(goals, spots, (0..4).map { addDays(today, -it) }.filter { it >= started }.map(::day), today, slots.slots.filter { offer(it, day, at) == Offer.MISSED }.map { it.id }.toSet()), nextHabits(goals, spots, day), cards(record, alerts, episodes, own, advice, answers, closed, reminding.checkins, at),
+            warnings(goals, spots, (0..4).map { addDays(today, -it) }.filter { it >= started }.map(::day), today, slots.slots.filter { offer(it, day, at) == Offer.MISSED }.map { it.id }.toSet()), nextHabits(goals, spots, day), cards(record, alerts, episodes, own, advice, answers, closed, reminding.checkins, at, entries),
             questions, own, contacts, store.notes(), contacts.associate { it.id to store.told(it.id) }, store.strips().map { judgeStrip(it, record) }, reminding, answers.keys.filter { it.startsWith("feel:") }.map { it.drop(5) }.plus(today).distinct().associateWith { store.taken(it).size }, store.people(), store.damaged, canSend && store.kept.cloud?.token != null, store.kept.cloud?.email ?: "",
             if (store.kept.local.role == "family") emptyList() else tips(goals, spots, (0..7).map { addDays(today, -it) }.filter { it >= started }.map(::day), store.kept.local.seen, readings(entries), today, day.answers["feel"] == "bad" || episodes.any { it.over == null }))
     }
@@ -245,6 +245,8 @@ class Medsis(private val app: Context, val store: Store, private val clock: () -
     fun entry(id: Long?, category: String, data: Map<String, String>): String {
         val d = data.mapValues { it.value.trim().take(500) }.filterValues { it.isNotEmpty() }
         if (d["what"] == null && d["value"] == null) return "Please fill in the first box"
+        // Not something for a list, and nobody is told.
+        if (dark("${d["what"] ?: ""}. ${d["note"] ?: ""}")) return DARK_WORDS
         if (category == "reading") { val bp = d["kind"] == "Blood pressure"; if (!Regex(if (bp) """\d{2,3}/\d{2,3}""" else """\d{1,3}(\.\d+)?""").matches(d["value"] ?: "")) return if (bp) "Write blood pressure as two numbers, like 126/78" else "Please write it as a number" }
         then { store.saveEntry(id, category, d) }
         // A number that was asked for every day is done once it is written down.
@@ -258,6 +260,8 @@ class Medsis(private val app: Context, val store: Store, private val clock: () -
     fun contact(c: Contact) = then { store.saveContact(c.copy(name = c.name.trim().take(60), relation = c.relation.trim().take(60), phone = c.phone.trim().take(30), code = c.code.ifEmpty { readable(32) })) }
     fun deleteContact(id: Long) = then { store.deleteContact(id) }
     fun note(contact: Long, text: String) { if (text.isNotBlank()) then { store.addNote(contact, text.trim().take(500), at()) } }
+    /** Their copy of Medsis really has it now. */
+    fun arrived(contact: Long, items: List<String>) { val new = items - store.told(contact).keys; for (x in new) store.tell(x, contact, at()); if (new.isNotEmpty()) refresh() }
     fun updateFor(c: Contact): Update = buildUpdate(c, now.name, at(), store.told(c.id), record, now.alerts, now.episodes, now.notes, now.entries, now.closed, now.questions.filter { !it.done }.map { it.text }, now.slots, now.reminding.tablets, now.day.taken, now.own).copy(about = about().cut(c.shares))
     private fun about() = now.report.let { r -> UAbout(now.sex, now.day.answers["feel"] ?: "", now.resting, now.done, now.goals.size, now.streak, now.steps, now.organs().map(now::look), r.conditions.map { UFact(it.text, it.more) }, r.said.map { it.text }, r.saidBy, docs.filter { it.personal }.asReversed().map { UFact(it.title, listOf(if (it.date.isEmpty()) "" else human(it.date), it.author.ifEmpty { it.org }).filter { x -> x.isNotEmpty() }.joinToString(", ")) }, now.local.looks) }
     fun look(f: (Local) -> Local) = then { store.local(f) }

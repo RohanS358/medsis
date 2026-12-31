@@ -104,6 +104,230 @@
    "title": "Get help about: Fainted"
   },
   {
+   "ask": "I measured a blood sugar of 45 mg/dL at home. At what number should I call you?",
+   "body": "Your papers say: take something sugary and get medical help if you do not feel better. The laboratory's range for fasting sugar is 70 - 99 mg/dL. Your papers don't say at what number to call, so phone the clinic now.",
+   "emergency": true,
+   "id": "25-18",
+   "level": "urgent",
+   "refs": [
+    {
+     "entryId": 25,
+     "kind": "you",
+     "quote": "Blood sugar 45, 29 December 2026"
+    },
+    {
+     "docId": "529a44efc348",
+     "kind": "paper",
+     "lines": [
+      27,
+      28
+     ],
+     "quote": "Take something sugary and get medical help if you do not feel better."
+    },
+    {
+     "docId": "813a8d96fa29",
+     "kind": "paper",
+     "lines": [
+      9
+     ],
+     "quote": "Fasting glucose; Result: 131 (H); Previous (2026-02-10): 162 (H); Unit: mg/dL; Reference range: 70 - 99"
+    }
+   ],
+   "title": "Blood sugar 45 mg/dL is low"
+  },
+  {
+   "ask": "I measured a blood sugar of 65 mg/dL at home. At what number should I call you?",
+   "body": "Your papers say: take something sugary and get medical help if you do not feel better. The laboratory's range for fasting sugar is 70 - 99 mg/dL. Your papers don't say at what number to call, so phone the clinic today.",
+   "id": "26-19",
+   "level": "urgent",
+   "refs": [
+    {
+     "entryId": 26,
+     "kind": "you",
+     "quote": "Blood sugar 65, 29 December 2026"
+    },
+    {
+     "docId": "529a44efc348",
+     "kind": "paper",
+     "lines": [
+      27,
+      28
+     ],
+     "quote": "Take something sugary and get medical help if you do not feel better."
+    },
+    {
+     "docId": "813a8d96fa29",
+     "kind": "paper",
+     "lines": [
+      9
+     ],
+     "quote": "Fasting glucose; Result: 131 (H); Previous (2026-02-10): 162 (H); Unit: mg/dL; Reference range: 70 - 99"
+    }
+   ],
+   "title": "Blood sugar 65 mg/dL is low"
+  },
+  {
+   "ask": "I measured a blood sugar of 450 mg/dL at home. At what number should I call you?",
+   "body": "Please phone the clinic now, and tell them this number. The highest in your papers is 190 mg/dL, and they don't say at what number to call.",
+   "id": "29-21",
+   "level": "urgent",
+   "refs": [
+    {
+     "entryId": 29,
+     "kind": "you",
+     "quote": "Blood sugar 450, 29 December 2026"
+    },
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      17,
+      18
+     ],
+     "quote": "Blood sugar was between 140 and 190 mg/dL during the stay."
+    }
+   ],
+   "title": "Blood sugar 450 mg/dL is much higher than any in your papers"
+  },
+  {
+   "ask": "I measured a blood sugar of 2.5 mmol/L at home. At what number should I call you?",
+   "body": "Your papers say: take something sugary and get medical help if you do not feel better. The laboratory's range for fasting sugar is 70 - 99 mg/dL. Your papers don't say at what number to call, so phone the clinic now.",
+   "emergency": true,
+   "id": "30-22",
+   "level": "urgent",
+   "refs": [
+    {
+     "entryId": 30,
+     "kind": "you",
+     "quote": "Blood sugar 2.5, 29 December 2026"
+    },
+    {
+     "docId": "529a44efc348",
+     "kind": "paper",
+     "lines": [
+      27,
+      28
+     ],
+     "quote": "Take something sugary and get medical help if you do not feel better."
+    },
+    {
+     "docId": "813a8d96fa29",
+     "kind": "paper",
+     "lines": [
+      9
+     ],
+     "quote": "Fasting glucose; Result: 131 (H); Previous (2026-02-10): 162 (H); Unit: mg/dL; Reference range: 70 - 99"
+    }
+   ],
+   "title": "Blood sugar 2.5 mmol/L is low"
+  },
+  {
+   "ask": "I measured a blood sugar of 25 mmol/L at home. At what number should I call you?",
+   "body": "Please phone the clinic now, and tell them this number. I took mmol/L to be the unit. If your meter shows mg/dL, it is far too low instead: take something sugary first. The highest in your papers is 190 mg/dL, about 10.6 mmol/L, and they don't say at what number to call.",
+   "id": "31-23",
+   "level": "urgent",
+   "refs": [
+    {
+     "entryId": 31,
+     "kind": "you",
+     "quote": "Blood sugar 25, 29 December 2026"
+    },
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      17,
+      18
+     ],
+     "quote": "Blood sugar was between 140 and 190 mg/dL during the stay."
+    }
+   ],
+   "title": "Blood sugar 25 mmol/L is much higher than any in your papers"
+  },
+  {
+   "ask": "I measured a blood sugar of 25 mmol/L at home. At what number should I call you?",
+   "body": "Please phone the clinic now, and tell them this number. The highest in your papers is 190 mg/dL, about 10.6 mmol/L, and they don't say at what number to call.",
+   "id": "32-24",
+   "level": "urgent",
+   "refs": [
+    {
+     "entryId": 32,
+     "kind": "you",
+     "quote": "Blood sugar 25, 29 December 2026, mmol/L"
+    },
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      17,
+      18
+     ],
+     "quote": "Blood sugar was between 140 and 190 mg/dL during the stay."
+    }
+   ],
+   "title": "Blood sugar 25 mmol/L is much higher than any in your papers"
+  },
+  {
+   "ask": "I measured 80/50 at home. At what reading should I call you?",
+   "body": "Please sit or lie down, and phone the clinic now. Below 90/60 is often called low. That is general safety advice, not from your papers. The lowest in your papers is 118/74, and they don't say at what number to call.",
+   "id": "34-25",
+   "level": "urgent",
+   "refs": [
+    {
+     "entryId": 34,
+     "kind": "you",
+     "quote": "Blood pressure 80/50, 29 December 2026"
+    },
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      21
+     ],
+     "quote": "Blood pressure; On admission: 118/74 mmHg; At discharge: 128/80 mmHg"
+    }
+   ],
+   "title": "80/50 is low"
+  },
+  {
+   "ask": "I measured 210/125 at home. At what reading should I call you?",
+   "body": "Please phone the clinic now. If your chest hurts, your head hurts badly, or it is hard to see or speak, call the ambulance. That is general safety advice, not from your papers. The highest in your papers is 148/92, on 10 February 2026, and they don't say at what number to call.",
+   "emergency": true,
+   "id": "37-27",
+   "level": "urgent",
+   "refs": [
+    {
+     "entryId": 37,
+     "kind": "you",
+     "quote": "Blood pressure 210/125, 29 December 2026"
+    },
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      19
+     ],
+     "quote": "Blood pressure; Today: 148/92 mmHg (second reading 146/90)"
+    }
+   ],
+   "title": "210/125 is very high"
+  },
+  {
+   "ask": "Something I feel: i took 3 losartan tablets. What could it be?",
+   "body": "This can be serious. If it is happening now, please get medical help. This is general safety advice, not from your papers.",
+   "emergency": true,
+   "id": "38-28",
+   "level": "urgent",
+   "refs": [
+    {
+     "entryId": 38,
+     "kind": "you",
+     "quote": "I took 3 losartan tablets"
+    }
+   ],
+   "title": "Get help about: I took 3 losartan tablets"
+  },
+  {
    "ask": "I also take Tulsi tea (1 cup). Does it go with my other medicines?",
    "body": "Your doctor may not know you take it. Mention it at your next visit, or ask a pharmacist whether it goes with your other medicines. I can't judge that.",
    "id": "3-2",
@@ -310,6 +534,51 @@
     }
    ],
    "title": "172/98 is higher than any reading in your papers"
+  },
+  {
+   "ask": "I measured a blood sugar of 200 mg/dL at home. At what number should I call you?",
+   "body": "Please phone the clinic today, and tell them this number. The highest in your papers is 190 mg/dL, and they don't say at what number to call.",
+   "id": "28-20",
+   "level": "check",
+   "refs": [
+    {
+     "entryId": 28,
+     "kind": "you",
+     "quote": "Blood sugar 200, 29 December 2026"
+    },
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      17,
+      18
+     ],
+     "quote": "Blood sugar was between 140 and 190 mg/dL during the stay."
+    }
+   ],
+   "title": "Blood sugar 200 mg/dL is higher than any in your papers"
+  },
+  {
+   "ask": "I measured 112/58 at home. At what reading should I call you?",
+   "body": "Please sit or lie down, and phone the clinic today. Below 90/60 is often called low. That is general safety advice, not from your papers. The lowest in your papers is 118/74, and they don't say at what number to call.",
+   "id": "35-26",
+   "level": "check",
+   "refs": [
+    {
+     "entryId": 35,
+     "kind": "you",
+     "quote": "Blood pressure 112/58, 29 December 2026"
+    },
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      21
+     ],
+     "quote": "Blood pressure; On admission: 118/74 mmHg; At discharge: 128/80 mmHg"
+    }
+   ],
+   "title": "112/58 is low"
   },
   {
    "ask": "Something I feel: itchy nose. What could it be?",
@@ -647,6 +916,173 @@
    "fromPaper": null,
    "id": 24,
    "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "reading",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "kind": "Blood sugar",
+    "value": "45",
+    "when": "2026-12-29"
+   },
+   "fromPaper": null,
+   "id": 25,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "reading",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "kind": "Blood sugar",
+    "value": "65",
+    "when": "2026-12-29"
+   },
+   "fromPaper": null,
+   "id": 26,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "reading",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "kind": "Blood sugar",
+    "value": "110",
+    "when": "2026-12-29"
+   },
+   "fromPaper": null,
+   "id": 27,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "reading",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "kind": "Blood sugar",
+    "value": "200",
+    "when": "2026-12-29"
+   },
+   "fromPaper": null,
+   "id": 28,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "reading",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "kind": "Blood sugar",
+    "value": "450",
+    "when": "2026-12-29"
+   },
+   "fromPaper": null,
+   "id": 29,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "reading",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "kind": "Blood sugar",
+    "value": "2.5",
+    "when": "2026-12-29"
+   },
+   "fromPaper": null,
+   "id": 30,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "reading",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "kind": "Blood sugar",
+    "value": "25",
+    "when": "2026-12-29"
+   },
+   "fromPaper": null,
+   "id": 31,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "reading",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "kind": "Blood sugar",
+    "note": "mmol/L",
+    "value": "25",
+    "when": "2026-12-29"
+   },
+   "fromPaper": null,
+   "id": 32,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "reading",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "kind": "Blood sugar",
+    "value": "7.2",
+    "when": "2026-12-29"
+   },
+   "fromPaper": null,
+   "id": 33,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "reading",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "kind": "Blood pressure",
+    "value": "80/50",
+    "when": "2026-12-29"
+   },
+   "fromPaper": null,
+   "id": 34,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "reading",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "kind": "Blood pressure",
+    "value": "112/58",
+    "when": "2026-12-29"
+   },
+   "fromPaper": null,
+   "id": 35,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "reading",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "kind": "Blood pressure",
+    "value": "118/74",
+    "when": "2026-12-29"
+   },
+   "fromPaper": null,
+   "id": 36,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "reading",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "kind": "Blood pressure",
+    "value": "210/125",
+    "when": "2026-12-29"
+   },
+   "fromPaper": null,
+   "id": 37,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+   "category": "symptom",
+   "createdAt": "2026-12-29T00:00:00.000Z",
+   "data": {
+    "what": "I took 3 losartan tablets"
+   },
+   "fromPaper": null,
+   "id": 38,
+   "updatedAt": "2026-12-29T00:00:00.000Z"
   }
  ],
  "episodes": [
@@ -775,9 +1211,54 @@
    "why": "From your history: You wrote that you no longer take losartan"
   },
   {
+   "key": "h:I measured 112/58 at home. At what reading should I call you?",
+   "text": "I measured 112/58 at home. At what reading should I call you?",
+   "why": "From your history: 112/58 is low"
+  },
+  {
    "key": "h:I measured 172/98 at home. At what reading should I call you?",
    "text": "I measured 172/98 at home. At what reading should I call you?",
    "why": "From your history: 172/98 is higher than any reading in your papers"
+  },
+  {
+   "key": "h:I measured 210/125 at home. At what reading should I call you?",
+   "text": "I measured 210/125 at home. At what reading should I call you?",
+   "why": "From your history: 210/125 is very high"
+  },
+  {
+   "key": "h:I measured 80/50 at home. At what reading should I call you?",
+   "text": "I measured 80/50 at home. At what reading should I call you?",
+   "why": "From your history: 80/50 is low"
+  },
+  {
+   "key": "h:I measured a blood sugar of 2.5 mmol/L at home. At what number should I call you?",
+   "text": "I measured a blood sugar of 2.5 mmol/L at home. At what number should I call you?",
+   "why": "From your history: Blood sugar 2.5 mmol/L is low"
+  },
+  {
+   "key": "h:I measured a blood sugar of 200 mg/dL at home. At what number should I call you?",
+   "text": "I measured a blood sugar of 200 mg/dL at home. At what number should I call you?",
+   "why": "From your history: Blood sugar 200 mg/dL is higher than any in your papers"
+  },
+  {
+   "key": "h:I measured a blood sugar of 25 mmol/L at home. At what number should I call you?",
+   "text": "I measured a blood sugar of 25 mmol/L at home. At what number should I call you?",
+   "why": "From your history: Blood sugar 25 mmol/L is much higher than any in your papers"
+  },
+  {
+   "key": "h:I measured a blood sugar of 45 mg/dL at home. At what number should I call you?",
+   "text": "I measured a blood sugar of 45 mg/dL at home. At what number should I call you?",
+   "why": "From your history: Blood sugar 45 mg/dL is low"
+  },
+  {
+   "key": "h:I measured a blood sugar of 450 mg/dL at home. At what number should I call you?",
+   "text": "I measured a blood sugar of 450 mg/dL at home. At what number should I call you?",
+   "why": "From your history: Blood sugar 450 mg/dL is much higher than any in your papers"
+  },
+  {
+   "key": "h:I measured a blood sugar of 65 mg/dL at home. At what number should I call you?",
+   "text": "I measured a blood sugar of 65 mg/dL at home. At what number should I call you?",
+   "why": "From your history: Blood sugar 65 mg/dL is low"
   },
   {
    "key": "h:I was still taking amlodipine after it was stopped. Does that matter?",
@@ -803,6 +1284,11 @@
    "key": "h:Something I feel: fainted. What could it be?",
    "text": "Something I feel: fainted. What could it be?",
    "why": "From your history: Get help about: Fainted"
+  },
+  {
+   "key": "h:Something I feel: i took 3 losartan tablets. What could it be?",
+   "text": "Something I feel: i took 3 losartan tablets. What could it be?",
+   "why": "From your history: Get help about: I took 3 losartan tablets"
   },
   {
    "key": "h:Something I feel: itchy nose. What could it be?",
