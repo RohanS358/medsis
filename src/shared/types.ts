@@ -103,7 +103,7 @@ export interface Message {
   call?: 'family' | 'ambulance' | 'talk'
 }
 /** One paper in plain words: lines the AI chose from it, grouped by what Maya wants to know. */
-export interface Explanation { why: Statement[]; found: Statement[]; asks: Statement[]; changed: string[] }
+export interface Explanation { why: Statement[]; found: Statement[]; asks: Statement[]; /** A paper without headings: its own lines, as they stand. */ says: Statement[]; changed: string[] }
 export interface Chat { id: number; title: string; updatedAt: string }
 
 export interface StripResult { id: number; typed: string; verdict: 'current' | 'old-dose' | 'stopped' | 'finished' | 'unknown'; name: string; title: string; body: string; refs: Ref[]; guessed: boolean }
