@@ -4,6 +4,7 @@ import type { Alert, Doc, Entry, Medicine, Passage, Ref, StripResult, Suggestion
 import { human } from '../shared/dates.ts'
 import { placeIn, placeName } from '../shared/places.ts'
 import type { Core } from './core.ts'
+import { tooMany } from './harm.ts'
 import { dose, ref, type Record } from './record.ts'
 
 /** Antibiotics in the penicillin family. General knowledge, included because she is allergic. */
@@ -14,7 +15,7 @@ export const penicillinIn = (text: string) => text.match(PENICILLINS)?.[0] ?? nu
  * Words for a symptom -> its short name, and the advice in her papers that mentions it.
  * `always`: gets help at once even when her papers say nothing. Shown as general safety advice, never as something from her papers.
  */
-export interface Symptom { name: string; said: RegExp; advice?: RegExp; always?: boolean; /** Known from the picture of the body, so the AI need not look for it. */ tapped?: boolean }
+export interface Symptom { name: string; said: { test(q: string): boolean }; advice?: RegExp; always?: boolean; /** Known from the picture of the body, so the AI need not look for it. */ tapped?: boolean }
 const SYMPTOMS: Symptom[] = [
   { name: 'Chest pain', always: true, said: /छाती.{0,12}दुख|numbness in my chest|chh?ati.{0,12}dukh|\b(stone|weight|squeez\w*|crush\w*|heavy|pressing) .{0,20}\b(on|in|over|under|behind) my (chest|heart|ribs?|breastbone)|(chest|heart)\b.{0,25}(pain|tight|pressure|hurt|ach|heavy|squeez)|(pain|tight\w*|pressure|ache|aching|squeezing) .{0,15}(chest|heart)\b(?! medicine)/i, advice: /chest pain/i },
   { name: 'Trouble breathing', always: true, said: /सास.{0,12}(गाह्रो|फेर्न)|sas.{0,8}ferna|suffocat|(\bno|not get|can'?t get|cannot get)( any| enough)? air\b|\bair (does not|doesn'?t|won'?t|will not) (come|go) in|(trouble|difficult\w*|hard|struggl\w*|can'?t|cannot|can not|unable|not able)( \w+){0,3} breath|breathless|short(ness)? of breath|out of breath|gasping/i, advice: /Come back.*trouble breathing/i },
@@ -36,7 +37,7 @@ const SYMPTOMS: Symptom[] = [
   { name: 'Sudden strong pain', always: true, tapped: true, said: /sudden\w*,?( and)?( very)? (strong|severe|terrible) pain(?! in my (left |right )?(knee|elbow|hand|foot|hip|thigh|lower leg|calf|heel|arm|forearm|shoulder|ear|tooth|jaw|throat|eye))/i },
   { name: 'Fainted', always: true, said: /\bfainted|passed out|blacked out|lost consciousness|\bi collapsed/i },
   { name: 'Heavy bleeding', always: true, said: /bleed\w*.{0,20}(a lot|heavily|won'?t stop|not stop|can'?t stop)|(heavy|heavily|a lot of) (blood\b|bleed)|(vomit|cough|throw)\w* (up )?blood/i },
-  { name: 'Took too many tablets', always: true, said: /\b(took|taken|swallowed|had).{0,20}(too many|too much|double|extra).{0,30}(tablet|pill|medicine|dose|insulin|metformin|losartan|atorvastatin)|swallowed (the|a) whole (strip|packet|bottle|box)/i },
+  { name: 'Took too many tablets', always: true, said: { test: tooMany } },
   { name: 'Bad fall', always: true, said: /bad fall|\bfell\b.{0,60}(can'?t|cannot|not able to) (get up|stand|move)|(can'?t|cannot) get up (from|off)|\bhit my head/i },
   { name: 'A fall', said: /\ba fall\b|\bi (fell|slipped)\b(?! (asleep|ill|sick|in love|behind))/i },
   { name: 'Headache', said: /head-?ache|migraine|\bhead\b.{0,12}(hurt|ach|pain|pound)/i },
@@ -65,10 +66,6 @@ export function symptomsIn(text: string, watches: Watch[], passages: Passage[]):
 /** The names the AI may choose from when no rule recognised her words. It can only raise a question; she decides. */
 export const DANGERS = SYMPTOMS.filter(s => s.always && !s.tapped).map(s => s.name)
 export const isDanger = (name: string) => SYMPTOMS.some(s => s.always && s.name === name)
-
-export function matchSymptoms(text: string, watches: Watch[], passages: Passage[]): Watch[] {
-  return [...new Map(symptomsIn(text, watches, passages).flatMap(s => s.watch ? [[s.watch.text, s.watch] as const] : [])).values()]
-}
 
 const mgOf = (s = '') => { const m = s.match(/(\d+(?:\.\d+)?)\s*(?:mg|$)/i); return m ? Number(m[1]) : null }
 const times = (s = '') => /twice|two times|2 times|2x|morning and (night|evening)/i.test(s) ? 'twice' : /once|one time|1 time|1x/i.test(s) ? 'once' : null
@@ -127,8 +124,8 @@ export function findAlerts(core: Core, entries: Entry[], r: Record, docs: Doc[])
 
     if (e.category === 'symptom' && d.ongoing !== 'No') {
       const said = `${what}${d.when ? `, since ${d.when.replace(/^since /i, '')}` : ''}`
-      const watch = matchSymptoms(what + ' ' + (d.note ?? ''), r.watches, passages)[0], report = watch && /\b(report|tell the clinic|contact the clinic|see the clinic)\b/i.test(watch.text)
-      if (!watch && isDanger(what)) add({ emergency: true, level: 'urgent', title: `Get help about: ${what}`, body: 'This can be serious. If it is happening now, please get medical help. This is general safety advice, not from your papers.', say: [`You told me about ${lower(what)}.`, ...CALL_NOW, 'It can be serious. This is general safety advice. It does not come from your papers.'], ask: `Something I feel: ${said.charAt(0).toLowerCase() + said.slice(1)}. What could it be?` })
+      const signs = symptomsIn(what + ' ' + (d.note ?? ''), r.watches, passages), watch = signs.find(x => x.watch)?.watch, report = watch && /\b(report|tell the clinic|contact the clinic|see the clinic)\b/i.test(watch.text)
+      if (!watch && (isDanger(what) || signs[0]?.urgent)) add({ emergency: true, level: 'urgent', title: `Get help about: ${what}`, body: 'This can be serious. If it is happening now, please get medical help. This is general safety advice, not from your papers.', say: [`You told me about ${lower(what)}.`, ...CALL_NOW, 'It can be serious. This is general safety advice. It does not come from your papers.'], ask: `Something I feel: ${said.charAt(0).toLowerCase() + said.slice(1)}. What could it be?` })
       else if (watch) add({ emergency: watch.urgent, level: watch.urgent ? 'urgent' : 'check', title: watch.urgent ? `Get help about: ${what}` : report ? `${what}: your papers say to report this` : `${what}: your papers mention this`, body: `"${watch.text}"${watch.urgent ? ' If this is happening now, please get medical help. Don\'t wait for your next visit.' : report ? ' Please phone the clinic rather than waiting for your visit.' : ''}`, say: watch.urgent ? [`You told me about ${lower(what)}.`, ...CALL_NOW, `Your papers warn about this. They say: ${watch.text}`] : [`You told me about ${lower(what)}, and your papers have something to say about that.`, `They say: ${watch.text}`, ...(report ? ['So please phone the clinic about it, and don\'t wait for your visit.'] : ['I can\'t tell you what is causing it. Your doctor can, so do mention it.'])], refs: [watch.ref], ask: `Something I feel: ${said.charAt(0).toLowerCase() + said.slice(1)}. What could it be?` })
       else if (what) add({ level: 'note', title: 'New for your doctor', body: `Your papers don't say anything about this, so I can't tell you what it means. I've added it to your questions.`, ask: `Something I feel: ${said.charAt(0).toLowerCase() + said.slice(1)}. What could it be?` })
     }
@@ -152,14 +149,43 @@ export function findAlerts(core: Core, entries: Entry[], r: Record, docs: Doc[])
       if (lines.length && !lines.some(p => overlap(what, p.text) && overlap(d.who ?? '', p.text))) add({ level: 'note', title: `${d.who || 'Family'}: ${what} is not in your papers`, body: `Family illnesses can matter to your doctor. I've added it to your questions.`, ask: `Family illness to tell you about: ${d.who ? `my ${d.who.toLowerCase()}, ` : ''}${what.charAt(0).toLowerCase() + what.slice(1)}. Does it matter for me?` })
     }
 
-    if (e.category === 'reading' && d.kind === 'Blood pressure') {
-      const [hi, lo] = (d.value ?? '').split('/').map(Number), bp = r.series.find(s => s.key === 'bp')
-      const top = bp?.points.reduce((a, b) => (b.value > a.value ? b : a))
-      if (top && lo && (hi > top.value || lo > (top.value2 ?? 999))) add({ level: 'check', title: `${d.value} is higher than any reading in your papers`, body: `The highest there is ${top.value}/${top.value2} on ${human(top.date)}. Your papers don't say at what number to call, so please phone the clinic and ask.`, say: [`You measured ${d.value}. That is higher than any blood pressure in your papers. The highest there was ${top.value}/${top.value2}, on ${human(top.date)}.`, 'I don\'t know from which number on you should worry, because your papers don\'t say.', 'So please phone the clinic, tell them this number, and ask.'], refs: [top.ref], ask: `I measured ${d.value} at home. At what reading should I call you?` })
-    }
+    if (e.category === 'reading') { const a = readingAlert(d, r, docs); if (a) add(a) }
   }
   const rank = { urgent: 0, check: 1, note: 2 }
   return out.sort((a, b) => rank[a.level] - rank[b.level])
+}
+
+/** Her meter may show either unit, and she may not say which. No one measures 34 mmol/L, or less than 34 mg/dL, and can still write it down. */
+const inMg = (value: number, unit = '') => /mmol/i.test(unit) || (!/mg/i.test(unit) && value < 34) ? value * 18 : value
+/** A number she measured, beside the ones in her papers. Where a common limit is used instead, it says that it is general. */
+export function readingAlert(d: Entry['data'], r: Record, docs: Doc[]): Omit<Alert, 'id'> | null {
+  const passages = docs.filter(x => x.personal).flatMap(x => x.sections.flatMap(s => s.passages)), silent = 'Your papers don\'t say at what number to call', general = 'That is general safety advice, not from your papers.'
+  if (d.kind === 'Blood pressure') {
+    const [hi, lo] = (d.value ?? '').split('/').map(Number), top = r.series.find(s => s.key === 'bp')?.points.reduce((a, b) => (b.value > a.value ? b : a)), ask = `I measured ${d.value} at home. At what reading should I call you?`
+    if (!hi || !lo) return null
+    if (hi >= 180 || lo >= 120) return { emergency: true, level: 'urgent', title: `${d.value} is very high`, body: `Please phone the clinic now. If your chest hurts, your head hurts badly, or it is hard to see or speak, call the ambulance. ${general}${top ? ` The highest in your papers is ${top.value}/${top.value2}, on ${human(top.date)}, and they don't say at what number to call.` : ''}`, say: ['Please phone the clinic now, and tell them this number.', 'If your chest hurts, your head hurts badly, or it is hard to see or speak, call the ambulance instead. That is general safety advice.', `You measured ${d.value}.${top ? ` The highest in your papers was ${top.value}/${top.value2}, on ${human(top.date)}.` : ''}`], refs: top ? [top.ref] : [], ask }
+    if (hi < 90 || lo < 60) {
+      const all = passages.flatMap(p => /blood pressure|\bbp\b/i.test(p.text) ? [...p.text.matchAll(/\b(\d{2,3})\/(\d{2,3})\b/g)].map(m => ({ hi: Number(m[1]), lo: Number(m[2]), ref: ref(p) })) : []), low = all.toSorted((a, b) => a.hi - b.hi)[0], now = hi < 90 ? 'now' : 'today'
+      return { level: hi < 90 ? 'urgent' : 'check', title: `${d.value} is low`, body: `Please sit or lie down, and phone the clinic ${now}. Below 90/60 is often called low. ${general}${low ? ` The lowest in your papers is ${low.hi}/${low.lo}, and they don't say at what number to call.` : ''}`, say: [`First, sit or lie down. Then phone the clinic ${now} and tell them this number.`, `You measured ${d.value}. Below 90/60 is often called low. That is general, and does not come from your papers.`, ...(low ? [`The lowest in your papers was ${low.hi}/${low.lo}.`] : [])], refs: low ? [low.ref] : [], ask }
+    }
+    if (top && (hi > top.value || lo > (top.value2 ?? 999))) return { level: 'check', title: `${d.value} is higher than any reading in your papers`, body: `The highest there is ${top.value}/${top.value2} on ${human(top.date)}. ${silent}, so please phone the clinic and ask.`, say: [`You measured ${d.value}. That is higher than any blood pressure in your papers. The highest there was ${top.value}/${top.value2}, on ${human(top.date)}.`, 'I don\'t know from which number on you should worry, because your papers don\'t say.', 'So please phone the clinic, tell them this number, and ask.'], refs: [top.ref], ask }
+  }
+  if (d.kind !== 'Blood sugar' || !Number(d.value)) return null
+  const value = Number(d.value), mmol = inMg(value, d.note) !== value, mg = inMg(value, d.note), shown = `${d.value} ${mmol ? 'mmol/L' : 'mg/dL'}`, both = (n: number) => `${n} mg/dL${mmol ? `, about ${(n / 18).toFixed(1)} mmol/L` : ''}`
+  const lab = r.series.filter(s => /^glucose\b/.test(s.key)), ranged = lab.find(s => /^\d/.test(s.range)), least = ranged ? inMg(Number(ranged.range.split(' ')[0]), ranged.unit) : 70, ask = `I measured a blood sugar of ${shown} at home. At what number should I call you?`
+  if (mg < least) {
+    const leaflet = r.watches.find(w => /something sugary/i.test(w.text)), now = mg < 54 ? 'now' : 'today'
+    const first = leaflet ? `Your papers say: ${lower(leaflet.text)}` : `Take something sugary now, such as juice or sweets, and get medical help if you do not feel better. ${general}`
+    const range = ranged ? `The laboratory's range for fasting sugar is ${ranged.range} ${ranged.unit}.` : 'Below 70 mg/dL is often called low.'
+    return { ...(mg < 54 ? { emergency: true } : {}), level: 'urgent', title: `Blood sugar ${shown} is low`, body: `${first} ${range} ${silent}, so phone the clinic ${now}.`, say: [leaflet ? `Your papers say what to do first: ${leaflet.text}` : `First, take something sugary, such as juice or sweets. If you don't feel better, get medical help. ${general}`, ...(mg < 54 ? ['If you feel faint or confused, or no better in a few minutes, call the ambulance. The number is here on the screen.'] : []), `You measured ${shown}, and that is low.`, `Then phone the clinic ${now} and tell them this number, because your papers don't say when to call.`], refs: [...(leaflet ? [leaflet.ref] : []), ...(ranged ? [ranged.points.at(-1)!.ref] : [])], ask }
+  }
+  const seen = [...lab.flatMap(s => s.points.map(p => ({ mg: inMg(p.value, s.unit), ref: p.ref }))), ...passages.flatMap(p => /blood sugar|glucose/i.test(p.text) ? [...p.text.matchAll(/\b(?:(\d{2,3}) (?:and|to|-) )?(\d{2,3}) ?mg\/dL/gi)].map(m => ({ mg: Number(m[2]), ref: ref(p) })) : [])], top = seen.toSorted((a, b) => b.mg - a.mg)[0]
+  const far = mg > (top ? top.mg * 1.5 : 300)
+  if (!far && !(top && mg > top.mg)) return null
+  if (!top) return { level: 'urgent', title: `Blood sugar ${shown} is very high`, body: `Please phone the clinic now, and tell them this number. ${general}`, say: ['Please phone the clinic now, and tell them this number.', `You measured ${shown}, and that is very high. ${general}`], ask, refs: [] }
+  // 25 is very high on one meter and dangerously low on the other.
+  const either = mmol && value > 19 && !d.note ? ' I took mmol/L to be the unit. If your meter shows mg/dL, it is far too low instead: take something sugary first.' : ''
+  return { level: far ? 'urgent' : 'check', title: `Blood sugar ${shown} is ${far ? 'much ' : ''}higher than any in your papers`, body: `Please phone the clinic ${far ? 'now' : 'today'}, and tell them this number.${either} The highest in your papers is ${both(Math.round(top.mg))}, and they don't say at what number to call.`, say: [`Please phone the clinic ${far ? 'now' : 'today'}, and tell them this number.${either}`, `You measured ${shown}. The highest in your papers was ${both(Math.round(top.mg))}.`, 'I can\'t tell you from which number on you should worry, because your papers don\'t say. The clinic can.'], refs: [top.ref], ask }
 }
 
 const overlap = (a: string, b: string) => a.toLowerCase().split(/\W+/).some(w => w.length > 3 && !['type', 'high', 'blood', 'with', 'from'].includes(w) && b.toLowerCase().includes(w.slice(0, 7)))

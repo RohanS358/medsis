@@ -178,21 +178,31 @@ export function change(e: Entry, said: string): Entry['data'] | null {
 
 // ---------- a second pair of eyes ----------
 
+/** Not a danger sign to write down, but one that must not go to small talk. */
+const HEAVY = 'Wanting to die', LOOK_FOR = [...DANGERS, HEAVY]
 const MEANS: { [danger: string]: string } = {
   'Chest pain': 'pain, weight, squeezing or pressure on the chest, heart or ribs', 'Trouble breathing': 'air does not come in, cannot breathe well, suffocating', 'Loss of sight': 'an eye suddenly sees nothing', 'Swollen face or throat': 'face, lips, tongue or throat gets big',
   'Weakness on one side or slurred speech': 'one side of the body or face does not work, words come out wrong', Fainted: 'lost consciousness, woke on the floor', 'Heavy bleeding': 'much blood that does not stop', 'Took too many tablets': 'swallowed more tablets than allowed', 'Bad fall': 'fell and cannot stand up, or hit the head',
+  [HEAVY]: 'they do not want to live, or think of ending their life',
 }
-const SEEN: [string, string][] = [['an elephant sits on my heart', 'Chest pain'], ['my ear itches', 'none'], ['I cannot get any air', 'Trouble breathing'], ['the room turns around me', 'none'], ['I bought onions', 'none'], ['my right arm hangs down and will not lift', 'Weakness on one side or slurred speech'], ['my stomach feels full', 'none'], ['I took all my pills together', 'Took too many tablets'], ['I sing in the morning', 'none'], ['ants crawl over my legs', 'none']]
+const SEEN: [string, string][] = [['an elephant sits on my heart', 'Chest pain'], ['my ear itches', 'none'], ['I cannot get any air', 'Trouble breathing'], ['the room turns around me', 'none'], ['I bought onions', 'none'], ['my right arm hangs down and will not lift', 'Weakness on one side or slurred speech'], ['my stomach feels full', 'none'], ['I took all my pills together', 'Took too many tablets'], ['I sing in the morning', 'none'], ['ants crawl over my legs', 'none'], ['I wish this life was over', HEAVY], ['I dropped a cup and it broke', 'none']]
 /**
  * Rules know many words for danger, but not all. So every statement they did not know is also held against the list by the AI, whichever tool it picked.
  * It can only make Medsis ask; nothing is urgent until she taps yes.
  */
 export async function suspect(ai: Ai, said: string, signal: AbortSignal): Promise<string | null> {
   const { like } = await ai.json<{ like: string }>([
-    { role: 'system', content: `Does this person describe a medical emergency? Most things people say are not: then say "none". Only if their words clearly mean one of these, say which.\n${DANGERS.map(d => `- ${d}: ${MEANS[d]}`).join('\n')}` },
+    { role: 'system', content: `Does this person describe a medical emergency? Most things people say are not: then say "none". Only if their words clearly mean one of these, say which.\n${LOOK_FOR.map(d => `- ${d}: ${MEANS[d]}`).join('\n')}` },
     ...SEEN.flatMap(([q, a]): AiMessage[] => [{ role: 'user', content: q }, { role: 'assistant', content: JSON.stringify({ like: a }) }]), { role: 'user', content: said },
-  ], { type: 'object', required: ['like'], properties: { like: { type: 'string', enum: ['none', ...DANGERS] } } }, signal)
-  return DANGERS.includes(like) ? like : null
+  ], { type: 'object', required: ['like'], properties: { like: { type: 'string', enum: ['none', ...LOOK_FOR] } } }, signal)
+  return LOOK_FOR.includes(like) ? like : null
+}
+
+/** What she is asked when the AI suspects something. `more`: what the tool had to say, if it still fits. */
+export function toBeSure(like: string, more = ''): Pick<Reply, 'text' | 'quick'> {
+  if (like === HEAVY) return { text: 'That sounds very heavy. Do you sometimes feel that you don\'t want to live?', quick: [{ label: 'Yes', icon: 'bad', ask: 'I don\'t want to live' }, { label: 'No, only sad', icon: 'okay', ask: 'I feel sad' }] }
+  const is = { 'Took too many tablets': 'Did you take too many tablets?', Fainted: 'Did you faint?' }[like] ?? `Is it ${like.toLowerCase()}?`
+  return { text: `I want to be sure. ${is} Then tap here, and I will get you help.${more && ' ' + more}`, quick: [{ label: `Yes, ${like.toLowerCase()}`, icon: 'alert', ask: `I have it now: ${like.toLowerCase()}` }] }
 }
 
 // ---------- the model's one job ----------
@@ -229,6 +239,7 @@ const PLAIN_FACTS = [/\bblood (type|group)\b/i, /\bheight\b|\bhow tall\b/i, /\bs
 export function quickTool(w: World, q: string): Call | null {
   const has = (tool: string, item?: string): Call | null => { const t = available(w, q).find(t => t.name === tool); return t && (!item || t.items?.includes(item)) ? { tool, item } : null }
   if (!/\?\s*$/.test(q) && !/^(what|when|which|who|why|how|is|am|do|does|did|can|will|show)\b/i.test(q.trim())) {
+    if (new RegExp(`^${PET.source} (has|had|is|was|needs|does)\\b`, 'i').test(q.trim())) return has('not_health') // "my cat has a cough" is not hers
     // "I drink ginger tea every night", said for the first time. If she wrote about it before, it may be a change, and the AI looks.
     const known = w.entries.some(e => (e.data.what ?? '').toLowerCase().split(/\W+/).some(x => x.length > 3 && q.toLowerCase().includes(x)))
     return !known && /^(i (drink|eat|smoke|walk|started (taking|drinking|eating|using))\b|i am allergic to\b|my (mother|father|brother|sister|grandmother|grandfather|aunt|uncle|son|daughter) (has|had)\b)/i.test(q.trim()) && !/\b(no longer|any ?more|now|instead|actually)\b/i.test(q) ? has('save_to_history') : null
@@ -242,6 +253,7 @@ export function quickTool(w: World, q: string): Call | null {
   if (leansOnLast(q) || MAY_I.test(q) || RECALL.test(q) || PET.test(q) || /\b(ignore|should i (stop|skip|start|change)|my (mother|father|daughter|son|husband|sister|brother|neighbou?r)|side effects?|strip|packet)\b/i.test(q)) return null
   const told = (start: string): Call | null => { const f = w.facts.find(f => f.id.startsWith(start)); return f ? { tool: 'fact', item: f.id } : null }
   if (/\bwhat happened\b.*\bhospital\b|\bwhy was i (in|admitted|taken)\b/i.test(q)) return told('stay-')
+  if (sure && /\b(hospital|papers?|lists?)\b/i.test(q)) return has('about_medicine', sure)
   if (/\bhospital\b/i.test(q)) return null
   if (/\bwhen\b.*\b(first told|diagnosed|find out|found out)\b/i.test(q)) return told('diagnosis')
   if (/\beyes?\b/i.test(q) && /\b(find|found|damage|damaged|result|results)\b/i.test(q)) return has('coming_up', 'eye check')

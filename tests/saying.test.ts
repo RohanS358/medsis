@@ -21,7 +21,7 @@ test('every card and warning is explained, not read out', async () => {
   for (const [category, data] of [
     ['medicine', { what: 'Amoxicillin' }], ['medicine', { what: 'Tulsi tea' }], ['medicine', { what: 'Metformin', dose: '500 mg', often: 'Once a day' }], ['medicine', { what: 'Metformin', taking: 'No' }],
     ...api.overview().medicines.filter(m => m.status !== 'current').map(m => ['medicine', { what: m.name }]),
-    ['allergy', { what: 'None' }], ['allergy', { what: 'Peanuts' }], ['illness', { what: 'Tuberculosis' }], ['reading', { kind: 'Blood pressure', value: '182/104' }], ['symptom', { what: 'Chest pain' }], ['symptom', { what: 'Fever' }],
+    ['allergy', { what: 'None' }], ['allergy', { what: 'Peanuts' }], ['illness', { what: 'Tuberculosis' }], ['reading', { kind: 'Blood pressure', value: '182/104' }], ['reading', { kind: 'Blood pressure', value: '80/50' }], ...['45', '65', '200', '450', '25'].map(value => ['reading', { kind: 'Blood sugar', value }]), ['symptom', { what: 'Chest pain' }], ['symptom', { what: 'Fever' }],
   ] as [Parameters<typeof api.saveEntry>[0]['category'], Record<string, string>][]) await api.saveEntry({ category, data })
   look(); await api.ask(null, 'I have chest pain'); await api.ask(null, 'I feel dizzy')
   api.addReminder({ text: 'Call the clinic', date: '2026-12-29', time: '15:00' }); api.answerCard('feel:2026-12-29', 'bad')
@@ -37,7 +37,7 @@ test('every card and warning is explained, not read out', async () => {
     assert.ok(said.length >= 2, name); assert.doesNotMatch(all, /undefined|null|NaN|\.\.|\bA M pm|\bP M am/, name)
     if (!c.key.startsWith('own:')) assert.ok(!said.some(s => plain(s) === plain(c.title)), // her own reminder is hers to word
       'not the title read out: ' + name)
-    for (const m of `${c.title} ${c.detail}`.matchAll(/(\d+(?:\.\d+)?) ?mg\b/g)) assert.ok(all.includes(`${m[1]} milligrams`), `keeps ${m[0]}: ${name}`)
+    for (const m of `${c.title} ${c.detail}`.matchAll(/(\d+(?:\.\d+)?) ?mg\b(?!\/)/g)) assert.ok(all.includes(`${m[1]} milligrams`), `keeps ${m[0]}: ${name}`)
     if (c.emergency) assert.match(said.slice(0, 2).join(' '), /call the ambulance/, 'what to do comes first: ' + name)
     if (c.key.startsWith('late:')) assert.match(all, /don't take double/, name)
   }

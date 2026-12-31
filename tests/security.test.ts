@@ -6,7 +6,10 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import type { Ai } from '../src/main/ai.ts'
 import { createBackend } from '../src/main/backend.ts'
-import { unlock, type Keychain } from '../src/main/vault.ts'
+import { openDb, VERSION } from '../src/main/db.ts'
+import { lock, unlock, type Keychain } from '../src/main/vault.ts'
+import { windowFrom } from '../src/main/window.ts'
+import { DatabaseSync } from 'node:sqlite'
 import { keychain, makeKeychain } from './app.ts'
 
 const ai = { model: 'fake', status: async () => ({ state: 'ready', model: 'fake', vision: false, voice: false }), json: async () => { throw new Error('no AI') }, see: async () => 'Visit note\nDate: 2026-10-01\nPatient: Maya\nAssessment\nSecret-photo-words, all is well today.' } as unknown as Ai
@@ -75,4 +78,23 @@ test('locking the disk does not make it slow', async () => {
   const d = dir(), { b } = await filled(d); for (let i = 0; i < 400; i++) b.api.saveEntry({ category: 'habit', data: { what: `Habit ${i}`, note: 'x'.repeat(400) } })
   const t = performance.now(); for (let i = 0; i < 20; i++) await b.call('tookDose', ['morning', i % 2 === 0]); const each = (performance.now() - t) / 20
   console.log(`    ${each.toFixed(1)} ms to save one change, ${Math.round(statSync(join(d, 'medsis.sealed')).size / 1024)} KB`); assert.ok(each < 100); b.close()
+})
+test('records carry a version: older ones are brought up to date, newer ones are left alone', async () => {
+  const d = dir(), { b } = await filled(d), before = facts(b), key = b.account.key()!, file = join(d, 'medsis.sealed'); b.close()
+  const version = (to?: number) => { const x = new DatabaseSync(':memory:'); x.deserialize(unlock(key, readFileSync(file), 'medsis-db-v1')); if (to !== undefined) { x.exec(`PRAGMA user_version = ${to}`); writeFileSync(file, lock(key, Buffer.from(x.serialize()), 'medsis-db-v1')) } const n = x.prepare('PRAGMA user_version').get()!.user_version; x.close(); return n }
+  assert.equal(version(), VERSION); version(0); const old = await start(d); assert.equal(facts(old), before); old.close(); assert.equal(version(), VERSION)
+  version(VERSION + 1); const all = () => every(d).toSorted().map(f => [f, readFileSync(f).toString('hex')]), was = all()
+  await assert.rejects(start(d), /newer Medsis/); assert.deepEqual(all(), was, 'not one byte was written')
+  const none = await start(d, null); await assert.rejects(none.call('signIn', [PASS]), /newer Medsis/); await assert.rejects(none.call('overview', []), /sign in/, 'she is not let in to write things that would be lost'); none.close(); assert.deepEqual(readFileSync(file).toString('hex'), was.find(([f]) => f === file)![1])
+})
+test('one line that fails does not block the next save', () => {
+  const db = openDb(), q = (key: string, text: string | null) => ({ key, text, why: '', ref: null }) as Parameters<typeof db.syncQuestions>[0][number]
+  assert.throws(() => db.syncQuestions([q('a', 'One'), q('b', null)])); assert.equal(db.questions().length, 0, 'all or nothing'); db.syncQuestions([q('a', 'One')]); assert.equal(db.questions().length, 1); db.close()
+})
+test('a damaged or nonsensical window file gives the usual window', () => {
+  const screens = [{ x: 0, y: 25, width: 1920, height: 1055 }, { x: 1920, y: 0, width: 1280, height: 720 }], usual = { width: 1280, height: 860 }
+  for (const bad of ['', '{', '{"width":12', 'null', '7', '"x"', '[]', '{}', '{"width":"a","height":5}', '{"width":0,"height":0}', '{"width":-900,"height":700}', '{"width":1e9,"height":800}', '{"width":null,"height":800}']) assert.deepEqual(windowFrom(bad, screens), usual, bad)
+  const at = (x: number, y: number, width = 1000, height = 700) => windowFrom(JSON.stringify({ x, y, width, height }), screens)
+  assert.deepEqual(at(100, 100), { x: 100, y: 100, width: 1000, height: 700 }); assert.equal(at(2000, 50).x, 2000, 'on the second screen'); assert.deepEqual(at(9000, 100), { width: 1000, height: 700 }, 'that screen is gone'); assert.equal(at(100, -900).x, undefined, 'the title bar is out of reach'); assert.deepEqual(at(9000, 0, 5000, 3000), { width: 1920, height: 1055 })
+  assert.deepEqual(windowFrom('{"width":900,"height":700,"x":"left"}', screens), { width: 900, height: 700 }); assert.deepEqual(windowFrom('{"width":900,"height":700,"x":1,"y":1}', []), { width: 900, height: 700 })
 })

@@ -7,12 +7,13 @@ import type { Alert, Api, CareView, Category, Contact, Doc, Done, Message, Overv
 import { addDays, human, localMinute, sign } from '../shared/dates.ts'
 import { isQuiet, minutesBetween, nextCheck, nextQuestion, plusMinutes, validAnswer } from '../shared/episodes.ts'
 import { answer, doctor, explainPaper, readOwnWords, type Reply, type World } from './answer.ts'
-import { suspect } from './tools.ts'
+import { suspect, toBeSure } from './tools.ts'
 import { inEnglish, isNepali } from './asked.ts'
 import type { Ai } from './ai.ts'
-import type { Act, Felt } from './companion.ts'
+import { DARK_WORDS, type Act, type Felt } from './companion.ts'
 import { loadCore } from './core.ts'
 import { openDb } from './db.ts'
+import { dark } from './harm.ts'
 import { buildFacts, changedSince } from './facts.ts'
 import { findAlerts, judgeStrip, suggest, summary } from './history.ts'
 import { openAccount, plainCode, readable } from './account.ts'
@@ -289,21 +290,21 @@ export async function createBackend(o: Setup) {
     }
   }
   /** Carries out what she said, and says what was done, each with a way back. */
-  function carryOut(acts: Act[]): { done: Done[]; more: string[] } {
-    const done: Done[] = [], more: string[] = [], now = clock(), day = now.slice(0, 10)
+  function carryOut(acts: Act[]): { done: Done[]; alerts: Alert[] } {
+    const done: Done[] = [], alerts: Alert[] = [], now = clock(), day = now.slice(0, 10)
     for (const a of acts) {
       if (a.do === 'tick') { const s = api.overview().reminders.slots.find(x => x.id === a.slot)!, was = db.taken(day).includes(a.slot); db.setTaken(day, a.slot, a.taken); done.push({ icon: sign(s), text: `Ticked: ${s.medicines.join(' and ')}`, undo: { do: 'dose', slot: a.slot, day, was } }) }
       else if (a.do === 'reading') {
-        api.saveEntry({ category: 'reading', data: { kind: a.kind, value: a.value, when: day } })
+        api.saveEntry({ category: 'reading', data: { kind: a.kind, value: a.value, when: day, note: a.note ?? '' } })
         const e = db.entries().at(-1)!, alert = findAlerts(core, [e], buildRecord(docs), docs)[0]
-        done.push({ icon: 'chart', text: `Saved: ${a.kind.toLowerCase()} ${a.value}`, undo: { do: 'entry', id: e.id } }); if (alert) more.push(`${alert.title}. ${alert.body}`)
+        done.push({ icon: 'chart', text: `Saved: ${a.kind.toLowerCase()} ${a.value}`, undo: { do: 'entry', id: e.id } }); if (alert) alerts.push(alert)
       }
       else if (a.do === 'mood') { db.saveAnswer(`feel:${day}`, a.mood, now); if (a.quiet) db.saveAnswer(`where:${day}`, 'talk', now) }
       else if (a.do === 'tablets') { const was = settings().tablets; api.setReminders({ ...settings(), tablets: a.on }); done.push({ icon: 'bell', text: a.on ? 'Tablet reminders are on' : 'Tablet reminders are off', undo: { do: 'tablets', was } }) }
       else if (a.do === 'look') o.send({ type: 'look', size: a.size, theme: a.theme })
       else finish(a.id)
     }
-    return { done, more }
+    return { done, alerts }
   }
 
   /** On the family side: take in an update, and tell them about anything new and important. */
@@ -362,8 +363,8 @@ export async function createBackend(o: Setup) {
     if (!isNepali(question)) return answer(w, o.ai, question, before, signal)
     const known = inEnglish(question, w.record.medicines.map(m => m.name))
     if (known) { const r = await answer(w, o.ai, known, before, signal); return { ...r, feel: r.feel?.map(f => ({ ...f, said: question })), ...(r.ask === known ? { ask: question } : {}) } }
-    const like = (await suspect(o.ai, question, signal).catch(e => { if (signal.aborted) throw e; return null }))?.toLowerCase()
-    if (like) return { kind: 'rule', text: `I want to be sure. Is it ${like}? Then tap here, and I will get you help.`, quick: [{ label: `Yes, ${like}`, icon: 'alert', ask: `I have it now: ${like}` }] }
+    const like = (await suspect(o.ai, question, signal).catch(e => { if (signal.aborted) throw e; return null }))
+    if (like) return { kind: 'rule', ...toBeSure(like) }
     return { kind: 'unknown', text: 'I couldn\'t understand that. Nothing was written down. Try shorter words, or tap one of these. If it is urgent, press Call for help.', quick: [{ label: 'Call for help', icon: 'urgent', ask: 'I need help' }, { label: 'Not feeling well?', icon: 'bad', ask: 'I don\'t feel well' }, { label: 'My meds', icon: 'pill', ask: 'what medicines do I take now?' }, { label: 'What is next today?', icon: 'calendar', ask: 'What is next today?' }] }
   }
 
@@ -503,6 +504,8 @@ export async function createBackend(o: Setup) {
       if (!CATEGORIES.includes(e.category)) throw new Error('Unknown kind of entry')
       const data = Object.fromEntries(Object.entries(e.data).map(([k, v]) => [k, text(v, 500)]).filter(([, v]) => v))
       if (!data.what && !data.value) throw new Error('Please fill in the first box')
+      // Not something for a list, and nobody is told.
+      if (dark(`${data.what ?? ''}. ${data.note ?? ''}`)) throw new Error(DARK_WORDS)
       if (e.category === 'reading') {
         const ok = data.kind === 'Blood pressure' ? /^\d{2,3}\/\d{2,3}$/.test(data.value) : /^\d{1,3}(\.\d+)?$/.test(data.value ?? '')
         if (!ok) throw new Error(data.kind === 'Blood pressure' ? 'Write blood pressure as two numbers, like 126/78' : 'Please write the reading as a number')
@@ -510,7 +513,7 @@ export async function createBackend(o: Setup) {
       db.saveEntry({ id: e.id, category: e.category, data, fromPaper: e.fromPaper })
     },
     deleteEntry: id => db.deleteEntry(id),
-    readWords: t => readOwnWords(o.ai, text(t), begin()),
+    async readWords(t) { if (dark(text(t))) throw new Error(DARK_WORDS); return readOwnWords(o.ai, text(t), begin()) },
     checkStrip(typed) {
       const t = text(typed, 120)
       if (!t) throw new Error('Type what is printed on the strip')
@@ -525,14 +528,18 @@ export async function createBackend(o: Setup) {
     async ask(chatId, q) {
       const question = text(q, 1000)
       if (!question) throw new Error('Type a question first')
-      const id = chatId ?? db.addChat(question.length > 60 ? question.slice(0, 57) + '…' : question)
+      const id = chatId ?? db.addChat(dark(question) ? 'A talk' : question.length > 60 ? question.slice(0, 57) + '…' : question)
       const before = db.messages(id)
       db.addMessage(id, { role: 'you', text: question })
       o.send({ type: 'chat', chatId: id })
       o.send({ type: 'thinking', chatId: id, label: 'Finding the right place to look' })
       const { feel = [], acts = [], open, ...reply } = await heard(world(), question, before, begin())
-      const { done, more } = carryOut(acts), care = feel.toSorted((a, b) => Number(b.urgent) - Number(a.urgent)).map((f, i) => startEpisode(f, i === 0))[0]
-      db.addMessage(id, { role: 'medsis', ...reply, text: [reply.text, ...more].join(' '), ...(done.length ? { done } : {}), ...(care ? { care } : {}) })
+      const { done, alerts } = carryOut(acts), urgent = alerts.find(a => a.level === 'urgent'), care = feel.toSorted((a, b) => Number(b.urgent) - Number(a.urgent)).map((f, i) => startEpisode(f, i === 0))[0]
+      // An alarming number: what to do is the first thing she reads.
+      if (urgent) Object.assign(reply, { kind: 'urgent', call: 'ambulance', text: reply.text.replace('Thank you for measuring.', '').trim() })
+      const said = alerts.map(a => a === urgent ? a.body : `${a.title}. ${a.body}`), refs = alerts.flatMap(a => a.refs).filter(r => r.kind === 'paper')
+      if (refs.length) reply.lines = [...(reply.lines ?? []), { text: 'I compared it with these papers.', refs }]
+      db.addMessage(id, { role: 'medsis', ...reply, text: (urgent ? [...said, reply.text] : [reply.text, ...said]).filter(Boolean).join(' '), ...(done.length ? { done } : {}), ...(care ? { care } : {}) })
       if (open) o.send({ type: 'open', page: open })
       return id
     },

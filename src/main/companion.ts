@@ -2,30 +2,29 @@
  * What Medsis understands without the AI: greetings, how she feels, tablets taken, numbers she measured, messages to family, opening pages.
  * Rules answer at once and work when the AI does not. What they don't recognise goes on to the AI, which picks a tool (tools.ts).
  */
-import type { Contact, DoseSlot, Episode, Message, ReminderSettings, Undo } from '../shared/types.ts'
+import type { Contact, Disagreement, DoseSlot, Episode, Message, ReminderSettings, Undo } from '../shared/types.ts'
 import { addDays, clock12, daysBetween, human } from '../shared/dates.ts'
 import { placeIn } from '../shared/places.ts'
 import { FEELINGS } from './care.ts'
-import { symptomsIn } from './history.ts'
+import { dark } from './harm.ts'
+import { readingAlert, symptomsIn } from './history.ts'
 import { minutes, slots, SLOT_TITLE } from './reminders.ts'
+import { amount, LONG_AGO, oddDose, SOMEONE_ELSE, tookUsual, whichDoses } from './tablets.ts'
 import type { World } from './answer.ts'
 
 export interface Me { name: string; mood: string; settings: ReminderSettings; taken: string[]; contacts: Contact[]; episodes: Episode[]; own: { text: string; date: string; time: string }[] }
 export interface Felt { what: string; urgent: boolean; said: string; since: string }
 /** Things the backend does straight away. Each can be undone from the conversation. */
 export type Act =
-  | { do: 'tick'; slot: DoseSlot['id']; taken: boolean } | { do: 'reading'; kind: string; value: string } | { do: 'mood'; mood: 'good' | 'okay' | 'bad'; quiet?: boolean }
+  | { do: 'tick'; slot: DoseSlot['id']; taken: boolean } | { do: 'reading'; kind: string; value: string; note?: string } | { do: 'mood'; mood: 'good' | 'okay' | 'bad'; quiet?: boolean }
   | { do: 'tablets'; on: boolean } | { do: 'look'; size?: 'up' | 'down'; theme?: 'light' | 'dark' } | { do: 'over'; id: number }
 export type Plan = Omit<Message, 'id' | 'role' | 'care' | 'done'> & { feel?: Felt[]; acts?: Act[]; open?: Message['page'] }
 export type { Undo }
 
 const rule = (text: string, more: Partial<Plan> = {}): Plan => ({ kind: 'rule', text, ...more })
 export const isQuestion = (q: string) => /\?\s*$/.test(q) || /^(what|when|why|who|which|where|how|is|are|am|do|does|did|can|could|should|will|was|were|have i|has)\b/i.test(q.trim())
-/** Someone else's trouble must never be written down as hers. */
-export const SOMEONE_ELSE = /\bmy (mother|father|mum|mom|dad|brother|sister|son|daughter|husband|grand\w+|aunt|uncle|cousin|friend|neighbou?r|aama|ama|buwa|baba|dai|didi|bhai|bahini|cat|dog|cow|goat|hen|chicken|buffalo|parrot)('?s)?\b(?! (is|are) (not )?(home|here|away))/i
-const LONG_AGO = /\b(in|last|since) (january|february|march|april|may|june|july|august|september|october|november|december|year|month)\b|\b(months?|years?) ago\b|\bin (19|20)\d\d\b/i
 const GONE = /\b(gone|went away|stopped|better now|is better|no more|over now|passed|finished)\b/i
-const TABLETS = 'tablets?|pills?|medicines?|medications?|dose'
+const TABLETS = 'tablets?|pills?|capsules?|medicines?|medications?|meds|doses?'
 
 /** "since Monday", "two days ago", "yesterday": in her own words, or nothing. */
 export function sinceIn(q: string): string {
@@ -38,35 +37,30 @@ const FACES = [{ label: 'Good', icon: 'good', ask: 'I feel good' }, { label: 'So
 const passagesOf = (w: World) => w.docs.flatMap(d => d.sections.flatMap(s => s.passages))
 const paper = (x: { watch?: { text: string; ref: any } }) => x.watch ? [{ text: `"${x.watch.text}"`, refs: [x.watch.ref], quote: true }] : []
 
+export const DARK_WORDS = 'I am so sorry it hurts this much. You don\'t have to be alone with it. Please call one of these people now, and stay near someone you trust. I have not written this down or told anyone.'
+const TOO_MANY = 'Took too many tablets'
+const tooManyNow = (w: World, q: string) => amount(w, q) === 'more'
 /** Danger first, for the whole message, before anything else is looked at. */
 export function danger(w: World, q: string): Plan | null {
-  if (/\b(want|going|wish|ready|rather|better) .{0,24}\b(to die|be dead|die\b|dead\b|end my life|(kill|hurt) myself)|suicid|kill(ing)? myself|end(ing)? my life|no reason to live|don'?t want to (live|be alive)/i.test(q)) return {
-    kind: 'urgent', call: 'talk', text: 'I am so sorry it hurts this much. You don\'t have to be alone with it. Please call one of these people now, and stay near someone you trust. I have not written this down or told anyone.',
+  const many = tooManyNow(w, q)
+  // Both at once: help for the body comes first, and it still stays between them.
+  if (dark(q) && many) return { kind: 'urgent', call: 'ambulance', text: 'Please call the ambulance now, and stay near someone you trust. You don\'t have to be alone with this. I have not written this down or told anyone.' }
+  if (dark(q)) return {
+    kind: 'urgent', call: 'talk', text: DARK_WORDS,
     quick: w.me.contacts.slice(0, 1).map(c => ({ label: `Ask ${c.name} to call me`, icon: 'people', ask: `Ask ${c.name} to call me` })),
   }
-  if (/^(please )?(help me|i need help|i need an? (ambulance|doctor) now|emergency|call (an |the )?ambulance|sos)( now| please)?[!. ]*$/i.test(q.trim())) return { kind: 'urgent', call: 'ambulance', text: w.me.contacts.some(c => c.shares.warnings) ? 'Please call now. I am letting your people know.' : 'Please call now. I have nobody else to tell yet.', feel: [{ what: 'Asked for help', urgent: true, said: q, since: 'just now' }] }
+  if (/^(please )?(help me|i need help|i need an? (ambulance|doctor) now|emergency|call (an |the )?ambulance|sos|(help,? )?(i think )?i('?m| am) dying)( now| please)?[!. ]*$/i.test(q.trim())) return { kind: 'urgent', call: 'ambulance', text: w.me.contacts.some(c => c.shares.warnings) ? 'Please call now. I am letting your people know.' : 'Please call now. I have nobody else to tell yet.', feel: [{ what: 'Asked for help', urgent: true, said: q, since: 'just now' }] }
   if (/^(did|was|were|why (did|was)|when (did|was)|what (did|was|happened)|have i ever)\b/i.test(q.trim()) || LONG_AGO.test(q)) return null
-  const found = symptomsIn(q, w.record.watches, passagesOf(w)), urgent = found.filter(x => x.urgent)
+  if (/\b(kill|hurt|harm|hang) ?(himself|herself|themselves)\b|\b(he|she) (wants|is going) to die\b/i.test(q)) return { kind: 'urgent', call: 'ambulance', text: 'If this is happening now, please call. Don\'t wait for an answer from me. This can be serious. That is general safety advice, not from your papers.' }
+  const signs = symptomsIn(q, w.record.watches, passagesOf(w)).filter(x => x.name !== TOO_MANY), found = many ? [{ name: TOO_MANY, urgent: true }, ...signs] : signs, urgent = found.filter(x => x.urgent)
   if (!urgent.length) return null
   // "The chest pain is gone" closes what is open. If nothing is open it is still a danger sign: "my sight is gone".
   const open = GONE.test(q) && urgent[0].name !== 'Loss of sight' && w.me.episodes.find(e => !e.over && e.what === urgent[0].name)
   if (open) return rule('I am glad it has stopped. Please still tell a doctor today. It is all on your doctor\'s page.', { acts: [{ do: 'over', id: open.id }] })
   const lines = urgent.flatMap(paper), hers = !isQuestion(q) && !SOMEONE_ELSE.test(q)
   const why = lines.length ? 'This is a warning sign in your papers.' : 'This can be serious. That is general safety advice, not from your papers.'
-  return hers ? { kind: 'urgent', call: 'ambulance', text: `Please call now. ${why} I am doing the rest.`, lines, feel: found.map(x => ({ what: x.name, urgent: x.urgent, said: q, since: sinceIn(q) })) }
+  return hers ? { kind: 'urgent', call: 'ambulance', text: `Please call now${many ? ', and don\'t take any more tablets' : ''}. ${why} I am doing the rest.`, lines, acts: measured(w, q), feel: found.map(x => ({ what: x.name, urgent: x.urgent, said: q, since: sinceIn(q) })) }
     : { kind: 'urgent', call: 'ambulance', text: `If this is happening now, please call. Don't wait for an answer from me. ${why}`, lines, quick: SOMEONE_ELSE.test(q) ? undefined : [{ label: 'Yes, I feel it now', icon: 'alert', ask: `I have it now: ${urgent[0].name.toLowerCase()}` }] }
-}
-
-function whichDoses(w: World, q: string): DoseSlot['id'][] {
-  const all = slots(w.record, w.me.settings).slots, now = minutes(w.now.slice(11)), named = w.record.medicines.find(m => new RegExp(`\\b${m.name}\\b`, 'i').test(q))
-  const pool = all.filter(s => !named || s.medicines.some(m => m.startsWith(named.name)))
-  if (/\ball\b/i.test(q)) return pool.filter(s => minutes(s.time) <= now + 60).map(s => s.id)
-  if (/\bmorning\b/i.test(q)) return pool.filter(s => s.id === 'morning').map(s => s.id)
-  for (const [id, said] of [['afternoon', /\b(afternoon|midday|noon|lunch)/i], ['evening', /\bevening\b/i]] as const) if (said.test(q) && pool.some(s => s.id === id)) return [id]
-  if (/\b(night|bed)/i.test(q)) return pool.filter(s => s.id === 'night').map(s => s.id)
-  // The one whose time came last, and is not ticked. "Tablets" at half past eight can mean both the morning ones and the ones with breakfast, so all from the last hour count.
-  const open = pool.filter(s => !w.me.taken.includes(s.id) && minutes(s.time) <= now + 60), last = open.at(-1)
-  return last ? open.filter(s => minutes(last.time) - minutes(s.time) <= 60).map(s => s.id) : []
 }
 
 const PAGES: [RegExp, NonNullable<Message['page']>, string][] = [
@@ -126,7 +120,32 @@ function aboutTablets(w: World, q: string): Plan | null {
   return times ? rule('These are your times. You can change them.', { lines: [...mine.map(s => line(s)), ...rest], page: 'reminders' }) : list()
 }
 
+type Reading = { kind: string; value: string; note?: string }
+function numbersIn(q: string): Reading[] {
+  const out: Reading[] = [], bp = q.match(/\b(\d{2,3})\s*(?:\/|over|by)\s*(\d{2,3})\b/i), end = '(?![\\d.]*\\d)', not = '(?! ?(times|days|spoons?|cups?|teaspoons?|grams?|g\\b|kg|%|percent|rupees?|years?|hours?))'
+  if (bp && Number(bp[1]) >= 50 && Number(bp[1]) <= 280 && Number(bp[2]) >= 25 && Number(bp[2]) < Number(bp[1]) && (/pressure|\bbp\b|measured|machine|\bit (was|is|says|said)\b/i.test(q) || /^\d+\s*\S+\s*\d+\W*$/.test(q))) out.push({ kind: 'Blood pressure', value: `${bp[1]}/${bp[2]}` })
+  const rest = bp ? q.replace(bp[0], '') : q, unit = /mmol/i.test(q) ? 'mmol/L' : /\bmg/i.test(q) ? 'mg/dL' : ''
+  const sugar = rest.match(new RegExp(`\\b(?:sugar|glucose)\\b[^\\d]{0,30}(\\d{1,3}(?:\\.\\d+)?)${end}${not}`, 'i')), weight = rest.match(/\b(?:weigh|weight)\b[^\d]{0,20}(\d{2,3}(?:\.\d+)?)\b/i)
+  if (sugar && !/tea|coffee|spoon|drink|eat|price|rupee|\brs\b/i.test(q)) out.push({ kind: 'Blood sugar', value: sugar[1], ...(unit ? { note: unit } : {}) })
+  if (weight) out.push({ kind: 'Weight', value: weight[1] })
+  return out
+}
+/** What she measured now, to be kept. "My sugar is 45, what should I do?" is a number too; "126, is that ok?" is left for an answer. */
+function measured(w: World, q: string): (Extract<Act, { do: 'reading' }>)[] {
+  if (SOMEONE_ELSE.test(q) || LONG_AGO.test(q) || /\b(should be|target|goal)\b/i.test(q) || (isQuestion(q) && !/^(my|i|today|this morning|just)\b/i.test(q))) return []
+  return numbersIn(q).filter(n => !isQuestion(q) || readingAlert({ ...n }, w.record, w.docs)).map(n => ({ do: 'reading', ...n }))
+}
+
 const missed = (day: string): Plan => rule('That\'s all right. Don\'t take double. The pharmacist can tell you what to do now.', { call: 'family', ask: `I missed a dose on ${human(day)}. What should I do when that happens?` })
+
+const PAPER = /\b(hospital|discharge|papers?|lists?|records?|documents?|reports?|letters?|summary)\b/i, DIFFER = /\b(differ\w*|disagree\w*|contradict\w*|conflict\w*|(don'?t|not|doesn'?t) (match|agree)|which (one|paper|dose|is right|should)|trust|believe|right (one|paper|dose)|(is|are) .*\b(right|wrong|correct)|or (the )?(clinic|hospital))\b/i
+/** Why one paper says something else about a medicine, and which to go by: worked out already, so the answer is never left to the AI. */
+function aboutClash(w: World, q: string): Plan | null {
+  const mgs = (d: Disagreement) => [d.a.text, d.b.text].map(t => t.match(/[\d.]+(?= mg)/)?.[0]).filter(x => !!x).map(x => new RegExp(`\\b${x}\\b`).test(q)), words = q.split(/[^A-Za-z]+/).filter(x => x.length > 4)
+  const all = w.record.disagreements, about = all.filter(d => words.some(x => x.toLowerCase() === d.medicine.toLowerCase() || w.core.closest(x, w.record.medicines.map(m => m.name)) === d.medicine)), other = w.record.medicines.some(m => new RegExp(`\\b${m.name}\\b`, 'i').test(q))
+  const fit = about.length ? about.filter(d => PAPER.test(q) || DIFFER.test(q) || mgs(d).filter(Boolean).length > 1) : other ? [] : all.filter(d => PAPER.test(q) && (DIFFER.test(q) || mgs(d).some(Boolean)))
+  return fit.length ? { kind: 'chosen', text: '', lines: fit.flatMap(d => [...w.facts.find(f => f.id === 'med-' + d.medicine)?.lines.slice(0, 1) ?? [], ...w.facts.find(f => f.id === 'conflict-' + d.id)?.lines ?? []]), page: 'clash' } : null
+}
 
 /** One thing she said. Null when no rule is sure, so the AI gets its turn. */
 export function understand(w: World, said: string): Plan | null {
@@ -166,9 +185,13 @@ export function understand(w: World, said: string): Plan | null {
 
   // ---- tablets
   const med = w.record.medicines.map(m => m.name).join('|'), tablets = new RegExp(`\\b(${TABLETS}${med && '|' + med})\\b`, 'i')
+  const odd = oddDose(w, q)
+  if (odd) return odd
+  const clash = aboutClash(w, q)
+  if (clash) return clash
   if (!asks && tablets.test(q) && !/\b(yesterday|last night|last week)\b/i.test(q)) {
-    if (/\b(forgot|missed|didn'?t take|did not take|haven'?t taken|have not taken|skipped)\b/i.test(q)) return missed(day)
-    if (/\b(took|taken|had|swallowed)\b/i.test(q) && !/\b(too (many|much)|double|extra|no longer)\b/i.test(q) && !/\d ?mg/i.test(q)) {
+    if (/\b(forgot|missed|didn'?t take|did not take|haven'?t taken|have not taken|skipped|should have taken|took (none|no)|(don'?t|do not|can'?t|cannot) (remember|recall|know)|not sure)\b/i.test(q)) return missed(day)
+    if (tookUsual(w, q)) {
       const which = whichDoses(w, q)
       return which.length ? rule('Well done.', { acts: which.map(slot => ({ do: 'tick', slot, taken: true })) }) : rule('I have nothing waiting to be ticked right now. You can look at the times here.', { page: 'reminders' })
     }
@@ -181,13 +204,10 @@ export function understand(w: World, said: string): Plan | null {
   }
 
   // ---- numbers she measured
-  if (!asks) {
-    const bp = q.match(/\b(\d{2,3})\s*(?:\/|over|by)\s*(\d{2,3})\b/i)
-    if (bp && Number(bp[1]) >= 60 && Number(bp[1]) <= 280 && Number(bp[2]) >= 30 && Number(bp[2]) < Number(bp[1]) && (/pressure|\bbp\b|measured|machine|\bit (was|is|says|said)\b/i.test(q) || /^\d+\s*\S+\s*\d+\W*$/.test(q))) return rule('Thank you for measuring.', { acts: [{ do: 'reading', kind: 'Blood pressure', value: `${bp[1]}/${bp[2]}` }] })
-    const sugar = q.match(/\b(?:sugar|glucose)\b[^\d]{0,30}(\d{1,3}(?:\.\d+)?)\b(?! ?(times|days|spoons?|cups?|teaspoons?|grams?|g\b))/i), weight = q.match(/\b(?:weigh|weight)\b[^\d]{0,20}(\d{2,3}(?:\.\d+)?)\b/i)
-    if (sugar && !/tea|coffee|spoon|drink|eat|price|rupee|\brs\b/i.test(q)) return rule('Thank you for measuring.', { acts: [{ do: 'reading', kind: 'Blood sugar', value: sugar[1] }] })
-    if (weight) return rule('Thank you.', { acts: [{ do: 'reading', kind: 'Weight', value: weight[1] }] })
-  }
+  const numbers = measured(w, q)
+  if (numbers.length) return rule(numbers[0].kind === 'Weight' ? 'Thank you.' : 'Thank you for measuring.', { acts: numbers })
+  // "Is 45 too low for sugar?" is answered, but not kept as hers.
+  if (asks) for (const n of numbersIn(q)) { const a = readingAlert({ ...n }, w.record, w.docs); if (a?.level === 'urgent') return { kind: 'urgent', call: 'ambulance', text: a.body, lines: a.refs.length ? [{ text: 'I compared it with these papers.', refs: a.refs }] : [] } }
 
   // ---- her people
   const who = (t: string) => me.contacts.find(c => new RegExp(`\\b${c.name.replace(/[^\p{L}\p{N} ]/gu, '')}\\b`, 'iu').test(t) || (c.relation && new RegExp(`\\b${c.relation.replace(/[^\p{L}\p{N} ]/gu, '')}\\b`, 'iu').test(t)))
