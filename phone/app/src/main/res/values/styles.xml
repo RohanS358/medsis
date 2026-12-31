@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Medsis" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/page</item></style>
+    <style name="Medsis.Over" parent="Medsis"><item name="android:windowIsTranslucent">true</item><item name="android:windowBackground">@android:color/transparent</item><item name="android:backgroundDimEnabled">true</item></style>
+    <color name="page">#FFFFFF</color>
+    <color name="main">#195A5F</color>
+    <color name="cared">#23853A</color>
+    <color name="ink">#102E30</color>
+    <color name="flame">#7D5202</color>
+    <color name="odd">#A42528</color>
+    <color name="ink2">#41595A</color>
+    <color name="on_main">#FFFFFF</color>
+    <color name="white">#FFFFFF</color>
+</resources>

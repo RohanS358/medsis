@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_small">Streak and what is next</string>
+    <string name="w_large">What matters now, with rings for your health</string>
+    <string name="w_day">Your medicines under the sky of this hour</string>
+    <string name="w_now">What to do now, with one tick</string>
+    <string name="w_feel">Three faces to press</string>
+    <string name="w_next">The next one, by picture and name</string>
+    <string name="w_list">All of today, each with a tick</string>
+    <string name="w_habits">Your daily goals, each with a tick</string>
+    <string name="w_body">Your body, greener with each thing done</string>
+    <string name="w_organs">A ring for each organ</string>
+    <string name="w_ring">How much of today is done</string>
+    <string name="w_streak">Days in a row and this week</string>
+    <string name="w_month">Every day that was kept</string>
+    <string name="w_steps">Today’s steps</string>
+    <string name="w_numbers">Your latest results</string>
+    <string name="w_visit">How many days are left</string>
+    <string name="w_help">Opens the phone with the ambulance number</string>
+</resources>
