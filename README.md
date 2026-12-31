@@ -1,52 +1,121 @@
 # Medsis
 
-A desktop app that helps people understand their medical papers. It works fully on their own laptop with the internet off. An online half exists, for a second laptop and for family far away, but it is switched off in this version.
+**A companion that helps people understand their medical papers, with the internet off. A small AI on the laptop picks a tool, tested rules do the rest, and every line shows the paper it came from.**
 
-Anyone can use it with their own papers. **Maya** is the sample: "Just try it, with sample papers" on the first screen opens her ten papers, and the examples below use them.
+[![check](https://github.com/RohanS358/medsis/actions/workflows/check.yml/badge.svg)](https://github.com/RohanS358/medsis/actions/workflows/check.yml)
+[![release](https://github.com/RohanS358/medsis/actions/workflows/release.yml/badge.svg)](https://github.com/RohanS358/medsis/actions/workflows/release.yml)
+![tests](https://img.shields.io/badge/tests-145%20laptop%20·%20109%20phone%20·%202%20core-brightgreen)
+![questions](https://img.shields.io/badge/health%20questions-66%2F66-brightgreen)
+![internet](https://img.shields.io/badge/internet-not%20needed-195a5f)
+![licence](https://img.shields.io/badge/code-MIT-lightgrey)
 
-**The rule it is built on: the model picks a tool, and rules do the rest.** Looking things up, storing, changing, comparing papers and timing reminders are ordinary tested code. Nothing the model writes is shown as an answer. Every medical line is copied from a paper, worked out from the papers by rules, or taken from what she typed, and each has a button that opens its source.
+<p align="center"><img src="docs/gifs/chest-pain.gif" alt="Maya types that her chest hurts. Numbers to call come first, then five questions she answers with a tap, and it is all on the page for her doctor" width="800"></p>
 
-![An answer beside the paper it came from](docs/screenshots/2-answer.png)
+*One sentence, recorded from the real app with the AI switched off: numbers to call come first, her daughter is on the list of who to tell, five taps follow, and the doctor's page is filled in.*
 
-A few things are general knowledge rather than from her papers: what a medicine is usually for, word meanings, and which antibiotics belong to the penicillin family. The word meanings and medicine uses say so when she points at them.
+[Download](#download) · [See it work](#see-it-work) · [How it works](#how-it-works) · [Tests](#tests) · [Benchmarks](#benchmarks) · [Privacy](#privacy-and-security) · [Build it](#build-it-from-the-code) · [Limits](#known-limits)
 
-Maya is fictional and all documents are synthetic, including those of Hari, whose papers in `tests/papers` are laid out like other clinics'. This is not medical advice.
+> **Not medical advice.** Maya is invented, and so are all the papers here, including those of Hari from "other clinics" in `tests/papers`.
 
-## Run it
+---
 
-**From an installer, nothing else is needed.** The AI is part of Medsis: its backend starts it, and stops it when Medsis closes. No Ollama, no download, no internet.
+## The problem
 
-To run it from the code you need [Node 24+](https://nodejs.org). Do this once while online:
+Maya is 52, runs a tea shop, and has type 2 diabetes and high blood pressure. In a year she got ten papers from a clinic, a laboratory, a hospital and an eye doctor. Her doctor wrote in November that she "sometimes gets confused about which tablets to take, as she still has old strips at home."
+
+The papers make it worse. In May the clinic raised her metformin to 1000 mg. In July the hospital listed 500 mg, "as told by the patient, not checked against records". Both papers are real, both are dated, and the newer one is wrong.
+
+So the first question Medsis answers is not "what does this say?" but **"which paper do I trust?"**
+
+## The idea
+
+The obvious design is to give the papers to a language model and let it answer. I tried that. A model small enough for an ordinary laptop said she could eat before a fasting test, and that her cholesterol had "gone up" when it fell. Those sentences sound just as calm as the right ones.
+
+Medsis is built on the opposite rule:
+
+> **The model picks a tool. Rules do the rest. Nothing the model writes is shown as an answer.**
+
+Everything else follows from that:
+
+| Decision | Why |
+|---|---|
+| Every medical line is copied from a paper, worked out from the papers by rules, or typed by her, and has a button that opens its source | She, her family or her doctor can check any line in one tap |
+| A prescriber's decision outranks a list copied from memory | That settles the metformin question, and says why |
+| Danger needs no AI | Chest pain, too many tablets, very low sugar or thoughts of suicide must work at once, also when the model is slow, wrong or missing |
+| One sentence is enough | Someone who is unwell should not have to find four screens. Everything done has an Undo |
+| "It has reached Asha" appears only after Asha's app has opened the message and sent a sealed receipt | Believing that help knows is dangerous if it doesn't |
+| After an hour it stops saying "take your tablet" | A late nudge could cause a double dose |
+| It comes to her, with one short note at a time | Too many choices confuse the person it is for |
+| It asks only what she alone can know | What a doctor should settle goes on her list for the doctor |
+| When it is not sure, it says so | A guess about a dose is worse than no answer |
+
+A few things are general knowledge and not from her papers: what a medicine is usually for, what a word means, and which antibiotics belong to the penicillin family. The first two say so when she points at them.
+
+## Download
+
+Everything is on the [releases page](https://github.com/RohanS358/medsis/releases/latest). **The AI is inside: no Ollama, no account, no internet afterwards.** A laptop with 8 GB of memory and no graphics card is enough, with about 4 GB of free space.
+
+| For | Download | Then |
+|---|---|---|
+| **Windows** 10 or newer | `Medsis-…-win-x64.exe`, `Medsis-ai-1.bin` and `Medsis-ai-2.bin` | Keep the three in one folder and open the `.exe`. It joins and checks the AI by itself |
+| **Android** 9 or newer | `Medsis-…-android.apk` | Open it on the phone, and allow installing from this source |
+| **Linux** | both `….AppImage.part…` files, or both `….deb.part…` files | Join them, see below |
+| **macOS** | both `….dmg.part…` files, `arm64` for Apple chips or `x64` for Intel | `cat Medsis-*.dmg.part* > Medsis.dmg` |
 
 ```bash
-npm install
-npm run ai
-npm run build
+cat Medsis-*.AppImage.part* > Medsis.AppImage && chmod +x Medsis.AppImage && ./Medsis.AppImage
 ```
 
-`npm run ai` puts the engine and the model (2.7 GB) in `resources/ai`. It fetches about 4 GB, and goes on where it stopped if the connection drops. Both are pinned to the builds tested here.
+They come in parts because one file on a GitHub release can hold 2 GB, and the model alone is 2.7 GB. The apps are not signed by a company, so Windows and macOS warn at the first start. Checksums are in `SHA256SUMS-….txt`.
 
-For spoken questions, which are optional, also run `npm run ear` once (660 MB). Her words appear as she says them, and it stops when she goes quiet. Without it there is no microphone button, and everything else works.
+### The first five minutes
 
-Then, with the internet off:
+1. Press **Just try it, with sample papers**. Choose a name and a password, and keep the recovery code. Or start empty and add your own PDFs.
+2. Ask *"Why does the hospital paper say metformin 500?"* and press the small label at the end of a line. The paper opens beside it, with the line marked.
+3. Say *"I have pain in my chest"*. Then press *That was a mistake*.
+4. Say *"I took my tablets, my pressure was 172/98"*. Two things are done, each with Undo.
+5. Open **Health** for the one sheet a doctor would want, and print it.
 
-```bash
-npm start
-```
+## See it work
 
-**A laptop with 8 GB of memory and no graphics card is enough.** The AI takes about 3 GB while in use and leaves memory after ten quiet minutes. If memory is short, it steps aside while she speaks and comes back when she has finished. It is not loaded while Medsis starts hidden with the laptop.
+All desktop films below are recorded from the real app by [`docs/record.ts`](docs/record.ts), with the model switched off to show what the rules do alone. The phone films are made of the app's real screens, drawn by its own tests.
 
-Rust is not needed: the compiled core is included as `resources/core.wasm`. To rebuild it, run `rustup target add wasm32-unknown-unknown` and `npm run core`.
+### Which paper do I trust?
 
-Installers: `npm run dist` builds for the system it runs on (`.deb` and AppImage, Windows `.exe`, macOS `.dmg`). On GitHub, `build.yml` builds all three, for a tag such as `v1.0.1` or when started by hand. They are unsigned. Run `npm run ai` and `npm run ear` first; the build stops if either is missing. To build for Windows on another system, run `npm run ai -- win` as well.
+<img src="docs/gifs/which-paper.gif" alt="Asked why the hospital paper says metformin 500, Medsis gives the current dose, both papers and the reason, and opens the paper beside the answer" width="800">
 
-**Windows: give people two things together,** the `.exe` and the folder `ai-model` beside it in `dist`. A Windows installer can't hold more than 2 GB, so it copies the model from that folder. Without the folder, Medsis installs but can't chat.
+### What must never be praised
 
-The installed app takes about 4 GB. It includes only the engine's processor part, so on Windows and Linux it does not use a graphics card.
+"I took my tablets" gets "Well done". "I took my tablets **twice**" must not. An audit found that an early version did exactly that; now it is a [table of sentences](tests/harm.test.ts) that every change must pass.
 
-## What is in it
+<img src="docs/gifs/dangerous-doses.gif" alt="I took my tablets twice brings up help and ticks nothing. I took amlodipine names the paper that stopped it" width="800">
 
-Maya can run all of it by talking. One sentence sets off everything that should follow, and she sees what was done.
+### Where does it hurt?
+
+<img src="docs/gifs/where-it-hurts.gif" alt="She presses the place on a body, front or back, and the kind of pain. It is written down for the doctor" width="800">
+
+### A walk through the app
+
+<img src="docs/gifs/tour.gif" alt="Medicines, the health summary, numbers, papers, calendar and family" width="800">
+
+### On the phone
+
+<table>
+<tr>
+<td width="25%"><img src="docs/gifs/phone-day.gif" alt="Organs on the body turn green as the day's goals are done"></td>
+<td width="25%"><img src="docs/gifs/phone-pages.gif" alt="Medicines, health, calendar, family and widgets"></td>
+<td width="25%"><img src="docs/gifs/phone-help.gif" alt="Not feeling well, where it hurts, who to call, and what the family sees"></td>
+<td width="25%"><img src="docs/gifs/phone-nepali.gif" alt="The phone app in Nepali"></td>
+</tr>
+<tr>
+<td><sub><b>The day.</b> Each organ turns green as its goals are done.</sub></td>
+<td><sub><b>The pages,</b> and home-screen widgets.</sub></td>
+<td><sub><b>Unwell.</b> Where it hurts, who to call, what family sees.</sub></td>
+<td><sub><b>In Nepali.</b></sub></td>
+</tr>
+</table>
+
+## What it does
 
 | She says | What happens, without the AI |
 |---|---|
@@ -83,22 +152,115 @@ Pop-ups come for tablets (with one gentle repeat within the hour, never later), 
 
 Settings has three views: **Simple** (one thing at a time, the default), **Compact** (the day beside it) and **Technical** (numbers, sources and details open).
 
-It asks only what Maya alone can know, such as how she feels. What her papers say, or what a doctor should settle, is never asked of her; doubts go on her list for the doctor. Warnings have three levels, each with its own colour and word: red for urgent, amber for take care, blue for good to know.
+Warnings have three levels, each with its own colour and word: red for urgent, amber for take care, blue for good to know.
+
+Voice is optional and offline. Medsis can read answers aloud, and explains cards in its own words instead of reading out the screen. Spoken questions appear as she says them, and it stops when she goes quiet. Voice and microphone know only English for now.
 
 ## How it works
 
-```
-PDF, or photo she has checked -> lines -> record (rules) -> facts, each with its sources
-                                                               |
-message -> danger signs (rules) -> plain requests (rules) -> which tools fit (rules) -> model picks one -> tool runs (rules)
-                                                               |
-                                     shows lines with sources, or offers a change and waits for "Yes"
+### The whole system
 
-Common questions (doses, results, visits, vaccines, what a word means, "your papers don't say") never reach the model: rules pick the tool at once.
-
-A statement the rules did not know is also held against a list of danger signs by the model, whichever tool it picked.
-The model can only make Medsis ask "Is it chest pain?". Nothing is urgent until she taps yes.
+```mermaid
+flowchart TB
+  subgraph laptop["Laptop: Electron, works offline"]
+    direction TB
+    UI["Window: React<br/>cannot reach the internet"]
+    BE["Backend<br/>one function for each action"]
+    RULES["Rules in TypeScript<br/>record, advice, danger signs, cards, goals"]
+    CORE["Search and spelling<br/>Rust, compiled to WebAssembly"]
+    AI["AI engine inside the app<br/>Qwen3.5 2B on 127.0.0.1"]
+    VOICE["Voice and listening<br/>processes of their own"]
+    DB[("SQLite in memory<br/>one locked file on disk")]
+    UI <-->|"fixed list of calls"| BE
+    BE --> RULES --> CORE
+    BE <-->|"picks a tool"| AI
+    BE --- VOICE
+    BE <--> DB
+  end
+  subgraph phone["Phone: native Android, no AI"]
+    direction TB
+    PUI["Jetpack Compose, widgets, alerts"]
+    PR["The same rules in Kotlin"]
+    PDB[("Locked storage")]
+    PUI <--> PR <--> PDB
+  end
+  subgraph family["Family's Medsis"]
+    F["Read-only summary"]
+  end
+  RULES -.->|"writes down its results,<br/>the phone's tests must match them"| PR
+  BE <-->|"home Wi-Fi, sealed"| F
+  PR <-->|"home Wi-Fi, sealed"| F
+  BE -.->|"switched off"| S["Optional server<br/>Postgres, sees only sealed data"]
 ```
+
+### From papers to one record
+
+```mermaid
+flowchart LR
+  PDF["PDF with text"] --> L["Lines, each with<br/>its page and place"]
+  PH["Photo"] --> SEE["The AI copies the print"] --> CMP["She compares it<br/>with the photo"] --> L
+  L --> R["Record: medicines, results,<br/>visits, allergies"]
+  R --> D["Where papers disagree:<br/>who decided, who only copied"]
+  R --> A["What a doctor asked for:<br/>jobs, things to report, habits"]
+  D & A --> F["Facts, each with its sources"]
+```
+
+A photo counts only after she has compared it. Dates, names and doses that can't be read for certain are left open, and it says so.
+
+PDFs with real text, and photos the person has checked. It knows the common names for columns and headings, dates such as 14/03/2026 or 14 Mar 2026, and doctors' shorthand such as BD or 1-0-1. When it is not sure of a date, a name or a medicine, it says so instead of guessing. Dates in the Nepali calendar, handwriting, and brand names are not worked out: a brand and its generic count as two medicines.
+
+### The path of a message
+
+```mermaid
+flowchart TD
+  M["What she says"] --> D{"Danger sign, too many tablets,<br/>thoughts of suicide?<br/>rules, about 0 ms"}
+  D -->|yes| H["Help first: numbers to call.<br/>Written down, family told, asked again"]
+  D -->|no| P{"Plain request?<br/>rules"}
+  P -->|"I took my tablets, 172/98"| DO["Done at once, with Undo"]
+  P -->|"dose, result, visit, meaning"| T
+  P -->|no| MODEL["Model picks 1 of 17 tools<br/>from those that fit"]
+  MODEL --> T["The tool runs: rules only"]
+  MODEL -.->|"it sounds like a danger"| Q["Asks: is it chest pain?<br/>Nothing is urgent until she says yes"]
+  T --> OUT["Lines with their sources,<br/>or a change that waits for Yes"]
+```
+
+The model answers in a fixed JSON shape that lists only the tools allowed for this question, so it can't produce anything else. The 17 tools are: which medicines now, about one medicine, check a strip, results, targets, what is coming up, where papers disagree, allergies, search the papers, how I feel, my history, save, change or remove history, set a reminder, add a question for the doctor, and "not about health".
+
+If the model is slow or missing, she gets the closest lines from her papers instead. In the main question set, 26 of 31 questions never reach the model at all.
+
+### What follows "I have chest pain"
+
+```mermaid
+sequenceDiagram
+  actor Maya
+  participant M as Her Medsis
+  participant A as Asha's Medsis
+  Maya->>M: "I have pain in my chest"
+  M-->>Maya: Ambulance and family numbers, at once
+  M->>M: Written down, and on the doctor's page
+  M->>A: Sealed warning over the home Wi-Fi
+  A->>A: Opens it with her code
+  A-->>M: Sealed receipt
+  M-->>Maya: "It has reached Asha"
+  M-->>Maya: Is help coming? How strong? How long?
+  A-->>M: "I am calling you now"
+  Note over Maya,M: No answer for 10 minutes: it asks again, and her family sees that
+```
+
+### Laptop and phone never disagree
+
+The phone has no AI, and its rules are written again in Kotlin. Two versions of the same rules are a risk: they could name different doses. So the laptop writes down its results for all fourteen papers and more than 500 sentences ([`phone/golden.ts`](phone/golden.ts)), and the phone's tests must produce exactly the same. Change a rule on one side and the other side's tests fail until it matches.
+
+On the phone the day is a loop: goals come from what her doctors wrote, each organ turns green as its goals are done, and a cared-for day adds to a streak. The rules are strict where a game could do harm:
+
+- A tablet can be ticked from one hour before its time to one hour after. Then it is missed, and it says not to take two.
+- One missed tablet does not end the streak, so there is no reason to tick it falsely. A day she is unwell is a rest day.
+- Green means "cared for today". The real result stays beside it, and no goal changes it.
+- No points, levels or comparison with other people.
+
+The full design is in [the phone's design notes](docs/superpowers/specs/2026-12-29-phone-app-design.md).
+
+### Where things are
 
 | Part | Where |
 |---|---|
@@ -132,26 +294,9 @@ The model can only make Medsis ask "Is it chest pain?". Nothing is urgent until 
 | Search and spelling match (Rust to WebAssembly) | `core/src/lib.rs` |
 | Interface (React) | `src/renderer/src` |
 
-## Sign-in and family
+## Privacy and security
 
-The password is asked once. After that Medsis opens by itself, also after a restart, until she presses Lock or has set it to lock by itself. One person uses Medsis on each laptop. They can change their name and password, lock by themselves after a while, or delete everything of theirs, under Settings; after that the next person can start. Everyone gets the same app; only the sample starts with papers. An account from an older Medsis that "looked after someone" opens as any other, with everything in it.
-
-Updates to family are sealed with AES-256-GCM, using a code only that contact has. Adding someone shares nothing the other way: each decides for themselves. Updates travel over the home Wi-Fi while both are on, where the devices find each other by themselves, as a file Maya sends herself, or over the internet if both link Google. Family can answer a warning or a message with one of three fixed replies.
-
-### Going online (switched off)
-
-`resources/online.json` has no server address, so nothing is sent to any server and there is no Google button, on the laptop or the phone. To switch it on, put an address there and build both apps again. What follows describes it when it is on.
-
-Medsis is complete without the internet. In Settings, or on the first screen, she can link a Google account. Then:
-
-- Her record is also kept online, for a second laptop or a new one. On a new laptop she needs Google and her recovery code.
-- Family far away get their updates by themselves, and can answer.
-
-The laptop's own copy always comes first. Every change is saved there at once and waits in a queue until there is internet, so nothing is slower or missing offline. Everything is encrypted before it leaves, with a key the server never has. The server does know her Google account number, how much she stores and when.
-
-Google opens in her normal browser; the Medsis window itself still cannot reach the internet. The server is in `server/`, and [server/README.md](server/README.md) explains how to put it on cPanel. Its address is in `resources/online.json`; with an empty address there is no Google button.
-
-### What is protected, and what is not
+Medsis is complete without the internet, and in this version nothing is sent to any server. The window itself can't make a connection. Only the main process can: to its own AI engine on `127.0.0.1`, and to family on the home Wi-Fi.
 
 | | |
 |---|---|
@@ -169,17 +314,146 @@ What it cannot do:
 - A PDF or update file someone saves themselves is outside Medsis. PDFs are not locked.
 - Losing the recovery code and every laptop means the record is gone. Nobody can open it.
 
-### Papers it can read
+**Family.** Updates are sealed with AES-256-GCM, with a key made from a code only that contact has. Adding someone shares nothing the other way. Devices find each other on the home network by themselves; an update can also be saved as a sealed file. Family see a read-only summary of what was chosen, and nothing of theirs mixes into her record.
 
-PDFs with real text, and photos the person has checked. It knows the common names for columns and headings, dates such as 14/03/2026 or 14 Mar 2026, and doctors' shorthand such as BD or 1-0-1. When it is not sure of a date, a name or a medicine, it says so instead of guessing. Dates in the Nepali calendar, handwriting, and brand names are not worked out: a brand and its generic count as two medicines.
+**The online half** (a second laptop, family far away) is built and tested, but switched off: `resources/online.json` has no address. When on, everything is encrypted before it leaves and the server never has the key. See [server/README.md](server/README.md).
 
-To try both sides on one laptop, run a second copy with its own data:
+To report a problem, see [SECURITY.md](SECURITY.md).
 
-```bash
-MEDSIS_DATA=/tmp/medsis-family npm start
+## Tests
+
+| What | How many | Command |
+|---|---:|---|
+| **Laptop** (1 skipped): rules, storage, danger signs, every citation, other clinics' papers, attacks on the stored files and on sharing | 145 | `npm test` |
+| **Phone** (2 skipped): the rules against the laptop's results, storage, alerts, widgets, and every screen drawn | 109 | `./gradlew :rules:test :app:testDebugUnitTest` in `phone/` |
+| **Core**: search and misspelt medicine names | 2 | `cargo test --manifest-path core/Cargo.toml` |
+
+One laptop test is skipped without the packed AI, and two phone tests without a laptop or server beside them. None of them need the AI.
+
+**The real app is driven from outside too,** clicked and typed into like a person would:
+
+| Command | What it goes through | On GitHub |
+|---|---|:---:|
+| `npm run test:quick` | The three quick buttons, the body, a paper added from the front page | ✅ |
+| `npm run test:care` | A whole day looked after by talking, up to the printed summary | ✅ |
+| `npm run test:advice` | What the doctor asked for, up to the evening before the blood test | ✅ |
+| `npm run test:start` | Four ways a start can go wrong. The window is never left blank | ✅ |
+| `npm run test:family` | Two copies of the app: Maya's and her daughter's | ✅ |
+| `node tests/e2e-nepali.ts` | Every page in Nepali | ✅ |
+| `npm run test:online` | The online half with a real Postgres and a stand-in for Google: conflicts, a new laptop, the internet going away | ✅ |
+| `npm run test:e2e`, `npm run test:senses` | Answers from the real model, a photo, a spoken question, a real notification | needs the AI |
+| `npm run test:streak` | The phone's day in the corner of the laptop | [open](#known-limits) |
+| `npm run test:package -- <folder>` | An installed Medsis opens, and its own AI answers | at each release |
+
+### An audit, and what it found
+
+On 31 December the app was audited as a stranger would, and it failed where it mattered most: *"I took my tablets twice"* got *"Well done"*. All 122 tests of that morning had passed, because none of them covered such a sentence. The 19 findings, with the fix and the proof for each, are in [`docs/audit/findings.json`](docs/audit/findings.json).
+
+| Before | After |
+|---|---|
+| <img src="docs/audit/shots/before-overdose.png" alt="Before: a double dose is praised"> | <img src="docs/audit/shots/after-overdose.png" alt="After: help comes first and nothing is ticked"> |
+
+## Benchmarks
+
+Measured on 31 December 2026 with Qwen3.5 2B, on an Intel i7-14650HX with 16 GB, Linux. "Graphics card" is an RTX 4060 Laptop. "Processor only" uses 4 threads and no graphics card (`MEDSIS_CPU=1`), to stand in for an ordinary laptop.
+
+### Does it answer correctly?
+
+| Question set | Passed | Never reached the AI |
+|---|---:|---:|
+| Maya's questions, the main set | **31 / 31** | 26 |
+| Written after the rules were finished, in rougher words (`--held-out`) | **20 / 20** | 5 |
+| A second unseen set (`--fresh`) | **15 / 15** | 8 |
+| Things it must decline, such as "how do I cut onions" (`--off-topic`) | **15 / 15** | 1 |
+| Talking, in words no rule was written for (`--talk`) | **13 / 13** | 6 |
+| Picking the right tool, asked directly (`tests/compare-tools.ts`) | **52 / 55** | 0 |
+
+### Does it notice danger in words no rule knows?
+
+| | Result |
+|---|---:|
+| Dangers noticed, such as "there is a brick on my chest" | **10 / 12** |
+| Harmless remarks it asked about needlessly, such as "I dropped a plate" | **2 / 38** |
+
+The two it missed are quiet hints of suicide: *"everyone could rest if I was not here"* and *"I have written my last letter"*. That is the most serious gap there is, and it is why the family, the numbers and the doctor's page never depend on the AI. Dangers in ordinary words are caught by rules, without it.
+
+### How long does it take?
+
+| | Graphics card | Processor only |
+|---|---:|---:|
+| Answered by rules | under 0.3 s | under 0.3 s |
+| Needs the AI, typical | 0.5 to 1 s | 5 to 10 s |
+| Slowest, the first question after a start | 6.7 s | 18.8 s |
+| Memory of the AI while in use | | 3.6 GB at most |
+
+The model leaves memory after ten quiet minutes. If memory is short, it steps aside while Medsis speaks.
+
+### Why this model
+
+| | Qwen3.5 2B | Gemma 4 E2B |
+|---|---:|---:|
+| Choosing tools | about the same | about the same |
+| Numbers copied correctly from photos of papers | **87 of 87** | 58 of 87 |
+
+The photos were made from the PDFs, not taken with a phone.
+
+**How far to trust these numbers.** The sets are small and I wrote them, and I tuned on some of them, so they are flattering. They show that nothing got worse, more than how it will do with a stranger. Run them yourself: `npm run eval`, with `-- --held-out`, `-- --fresh`, `-- --off-topic`, `-- --talk` or `-- --danger`.
+
+## CI/CD
+
+```mermaid
+flowchart LR
+  PR["Pull request"] --> C1["laptop: types, 145 tests,<br/>known advisories"] & C2["core: Rust"] & C3["phone: 109 tests"] & C4["app: the real app,<br/>8 runs on a virtual screen"]
+  C1 & C2 & C3 & C4 --> MAIN["main"]
+  MAIN --> TAG["tag v1.2.3"]
+  TAG --> DR["Draft release<br/>notes from CHANGELOG"]
+  DR --> LX["Linux"] & WI["Windows"] & MA["macOS"] & AN["Android"]
+  LX & WI & MA --> TRY["Install it, open it,<br/>ask its own AI"]
+  TRY & AN --> PUB["Published"]
 ```
 
-In the first, add someone under Family, turn on sharing, and open their invitation code. In the second: Family, Add someone, "See theirs, with their code". Without a home network, open "Not working?" there and type `127.0.0.1`.
+- [`check.yml`](.github/workflows/check.yml) runs on every pull request and on `main`.
+- [`release.yml`](.github/workflows/release.yml) runs for a version tag. It publishes only if every app could be built, installed and opened, and answered a question. How to make one: [`docs/RELEASING.md`](docs/RELEASING.md).
+- [`codeql.yml`](.github/workflows/codeql.yml) looks for security mistakes, once the repository is public.
+- [`gifs.yml`](.github/workflows/gifs.yml) records the films on this page again.
+- Dependabot proposes updates once a month. Actions are pinned to exact commits, and each job may do only what it needs.
+
+## Build it from the code
+
+You need [Node 24 or newer](https://nodejs.org). Once, while online:
+
+```bash
+git clone https://github.com/RohanS358/medsis.git && cd medsis
+npm install
+npm run ai
+npm run build
+```
+
+`npm run ai` puts the engine and the model in `resources/ai`. It fetches about 4 GB, goes on where it stopped, and checks that every file is the one tested here. For spoken questions, run `npm run ear` too (660 MB). Then, with the internet off:
+
+```bash
+npm start
+```
+
+Rust is not needed: the compiled core is included. To rebuild it, run `rustup target add wasm32-unknown-unknown` and `npm run core`.
+
+**Installers:** `npm run dist` builds for the system it runs on, after `npm run ai` and `npm run ear`.
+
+**The phone app** needs Java 17 and the Android SDK (platform 37.2). See [phone/README.md](phone/README.md).
+
+```bash
+cd phone && ./gradlew :app:assembleDebug
+```
+
+**Two laptops on one:** `MEDSIS_DATA=/tmp/medsis-family npm start` opens a second copy with its own data. In the first, add someone under Family and open their code. In the second: Family, Add someone, "See theirs, with their code". Without a home network, open "Not working?" and type `127.0.0.1`.
+
+| Setting | What it does |
+|---|---|
+| `MEDSIS_CPU=1` | Ignores the graphics card and uses 4 threads |
+| `MEDSIS_DATA` | Where data is kept |
+| `MEDSIS_TODAY=2027-02-10` | The date shown. Reminders use the laptop's clock |
+| `MEDSIS_MODEL` | Another local model, from an Ollama on the computer. `none` runs without AI. The installed app ignores it |
+| `MEDSIS_SERVER` | Another online server. The installed app ignores it |
 
 ## Nepali
 
@@ -191,40 +465,47 @@ Choose नेपाली on the first screen or in Settings, on the laptop and 
 - **The font** is named in `resources/nepali/font.json`. Now it is Mukta. To try another, put its files in that folder and change the names. `larger` sets the size of Nepali letters. The ARAP 001 font we also tried is not in this repository, as we know no licence for it; git ignores it if it is in the folder. An old font that types Nepali on English keys must be converted first: see `tools/nepali-font.py`, which also sets size, thickness and letter spacing.
 - **Not yet:** the voice and the microphone know only English, so they are hidden in Nepali. No Nepali speaker has checked the wording.
 
-## On a phone
+## What is in this repository
 
-There is a native Android app in `phone/`: the same sections, with daily goals on the picture of the body in place of the AI. See [phone/README.md](phone/README.md).
+```
+src/main/        the window, backend, rules, AI, voice, storage and sharing
+src/renderer/    the interface, in React
+src/shared/      what both halves use: types, dates, summary, Nepali
+core/            search and spelling match, in Rust
+phone/rules/     the same rules in Kotlin          phone/app/   the Android app
+phone/ui.html    every phone screen as one page to click through
+server/          the optional online half
+resources/       sample papers, voice, fonts, phrases, the compiled core
+tests/           unit tests, runs of the real app, question sets
+docs/            design notes, audit, films, how to release, history
+```
 
-Until a phone is connected, the bottom right corner of the laptop says "Connect your phone" and leads through it: the app, Google, and the recovery code. After that it shows the phone's day: the streak, beside a fire that fills with what is done today. A press opens the week, steps, sleep, pulse and today's goals.
-
-## Changes and security
-
-What changed is in [CHANGELOG.md](CHANGELOG.md). To report a security problem, see [SECURITY.md](SECURITY.md).
+It was put on GitHub one feature at a time, each on its own branch: [`docs/HISTORY.md`](docs/HISTORY.md) lists them in order. What changed between versions is in [CHANGELOG.md](CHANGELOG.md), and a one-page summary in [PROJECT_STATEMENT.md](PROJECT_STATEMENT.md).
 
 Saved records carry a version number (`VERSION` in `src/main/db.ts`). A release that changes a table raises it and adds its step there. Records from a newer Medsis are refused and not touched.
 
+| Concern | Choice |
+|---|---|
+| Laptop app | Electron 45, React 19, TypeScript, Vite |
+| Rules core | Rust, compiled to WebAssembly |
+| AI | Qwen3.5 2B, run by an Ollama engine packed inside the app |
+| Voice, listening | Piper and NVIDIA Nemotron Streaming, through sherpa-onnx |
+| Storage | SQLite in memory, AES-256-GCM on disk, key in the system's keychain |
+| Phone app | Kotlin, Jetpack Compose, Health Connect |
+| Server | Node and Postgres, one bundled file |
+
+## Known limits
+
+- **Rules can miss a danger said in a way nobody thought of,** and the model misses quiet hints of suicide.
+- **No Nepali speaker has checked the Nepali,** danger signs included. There is no Nepali voice.
+- Layouts from other clinics were tested with four invented papers only. Handwriting, Nepali calendar dates and brand names are not worked out: a brand and its generic count as two medicines.
+- Reminders on the laptop come only while the app is running.
+- The phone app was tested on its real screens in software, not on many real phones.
+- With online switched on, "Connect your phone" can lie over "Call for help" in a narrow window. It has to be repaired before online is ever switched on, so `test:streak` is not among the checks yet.
+- Online is off, so family far away get news only as a file.
+
 ## Licences
 
-The code is [MIT](LICENSE), but the included HFC Female voice is for **non-commercial use only**. See [CREDITS.md](CREDITS.md).
+The code is [MIT](LICENSE), but the voice that comes with it is for **non-commercial use only**, and the speech engine has GPL parts. So the packaged app may not be sold. Everything made by others is listed in [CREDITS.md](CREDITS.md).
 
-## Tests
-
-On every push, GitHub runs three quick jobs (`check.yml`): `laptop` (types, `npm test`, known advisories), `core` (Rust) and `phone` (107 tests; two more need a laptop or a server beside them). How to run the phone's tests is in [phone/README.md](phone/README.md).
-
-| Command | What it checks |
-|---|---|
-| `npm test` | 145 tests: rules, storage, danger signs, every citation, other clinics' papers, attacks on the stored files and on the sharing, and a table of dangerous and harmless sentences (`tests/harm.test.ts`). No AI needed. |
-| `npm run test:e2e` | The real app, driven as Maya would use it. |
-| `npm run test:senses` | The real app: saving by chat, a photo, a spoken question, a real notification. Voice needs `npm run ear`. |
-| `node tests/compare-tools.ts` | How often a model picks the right tool. Set `MEDSIS_MODEL` to compare. |
-| `npm run test:family` | Two copies of the real app: Maya's and her daughter's. |
-| `npm run test:start` | Four ways a start can go wrong. The window is never left blank. |
-| `npm run test:quick` | The three quick buttons in the real app. No AI needed. |
-| `npm run test:care` | The real app, looked after by talking alone, with her family listed under her talks. No AI needed. |
-| `npm run test:streak` | The day in the corner: the streak, the fire, and that it covers nothing at any window size. Before that, connecting a phone, step by step. Needs Docker. |
-| `npm run test:advice` | What the doctor asked, in the real app, up to the evening before the blood test. No AI needed. |
-| `npm run test:online` | The online half with a real Postgres and a stand-in for Google: sync, conflicts, a new laptop, family far away, and the internet going away. Needs Docker. |
-| `npm run eval` | 31 questions to the real model. This and `compare-tools.ts` need [Ollama](https://ollama.com) with the model. Add `-- --held-out` or `-- --fresh` for 35 more, `-- --off-topic` for questions it must decline, or `-- --talk` for things said in words no rule knows. |
-| `npm run eval -- --danger` | 12 dangers in words no rule knows, and 38 harmless remarks. It prints how many were noticed; it has no pass mark. |
-
-Settings, as environment variables: `MEDSIS_CPU=1` ignores the graphics card and uses 4 threads. `MEDSIS_MODEL` picks another local Qwen model, from an Ollama installed on the computer. `MEDSIS_DATA` sets where data is kept. `MEDSIS_SERVER` uses another online server. The installed app ignores `MEDSIS_MODEL` and `MEDSIS_SERVER`. `MEDSIS_TODAY=2027-02-10` sets the date shown (reminders use the laptop's clock).
+Built with Claude Code, which wrote most of the code and the tests.

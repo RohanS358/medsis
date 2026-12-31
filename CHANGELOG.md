@@ -21,6 +21,7 @@ The first version on GitHub.
 - Updates from a laptop carry what the summary needs, in the shape and with the limits the phone uses.
 - "Above range" and "down from 8.1", instead of "Higher" and "was 8.1".
 - A busy day in the calendar is shown whole.
+- The printed summary carries its own font, so it stays on one page on every computer.
 
 ### Security and upkeep
 - Family updates are limited to 5 MB, and papers to 30 MB before they are read.
