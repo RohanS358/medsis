@@ -19,6 +19,8 @@ const SYNCED: Record<string, { id: string[]; cols: string[]; when?: (p: string) 
 const Q = { cols: ['text', 'why', 'ref', 'answer', 'done', 'hidden', 'edited'], id: (p: string) => `json_array(coalesce(${p}key, ${p}id))`, touched: (p: string) => `(${p}key IS NULL OR ${p}edited OR ${p}done OR ${p}hidden OR ${p}answer <> '')` }
 
 const ABOUT = 'medsis-db-v1'
+/** Which shape the tables have. Records from before this number existed count as 1. To change a table: raise it, and add a step at the end of `prepare`. */
+export const VERSION = 1
 /** The records live in memory, and on disk only as one locked file. Until `attach`, nothing is written anywhere. */
 export function openDb() {
   const db = new DatabaseSync(':memory:')
@@ -33,7 +35,10 @@ export function openDb() {
   /** At the end of this turn, so ten changes are one write. If the disk is full it goes on trying. */
   const later = () => { timer ??= setImmediate(() => { try { flush() } catch (e) { console.error('saving:', (e as Error).message); timer = setTimeout(() => { timer = undefined; later() }, 5000) } }) }
   const idOf = (t: string, p: string) => t === 'questions' ? Q.id(p) : `json_array(${SYNCED[t].id.map(c => t === 'strips' ? `lower(${p}${c})` : p + c).join(', ')})`
+  /** Makes what is missing and brings older records up to date. Newer ones are refused before anything is touched. */
   function prepare() {
+  const from = (db.prepare('PRAGMA user_version').get() as { user_version: number }).user_version
+  if (from > VERSION) throw new Error('These records were saved by a newer Medsis. Please install the newest one. Your records are safe, and nothing was changed')
   db.exec(`
     PRAGMA foreign_keys = ON;
     CREATE TABLE IF NOT EXISTS history (id INTEGER PRIMARY KEY, category TEXT NOT NULL, data TEXT NOT NULL, from_paper TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
@@ -61,6 +66,8 @@ export function openDb() {
   const differs = (cols: string[]) => cols.length ? `(${cols.map(c => `OLD.${c} IS NOT NEW.${c}`).join(' OR ')})` : '0'
   for (const [t, s] of Object.entries(SYNCED)) { const w = s.when ?? (() => '1'); db.exec(trigger(t, 'INSERT', 'NEW.', w('NEW.')) + trigger(t, 'UPDATE', 'NEW.', `${w('NEW.')} AND ${differs(s.cols)}`) + trigger(t, 'DELETE', 'OLD.', w('OLD.'))) }
   db.exec(trigger('questions', 'INSERT', 'NEW.', 'NEW.key IS NULL') + trigger('questions', 'UPDATE', 'NEW.', `(${Q.touched('NEW.')} OR ${Q.touched('OLD.')}) AND ${differs(Q.cols.filter(c => c !== 'why' && c !== 'ref'))}`) + trigger('questions', 'DELETE', 'OLD.', 'OLD.key IS NULL'))
+  // Steps for records from an older Medsis go here, in order, and stay: if (from < 2) db.exec('ALTER TABLE ...')
+  db.exec(`PRAGMA user_version = ${VERSION}`)
   }
   prepare()
   const all = (sql: string, ...a: any[]) => db.prepare(sql).all(...a) as Row[]
@@ -152,11 +159,11 @@ export function openDb() {
     questions: (): Question[] => all(`SELECT * FROM questions WHERE hidden = 0 ORDER BY done, key LIKE 'h:%' DESC, key IS NULL DESC, rank, id`).map(r => ({ id: r.id, key: r.key ?? undefined, text: r.text, why: r.why, ref: r.ref && JSON.parse(r.ref), answer: r.answer, done: !!r.done, source: r.key ? 'suggested' : 'you' })),
     /** Keep suggested questions in step with the papers and history, without touching ones she edited, answered or removed. */
     syncQuestions(wanted: { key: string; text: string; why: string; ref: Ref | null }[]) {
-      db.exec('BEGIN')
-      for (const [i, q] of wanted.entries()) run(`INSERT INTO questions (id, key, text, why, ref, rank) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(key) DO UPDATE SET text = CASE WHEN edited THEN text ELSE excluded.text END, why = excluded.why, ref = excluded.ref, rank = excluded.rank WHERE why IS NOT excluded.why OR ref IS NOT excluded.ref OR rank <> excluded.rank OR (NOT edited AND text <> excluded.text)`, newId(), q.key, q.text, q.why, q.ref ? JSON.stringify(q.ref) : null, i)
-      const keys = new Set(wanted.map(q => q.key))
-      for (const r of all(`SELECT id, key FROM questions WHERE key IS NOT NULL AND answer = '' AND edited = 0 AND done = 0 AND hidden = 0`)) if (!keys.has(r.key)) run('DELETE FROM questions WHERE id = ?', r.id)
-      db.exec('COMMIT')
+      inOne(() => {
+        for (const [i, q] of wanted.entries()) run(`INSERT INTO questions (id, key, text, why, ref, rank) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(key) DO UPDATE SET text = CASE WHEN edited THEN text ELSE excluded.text END, why = excluded.why, ref = excluded.ref, rank = excluded.rank WHERE why IS NOT excluded.why OR ref IS NOT excluded.ref OR rank <> excluded.rank OR (NOT edited AND text <> excluded.text)`, newId(), q.key, q.text, q.why, q.ref ? JSON.stringify(q.ref) : null, i)
+        const keys = new Set(wanted.map(q => q.key))
+        for (const r of all(`SELECT id, key FROM questions WHERE key IS NOT NULL AND answer = '' AND edited = 0 AND done = 0 AND hidden = 0`)) if (!keys.has(r.key)) run('DELETE FROM questions WHERE id = ?', r.id)
+      })
     },
     addQuestion: (text: string, why: string, ref: Ref | null) => { run('INSERT INTO questions (id, text, why, ref) VALUES (?, ?, ?, ?)', newId(), text, why, ref ? JSON.stringify(ref) : null) },
     updateQuestion(id: number, c: { text?: string; answer?: string; done?: boolean }) {

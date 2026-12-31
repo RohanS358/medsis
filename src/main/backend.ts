@@ -120,6 +120,9 @@ export async function createBackend(o: Setup) {
     if (isPatient() && db.setting('sharing', false)) await share(true).catch(e => console.error('sharing:', e.message))
   }
 
+  /** After her password. If the records can't be opened she stays outside: inside, she would write things down that are never saved. */
+  const openOrLock = async () => { try { await openRecords() } catch (e) { account.signOut(); throw e } }
+
   function world(): World {
     const entries = db.entries(), record = buildRecord(docs), today = o.today()
     return { docs, record, entries, core, today, advice: readAdvice(record, docs, today, db.answers()), now: clock(), facts: buildFacts(record, docs, entries, today), me: { name: account.state().name, mood: db.answers().get(`feel:${clock().slice(0, 10)}`)?.answer ?? '', settings: settings(), taken: db.taken(clock().slice(0, 10)), contacts: db.contacts(), episodes: db.episodes(), own: db.reminders() } }
@@ -570,7 +573,7 @@ export async function createBackend(o: Setup) {
       o.comeBack?.()
       if (account.state().state === 'new') { arriving = p; return { next: p.wrapped ? 'restore' : 'new', name: p.name } }
       if (!c || c.user !== p.user || clash(p)) throw new Error('This is not the Google account that belongs to this Medsis')
-      account.enter(); account.saveCloud({ token: p.token }); warmUp(); void online.sync()
+      account.enter(); await openOrLock(); account.saveCloud({ token: p.token }); warmUp(); void online.sync()
       return { next: 'open', name: account.state().name }
     },
     cancelGoogle() { online.cancel() },
@@ -597,10 +600,10 @@ export async function createBackend(o: Setup) {
     async unlinkGoogle() { await online.ask('POST', '/logout').catch(() => {}); account.saveCloud({ token: null }) },
     async signOutOthers(secret) { await account.check(String(secret)); await online.ask('POST', '/others') },
     async deleteOnline(secret) { await account.check(String(secret)); await online.ask('DELETE', '/me'); account.saveCloud(null); db.stopSync(); left.clear(); holds.clear() },
-    async signIn(password) { const code = await account.signIn(password); await openRecords(); warmUp(); return code ? newCode(code) : '' },
+    async signIn(password) { const code = await account.signIn(password); await openOrLock(); warmUp(); return code ? newCode(code) : '' },
     autoLock: minutes => account.autoLock(minutes),
     signOut() { busy?.abort(); account.signOut() },
-    async resetPassword(recovery, password) { const code = await account.reset(recovery, password); await openRecords(); return newCode(code) },
+    async resetPassword(recovery, password) { const code = await account.reset(recovery, password); await openOrLock(); return newCode(code) },
     rename: name => { account.rename(name); db.mark('account', '[]') }, changePassword: (old, next) => account.change(old, next), newRecovery: async password => newCode(await account.newRecovery(password)),
     saveContact(c) {
       const name = text(c.name, 60)
