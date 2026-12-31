@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import type { Account } from '../shared/types.ts'
 import { lock, unlock, writeSafely, type Keychain } from './vault.ts'
 
-interface Stored { name: string; role: Account['role']; password?: string; recovery: string; stay?: boolean; /** The key to everything on this disk, in a box for each way in. */ keys?: { os?: string; password?: string; recovery?: string }; /** The linked Google account, locked with that key. */ online?: string; /** Before the disk was locked, it was kept open. */ cloud?: Cloud; lock?: number; wrong?: number; waitUntil?: number }
+interface Stored { name: string; role: Account['role'] | 'family'; /* 'family' only from an older Medsis: now an account like any other */ password?: string; recovery: string; stay?: boolean; /** The key to everything on this disk, in a box for each way in. */ keys?: { os?: string; password?: string; recovery?: string }; /** The linked Google account, locked with that key. */ online?: string; /** Before the disk was locked, it was kept open. */ cloud?: Cloud; lock?: number; wrong?: number; waitUntil?: number }
 /** The linked Google account. `key` encrypts what is sent; `wrapped` is that key, closed with her recovery code. No token: signed out, but changes still wait here. */
 export interface Cloud { user: string; email: string; token: string | null; key: string; wrapped: string; unsent?: 'first' | 'again' }
 const ALPHABET = 'ABCDEFGHJKMNPQRSTVWXYZ23456789' // no 0/O, 1/I/L, U
@@ -51,11 +51,10 @@ export async function openAccount(file: string, now = Date.now, keychain: Keycha
   const setPassword = async (p: string) => { const secret = String(p), password = await seal(secret), box = await boxFor(secret); kept = { ...kept!, password, keys: { ...kept!.keys, password: box } } }
   const setRecovery = async (code: string) => { const secret = plainCode(code), recovery = await seal(secret), box = await boxFor(secret); kept = { ...kept!, recovery, keys: { ...kept!.keys, recovery: box } } }
   return {
-    state: (): Account => ({ id: '', state: !kept ? 'new' : open ? 'open' : 'locked', name: kept?.name ?? '', role: kept?.role ?? 'maya', password: !!kept?.password, keeps: !!keychain, lock: kept?.lock ?? null }),
+    state: (): Account => ({ id: '', state: !kept ? 'new' : open ? 'open' : 'locked', name: kept?.name ?? '', role: kept?.role === 'maya' ? 'maya' : 'patient', password: !!kept?.password, keeps: !!keychain, lock: kept?.lock ?? null }),
     /** The key to the disk, once something has opened it. */
     key: () => key,
     isOpen: () => open,
-    role: () => kept?.role ?? null,
     /** Returns the recovery code, shown once. */
     async create(name: string, password: string | null, role: Stored['role'], known?: string): Promise<string> {
       if (kept) throw new Error('There is already an account on this laptop')
@@ -63,7 +62,7 @@ export async function openAccount(file: string, now = Date.now, keychain: Keycha
       if (password !== null) strong(password)
       const recovery = known ?? readable(16)
       key = randomBytes(32); cloud = undefined
-      kept = { name: String(name).trim().slice(0, 60), role: role === 'family' || role === 'patient' ? role : 'maya', recovery: '' }
+      kept = { name: String(name).trim().slice(0, 60), role: role === 'maya' ? 'maya' : 'patient', recovery: '' }
       try { if (password !== null) await setPassword(password); await setRecovery(recovery); await toKeychain(); enter() } catch (e) { kept = null; key = null; throw e }
       return recovery
     },

@@ -77,7 +77,7 @@ Medsis also comes to Maya, instead of waiting to be asked. It shows one short no
 | **Meds** | What to take, with a picture for when. Where two papers disagree, that tablet says so: which one to go by, why, and whether the doctor has been asked. It closes once she ticks the question, or a newer paper settles the dose. **Old strips**: she types what is printed on each one and it goes on a pile: keep, ask the pharmacist, take back. **Reminders**: her tablet times and her own reminders. |
 | **Health** | **Summary**: everything a doctor asks about on one sheet to print or save, with her questions and what happened lately. **Numbers**: four charts beside the doctor's own words, and readings she adds. **Papers**: what to do and what it found, for each one. She can add a PDF, or a **photo**: the AI copies the print, she compares, and only then does it count. **About me**: what she tells it, compared with her papers, and how she felt this week. |
 | **Calendar** | The next visit, what to do before it, and what is due later. |
-| **Family** | Who helps, and what each one sees. Their own copy of Medsis shows warnings and missed tablets, and notifies them. |
+| **Family** | Who sees hers, and what each one sees. Whose she sees: anyone who gave her their code opens as a read-only summary. A warning of theirs is brought up on Today, after her own. Nothing of theirs is mixed into her record, answers or reminders. |
 
 Pop-ups come for tablets (with one gentle repeat within the hour, never later), visits, checks that are due, a daily "How are you today?" and the small question. They never name a medicine, and check-ins can be turned off.
 
@@ -134,9 +134,9 @@ The model can only make Medsis ask "Is it chest pain?". Nothing is urgent until 
 
 ## Sign-in and family
 
-The password is asked once. After that Medsis opens by itself, also after a restart, until she presses Lock or has set it to lock by itself. One person uses Medsis on each laptop. They can change their name and password, lock by themselves after a while, or delete everything of theirs, under Settings; after that the next person can start. Only the sample gets the ten sample papers.
+The password is asked once. After that Medsis opens by itself, also after a restart, until she presses Lock or has set it to lock by itself. One person uses Medsis on each laptop. They can change their name and password, lock by themselves after a while, or delete everything of theirs, under Settings; after that the next person can start. Everyone gets the same app; only the sample starts with papers. An account from an older Medsis that "looked after someone" opens as any other, with everything in it.
 
-Updates to family are sealed with AES-256-GCM, using a code only that contact has. They travel over the home Wi-Fi while both are on, as a file Maya sends herself, or over the internet if both link Google. Family can answer a warning or a message with one of three fixed replies.
+Updates to family are sealed with AES-256-GCM, using a code only that contact has. Adding someone shares nothing the other way: each decides for themselves. Updates travel over the home Wi-Fi while both are on, where the devices find each other by themselves, as a file Maya sends herself, or over the internet if both link Google. Family can answer a warning or a message with one of three fixed replies.
 
 ### Going online (switched off)
 
@@ -179,7 +179,7 @@ To try both sides on one laptop, run a second copy with its own data:
 MEDSIS_DATA=/tmp/medsis-family npm start
 ```
 
-Choose "I look after someone", and use the code from Family, with the address `127.0.0.1`.
+In the first, add someone under Family, turn on sharing, and open their invitation code. In the second: Family, Add someone, "See theirs, with their code". Without a home network, open "Not working?" there and type `127.0.0.1`.
 
 ## Nepali
 
@@ -209,11 +209,11 @@ The code is [MIT](LICENSE), but the included HFC Female voice is for **non-comme
 
 ## Tests
 
-On every push, GitHub runs three quick jobs (`check.yml`): `laptop` (types, `npm test`, known advisories), `core` (Rust) and `phone` (96 tests; two more need a laptop or a server beside them). How to run the phone's tests is in [phone/README.md](phone/README.md).
+On every push, GitHub runs three quick jobs (`check.yml`): `laptop` (types, `npm test`, known advisories), `core` (Rust) and `phone` (107 tests; two more need a laptop or a server beside them). How to run the phone's tests is in [phone/README.md](phone/README.md).
 
 | Command | What it checks |
 |---|---|
-| `npm test` | 137 tests: rules, storage, danger signs, every citation, other clinics' papers, attacks on the stored files and on the sharing, and a table of dangerous and harmless sentences (`tests/harm.test.ts`). No AI needed. |
+| `npm test` | 145 tests: rules, storage, danger signs, every citation, other clinics' papers, attacks on the stored files and on the sharing, and a table of dangerous and harmless sentences (`tests/harm.test.ts`). No AI needed. |
 | `npm run test:e2e` | The real app, driven as Maya would use it. |
 | `npm run test:senses` | The real app: saving by chat, a photo, a spoken question, a real notification. Voice needs `npm run ear`. |
 | `node tests/compare-tools.ts` | How often a model picks the right tool. Set `MEDSIS_MODEL` to compare. |

@@ -13,6 +13,10 @@ The newest first. Versions follow [semantic versioning](https://semver.org).
 - Why two papers give different doses is answered without the AI.
 
 ### Changed
+- One kind of account. Nobody is asked who it is for: everyone gets the whole app, and older "I look after someone" accounts open in it with nothing lost.
+- Family is one list: who sees yours, and whose you see. Theirs opens as a summary, in the look of your own, and an urgent warning of theirs is one card on Today.
+- Laptops and phones find each other on the home Wi-Fi. An address is only typed when that fails.
+- Updates from a laptop carry what the summary needs, in the shape and with the limits the phone uses.
 - "Above range" and "down from 8.1", instead of "Higher" and "was 8.1".
 - A busy day in the calendar is shown whole.
 

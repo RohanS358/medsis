@@ -8,9 +8,11 @@
 import { createCipheriv, createDecipheriv, hkdfSync, randomBytes } from 'node:crypto'
 import { createServer, type IncomingMessage, type Server } from 'node:http'
 import { networkInterfaces } from 'node:os'
-import type { Alert, Contact, Overview, Update } from '../shared/types.ts'
-import { daysBetween, sign } from '../shared/dates.ts'
+import { connect } from 'node:net'
+import type { About, Alert, Contact, Overview, Shares, Update } from '../shared/types.ts'
+import { daysBetween, human, sign } from '../shared/dates.ts'
 import { isQuiet, story } from '../shared/episodes.ts'
+import { mark, shown, summary } from '../shared/summary.ts'
 import { plainCode } from './account.ts'
 
 const derive = (code: string, use: string) => Buffer.from(hkdfSync('sha256', plainCode(code), 'medsis-family-v1', use, 32))
@@ -41,16 +43,39 @@ export function openUpdate<T = Update>(b: Buffer, code: string, use: Use = 'key'
 /** Words written to Maya, turned round so her daughter doesn't think they are about herself. */
 export const aboutHer = (t: string, name: string) => t.replace(/\bYour\b/g, `${name}'s`).replace(/\bYou\b/g, name).replace(/\byour\b/g, 'their').replace(/\byou\b/g, 'they').replace(/\bI can't judge that\./, 'Medsis can\'t judge that.')
 
+/** The same limits as `cut` on the phone: nothing that was not chosen for this person. */
+export function cutAbout(a: About, s: Shares): About {
+  const doctor = s.visits && s.history
+  return {
+    sex: s.results || s.history ? a.sex : '', mood: s.history ? a.mood : '', resting: s.history && a.resting, steps: s.history ? a.steps : null,
+    done: s.reminders ? a.done : 0, of: s.reminders ? a.of : 0, streak: s.reminders ? a.streak : 0,
+    organs: !s.results ? [] : s.reminders ? a.organs : a.organs.map(o => ({ ...o, done: 0, of: 0, care: 0 })), conditions: s.history ? a.conditions : [],
+    said: doctor ? a.said : [], saidBy: doctor ? a.saidBy : '', papers: s.visits && s.results ? a.papers : [], looks: s.medicines ? a.looks : {},
+  }
+}
+function aboutOf(o: Overview): About {
+  const r = summary(o), p = o.progress
+  return {
+    sex: r.sex, mood: o.moods.at(-1)?.mood ?? '', resting: p.resting, done: p.done, of: p.goals.length, streak: p.streak, steps: p.steps ?? null,
+    organs: r.spots.map(x => { const m = x.series && mark(x.series); return { id: x.id, label: x.label, value: x.value, more: x.more, mark: m?.is ?? null, critical: !!m?.critical, number: x.series ? shown(x.series.points.at(-1)!) : '', unit: x.series?.unit ?? '', done: 0, of: 0, care: 0 } }),
+    conditions: r.conditions.map(f => ({ text: f.text, more: f.more ?? '' })), said: r.assessment?.facts.map(f => f.text) ?? [], saidBy: r.assessment?.by ?? '',
+    papers: o.docs.filter(d => d.personal).toReversed().map(d => ({ text: d.title, more: [d.date && human(d.date), d.author || d.org].filter(Boolean).join(', ') })), looks: {},
+  }
+}
+
 /** What one contact may see, by Maya's choice. `replies` are what this contact said back, by item. */
 export function buildUpdate(o: Overview, c: Contact, name: string, at: string, replies: Map<string, string>, missed: string[]): Update {
   const s = c.shares, none: never[] = [], cut = (a: Alert) => ({ level: a.level, title: aboutHer(a.title, name), body: aboutHer(a.body, name) })
+  const old = new Set(o.history.filter(e => e.category === 'reading' && !!e.data.when && e.data.when < at.slice(0, 10)).map(e => e.id))
   const recent = o.episodes.filter(e => (e.urgent ? s.warnings : s.history) && daysBetween(e.at.slice(0, 10), at.slice(0, 10)) < 14), told = new Set(recent.filter(e => e.urgent).map(e => e.entryId))
   return {
     from: name, at, shares: s,
     episodes: recent.toReversed().map(e => ({ id: e.id, what: e.what, urgent: e.urgent, said: e.said, at: e.at, over: e.over, quiet: isQuiet(e, at), mistake: !!e.answers.mistake, story: story(e), reply: replies.get(`e${e.id}`) ?? '' })),
     notes: o.notes.filter(n => n.contactId === c.id && daysBetween(n.at.slice(0, 10), at.slice(0, 10)) < 14).toReversed().map(n => ({ id: n.id, text: n.text, at: n.at, reply: replies.get(`n${n.id}`) ?? '' })),
     // A danger sign is told once, as itself, not a second time as something to check.
-    alerts: s.warnings ? o.alerts.filter(a => a.level !== 'note' && !a.refs.some(r => r.kind === 'you' && told.has(r.entryId))).map(cut) : none,
+    // A number she measured is urgent on that day only, the same as on her own screen. Later it is something to check, or it would alarm them every day.
+    alerts: s.warnings ? o.alerts.filter(a => a.level !== 'note' && !a.refs.some(r => r.kind === 'you' && told.has(r.entryId)))
+      .map(a => cut(a.level === 'urgent' && a.refs.some(r => r.kind === 'you' && old.has(r.entryId)) ? { ...a, level: 'check' } : a)) : none,
     disagreements: s.medicines ? o.disagreements.filter(d => !d.question?.done).map(d => ({ title: d.title, settled: aboutHer(d.settled, name) })) : none,
     medicines: s.medicines ? o.medicines.map(m => ({ name: m.name, status: m.status, mg: m.mg, how: m.how, purpose: m.purpose, since: m.since })) : none,
     allergies: s.medicines ? o.allergies : none,
@@ -61,12 +86,17 @@ export function buildUpdate(o: Overview, c: Contact, name: string, at: string, r
     // Questions mention medicines, results and her own notes, so they go only to someone who may see all of those.
     questions: s.visits && s.medicines && s.results && s.history ? o.questions.filter(q => !q.done).map(q => q.text) : none,
     history: s.history ? o.history.map(e => ({ category: e.category, data: e.data })) : none,
+    about: cutAbout(aboutOf(o), s),
   }
 }
 
 /** Only addresses inside a home network. Health information is never fetched from, or offered to, the internet. */
 export const isHome = (ip: string) => /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|127\.)/.test(ip.replace(/^::ffff:/, ''))
-export const homeAddress = () => Object.entries(networkInterfaces()).filter(([n]) => !/^(docker|br-|veth|virbr|vmnet|tun|tap)/.test(n)).flatMap(([, x]) => x ?? []).find(x => x.family === 'IPv4' && !x.internal && isHome(x.address) && !x.address.startsWith('169.254'))?.address ?? null
+/** Not the ones that only lead to programs on this computer. */
+const INSIDE = /^(docker|br-|veth|virbr|vmnet|tun|tap)|vethernet|virtualbox|vmware/i
+export const homeAddresses = () => Object.entries(networkInterfaces()).filter(([n]) => !INSIDE.test(n)).flatMap(([, x]) => x ?? [])
+  .filter(x => x.family === 'IPv4' && !x.internal && isHome(x.address) && !x.address.startsWith('169.254')).map(x => x.address)
+export const homeAddress = () => homeAddresses()[0] ?? null
 
 /** What the family can say back with one tap. Fixed words, so nothing else can be put on her screen. */
 export const REPLIES = ['I am calling you now', 'I am coming to you', 'I have seen it']
@@ -105,10 +135,10 @@ const homeUrl = (address: string) => {
   if (!m || !isHome(m[1])) throw new Error('That is not an address on a home network. It looks like 192.168.1.20')
   return `http://${m[1]}:${m[2] ?? PORT}`
 }
-const away = () => { throw new Error('I can\'t reach the other laptop. Is it on, with Medsis open, on the same Wi-Fi?') }
+const away = () => { throw new Error('I can\'t reach them. Is their Medsis open, on the same Wi-Fi?') }
 export async function sendReply(address: string, code: string, reply: { item: string; words: string }): Promise<void> {
   const res = await fetch(`${homeUrl(address)}/reply/${addressee(code)}`, { method: 'POST', body: new Uint8Array(sealUpdate(reply, code, 'reply')), signal: AbortSignal.timeout(5000), redirect: 'error' }).catch(away)
-  if (!res.ok) throw new Error('The other laptop did not take the reply. Please call instead.')
+  if (!res.ok) throw new Error('Their Medsis did not take the reply. Please call instead.')
 }
 /** Tells her Medsis that this update was opened and kept here. If it gets lost, the next one is confirmed instead. */
 export async function sendSeen(address: string, code: string, version: string): Promise<void> {
@@ -116,7 +146,7 @@ export async function sendSeen(address: string, code: string, version: string): 
 }
 export async function fetchUpdate(address: string, code: string): Promise<Update> {
   const res = await fetch(`${homeUrl(address)}/update/${addressee(code)}`, { signal: AbortSignal.timeout(5000), redirect: 'error' }).catch(away)
-  if (!res.ok) throw new Error('The other laptop did not recognise this code. Sharing may have been turned off.')
+  if (!res.ok) throw new Error('Their Medsis did not recognise this code. Sharing may have been turned off.')
   return openUpdate(await atMost(res, MAX_UPDATE), code)
 }
 /** Whoever answers may send without end, so it is counted while it arrives. */
@@ -125,4 +155,25 @@ async function atMost(res: Response, most: number): Promise<Buffer> {
   let n = 0
   for await (const part of res.body ?? []) { n += part.length; if (n > most) throw new Error('This is not a Medsis update'); all.push(part) }
   return Buffer.concat(all)
+}
+
+const answers = (host: string, port: number) => new Promise<boolean>(ok => {
+  const s = connect({ host, port, timeout: 700 }), end = (yes: boolean) => { s.destroy(); ok(yes) }
+  s.once('connect', () => end(true)).once('timeout', () => end(false)).once('error', () => end(false))
+})
+/** Where they were last time, and otherwise everyone in this home, as on the phone: nobody has to type an address, also when the router gives out new ones. */
+export async function find(code: string, last: string, everyone: boolean, mine = homeAddresses(), port = PORT): Promise<{ address: string; update: Update }> {
+  let why = new Error('They are not on this Wi-Fi now'), got: { address: string; update: Update } | null = null
+  if (last) try { return { address: last, update: await fetchUpdate(last, code) } } catch (e) { why = e as Error }
+  const nets = [...new Set(mine.filter(isHome).map(ip => ip.slice(0, ip.lastIndexOf('.'))))].slice(0, 3), until = Date.now() + 15000
+  const hosts = everyone ? nets.flatMap(n => Array.from({ length: 254 }, (_, i) => `${n}.${i + 1}`)) : []
+  const look = async () => {
+    for (let h; !got && Date.now() < until && (h = hosts.shift());) if (await answers(h, port)) {
+      const address = port === PORT ? h : `${h}:${port}`, update = await fetchUpdate(address, code).catch(() => null)
+      if (update) got ??= { address, update }
+    }
+  }
+  await Promise.all(Array.from({ length: 48 }, look))
+  if (!got) throw why
+  return got as { address: string; update: Update }
 }

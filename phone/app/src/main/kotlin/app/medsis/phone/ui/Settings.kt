@@ -40,7 +40,7 @@ import app.medsis.rules.tr
     Panel {
         val o = sh.online
         Head(if (o == null) "Nothing goes over the internet" else "Online, if you want it")
-        if (o == null) Small(if (sh.m.family) "Everything stays on this phone. News comes over the home Wi-Fi." else "Everything stays on this phone. Family you added get their part over your home Wi-Fi.")
+        if (o == null) Small("Everything stays on this phone. Family you added get their part over your home Wi-Fi.")
         else {
             val state by o.state.collectAsState()
             if (now.linked) RowLine(when (state) { "synced" -> "Everything is saved online too"; "offline" -> "No internet now. I will catch up later."; "full" -> "The online copy is full. Everything is still safe here."; else -> "Saving online…" }, now.email, Icons.cloud)
@@ -54,7 +54,7 @@ import app.medsis.rules.tr
             }
         }
     }
-    if (!sh.m.family) Panel {
+    Panel {
         Head("Looking after you")
         val r = now.reminding
         Switched("Remind me of my tablets", r.tablets) { v -> sh.m.remind { it.copy(tablets = v) } }; Switched("Visits and checks", r.visits) { v -> sh.m.remind { it.copy(visits = v) } }

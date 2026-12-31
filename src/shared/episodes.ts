@@ -1,5 +1,5 @@
 /** What followed when she said something is wrong: which small question comes next, when to look in again, and how it reads to a doctor. Rules only. */
-import type { CareQuestion, Episode } from './types.ts'
+import type { CareQuestion, Episode, Update } from './types.ts'
 import { placeIn, placeWords } from './places.ts'
 import { addDays, clock12, daysBetween, human } from './dates.ts'
 
@@ -31,6 +31,13 @@ export function nextCheck(e: Pick<Episode, 'urgent' | 'checks'>, now: string): s
 }
 /** She was asked and has not answered for a while. */
 export const isQuiet = (e: Episode, now: string) => e.urgent && !e.over && !!e.checkAt && minutesBetween(e.checkAt, now) >= 5
+
+/** What someone who shares with her needs help with now: not over, not taken back, and nobody has answered. Newest first. */
+export const dangers = (u: Update | null) => (u?.episodes ?? []).filter(e => e.urgent && !e.over && !e.mistake && !e.reply)
+/** Red on their entry: a danger sign that is still open, or an urgent warning. */
+export const needsHelp = (u: Update | null) => dangers(u).length > 0 || !!u?.alerts.some(a => a.level === 'urgent')
+/** One warning of theirs on one day. Once she has read it in their summary, it is not brought up again that day. */
+export const alertKey = (person: number, title: string, day: string) => `kin:${person}:alert:${title}:${day}`
 
 /** One episode as a doctor would want it: her taps in a fixed order, nothing added. */
 export function story(e: Episode): string {

@@ -93,7 +93,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     }
     override fun onPause() { open = false; left = SystemClock.elapsedRealtime(); sensors.unregisterListener(this); super.onPause() }
     private fun listen() { if (counter != null && counts()) sensors.registerListener(this, counter, SensorManager.SENSOR_DELAY_UI) }
-    override fun onSensorChanged(e: SensorEvent) { medsis?.takeIf { !it.fresh && !it.family }?.steps(e.values[0].toLong()) }
+    override fun onSensorChanged(e: SensorEvent) { medsis?.takeIf { !it.fresh }?.steps(e.values[0].toLong()) }
     override fun onAccuracyChanged(s: Sensor?, n: Int) {}
     private fun say(t: String) = Toast.makeText(this, tr(t), Toast.LENGTH_LONG).show()
 
@@ -101,7 +101,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     @Composable private fun App(m: Medsis) {
         val scope = rememberCoroutineScope()
         var busy by remember { mutableStateOf(false) }
-        var sheet by rememberSaveable { mutableStateOf("") } // "organ:HEART", "list", "unwell", "help", "talk", "trouble:5", "source", "restore", "look:Metformin", "day:2026-12-29", "theirs:0:HEART"
+        var sheet by rememberSaveable { mutableStateOf("") } // "organ:HEART", "list", "unwell", "help", "talk", "trouble:5", "source", "restore", "look:Metformin", "day:2026-12-29", "theirs:<Seal.addressee>:HEART"
         var refs by remember { mutableStateOf(listOf<Ref>()) }
         val run: (suspend () -> Unit) -> Unit = { f -> scope.launch { try { f() } catch (e: java.io.IOException) { say(e.message ?: "There is no internet now") } } }
         var asked by remember { mutableIntStateOf(0) }
@@ -112,7 +112,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         val upload = { if (!busy) pick.launch(arrayOf("application/pdf")) }
 
         if (locked) return Locked(m.now.name)
-        if (m.fresh) { if (sheet != "restore") return Welcome(busy, Home.online?.let { o -> { run { busy = true; try { sheet = o.link().let { if (it == "restore") it else "" }; if (sheet.isEmpty()) say("There is no Medsis record in this Google account yet") } finally { busy = false } } } }, { m.look { it.copy(lang = if (it.lang == "ne") "en" else "ne") } }) { name, role -> scope.launch { busy = true; try { withContext(Dispatchers.IO) { m.start(name, role == "maya", role) } } finally { busy = false } } } }
+        if (m.fresh) { if (sheet != "restore") return Welcome(busy, Home.online?.let { o -> { run { busy = true; try { sheet = o.link().let { if (it == "restore") it else "" }; if (sheet.isEmpty()) say("There is no Medsis record in this Google account yet") } finally { busy = false } } } }, { m.look { it.copy(lang = if (it.lang == "ne") "en" else "ne") } }) { name, samples -> scope.launch { busy = true; try { withContext(Dispatchers.IO) { m.start(name, samples) } } finally { busy = false } } } }
 
         // Once, right after the first start: agree or not. After that only Settings has them.
         var look by remember { mutableIntStateOf(0) }
@@ -129,9 +129,9 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         } }
         if (!m.now.local.offered) return AllowPage(may, {
             m.look { it.copy(offered = true) }
-            val want = buildList { if (!m.family && counter != null && !counts()) add(Manifest.permission.ACTIVITY_RECOGNITION); if (Build.VERSION.SDK_INT >= 33 && !has(Manifest.permission.POST_NOTIFICATIONS)) add(Manifest.permission.POST_NOTIFICATIONS) }
+            val want = buildList { if (counter != null && !counts()) add(Manifest.permission.ACTIVITY_RECOGNITION); if (Build.VERSION.SDK_INT >= 33 && !has(Manifest.permission.POST_NOTIFICATIONS)) add(Manifest.permission.POST_NOTIFICATIONS) }
             if (want.isNotEmpty()) ask.launch(want.toTypedArray())
-            if (!m.family && !Alerts.canDraw(this)) one("over")
+            if (!Alerts.canDraw(this)) one("over")
         }) { m.look { it.copy(offered = true) } }
         // Times pass while the screen is open. The watch and the online copy are looked at too.
         LaunchedEffect(m) { var n = 0; while (true) { if (!busy) { m.refresh(); runCatching { Watch.read(this@MainActivity, m) }; if (n % 2 == 0) runCatching { Wifi.collect(this@MainActivity, m) }; if (n % 10 == 0) runCatching { Screen.read(this@MainActivity, m) }; if (n++ % 2 == 0) runCatching { Home.online?.sync() } }; delay(30_000) } }
@@ -143,7 +143,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         var wifi by rememberSaveable { mutableStateOf(false) }
         LaunchedEffect(m.now.contacts.size, m.now.people.size) { if (!wifi && !Wifi.may(this@MainActivity) && (m.now.contacts.isNotEmpty() || m.now.people.isNotEmpty())) { wifi = true; ask.launch(arrayOf(Wifi.LOCAL)) } }
         // Once in the evening the day comes up by itself.
-        LaunchedEffect(m.now.at, sheet) { val k = "howday:${m.now.today}"; if (sheet.isEmpty() && !m.family && !m.now.noPapers && m.now.reminding.checkins && m.now.at.drop(11) >= CLOSING && k !in m.now.local.said) { m.look { it.copy(said = (it.said + k).toList().takeLast(400).toSet()) }; sheet = "day:${m.now.today}" } }
+        LaunchedEffect(m.now.at, sheet) { val k = "howday:${m.now.today}"; if (sheet.isEmpty() && !m.now.noPapers && m.now.reminding.checkins && m.now.at.drop(11) >= CLOSING && k !in m.now.local.said) { m.look { it.copy(said = it.said.andSaid(k)) }; sheet = "day:${m.now.today}" } }
         BackHandler(place != "today") { place = "today" }
         val tell: (String) -> Unit = { s -> if (s.isEmpty()) { m.feel("bad"); sheet = ""; say("Rest today. Your streak is safe.") } else { val e = m.tell(s); sheet = if (e == null) "" else if (e.urgent) "help:${e.id}" else "trouble:${e.id}" } }
         val act = Actions(m::tablet, m::habit, { sheet = "organ:${it.name}" }, { sheet = "list" }, { sheet = "unwell" }, upload, { sheet = "help:${m.help()}" }, { m.feel(null) },
@@ -162,7 +162,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                     sheet_ == "unwell" -> UnwellSheet(tell)
                     sheet_.startsWith("look:") -> LookSheet(sheet_.drop(5), { m.looks(sheet_.drop(5), it) }) { sheet = "" }
                     sheet_.startsWith("day:") -> DaySheet(sheet_.drop(4)) { sheet = "" }
-                    sheet_.startsWith("theirs:") -> sheet_.split(':').let { (_, i, o) -> m.now.people.getOrNull(i.toInt())?.let { p -> m.now.local.received[p] }?.let { TheirSheet(it, Organ.valueOf(o)) } }
+                    sheet_.startsWith("theirs:") -> sheet_.split(':').let { (_, p, o) -> m.now.update(p)?.let { TheirSheet(it.second, Organ.valueOf(o)) } }
                     sheet_ == "night" -> NightSheet(m.now) { sheet = "" }
                     sheet_ == "source" -> SourceSheet(refs)
                     sheet_ == "restore" -> Restore(busy) { code -> run { busy = true; try { Home.online!!.restore(code); sheet = ""; say("Everything is here") } finally { busy = false } } }
@@ -174,8 +174,8 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     }
     private fun appPage() = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
     private fun allowed(m: Medsis, watch: Boolean) = buildList {
-        add(Allowed("tell", "Reminders", if (m.family) "News of the person you look after" else "Tablets, visits and today's bar", Icons.bell, Build.VERSION.SDK_INT < 33 || has(Manifest.permission.POST_NOTIFICATIONS)))
-        if (!m.family) { add(Allowed("over", "Over other apps", "A small card when a tablet is due", Icons.pill, Alerts.canDraw(this@MainActivity))); if (counter != null) add(Allowed("steps", "Steps", "Counted by the phone itself", Icons.walk, counts())); add(Allowed("screen", "Phone time and sleep", "Only when the screen is on, never what you do. Stays on this phone.", Icons.device, Screen.may(this@MainActivity), true)); if (Watch.there(this@MainActivity)) add(Allowed("watch", "A watch or scale", "If you have one", Icons.unwell, watch, true)) }
+        add(Allowed("tell", "Reminders", "Tablets, visits and today's bar", Icons.bell, Build.VERSION.SDK_INT < 33 || has(Manifest.permission.POST_NOTIFICATIONS)))
+        add(Allowed("over", "Over other apps", "A small card when a tablet is due", Icons.pill, Alerts.canDraw(this@MainActivity))); if (counter != null) add(Allowed("steps", "Steps", "Counted by the phone itself", Icons.walk, counts())); add(Allowed("screen", "Phone time and sleep", "Only when the screen is on, never what you do. Stays on this phone.", Icons.device, Screen.may(this@MainActivity), true)); if (Watch.there(this@MainActivity)) add(Allowed("watch", "A watch or scale", "If you have one", Icons.unwell, watch, true))
     }
     @Composable private fun Restore(busy: Boolean, go: (String) -> Unit) { var code by rememberSaveable { mutableStateOf("") }; Sheet("Welcome back") { Text("Type your recovery code. It opens your papers on this phone.", style = Type.text); Field("Recovery code", code) { code = it }; Big(if (busy) "Bringing everything back…" else "Open Medsis", Modifier.fillMaxWidth()) { if (!busy) go(code) } } }
 

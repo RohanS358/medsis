@@ -123,8 +123,8 @@ class Online(private val app: Context, private val server: String, private val m
         withContext(Dispatchers.Default) {
             val o = Seal.unwrap(p.s("wrapped")!!, code)
             // Trying it out with Maya's papers must not put them into someone's real record.
-            val mine = store.kept.local.role == "patient" && store.kept.tables.isNotEmpty() && o.s("role") == "patient"
-            if (!mine) { val l = store.kept.local; store.wipe(); store.local { Local(name = o.s("name") ?: l.name, role = o.s("role") ?: "patient", started = m.today(), theme = l.theme, size = l.size, lock = l.lock, ambulance = l.ambulance, lang = l.lang) } }
+            val mine = store.kept.local.role == "patient" && store.kept.tables.isNotEmpty() && o.s("role") != "maya"
+            if (!mine) { val l = store.kept.local; store.wipe(); store.local { Local(name = o.s("name") ?: l.name, role = if (o.s("role") == "maya") "maya" else "patient", started = m.today(), theme = l.theme, size = l.size, lock = l.lock, ambulance = l.ambulance, lang = l.lang) } }
             store.cloud(Cloud(p.s("user")!!, p.s("email") ?: "", p.s("token"), o.s("key")!!, p.s("wrapped")!!)); store.startSync(mine)
         }
         arriving = null; m.reload(); sync()
@@ -170,7 +170,7 @@ class Online(private val app: Context, private val server: String, private val m
             if (back["more"]?.jsonPrimitive?.boolean != true && store.kept.outbox.isEmpty()) break
         }
         withContext(Dispatchers.Main) { if (papers) m.reload() else m.refresh() }
-        if (m.family) collect() else relay()
+        collect(); relay()
     }
     /** What waits online for each contact, sealed with their code, and what they answered. */
     private val left = mutableMapOf<String, Pair<String, Long>>()
@@ -197,7 +197,7 @@ class Online(private val app: Context, private val server: String, private val m
             left[addr] = same to System.currentTimeMillis(); holds[version] = u.items()
         }
     }
-    /** On the family side. The server is told it arrived only after it could be opened. */
+    /** From those who share with her. The server is told it arrived only after it could be opened. */
     private fun collect() { for (p in store.people()) try {
         val r = ask("GET", "/relay/${Seal.addressee(p)}")
         val u = json.decodeFromString(Update.serializer(), Seal.openUpdate(Seal.un64(r.s("data")!!), p))

@@ -22,7 +22,7 @@ object Watch {
     suspend fun linked(c: Context) = there(c) && HealthConnectClient.getOrCreate(c).permissionController.getGrantedPermissions().any { it in WANTED }
 
     suspend fun read(c: Context, m: Medsis) {
-        if (m.fresh || m.family || !there(c)) return
+        if (m.fresh || !there(c)) return
         val h = HealthConnectClient.getOrCreate(c)
         val may = h.permissionController.getGrantedPermissions()
         fun <T : Record> can(k: kotlin.reflect.KClass<T>) = HealthPermission.getReadPermission(k) in may

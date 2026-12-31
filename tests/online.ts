@@ -22,7 +22,7 @@ try {
   const up = async (port = 0) => server = await net.up(port)
   await up(); const port = server!.port
   const laptop = async (who: { is: string }, extra: Partial<Setup> = {}, dataDir = mkdtempSync(join(tmpdir(), 'medsis-online-'))) => {
-    const b = await createBackend({ keychain, dataDir, resourcesDir: 'resources', ai, today: () => now.slice(0, 10), now: () => now, send: () => {}, port: 1, server: `http://127.0.0.1:${port}/some/folder`, ...extra, openUrl: u => void pickAccount(u, who.is) })
+    const b = await createBackend({ keychain, dataDir, resourcesDir: 'resources', ai, today: () => now.slice(0, 10), now: () => now, send: () => {}, port: 1, near: () => [], server: `http://127.0.0.1:${port}/some/folder`, ...extra, openUrl: u => void pickAccount(u, who.is) })
     open.push(b); return b
   }
   const facts = (b: Awaited<ReturnType<typeof laptop>>) => { const o = b.api.overview(); return { name: b.account.state().name, docs: o.docs.map(d => d.id), history: o.history, questions: o.questions.filter(q => q.source === 'you').map(q => q.text), contacts: o.contacts.map(c => [c.id, c.name, c.code]), episodes: o.episodes.map(e => [e.id, e.what]), chats: b.api.chats().map(c => [c, b.api.messages(c.id)]), taken: o.reminders.taken, own: o.reminders.own } }
@@ -55,7 +55,7 @@ try {
 
   // Family, over the internet only.
   const heard: Notice[] = [], hers: string[] = [], asha = await laptop({ is: 'asha' }, { notify: n => heard.push(n) })
-  assert.deepEqual(await asha.call('google', []), { next: 'new', name: 'Asha' }); assert.match(await asha.call('signUp', ['Asha', '', 'family']) as string, /-/); assert.equal(asha.account.state().password, false)
+  assert.deepEqual(await asha.call('google', []), { next: 'new', name: 'Asha' }); assert.match(await asha.call('signUp', ['Asha', '', 'patient']) as string, /-/); assert.equal(asha.account.state().password, false)
   await a.call('saveContact', [{ name: 'Asha', relation: 'Daughter', phone: '', shares: all }]); await a.sync(); const invite = facts(a).contacts[0][2] as string
   await a.call('ask', [null, 'I have chest pain']); const told = () => a.api.overview().episodes.find(x => x.urgent)!.told[0]; assert.equal(told().state, 'waiting'); await a.sync(); await a.sync(); assert.equal(told().state, 'waiting', 'on the server is not yet with her')
   await asha.call('addPerson', [invite, '']); assert.equal(asha.api.people()[0].update!.from, 'Maya R'); assert.ok(heard.some(n => n.title === 'Maya R may need help'))

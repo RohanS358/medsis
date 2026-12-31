@@ -11,7 +11,7 @@ const port = 47655, phone = 47656, invite = 'ABCDEFGHJKMNPQRSTVWXYZ2345678923', 
 const ai = { model: 'none', status: async () => ({ state: 'no-ollama', model: 'none', vision: false, voice: false }), json: async () => { throw new Error('no AI') } } as unknown as Ai
 const base = { resourcesDir: join(import.meta.dirname, '../resources'), ai, today: () => '2026-12-29', now: () => '2026-12-29T10:00', send: () => {}, port }
 const maya = await createBackend({ ...base, dataDir: join(dir, 'maya') }), asha = await createBackend({ ...base, dataDir: join(dir, 'asha') })
-await maya.api.signUp('Maya', 'only-for-this', 'maya'); await asha.api.signUp('Asha', 'only-for-this', 'family')
+await maya.api.signUp('Maya', 'only-for-this', 'maya'); await asha.api.signUp('Asha', 'only-for-this', 'patient')
 maya.api.saveContact({ name: 'Asha', relation: 'Daughter', phone: '98', shares: { warnings: true, medicines: true, reminders: true, results: true, visits: true, history: true } }); await maya.api.ask(null, 'I have chest pain'); await maya.api.setSharing(true)
 // The phone opens its door only while its test runs.
 const look = setInterval(() => { void asha.api.addPerson(invite, `127.0.0.1:${phone}`).then(() => clearInterval(look), () => {}) }, 500)

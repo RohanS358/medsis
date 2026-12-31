@@ -41,7 +41,11 @@ class TypedTest {
     @Test fun `family sees the same, and only what was chosen`() = read<List<U>>("updates").forEachIndexed { i, u ->
         val slots = slots(r).slots
         val mine = buildUpdate(Contact(i + 1L, "", "", "", u.shares, "", null), "Maya", "2026-12-29T10:00", emptyMap(), r, alerts, emptyList(), emptyList(), t.entries, emptySet(), u.update.questions, slots, true, setOf("morning"), emptyList())
-        assertEquals(u.update, mine)
+        // The phone adds its own `about` later (Medsis.updateFor). The laptop's must be readable here, and hold nothing that was not chosen.
+        assertEquals(u.update.copy(about = null), mine)
+        val about = u.update.about!!
+        if (i == 0) assertEquals(listOf("126/78", "mmHg"), about.organs.first { it.id == "heart" }.let { listOf(it.number, it.unit) })
+        if (i == 1) assertEquals(0, about.organs.size + about.conditions.size + about.said.size + about.papers.size + about.looks.size)
         if (i == 1) assertEquals(0, mine.medicines.size + mine.alerts.size + mine.results.size + mine.history.size + mine.questions.size + mine.doses!!.sumOf { it.medicines.size })
     }
     @Test fun `notes come one after another, and an answer is remembered`() {

@@ -76,6 +76,218 @@
   "ne": "परिवारको मान्छे थप्ने"
  },
  {
+  "en": "Your name and a password. They stay on this laptop.",
+  "ne": "नाम र पासवर्ड हाल्नुहोस्। यो ल्यापटपमै रहन्छ।"
+ },
+ {
+  "en": "Who is in your family?",
+  "ne": "तपाईंको परिवारमा को को हुनुहुन्छ?"
+ },
+ {
+  "en": "Each of you chooses what the others see.",
+  "ne": "आफ्नो कुरा अरूलाई कति देखाउने, हरेकले आफैं रोज्ने हो।"
+ },
+ {
+  "en": "Let them see mine",
+  "ne": "मेरो उहाँलाई देखाउने"
+ },
+ {
+  "en": "See theirs, with their code",
+  "ne": "उहाँको कोड हालेर उहाँको हेर्ने"
+ },
+ {
+  "en": "Shares with you",
+  "ne": "उहाँले तपाईंलाई देखाउनुभएको छ"
+ },
+ {
+  "en": "Updated 8 November 2026 at 8 November 2026",
+  "ne": "8 नोभेम्बर 2026, 8 नोभेम्बर 2026 को खबर"
+ },
+ {
+  "en": "Updated",
+  "ne": "खबर आएको:"
+ },
+ {
+  "en": "May need help",
+  "ne": "मद्दत चाहिएको हुन सक्छ"
+ },
+ {
+  "en": "See how they are",
+  "ne": "उहाँको हालखबर हेर्ने"
+ },
+ {
+  "en": "It comes by itself on the same Wi-Fi, once they share it.",
+  "ne": "उहाँले देखाउन थालेपछि, एउटै Wi-Fi मा भएको बेला आफैं आउँछ।"
+ },
+ {
+  "en": "Remove this from your list?",
+  "ne": "यसलाई सूचीबाट हटाउने?"
+ },
+ {
+  "en": "On the same Wi-Fi, their Medsis finds yours by itself.",
+  "ne": "एउटै Wi-Fi मा उहाँको Medsis ले तपाईंको आफैं भेट्टाउँछ।"
+ },
+ {
+  "en": "If they can't find you, they can type your address:",
+  "ne": "भेट्टाएन भने उहाँले तपाईंको यो ठेगाना हाल्न सक्नुहुन्छ:"
+ },
+ {
+  "en": "On home Wi-Fi, updates arrive while both of you have Medsis on.",
+  "ne": "घरको Wi-Fi मा दुवैको Medsis खुला भएको बेला खबर पुग्छ।"
+ },
+ {
+  "en": "On home Wi-Fi, updates arrive while both of you have Medsis on. With a linked Google account (in Settings) they arrive anywhere, if they link theirs too.",
+  "ne": "घरको Wi-Fi मा दुवैको Medsis खुला भएको बेला खबर पुग्छ। दुवैतिर सेटिङमा गएर Google जोड्नुभयो भने जहाँ भए पनि पुग्छ।"
+ },
+ {
+  "en": "I saved the code, but I can't find them on this Wi-Fi now. I will keep looking.",
+  "ne": "कोड राखेँ, तर उहाँ अहिले यो Wi-Fi मा भेटिनुभएन। म खोजिरहन्छु।"
+ },
+ {
+  "en": "Try again",
+  "ne": "फेरि हेर्ने"
+ },
+ {
+  "en": "every day at 8 November 2026",
+  "ne": "हरेक दिन 8 नोभेम्बर 2026"
+ },
+ {
+  "en": "Tap See how they are, to read the rest.",
+  "ne": "बाँकी पढ्न \"उहाँलाई कस्तो छ हेर्ने\" थिच्नुहोस्।"
+ },
+ {
+  "en": "Waiting",
+  "ne": "खबर आएको छैन"
+ },
+ {
+  "en": "The blood pressure vaccine has not been given. It was mentioned on 8 November 2026, and is to be discussed at their visit on 8 November 2026.",
+  "ne": "प्रेसरको खोप लगाएको छैन। 8 नोभेम्बर 2026 मा कुरा भएको थियो, 8 नोभेम्बर 2026 मा देखाउन जाँदा सोध्नुपर्ने हो।"
+ },
+ {
+  "en": "It was mentioned on 8 November 2026, and is to be discussed at their visit on 8 November 2026.",
+  "ne": "8 नोभेम्बर 2026 मा कुरा भएको थियो, 8 नोभेम्बर 2026 मा देखाउन जाँदा सोध्नुपर्ने हो।"
+ },
+ {
+  "en": "The last urine test in their papers is 8 November 2026.",
+  "ne": "उहाँको पिसाब पछिल्लो पटक 8 नोभेम्बर 2026 मा जाँचेको हो।"
+ },
+ {
+  "en": "The hospital list was written down from what they told them, and the paper says it was \"not checked against records\". Dr. A. Sample set the 12.5 mg dose, and on 8 November 2026 wrote to continue at that same dose.",
+  "ne": "अस्पतालले उहाँले मुखले भनेको भरमा लेखेको हो, \"not checked against records\" (पुरानो रिपोर्टसँग नभिडाएको) भनेर त्यहीँ लेखेको छ। 12.5 mg खानू भन्नुभएको Dr. A. Sample ले हो, र 8 नोभेम्बर 2026 मा पनि त्यति नै खाइराख्नू भन्नुभएको छ।"
+ },
+ {
+  "en": "Dr. A. Sample wrote that they take Dr. A. Sample, but it was stopped",
+  "ne": "Dr. A. Sample Dr. A. Sample खाँदै हुनुहुन्छ, तर यो त बन्द भएको औषधि हो"
+ },
+ {
+  "en": "Dr. A. Sample wrote that they no longer take Dr. A. Sample",
+  "ne": "Dr. A. Sample ले Dr. A. Sample खान छोड्नुभएको रहेछ"
+ },
+ {
+  "en": "Dr. A. Sample's papers list an allergy to blood pressure",
+  "ne": "Dr. A. Sample को रिपोर्टमा प्रेसरले एलर्जी गर्छ भनेर लेखेको छ"
+ },
+ {
+  "en": "Dr. A. Sample and their penicillin allergy",
+  "ne": "Dr. A. Sample र उहाँको पेनिसिलिनको एलर्जी"
+ },
+ {
+  "en": "Dr. A. Sample wrote that they take blood pressure. It is in the penicillin family, and their papers say they are allergic to penicillin (blood pressure). Speak to a doctor or pharmacist before they take any more.",
+  "ne": "Dr. A. Sample प्रेसर खाँदै हुनुहुन्छ। यो पेनिसिलिन जातकै औषधि हो, र उहाँलाई पेनिसिलिनले एलर्जी गर्छ (प्रेसर) भनेर रिपोर्टमा छ। डाक्टर वा औषधि पसलमा नसोधी अब खानु हुँदैन।"
+ },
+ {
+  "en": "Not working?",
+  "ne": "भएन?"
+ },
+ {
+  "en": "Their address, if they can tell you",
+  "ne": "उहाँको ठेगाना, थाहा भए"
+ },
+ {
+  "en": "Looking for them…",
+  "ne": "उहाँलाई खोज्दै…"
+ },
+ {
+  "en": "Feels good",
+  "ne": "सन्चै हुनुहुन्छ"
+ },
+ {
+  "en": "Feels so-so",
+  "ne": "ठिकठिकै हुनुहुन्छ"
+ },
+ {
+  "en": "Does not feel well",
+  "ne": "सन्चो छैन"
+ },
+ {
+  "en": "12.5 of 12.5 goals",
+  "ne": "12.5 मध्ये 12.5 लक्ष्य पुग्यो"
+ },
+ {
+  "en": "Papers: 12.5",
+  "ne": "रिपोर्ट: 12.5"
+ },
+ {
+  "en": "stopped on 8 November 2026",
+  "ne": "8 नोभेम्बर 2026 देखि बन्द"
+ },
+ {
+  "en": "finished on 8 November 2026",
+  "ne": "8 नोभेम्बर 2026 मा सकियो"
+ },
+ {
+  "en": "That is a code you gave to someone. Ask them for theirs.",
+  "ne": "यो त तपाईंले अरूलाई दिएको कोड हो। उहाँको कोड माग्नुहोस्।"
+ },
+ {
+  "en": "I can't reach them. Is their Medsis open, on the same Wi-Fi?",
+  "ne": "उहाँलाई भेटिएन। उहाँको Medsis खुला छ? एउटै Wi-Fi मा हुनुहुन्छ?"
+ },
+ {
+  "en": "I can't reach them now. Please call instead.",
+  "ne": "अहिले उहाँलाई भेटिएन। बरु फोनै गर्नुहोस्।"
+ },
+ {
+  "en": "Their Medsis did not take the reply. Please call instead.",
+  "ne": "जवाफ गएन। बरु फोनै गर्नुहोस्।"
+ },
+ {
+  "en": "Their Medsis did not recognise this code. Sharing may have been turned off.",
+  "ne": "उहाँको Medsis ले यो कोड चिनेन। देखाउन बन्द गर्नुभएको हुन सक्छ।"
+ },
+ {
+  "en": "This is about Dr. A. Sample, not about you.",
+  "ne": "यो Dr. A. Sample को कुरा हो, तपाईंको होइन।"
+ },
+ {
+  "en": "Dr. A. Sample asked for help today at 8 November 2026, and I have not heard that it is over.",
+  "ne": "Dr. A. Sample ले आज 8 नोभेम्बर 2026 मा मद्दत माग्नुभएको थियो। ठिक भयो भन्ने खबर आएको छैन।"
+ },
+ {
+  "en": "Dr. A. Sample asked for help yesterday at 8 November 2026, and I have not heard that it is over.",
+  "ne": "Dr. A. Sample ले हिजो 8 नोभेम्बर 2026 मा मद्दत माग्नुभएको थियो। ठिक भयो भन्ने खबर आएको छैन।"
+ },
+ {
+  "en": "Dr. A. Sample asked for help on 8 November 2026 at 8 November 2026, and I have not heard that it is over.",
+  "ne": "Dr. A. Sample ले 8 नोभेम्बर 2026, 8 नोभेम्बर 2026 मा मद्दत माग्नुभएको थियो। ठिक भयो भन्ने खबर आएको छैन।"
+ },
+ {
+  "en": "Dr. A. Sample wrote about blood pressure today at 8 November 2026, and I have not heard that it is over.",
+  "ne": "Dr. A. Sample ले आज 8 नोभेम्बर 2026 मा लेख्नुभएको थियो: प्रेसर। ठिक भयो भन्ने खबर आएको छैन।"
+ },
+ {
+  "en": "Dr. A. Sample wrote about blood pressure yesterday at 8 November 2026, and I have not heard that it is over.",
+  "ne": "Dr. A. Sample ले हिजो 8 नोभेम्बर 2026 मा लेख्नुभएको थियो: प्रेसर। ठिक भयो भन्ने खबर आएको छैन।"
+ },
+ {
+  "en": "Dr. A. Sample wrote about blood pressure on 8 November 2026 at 8 November 2026, and I have not heard that it is over.",
+  "ne": "Dr. A. Sample ले 8 नोभेम्बर 2026, 8 नोभेम्बर 2026 मा लेख्नुभएको थियो: प्रेसर। ठिक भयो भन्ने खबर आएको छैन।"
+ },
+ {
+  "en": "Please call them now. If you can't reach them, get local medical help.",
+  "ne": "अहिल्यै उहाँलाई फोन गर्नुहोस्। फोन उठेन भने नजिकको अस्पतालबाट मद्दत लिनुहोस्।"
+ },
+ {
   "en": "Show me",
   "ne": "हेरौँ"
  },
@@ -412,20 +624,12 @@
   "ne": "घरको Wi-Fi बाट खबर पठाउने"
  },
  {
-  "en": "They type this address once:",
-  "ne": "उहाँले एकपटक यो ठेगाना हाल्नुपर्छ:"
- },
- {
   "en": "This laptop is not on a home network right now.",
   "ne": "यो ल्यापटप अहिले घरको Wi-Fi मा जोडिएको छैन।"
  },
  {
   "en": "Good to know",
   "ne": "थाहा पाइराख्नुहोस्"
- },
- {
-  "en": "On home Wi-Fi, updates arrive while both laptops are on. With a linked Google account (in Settings) they arrive anywhere, if they link theirs too.",
-  "ne": "घरको Wi-Fi मा दुवै ल्यापटप खुला भएको बेला खबर पुग्छ। दुवैतिर सेटिङमा गएर Google जोड्नुभयो भने जहाँ भए पनि पुग्छ।"
  },
  {
   "en": "You can also save an update file and send it yourself. Every way, only their code opens it.",
@@ -580,10 +784,6 @@
   "ne": "तपाईंको जवाफ: प्रेसर"
  },
  {
-  "en": "Dr. A. Sample has a warning sign",
-  "ne": "Dr. A. Sample लाई गाह्रो भएको छ"
- },
- {
   "en": "Medsis asked how they are and got no answer.",
   "ne": "Medsis ले कस्तो छ भनेर सोध्यो, तर केही जवाफ आएन।"
  },
@@ -692,14 +892,6 @@
   "ne": "खबरको फाइल खोल्नुहोस्"
  },
  {
-  "en": "Medsis for Dr. A. Sample",
-  "ne": "Dr. A. Sample को Medsis"
- },
- {
-  "en": "Close settings",
-  "ne": "सेटिङ बन्द गर्नुहोस्"
- },
- {
   "en": "Add someone you look after",
   "ne": "तपाईंले ख्याल राख्ने मान्छे थप्ने"
  },
@@ -708,32 +900,16 @@
   "ne": "खबर आउन बाँकी छ"
  },
  {
-  "en": "Waiting for the first update. It comes by itself.",
-  "ne": "खबर आउन बाँकी छ। आफैं आउँछ।"
- },
- {
   "en": "Check now",
   "ne": "अहिले हेर्नुहोस्"
- },
- {
-  "en": "Add another person",
-  "ne": "अर्को मान्छे थप्नुहोस्"
  },
  {
   "en": "Connected",
   "ne": "जोडियो"
  },
  {
-  "en": "Saved. Updates come by themselves.",
-  "ne": "राखियो। खबर आफैं आउँछ।"
- },
- {
   "en": "Ask them for the invitation code. It is in their Medsis, under Family.",
   "ne": "उहाँसँग कोड माग्नुहोस्। उहाँको Medsis मा \"परिवार\" भित्र छ।"
- },
- {
-  "en": "Their address on your Wi-Fi, if you are in the same home",
-  "ne": "एउटै घरमा भए, Wi-Fi मा उहाँको ठेगाना"
  },
  {
   "en": "Connect",
@@ -1092,14 +1268,6 @@
   "ne": "Medsis मा स्वागत छ"
  },
  {
-  "en": "Who is it for?",
-  "ne": "कसका लागि हो?"
- },
- {
-  "en": "It is for me",
-  "ne": "मेरै लागि"
- },
- {
   "en": "I look after someone",
   "ne": "म अरूको ख्याल राख्छु"
  },
@@ -1258,10 +1426,6 @@
  {
   "en": "Keeps a locked copy online, for you and the family you chose",
   "ne": "तपाईं र तपाईंले रोजेको परिवारले मात्र खोल्न मिल्ने गरी इन्टरनेटमा पनि राख्छ"
- },
- {
-  "en": "Keeps a locked copy online, only for you",
-  "ne": "तपाईंले मात्र खोल्न मिल्ने गरी इन्टरनेटमा पनि राख्छ"
  },
  {
   "en": "Finish in your browser. Google opened there.",
@@ -6232,18 +6396,6 @@
   "ne": "8 नोभेम्बर 2026, 8 नोभेम्बर 2026 को खबर"
  },
  {
-  "en": "Open an update file, or check that both laptops are on the same Wi-Fi.",
-  "ne": "खबरको फाइल खोल्नुहोस्, नत्र दुवै ल्यापटप एउटै Wi-Fi मा छन् कि हेर्नुहोस्।"
- },
- {
-  "en": "Saved. Now open the update file they sent you.",
-  "ne": "राखियो। अब उहाँले पठाएको खबरको फाइल खोल्नुहोस्।"
- },
- {
-  "en": "Not in the same home? Link your Google account in Settings, and updates come by themselves.",
-  "ne": "एउटै घरमा हुनुहुन्न? सेटिङमा Google खाता जोड्नुहोस्, खबर आफैं आउँछ।"
- },
- {
   "en": "Remove Dr. A. Sample and their update from this laptop?",
   "ne": "Dr. A. Sample र उहाँको खबर यो ल्यापटपबाट हटाउने?"
  },
@@ -6516,10 +6668,6 @@
   "ne": "कोडमा 12.5 अक्षर र अङ्क हुन्छन्। यसमा 12.5 छन्।"
  },
  {
-  "en": "A reply needs the same Wi-Fi, or a linked Google account. Please call instead.",
-  "ne": "यहाँबाट जवाफ जाँदैन। एउटै Wi-Fi वा Google जोडिएको हुनुपर्छ। बरु फोनै गर्नुहोस्।"
- },
- {
   "en": "Add the invitation code first",
   "ne": "पहिला जोड्ने कोड हाल्नुहोस्"
  },
@@ -6586,18 +6734,6 @@
  {
   "en": "That is not an address on a home network. It looks like 192.168.1.20",
   "ne": "यो घरको नेटवर्कको ठेगाना होइन। 192.168.1.20 जस्तो हुन्छ"
- },
- {
-  "en": "I can't reach the other laptop. Is it on, with Medsis open, on the same Wi-Fi?",
-  "ne": "अर्को ल्यापटप भेटिएन। त्यो खुला छ? Medsis खोलेको छ? एउटै Wi-Fi मा छ?"
- },
- {
-  "en": "The other laptop did not take the reply. Please call instead.",
-  "ne": "जवाफ गएन। बरु फोनै गर्नुहोस्।"
- },
- {
-  "en": "The other laptop did not recognise this code. Sharing may have been turned off.",
-  "ne": "अर्को ल्यापटपले कोड चिनेन। बाँड्ने बन्द गरिएको हुन सक्छ।"
  },
  {
   "en": "blood pressure and your penicillin allergy",
@@ -6982,10 +7118,6 @@
  {
   "en": "folder beside the installer.",
   "ne": "फोल्डर इन्स्टलरको छेउमा राख्नुहोस्।"
- },
- {
-  "en": "On home Wi-Fi, updates arrive while both laptops are on.",
-  "ne": "घरको Wi-Fi मा दुवै ल्यापटप खुला भएको बेला खबर पुग्छ।"
  },
  {
   "en": "This phone sends nothing to your family by itself. Please call them when you need them.",
@@ -7494,6 +7626,46 @@
  {
   "en": "Has a warning sign",
   "ne": "खतराको लक्षण छ"
+ },
+ {
+  "en": "They see how I am",
+  "ne": "उहाँले मेरो हालखबर हेर्ने"
+ },
+ {
+  "en": "I see how they are",
+  "ne": "म उहाँको हालखबर हेर्ने"
+ },
+ {
+  "en": "Nobody is here yet",
+  "ne": "अहिलेसम्म कोही थपिएको छैन"
+ },
+ {
+  "en": "You choose what they see. They choose what you see.",
+  "ne": "के देखाउने, तपाईं आफैँ रोज्नुहोस्। उहाँले पनि आफैँ रोज्नुहुन्छ।"
+ },
+ {
+  "en": "Something to check",
+  "ne": "ध्यान दिनुपर्ने कुरा छ"
+ },
+ {
+  "en": "Nothing new today",
+  "ne": "आज नयाँ खबर आएको छैन"
+ },
+ {
+  "en": "It comes by itself.",
+  "ne": "खबर आफैँ आउँछ।"
+ },
+ {
+  "en": "This code is from your own Medsis. Ask them for theirs.",
+  "ne": "यो कोड तपाईंकै Medsis को हो। उहाँको कोड माग्नुहोस्।"
+ },
+ {
+  "en": "Updated 8 November 2026",
+  "ne": "8 नोभेम्बर 2026 को खबर"
+ },
+ {
+  "en": "Updated 8 November 2026, 8 November 2026",
+  "ne": "8 नोभेम्बर 2026, 8 नोभेम्बर 2026 को खबर"
  },
  {
   "en": "Not well today",

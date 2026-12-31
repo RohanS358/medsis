@@ -2,7 +2,7 @@ import { ArrowDown, ArrowRight, ArrowUp, Plus } from 'lucide-react'
 import { useState } from 'react'
 import type { Entry, Overview, Series } from '../../shared/types.ts'
 import { ago, human } from '../../shared/dates.ts'
-import { mark, MAIN, moved, shown } from '../../shared/summary.ts'
+import { mark, MAIN, moved, shown, type Mark } from '../../shared/summary.ts'
 import { api } from './api.ts'
 import { grow } from './motion.ts'
 import { EntryForm } from './History.tsx'
@@ -17,8 +17,7 @@ export const homeDots = (data: Overview, s: Series): Dot[] => data.history.filte
 })
 
 /** Never colour alone: an arrow or a tick, and the word. */
-export function Flag({ s }: { s: Series }) {
-  const m = mark(s)
+export function Flag({ s, m = s ? mark(s) : null }: { s?: Series; m?: Mark }) {
   if (!m) return null
   const arrow = m.is === 'Inside' ? '\u2713' : m.is === 'Higher' ? '\u2191' : '\u2193'
   return <b className={`flag ${m.is === 'Inside' ? 'is-good' : m.critical ? 'is-critical' : 'is-out'}`}><i aria-hidden="true">{m.critical ? arrow + arrow : arrow}</i>{m.is === 'Inside' ? 'In range' : `${m.critical ? 'Critical, ' : ''}${m.is === 'Higher' ? 'above range' : 'below range'}`.replace(/^[ab]/, c => c.toUpperCase())}</b>
@@ -59,7 +58,7 @@ export function Results() {
 const W = 420, H = 170, L = 18, R = 46, T = 26, B = 26
 export function Plot({ s, own }: { s: Series; own: Dot[] }) {
   const { show, data, view } = useShell()
-  const dots: (Dot & { refs: Parameters<typeof show>[0] })[] = [...s.points.map(p => ({ ...p, refs: [p.ref] })), ...own.map(o => ({ ...o, refs: [{ kind: 'you' as const, entryId: o.mine!.id, quote: `${o.mine!.data.kind} ${o.mine!.data.value}` }] }))]
+  const dots: (Dot & { refs: Parameters<typeof show>[0] })[] = [...s.points.map(p => ({ ...p, refs: p.ref ? [p.ref] : [] })), ...own.map(o => ({ ...o, refs: [{ kind: 'you' as const, entryId: o.mine!.id, quote: `${o.mine!.data.kind} ${o.mine!.data.value}` }] }))]
   const all = dots.flatMap(d => d.value2 ? [d.value, d.value2] : [d.value]), pad = (Math.max(...all) - Math.min(...all)) * 0.12 || 1
   const min = Math.min(...all) - pad * (s.points[0].value2 ? 2.6 : 1), max = Math.max(...all) + pad
   const t0 = Date.parse(s.points[0].date), t1 = Math.max(Date.parse(data.today), ...dots.map(d => Date.parse(d.date)))
@@ -75,7 +74,7 @@ export function Plot({ s, own }: { s: Series; own: Dot[] }) {
       {dots.map((d, i) => {
         const label = !d.mine && labelled.has(d.date)
         return (
-          <g key={i} style={{ animationDelay: `${120 + i * 60}ms` }} className={`mark-dot ${d.mine ? 'own' : ''}`} role="button" tabIndex={0} aria-label={`${shown(d)} ${s.unit}, ${human(d.date)}. Show source`} onClick={() => show(d.refs)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(d.refs) } }}>
+          <g key={i} style={{ animationDelay: `${120 + i * 60}ms` }} className={`mark-dot ${d.mine ? 'own' : ''}`} role={d.refs.length ? 'button' : 'img'} tabIndex={0} aria-label={`${shown(d)} ${s.unit}, ${human(d.date)}.${d.refs.length ? ' Show source' : ''}`} onClick={() => show(d.refs)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(d.refs) } }}>
             <rect x={x(d.date) - 13} y={T - 20} width={26} height={H - T - B + 24} fill="transparent" />
             {[d.value, d.value2].map((v, k) => v && <g key={k}><circle cx={x(d.date)} cy={y(v)} r={5} />{label && <text x={x(d.date)} y={y(v) + (k ? 18 : -10)}>{v}</text>}</g>)}
             {label && <text className="when" x={x(d.date)} y={H - 8}>{human(d.date, false).replace(/^(\d+ \w{3})\w*/, '$1')}</text>}

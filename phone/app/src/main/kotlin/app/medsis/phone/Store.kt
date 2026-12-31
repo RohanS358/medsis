@@ -11,13 +11,15 @@ import java.util.Base64
 typealias Fields = Map<String, JsonElement>
 /** Only about this phone. Never sent anywhere. */
 @Serializable data class Local(
-    val name: String = "", /** maya, patient or family */ val role: String = "", val started: String = "", val sensor: Long? = null, val sensorDay: String = "",
-    val theme: String = "system", val size: Float = 1f, val lock: Int = 0, val ambulance: String = "102", /** What she reads: "en" or "ne". */ val lang: String = "en", /** What a family member's phone last received, by person. */ val received: Map<String, Update> = emptyMap(), val problems: Map<String, String> = emptyMap(),
+    val name: String = "", /** "maya" for the sample, otherwise "patient". An older Medsis also had "family". */ val role: String = "", val started: String = "", val sensor: Long? = null, val sensorDay: String = "",
+    val theme: String = "system", val size: Float = 1f, val lock: Int = 0, val ambulance: String = "102", /** What she reads: "en" or "ne". */ val lang: String = "en", /** What the people who share with her last sent, by their code. Only to look at: nothing here is counted as hers. */ val received: Map<String, Update> = emptyMap(), val problems: Map<String, String> = emptyMap(),
     /** What this phone has already brought up, and what is put off until a minute. */
     val said: Set<String> = emptySet(), val snooze: Map<String, String> = emptyMap(), /** Asked once whether alerts may come over other apps. */ val offered: Boolean = false,
     /** Sleep, screen time and pulse, by day. They stay on this phone, also when it is linked. */ val seen: Map<String, Seen> = emptyMap(), /** The day on which the suggestion was put away. */ val tipped: String = "",
     /** How each medicine looks, as she chose it: "oval:white". */ val looks: Map<String, String> = emptyMap(), /** Where the people were last found on the Wi-Fi. */ val found: Map<String, String> = emptyMap(),
 )
+/** Remembers what was said. News of others is counted apart, so that it never pushes out her own. */
+fun Set<String>.andSaid(key: String) = (this + key).partition { it.startsWith("family:") }.let { (theirs, own) -> (theirs.takeLast(400) + own.takeLast(400)).toSet() }
 /** Rows with the laptop's own table and column names and keys, so that the two can be put together through the server. `outbox`: what still has to be sent, and when it was changed. */
 @Serializable data class Kept(val tables: Map<String, Map<String, Map<String, JsonElement>>> = emptyMap(), val outbox: Map<String, Long> = emptyMap(), val since: Long = 0, val syncing: Boolean = false, val local: Local = Local(), val cloud: Cloud? = null)
 /** The linked Google account, as on the laptop. `key` encrypts what is sent; `wrapped` is that key, closed with the recovery code. */

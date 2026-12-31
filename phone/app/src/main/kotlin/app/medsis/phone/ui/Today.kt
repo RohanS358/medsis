@@ -65,12 +65,16 @@ class Actions(
     val note = now.cards.firstOrNull { !it.key.startsWith("q:") } // a question waits until the card has nothing else
     Shown(note?.takeIf { it.level == "urgent" }, { it.key }) { NoteCard(it) }
     Shown(now.asking, { it.id }) { Asking(it) }
-    if (now.noPapers || now.goals.isEmpty()) NoGoals(now, act)
+    // Someone else's danger waits only for her own, and for a tablet that is due.
+    val busy = note?.level == "urgent" || now.asking != null || now.open.any { it.second == Offer.TAKE }
+    Theirs(now.theirs.takeIf { !busy })
+    if (now.noPapers || now.goals.isEmpty()) { NoGoals(now, act); Theirs(now.theirs.takeIf { busy }) }
     else {
         // With very large letters the body is long, so what to do now comes first.
         val large = LocalDensity.current.fontScale > 1.3f
         if (!large) Body(now, open = act.organ)
         Next(now, later, act) { later = later - it + it }
+        Theirs(now.theirs.takeIf { busy })
         if (large) Body(now, open = act.organ)
         DayCard(now.doses(), now.at) { x -> tickDose(sh, x) }
         Shown(now.warnings.firstOrNull(), { it.id }) { Warn(it) }
@@ -83,6 +87,7 @@ class Actions(
         Picture("Help", Modifier.weight(1f), ink = colours.red, go = act.help) { Pic(Icons.phone, colours.raised, colours.red, 44.dp) }
     }
 }
+@Composable private fun Theirs(l: List<app.medsis.rules.Card>?) = Shown(l?.takeIf { it.isNotEmpty() }, { x -> x.map { it.key } }) { for (c in it) NoteCard(c) }
 /** One short note at a time, answered with a tap. */
 @Composable private fun NoteCard(c: app.medsis.rules.Card) {
     val sh = LocalShell.current
@@ -94,7 +99,8 @@ class Actions(
         }
         if (c.emergency) Big("Ambulance, ${sh.now.local.ambulance}", Modifier.fillMaxWidth(), Icons.phone, back = colours.red, ink = colours.raised) { sh.call(sh.now.local.ambulance) }
         for (row in c.answers.chunked(3)) Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), Arrangement.spacedBy(8.dp)) { for ((id, label) in row) Big(label, Modifier.weight(1f).fillMaxHeight(), main = id == c.answers[0].first && !c.emergency) { sh.m.card(c, id).let { if (it.isNotEmpty()) sh.say(it) } } }
-        Row { if (c.refs.isNotEmpty() && c.go.isEmpty()) Quiet("Show me") { sh.source(c.refs) }; if (c.go.isNotEmpty()) Quiet(if (c.go == "medicines") "See both papers" else "My questions") { sh.go(if (c.go == "medicines") "meds" else "health:ask") } }
+        if (c.go.startsWith("family:")) Big("See how they are", Modifier.fillMaxWidth(), Icons.eye) { sh.go(c.go) }
+        else Row { if (c.refs.isNotEmpty() && c.go.isEmpty()) Quiet("Show me") { sh.source(c.refs) }; if (c.go.isNotEmpty()) Quiet(if (c.go == "medicines") "See both papers" else "My questions") { sh.go(if (c.go == "medicines") "meds" else "health:ask") } }
     }
 }
 

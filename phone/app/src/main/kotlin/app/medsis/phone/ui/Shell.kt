@@ -106,16 +106,16 @@ val PLACES_TO_GO = listOf(Triple("today", "Today", Icons.home), Triple("meds", "
     Box(Modifier.fillMaxSize().background(colours.page).arrive()) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             Top(sh.now.name, go)
-            AnimatedContent(at, Modifier.weight(1f), transitionSpec = { val d = if (PLACES_TO_GO.indexOfFirst { it.first == targetState.substringBefore(':') } >= PLACES_TO_GO.indexOfFirst { it.first == initialState.substringBefore(':') }) 1 else -1; (fadeIn() + slideInHorizontally(spring(stiffness = Spring.StiffnessMediumLow)) { it / 10 * d }) togetherWith fadeOut(androidx.compose.animation.core.tween(70)) }, label = "place") { place ->
+            AnimatedContent(at, Modifier.weight(1f), transitionSpec = { val page = { p: String -> PLACES_TO_GO.indexOfFirst { it.first == p.substringBefore(':') } * 2 + (if (':' in p) 1 else 0) }; val d = if (page(targetState) >= page(initialState)) 1 else -1; (fadeIn() + slideInHorizontally(spring(stiffness = Spring.StiffnessMediumLow)) { it / 10 * d }) togetherWith fadeOut(androidx.compose.animation.core.tween(70)) }, label = "place") { place ->
                 val scroll = rememberScrollState()
                 CompositionLocalProvider(LocalScroll provides scroll) { Column(Modifier.fillMaxSize().verticalScroll(scroll).imePadding().padding(horizontal = 16.dp).padding(top = 6.dp).navigationBarsPadding().padding(bottom = 104.dp), Arrangement.spacedBy(14.dp)) {
-                    when (place.substringBefore(':')) { "meds" -> Meds(place.substringAfter(':', "meds")); "health" -> Health(place.substringAfter(':', "me")); "calendar" -> Calendar(); "family" -> Family(); "settings" -> Settings(allow); else -> if (sh.m.family) FamilySide() else today() }
+                    when (place.substringBefore(':')) { "meds" -> Meds(place.substringAfter(':', "meds")); "health" -> Health(place.substringAfter(':', "me")); "calendar" -> Calendar(); "family" -> Family(place.substringAfter(':', "")); "settings" -> Settings(allow); else -> today() }
                 } }
             }
         }
         // The page fades out behind the pill, so the two never run together.
-        if (!sh.m.family) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(150.dp).background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(colours.page.copy(alpha = 0f), colours.page.copy(alpha = .92f), colours.page))))
-        if (!sh.m.family) Pill(at.substringBefore(':'), sh.now.cards.any { it.level == "urgent" }, go, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
+        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(150.dp).background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(colours.page.copy(alpha = 0f), colours.page.copy(alpha = .92f), colours.page))))
+        Pill(at.substringBefore(':'), sh.now.theirs.isNotEmpty() || sh.now.cards.any { it.level == "urgent" }, go, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
     }
 }
 

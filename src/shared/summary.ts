@@ -1,12 +1,12 @@
 /** Her health on one page, in the order a clinician reads it. Rules only: every line is copied or counted from her papers and notes, and says where it came from. */
 import { ago, fromToday, human, humanise } from './dates.ts'
 import { forDoctor, story } from './episodes.ts'
-import type { Category, Doc, Overview, Ref, Series } from './types.ts'
+import type { Category, Doc, Overview, Point, Ref, Series, Update } from './types.ts'
 
 export interface Fact { /** A picture for it. */ icon?: string; text: string; more?: string; refs: Ref[]; /** She said it herself. No paper confirms it. */ own?: boolean }
 export interface Drug extends Fact { name: string; dose: string; /** Stopped or finished. */ past: boolean }
 /** A place on the body picture, with what is known about it. */
-export interface Spot { id: 'eyes' | 'thyroid' | 'lungs' | 'heart' | 'liver' | 'sugar' | 'fats' | 'kidneys' | 'feet' | 'brain' | 'ears' | 'teeth' | 'stomach' | 'gut' | 'gall' | 'spleen' | 'bones' | 'joints' | 'blood' | 'bladder' | 'prostate' | 'womb' | 'skin' | 'nerves'; label: string; value: string; more: string; series?: Series; refs: Ref[] }
+export interface Spot { id: 'eyes' | 'thyroid' | 'lungs' | 'heart' | 'liver' | 'sugar' | 'fats' | 'kidneys' | 'feet' | 'brain' | 'ears' | 'teeth' | 'stomach' | 'gut' | 'gall' | 'spleen' | 'bones' | 'joints' | 'blood' | 'bladder' | 'prostate' | 'womb' | 'skin' | 'nerves'; label: string; value: string; more: string; series?: Series; /** For a number that came from someone else, without the series. */ mark?: Mark; refs: Ref[] }
 /** '' when no paper says. */
 export type Sex = 'Female' | 'Male' | ''
 export const MAIN = ['hba1c', 'bp', 'ldl', 'weight']
@@ -25,8 +25,9 @@ export function against(s: Series): 'Inside' | 'Higher' | 'Lower' | null {
 
 /** Commonly used laboratory alert limits. General, not from her papers, and only for tests that have them. BP is the level for urgent care. */
 const ALERT: { [key: string]: { unit: string; low?: number; high?: number; high2?: number } } = { glucose: { unit: 'mg/dL', low: 54, high: 400 }, potassium: { unit: 'mmol/L', low: 2.5, high: 6 }, hb: { unit: 'g/dL', low: 7, high: 20 }, bp: { unit: 'mmHg', high: 180, high2: 120 } }
+export type Mark = { is: 'Inside' | 'Higher' | 'Lower'; critical: boolean } | null
 /** Good, higher, lower, or far enough out that a laboratory would phone. */
-export function mark(s: Series): { is: 'Inside' | 'Higher' | 'Lower'; critical: boolean } | null {
+export function mark(s: Series): Mark {
   const p = s.points.at(-1)!, a = ALERT[s.key]?.unit === s.unit ? ALERT[s.key] : undefined
   if (a?.high !== undefined && (p.value >= a.high || (p.value2 ?? 0) >= (a.high2 ?? Infinity))) return { is: 'Higher', critical: true }
   if (a?.low !== undefined && p.value <= a.low) return { is: 'Lower', critical: true }
@@ -151,5 +152,21 @@ export function summary(o: Overview) {
     /** The doctor's words, and how each stands. */
     advice: o.advice.map((a): Fact & { job?: string; done?: boolean; /** Not needed on the printed page: the checks say it already, or it is only for her. */ hers?: boolean } => ({ icon: a.done ? 'check' : a.icon, text: a.text.replace(/\.$/, ''), more: a.more, refs: a.refs, own: a.own, job: a.kind === 'job' && (!a.done || a.own) ? a.id : undefined, done: a.done, hers: (a.done && !a.own) || a.kind === 'visit' || (a.kind === 'habit' && !a.own) || (a.kind === 'report' && !a.more) })),
     questions: o.questions.filter(q => !q.done),
+  }
+}
+
+/** An update names its tests only in words. */
+const TEST: [string, RegExp][] = [['bp', /blood pressure/i], ['hba1c', /hba1c/i], ['glucose', /glucose/i], ['ldl', /\bldl\b/i], ['creatinine', /creatinine/i], ['alt', /\balt\b/i], ['tsh', /\btsh\b/i], ['potassium', /potassium/i], ['weight', /weight/i]]
+/** The same page for someone who shares theirs with her, worked out from their update alone. No line leads to a paper: the papers stayed with them. */
+export function theirs(u: Update) {
+  const none: never[] = [], ref = undefined as unknown as Ref, plain = <F extends { refs: Ref[] }>(all: F[]) => all.map(f => ({ ...f, refs: none })), about = u.about
+  const series = u.results.filter(r => r.points.length).map((r): Series => ({ key: TEST.find(([, re]) => re.test(r.label))?.[0] ?? r.label, label: r.label, unit: r.unit, range: r.range, points: r.points.map((p): Point => ({ ...p, value2: p.value2 ?? undefined, where: '', ref })), doctorSays: r.doctorSays ? { ...r.doctorSays, ref } : undefined }))
+  const s = summary({ today: u.at.slice(0, 10), docs: none, medicines: none, disagreements: none, series, upcoming: none, history: u.history.map(h => ({ ...h, id: 0, createdAt: u.at })), alerts: none, suggestions: none, questions: none, advice: none, episodes: none, contacts: none } as Pick<Overview, 'today'> as Overview)
+  const organs = about?.organs.map((o): Spot => ({ id: o.id as Spot['id'], label: o.label, value: o.value, more: o.more, mark: o.number ? o.mark && { is: o.mark, critical: o.critical } : undefined, refs: none }))
+  return {
+    sex: (['Female', 'Male'].includes(about?.sex ?? '') ? about!.sex : '') as Sex, spots: organs ?? plain(s.spots),
+    conditions: about ? about.conditions.map((c): Fact => ({ icon: picture(c.text, 'doctor'), text: c.text, more: c.more, refs: none })) : plain(s.conditions),
+    allergies: [...u.allergies.map((text): Fact => ({ text, refs: none })), ...plain(s.allergies)], remedies: plain(s.remedies), family: plain(s.family), habits: plain(s.habits), home: plain(s.home), numbers: [...s.numbers, ...s.fine],
+    /** What they wrote about how they feel, without what an episode tells already. */ felt: plain(s.attention.filter(f => !u.episodes?.some(e => e.what === f.text))),
   }
 }

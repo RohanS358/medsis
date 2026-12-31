@@ -108,7 +108,7 @@ test('family by talking: added, told, and answered', async () => {
 test('an answer from the family comes back, and only a real one', async () => {
   const port = 46000 + Math.floor(Math.random() * 900), told: string[] = [], hers: string[] = [], base = { resourcesDir: 'resources', ai, today: () => '2026-12-29', now: () => '2026-12-29T10:00', send: () => {}, port }
   const m = await createBackend({ ...base, dataDir: dir(), notify: n => hers.push(`${n.title}: ${n.body}`) }), a = await createBackend({ ...base, dataDir: dir(), notify: n => told.push(n.title) }); after(() => { m.close(); a.close() })
-  await m.api.signUp('Maya', 'tea-shop-2026', 'maya'); await a.api.signUp('Asha', 'far-away-daughter', 'family'); m.api.saveContact({ name: 'Asha', relation: 'Daughter', phone: '1', shares: all }); await m.api.setSharing(true)
+  await m.api.signUp('Maya', 'tea-shop-2026', 'maya'); await a.api.signUp('Asha', 'far-away-daughter', 'patient'); m.api.saveContact({ name: 'Asha', relation: 'Daughter', phone: '1', shares: all }); await m.api.setSharing(true)
   await a.api.addPerson(m.api.overview().contacts[0].code, `127.0.0.1:${port}`); await m.api.ask(null, 'I have chest pain'); assert.equal(m.api.overview().episodes[0].told[0].state, 'waiting')
   await a.api.checkPeople(); assert.deepEqual(told, ['Maya may need help']); assert.equal(m.api.overview().episodes[0].told[0].state, 'reached')
   const id = a.api.people()[0].id; await assert.rejects(a.api.replyTo(id, 'e1', 'Send me money'), /No such reply/); await assert.rejects(a.api.replyTo(id, 'e99', 'I have seen it'), /did not take/)

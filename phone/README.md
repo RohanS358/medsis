@@ -2,6 +2,8 @@
 
 A native Android app (Android 9 and newer). It reads the papers on the phone, turns them into daily goals on a picture of the body, and shares with the laptop through the same server. No AI. The design is in `docs/superpowers/specs/2026-12-29-phone-app-design.md`.
 
+There is one kind of account. Everyone has the same pages for themselves, and under Family one list: who sees how I am, and whose summary I see with the code they gave me. Each direction is the choice of the one who shares. What others share is only shown there (a danger sign also as one card on Today) and is never counted as one's own. A phone that an older Medsis set up as "I look after someone" opens as a normal one, with its people and their last updates.
+
 | Command | What it does |
 |---|---|
 | `./gradlew :app:assembleDebug` | Builds `app/build/outputs/apk/debug/app-debug.apk` |

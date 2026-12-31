@@ -57,7 +57,7 @@ class SharingTest {
         m.removePaper(m.now.docs.first { !it.personal }.id); m.rename("Maya R")
         wait { o.sync() }; assertEquals("synced", o.state.value); assertEquals(0, m.store.kept.outbox.size)
         // Asha, on a phone of her own.
-        val a = Bench(LocalDateTime.of(2026, 12, 29, 10, 5)); val am = a.open(); am.start("Asha", false, "family"); val ao = Online(app, server, am)
+        val a = Bench(LocalDateTime.of(2026, 12, 29, 10, 5)); val am = a.open(); am.start("Asha", false); val ao = Online(app, server, am)
         assertEquals(19, link(ao, "asha").length); am.store.addPerson(plainCode(m.now.contacts.single().code)); wait { ao.sync() }
         val u = am.now.local.received.values.single(); assertEquals("Maya R", u.from); assertEquals("Dizziness", u.episodes.single().what); assertEquals("Please call me", u.notes.single().text)
         wait { ao.reply(am.store.people().single(), "n${u.notes.single().id}", REPLIES[0]) }; wait { o.sync() }; wait { o.sync() }

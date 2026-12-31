@@ -43,7 +43,7 @@ object Wifi {
     /** This phone's own address on the Wi-Fi. Mobile data also uses addresses that look like home, so only Wi-Fi and cable count. */
     fun address(): String? = try { NetworkInterface.getNetworkInterfaces().toList().filter { it.isUp && Regex("^(wlan|swlan|ap|eth)").containsMatchIn(it.name) }.flatMap { it.inetAddresses.toList() }.filterIsInstance<Inet4Address>().mapNotNull { it.hostAddress }.firstOrNull { isHome(it) && !it.startsWith("169.254") && !it.startsWith("127.") } } catch (_: IOException) { null }
 
-    // ---------- her side ----------
+    // ---------- what she shares ----------
     /** Updates given out and not confirmed yet: which contact, and what was in them. Each is confirmed once, so a repeated receipt does nothing. */
     private val out = object : LinkedHashMap<String, Pair<Long, List<String>>>() { override fun removeEldestEntry(e: Map.Entry<String, Pair<Long, List<String>>>) = size > 200 }
     /** What is answered to someone on the network. null: nothing, whatever the reason. Without the code nobody learns whether a contact exists. */
@@ -97,7 +97,7 @@ object Wifi {
     /** Up to the empty line, and not more than a request like this ever needs. */
     private fun head(i: InputStream): String? { val b = ByteArrayOutputStream(); while (b.size() < 4096) { val c = i.read(); if (c < 0) return null; b.write(c); if (c == '\n'.code && b.toString("ISO-8859-1").endsWith("\r\n\r\n")) return b.toString("ISO-8859-1") }; return null }
 
-    // ---------- the family's side ----------
+    // ---------- what others share with her ----------
     /** HTTP 1.0, so the answer simply ends when it is over. */
     private fun ask(host: String, port: Int, method: String, path: String, body: ByteArray? = null, patience: Int = 700): ByteArray? {
         if (!isHome(host)) return null
@@ -131,7 +131,7 @@ object Wifi {
     /** Brings what is new. `now`: someone is waiting for it, so everyone is asked at once. Otherwise the whole network is asked only every five minutes. */
     suspend fun collect(c: Context, m: Medsis, now: Boolean = false) {
         val people = m.store.people()
-        if (!m.family || people.isEmpty() || !may(c)) return
+        if (people.isEmpty() || !may(c)) return
         one.withLock { withContext(Dispatchers.IO) {
             val everyone = now || System.currentTimeMillis() - looked > 5 * 60_000
             if (everyone) looked = System.currentTimeMillis()
@@ -152,11 +152,11 @@ object Wifi {
         if (!ok) throw IOException("I can't reach them on this Wi-Fi. Please call instead.")
     }
 }
-/** One update for the family's side, from the Wi-Fi or from the online copy. An older one never replaces a newer one: then it returns false. */
+/** One update of someone who shares with her, from the Wi-Fi or from the online copy. An older one never replaces a newer one: then it returns false. */
 fun receive(c: Context, store: Store, p: String, u: Update): Boolean {
     val old = store.kept.local.received[p]
     if (old != null && u.at < old.at) return false
-    store.local { it.copy(received = it.received + (p to u), problems = it.problems - p) }
+    store.local { it.copy(received = it.received + (p to u.answered(old?.replies() ?: emptyMap())), problems = it.problems - p) }
     Alerts.family(c, store, p, u)
     return true
 }
@@ -179,7 +179,7 @@ class Sharing : Service() {
     companion object {
         /** The door is open, so what is written now can reach family by itself. */
         @Volatile var on = false; private set
-        fun wanted(c: Context, m: Medsis) = !m.fresh && !m.family && m.now.contacts.isNotEmpty() && Wifi.may(c)
+        fun wanted(c: Context, m: Medsis) = !m.fresh && m.now.contacts.isNotEmpty() && Wifi.may(c)
         /** Android lets an app start this only from its window or from an alarm. Otherwise it starts the next time. */
         fun keep(c: Context, m: Medsis) { val i = Intent(c, Sharing::class.java); try { if (wanted(c, m)) { if (!on) c.startForegroundService(i) } else if (on) c.stopService(i) } catch (_: IllegalStateException) {} catch (_: SecurityException) {} }
     }

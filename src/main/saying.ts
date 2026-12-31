@@ -3,7 +3,7 @@
  * Rules only. Medicines, doses, times and what her papers say go in unchanged. Chat answers are not here: those are read aloud as written.
  */
 import type { Habit } from './advice.ts'
-import type { Advice, Disagreement, DoseSlot, Episode, OwnReminder, Upcoming } from '../shared/types.ts'
+import type { Advice, Disagreement, DoseSlot, Episode, OwnReminder, Upcoming, Update } from '../shared/types.ts'
 import { clock12, daysBetween, human } from '../shared/dates.ts'
 
 export const list = (x: string[]) => x.length > 1 ? `${x.slice(0, -1).join(', ')} and ${x.at(-1)}` : x[0]
@@ -21,6 +21,12 @@ export const SAY = {
     : [`${Told(e)} ${when(e.at, day)}, and I have not forgotten.`, 'How is it now? Is it gone, still there, or worse?'],
   doctor: (e: Episode, day: string) => [`${Told(e)} ${when(e.at, day)}. I am glad it has passed.`, 'It was a warning sign, though, so a doctor should still hear about it.', 'If you have told one, tap Yes. If not, please call the clinic today. Everything you need to say is on your doctor\'s page.'],
   often: (what: string, n: number) => [`You have told me about ${lower(what)} ${n} times this week.`, 'I can\'t tell you why it keeps coming back, so I would like the clinic to know.', 'Please phone them, and don\'t wait for your visit. I have the days written down for you to read out.'],
+
+  /** Someone else's warning, so it never says "you" about the trouble. */
+  kin: (name: string, e: Update['episodes'][number], day: string) => [
+    `This is about ${name}, not about you.`, `${name} ${e.what === 'Asked for help' ? 'asked for help' : `wrote about ${lower(e.what)}`} ${when(e.at, day)} at ${clock12(e.at.slice(11, 16))}, and I have not heard that it is over.`,
+    ...(e.quiet ? ['Medsis asked how they are and got no answer.'] : []), 'Please call them now. If you can\'t reach them, get local medical help.'],
+  kinAlert: (name: string, title: string) => [`This is about ${name}, not about you.`, `${title.replace(/[.!?]+$/, '')}.`, 'Tap See how they are, to read the rest.'],
 
   dose: (s: DoseSlot) => [`It is time for ${s.medicines.length > 1 ? 'these tablets' : 'this tablet'}: ${list(s.medicines)}.`, s.food.length > 0 && `Your papers say to take ${s.food.length === s.medicines.length ? them(s.food) : list(s.food)} with food.`, `Tap Taken after you have swallowed ${them(s.medicines)}. If now is not a good time, tap Later and I will ask again.`].filter(x => x !== false),
   late: (s: DoseSlot) => [`At ${clock12(s.time)} it was time for ${list(s.medicines)}, and I don't know if you took ${them(s.medicines)}.`, `If you did, tap Yes and I will tick ${them(s.medicines)}.`, 'If you did not, or you are not sure, don\'t take double. A pharmacist can tell you what to do.'],
