@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, s
 import { basename, join } from 'node:path'
 import type { Alert, Api, CareView, Category, Contact, Doc, Done, Message, Overview, Ref, ReminderSettings, Shares, Stream, Told, Update } from '../shared/types.ts'
 import { addDays, human, localMinute, sign } from '../shared/dates.ts'
-import { isQuiet, minutesBetween, nextCheck, nextQuestion, plusMinutes, validAnswer } from '../shared/episodes.ts'
+import { alertKey, isQuiet, minutesBetween, nextCheck, nextQuestion, plusMinutes, validAnswer } from '../shared/episodes.ts'
 import { answer, doctor, explainPaper, readOwnWords, type Reply, type World } from './answer.ts'
 import { suspect, toBeSure } from './tools.ts'
 import { inEnglish, isNepali } from './asked.ts'
@@ -17,7 +17,7 @@ import { dark } from './harm.ts'
 import { buildFacts, changedSince } from './facts.ts'
 import { findAlerts, judgeStrip, suggest, summary } from './history.ts'
 import { openAccount, plainCode, readable } from './account.ts'
-import { addressee, buildUpdate, CODE_LENGTH, fetchUpdate, homeAddress, openUpdate, PORT, REPLIES, sealUpdate, sendReply, sendSeen, startSharing } from './family.ts'
+import { addressee, buildUpdate, CODE_LENGTH, find, homeAddress, openUpdate, PORT, REPLIES, sealUpdate, sendReply, sendSeen, startSharing } from './family.ts'
 import { Answer, createOnline, unwrapKey, wrapKey, type Login } from './online.ts'
 import { readPaper } from './pdf.ts'
 import { COPY_PROMPT, readPhotoText, tidy } from './photo.ts'
@@ -30,7 +30,7 @@ import { lock, nameFor, unlock, writeSafely, type Keychain } from './vault.ts'
 import { cards, feelingsFor, type Moment } from './care.ts'
 import { DEFAULTS, due, slots, withDefaults, type Notice } from './reminders.ts'
 
-export interface Setup { dataDir: string; resourcesDir: string; ai: Ai; today: () => string; send: (s: Stream) => void; /** True while nobody can see the window: the AI is not loaded then. */ hidden?: () => boolean; now?: () => string; notify?: (n: Notice) => void; atLogin?: { can?: boolean; get(): boolean; set(on: boolean): void }; pickFiles?: () => Promise<string[]>; savePdf?: Api['savePdf']; saveFile?: (bytes: Buffer, name: string) => Promise<boolean>; pickUpdate?: () => Promise<Buffer | null>; port?: number; speak?: (sentences: string[]) => void; /** Missing when the speech model is not there. */ listen?: { start(heard: (text: string, done: boolean, failed?: boolean) => void): void; stop(): void }; /** Address of the online server, if there is one. */ server?: string | null; openUrl?: (url: string) => void; comeBack?: () => void; /** Without one, the password is asked at every start. */ keychain?: Keychain | null }
+export interface Setup { dataDir: string; resourcesDir: string; ai: Ai; today: () => string; send: (s: Stream) => void; /** True while nobody can see the window: the AI is not loaded then. */ hidden?: () => boolean; now?: () => string; notify?: (n: Notice) => void; atLogin?: { can?: boolean; get(): boolean; set(on: boolean): void }; pickFiles?: () => Promise<string[]>; savePdf?: Api['savePdf']; saveFile?: (bytes: Buffer, name: string) => Promise<boolean>; pickUpdate?: () => Promise<Buffer | null>; port?: number; /** This laptop's own addresses at home. Tests give their own. */ near?: () => string[]; speak?: (sentences: string[]) => void; /** Missing when the speech model is not there. */ listen?: { start(heard: (text: string, done: boolean, failed?: boolean) => void): void; stop(): void }; /** Address of the online server, if there is one. */ server?: string | null; openUrl?: (url: string) => void; comeBack?: () => void; /** Without one, the password is asked at every start. */ keychain?: Keychain | null }
 
 /** Everything except deleting the account, which is the job of people.ts. */
 export type Own = Omit<Api, 'deleteAccount'>
@@ -89,14 +89,12 @@ export async function createBackend(o: Setup) {
       return { added: 1, problems: say ? [`${name}: ${say}`] : [] }
     } catch (e) { return { added: 0, problems: [`${name}: ${(e as Error).message}`] } }
   }
-  /** Whoever keeps their own health here, as opposed to looking after someone. */
-  const isPatient = () => account.role() === 'maya' || account.role() === 'patient'
-  /** Maya's ten papers are put in place when she makes her account. Anyone else starts empty, and a family member's copy never holds papers. */
+  /** Maya's ten papers are put in place when she makes her account. Anyone else starts empty. */
   async function loadPapers() {
     const first = !existsSync(papersDir), odd = (e: Error) => console.error('paper:', e.message)
     if (first) {
       mkdirSync(papersDir, { mode: 0o700 })
-      if (account.role() === 'maya') for (const f of readdirSync(join(o.resourcesDir, 'documents')).sort()) await keepPaper(f, readFileSync(join(o.resourcesDir, 'documents', f)), null).catch(odd)
+      if (account.state().role === 'maya') for (const f of readdirSync(join(o.resourcesDir, 'documents')).sort()) await keepPaper(f, readFileSync(join(o.resourcesDir, 'documents', f)), null).catch(odd)
       return
     }
     const there = readdirSync(papersDir).sort()
@@ -116,9 +114,9 @@ export async function createBackend(o: Setup) {
     if (ready || !account.key()) return
     if (isNew && existsSync(sealed)) renameSync(sealed, `${sealed}.lost-${Date.now()}`) // its account is gone, and with it the key
     db.attach(sealed, account.key()!, join(o.dataDir, 'medsis.db'))
-    if (isPatient()) await loadPapers()
+    await loadPapers()
     ready = true
-    if (isPatient() && db.setting('sharing', false)) await share(true).catch(e => console.error('sharing:', e.message))
+    if (db.setting('sharing', false)) await share(true).catch(e => console.error('sharing:', e.message))
   }
 
   /** After her password. If the records can't be opened she stays outside: inside, she would write things down that are never saved. */
@@ -150,7 +148,7 @@ export async function createBackend(o: Setup) {
   const clock = o.now ?? (() => localMinute()), settings = (): ReminderSettings => withDefaults(db.setting<Partial<ReminderSettings>>('reminders', {}))
   /** Each disagreement with its question for the doctor. She may have taken that off her list, put it back by hand, or ticked it. */
   const asked = (w: World) => { const list = db.questions(); return w.record.disagreements.map(d => ({ ...d, question: list.find(q => q.key === d.id || q.text === d.ask) ?? null })) }
-  const moment = (w: World, alerts: Alert[]): Moment => ({ now: clock(), record: { ...w.record, disagreements: asked(w).filter(d => !d.question?.done) }, settings: settings(), taken: db.taken(clock().slice(0, 10)), own: db.reminders(), entries: w.entries, alerts, strips: db.strips().length, episodes: db.episodes(), contacts: db.contacts(), canStart: !!o.atLogin?.can && !o.atLogin.get(), advice: w.advice, habit: habitFor(w.advice, docs, db.answers()), answers: db.answers() })
+  const moment = (w: World, alerts: Alert[]): Moment => ({ now: clock(), record: { ...w.record, disagreements: asked(w).filter(d => !d.question?.done) }, settings: settings(), taken: db.taken(clock().slice(0, 10)), own: db.reminders(), entries: w.entries, alerts, strips: db.strips().length, episodes: db.episodes(), contacts: db.contacts(), people: api.people(), canStart: !!o.atLogin?.can && !o.atLogin.get(), advice: w.advice, habit: habitFor(w.advice, docs, db.answers()), answers: db.answers() })
   const cardsNow = () => { const w = world(); return cards(moment(w, findAlerts(core, w.entries, w.record, docs))) }
   const contactAsked = (id: string) => db.contacts().find(c => addressee(c.code) === id)
   function updateFor(id: number) {
@@ -225,7 +223,6 @@ export async function createBackend(o: Setup) {
   /** What waits online for each contact: sealed with their code, and replaced when something changed or after a quarter of an hour. */
   const left = new Map<string, { same: string; at: number }>(), holds = new Map<string, string[]>()
   async function relay() {
-    if (!isPatient()) return
     const there = await online.ask<{ updates: { addr: string; version: string; fetched: string | null }[]; replies: { id: string; addr: string; data: string }[] }>('GET', '/relay')
     const people = familyOnline() ? db.contacts() : []
     for (const c of people) { const items = holds.get(there.updates.find(x => x.addr === addressee(c.code))?.fetched ?? ''); if (items) { arrived(c.id, items); for (const [v, i] of holds) if (i === items) holds.delete(v) } }
@@ -247,8 +244,8 @@ export async function createBackend(o: Setup) {
     await online.ask('PUT', `/relay/${addressee(code)}/seen`, { version: r.version })
     return u
   }
-  /** The home network first, as it is the quickest; then the internet. */
-  const newest = (address: string, code: string) => address ? fetchUpdate(address, code).catch(e => { if (online.live()) return collect(code); throw e }) : collect(code)
+  /** The home network first, as it is the quickest; then the internet. `everyone`: also search the home for them. */
+  const newest = (address: string, code: string, everyone: boolean) => find(code, address, everyone, o.near?.(), o.port ?? PORT).catch(async e => { if (online.live()) return { address: '', update: await collect(code) }; throw e })
   /** Starts sending this record. Her key is made here, and leaves only in a box that her recovery code opens. */
   async function startOnline(p: Login, code: string) {
     const key = randomBytes(32).toString('hex'), { name, role } = account.state()
@@ -307,16 +304,16 @@ export async function createBackend(o: Setup) {
     return { done, alerts }
   }
 
-  /** On the family side: take in an update, and tell them about anything new and important. */
+  /** Take in an update from someone who shares theirs, and tell them about anything new and important. */
   function receive(id: number, u: Update) {
     const old = db.people().find(p => p.id === id)?.update
     if (old && u.at < old.at) throw new Error(`You already have a newer update, from ${human(old.at.slice(0, 10))} at ${old.at.slice(11)}`)
     db.receive(id, u, '')
-    const shown = db.shown(), day = u.at.slice(0, 10), tell = (key: string, title: string, body: string) => { const k = `family:${id}:${key}`; if (!shown.has(k)) { db.markShown(k); o.notify?.({ key: k, title, body, page: 'home' }) } }
+    const shown = db.shown(), day = u.at.slice(0, 10), tell = (key: string, title: string, body: string, page: Notice['page'] = 'family') => { const k = `family:${id}:${key}`; if (!shown.has(k)) { db.markShown(k); o.notify?.({ key: k, title, body, page }) } }
     // Details stay inside the app: others may see the screen.
     for (const e of (u.episodes ?? []).filter(e => e.urgent && !e.mistake)) {
-      tell(`urgent:${e.id}:${e.at}`, e.over ? `${u.from} was unwell` : `${u.from} may need help`, e.over ? 'It has passed. Open Medsis to see, and give them a call.' : 'A warning sign was written in Medsis. Please call now.')
-      if (e.quiet) tell(`quiet:${e.id}`, `No answer from ${u.from}`, 'Medsis asked how they are and got no reply. Please call now.')
+      tell(`urgent:${e.id}:${e.at}`, e.over ? `${u.from} was unwell` : `${u.from} may need help`, e.over ? 'It has passed. Open Medsis to see, and give them a call.' : 'A warning sign was written in Medsis. Please call now.', 'home')
+      if (e.quiet) tell(`quiet:${e.id}`, `No answer from ${u.from}`, 'Medsis asked how they are and got no reply. Please call now.', 'home')
     }
     for (const e of (u.episodes ?? []).filter(e => e.mistake && shown.has(`family:${id}:urgent:${e.id}:${e.at}`))) tell(`mistake:${e.id}`, `${u.from}: it was a mistake`, 'The warning was taken back.')
     for (const n of u.notes ?? []) tell(`note:${n.id}:${n.at}`, `A message from ${u.from}`, 'Open Medsis to read it.')
@@ -324,21 +321,33 @@ export async function createBackend(o: Setup) {
     for (const d of u.doses ?? []) if (d.state === 'missed') tell(`missed:${day}:${d.name}`, `${u.from}: tablets not ticked`, `${d.name}, ${d.time}. It may only be the tick that was forgotten.`)
   }
   /** Kept here first, confirmed after. */
-  const keep = (p: { id: number; address: string; code: string }, u: Update) => { receive(p.id, u); return u.version && p.address ? sendSeen(p.address, p.code, u.version) : undefined }
-  let checking = false, lastCheck = 0
-  async function checkPeople() {
-    if (checking) return
-    checking = true
-    try { for (const p of db.people()) if (p.address || online.live()) await newest(p.address, p.code).then(u => p.update && u.at < p.update.at ? db.receive(p.id, null, '') : keep(p, u)).catch(e => db.receive(p.id, null, (e as Error).message)) }
-    finally { checking = false; o.send({ type: 'changed' }) }
+  const keep = (p: { id: number; address: string; code: string }, { address, update: u }: { address: string; update: Update }) => {
+    receive(p.id, u)
+    if (address && address !== p.address) db.addPerson(p.code, address)
+    return u.version && address ? sendSeen(address, p.code, u.version) : undefined
+  }
+  let checking: Promise<void> | null = null, lastCheck = 0, searched = 0, closed = false
+  /** `now`: someone is waiting. Otherwise the whole home is searched only every five minutes. */
+  async function checkPeople(now = false): Promise<void> {
+    while (checking) { await checking; if (!now) return }
+    const everyone = now || Date.now() - searched > 5 * 60000
+    if (everyone) searched = Date.now()
+    checking = (async () => {
+      for (const { id, address, code } of db.people()) try {
+        const got = await newest(address, code, everyone)
+        if (closed) return
+        const p = db.people().find(x => x.id === id) // she may have removed them meanwhile
+        if (p?.update && got.update.at < p.update.at) db.receive(id, null, ''); else if (p) await keep(p, got)
+      } catch (e) { if (closed) return; db.receive(id, null, (e as Error).message) }
+    })().finally(() => { checking = null; o.send({ type: 'changed' }) })
+    return checking
   }
 
   /** Called every half minute. */
   function tick() {
     if (!ready) return
     online.tick()
-    if (account.role() === 'family') { if (Date.now() - lastCheck > 25000) { lastCheck = Date.now(); void checkPeople() } return }
-    if (!isPatient()) return
+    if (db.people().length && Date.now() - lastCheck > 25000) { lastCheck = Date.now(); checkPeople().catch(e => console.error('family:', e.message)) }
     const now = clock(), day = now.slice(0, 10), shown = db.shown()
     // Looking in again. For a danger sign it asks twice, and then her family sees that she did not answer.
     for (const e of db.episodes()) if (!e.over && e.checkAt && e.checkAt <= now) for (const [key, title] of [[`check:${e.id}:${e.checkAt}`, 'How are you now?'], ...isQuiet(e, now) ? [[`quiet:${e.id}:${e.checkAt}`, 'Are you all right?']] : []]) if (!shown.has(key)) {
@@ -353,7 +362,7 @@ export async function createBackend(o: Setup) {
   /** The model leaves memory after ten quiet minutes, so it is loaded again when she comes, not when she asks. */
   let warming = false, warmed = -Infinity, looked = false
   function warmUp() {
-    if (!o.ai.warm || o.hidden?.() || warming || !isPatient() || Date.now() - warmed < 9 * 60000) return
+    if (!o.ai.warm || o.hidden?.() || warming || !ready || Date.now() - warmed < 9 * 60000) return
     warming = true
     void o.ai.warm().finally(() => { warming = false; warmed = Date.now(); o.send({ type: 'changed' }) })
   }
@@ -377,7 +386,7 @@ export async function createBackend(o: Setup) {
       const w = world(), alerts = findAlerts(core, w.entries, w.record, docs)
       db.syncQuestions(questionsFor(w, alerts))
       const { medicines, series, upcoming } = w.record, disagreements = asked(w), today = cards(moment(w, alerts))
-      return { today: w.today, progress: progress(w.record, w.advice, docs, slots(w.record, settings()).slots, db.answers(), db.taken, clock()), docs, medicines, disagreements, series, upcoming, history: w.entries, alerts, suggestions: suggest(w.entries, w.record, docs), questions: db.questions(), reminders: { settings: settings(), ...slots(w.record, settings()), taken: db.taken(clock().slice(0, 10)), own: db.reminders().filter(r => r.date === 'daily' || `${r.date}T${r.time}` > clock()), startsWithLaptop: o.atLogin?.get() ?? false }, advice: w.advice, cards: today, warming, feelings: feelingsFor(w.record, db.episodes(), docs.flatMap(d => d.sections.flatMap(s => s.passages)), clock().slice(0, 10)), episodes: careViews(), notes: db.notes().map(n => { const c = db.contacts().find(x => x.id === n.contactId)!; return { id: n.id, contactId: c.id, to: c.name, text: n.text, at: n.at, told: toldAbout(`n${n.id}`, [c])[0] } }), moods: [6, 5, 4, 3, 2, 1, 0].map(n => { const day = addDays(clock().slice(0, 10), -n); return { day, mood: db.answers().get(`feel:${day}`)?.answer ?? '' } }), log: db.log(), allergies: w.record.allergies.map(a => `${a.name}${a.reaction && ` (${a.reaction})`}`), contacts: db.contacts(), sharing: { on: !!stopSharing, address: homeAddress() }, strips: db.strips().map(s => ({ id: s.id, ...judgeStrip(core, s.typed, w.record) })) }
+      return { today: w.today, progress: progress(w.record, w.advice, docs, slots(w.record, settings()).slots, db.answers(), db.taken, clock()), docs, medicines, disagreements, series, upcoming, history: w.entries, alerts, suggestions: suggest(w.entries, w.record, docs), questions: db.questions(), reminders: { settings: settings(), ...slots(w.record, settings()), taken: db.taken(clock().slice(0, 10)), own: db.reminders().filter(r => r.date === 'daily' || `${r.date}T${r.time}` > clock()), startsWithLaptop: o.atLogin?.get() ?? false }, advice: w.advice, cards: today, warming, feelings: feelingsFor(w.record, db.episodes(), docs.flatMap(d => d.sections.flatMap(s => s.passages)), clock().slice(0, 10)), episodes: careViews(), notes: db.notes().map(n => { const c = db.contacts().find(x => x.id === n.contactId)!; return { id: n.id, contactId: c.id, to: c.name, text: n.text, at: n.at, told: toldAbout(`n${n.id}`, [c])[0] } }), moods: [6, 5, 4, 3, 2, 1, 0].map(n => { const day = addDays(clock().slice(0, 10), -n); return { day, mood: db.answers().get(`feel:${day}`)?.answer ?? '' } }), log: db.log(), allergies: w.record.allergies.map(a => `${a.name}${a.reaction && ` (${a.reaction})`}`), contacts: db.contacts(), sharing: { on: !!stopSharing, address: homeAddress() }, people: api.people(), strips: db.strips().map(s => ({ id: s.id, ...judgeStrip(core, s.typed, w.record) })) }
   }
 
   const api: Own = {
@@ -433,6 +442,7 @@ export async function createBackend(o: Setup) {
     answerCard(key, answer) {
       const card = cardsNow().find(c => c.key === key), a = card?.answers.find(x => x.id === answer), now = clock(), day = now.slice(0, 10)
       if (!card || !a) throw new Error('That one is already done')
+      if (key.startsWith('kin:') && answer === 'see') return '' // looking is not answering: it stays until it is over or answered
       const [kind, ...rest] = key.split(':'), slot = rest[1] as keyof ReminderSettings['times']
       let back = ''
       if (kind === 'dose' && answer === 'taken') { api.tookDose(slot, true); back = 'Well done!' }
@@ -588,8 +598,8 @@ export async function createBackend(o: Setup) {
       const p = arriving
       if (!p?.wrapped) throw new Error('Please continue with Google first')
       const { key, name, role } = await unwrapKey(p.wrapped, String(recovery))
-      if (role !== 'family') mkdirSync(papersDir, { recursive: true, mode: 0o700 }) // hers come from the online copy
-      await account.create(name, null, role, String(recovery)); await openRecords()
+      mkdirSync(papersDir, { recursive: true, mode: 0o700 }) // hers come from the online copy
+      await account.create(name, null, role === 'maya' ? role : 'patient', String(recovery)); await openRecords()
       account.saveCloud({ user: p.user, email: p.email, token: p.token, key, wrapped: p.wrapped }); db.startSync(false); arriving = null
       await online.sync(); warmUp()
     },
@@ -626,15 +636,24 @@ export async function createBackend(o: Setup) {
     async addPerson(raw, address) {
       const code = plainCode(String(raw)), at = text(address, 40)
       if (code.length !== CODE_LENGTH) throw new Error(`The code has ${CODE_LENGTH} letters and numbers. This one has ${code.length}.`)
-      const first = at || online.live() ? await newest(at, code).catch(e => { if (at) throw e; return null }) : null // refuse a wrong code or address now, not later
-      db.addPerson(code, at)
-      if (first) await keep(db.people().find(p => p.code === code)!, first)
+      if (db.contacts().some(c => plainCode(c.code) === code)) throw new Error('That is a code you gave to someone. Ask them for theirs.')
+      let why = ''
+      const first = await newest(at, code, !at).catch(e => { if (at) throw e; why = (e as Error).message; return null }) // refuse a wrong address now, not later
+      db.addPerson(code, first?.address || at || db.people().find(p => p.code === code)?.address || '')
+      const p = db.people().find(p => p.code === code)!
+      if (first) await keep(p, first); else db.receive(p.id, null, why)
+      return first ? p.id : 0
     },
     removePerson: id => db.removePerson(id),
-    checkPeople,
+    openedPerson(id) {
+      const day = clock().slice(0, 10), known = db.answers(), keys = (db.people().find(p => p.id === id)?.update?.alerts ?? []).filter(a => a.level === 'urgent').map(a => alertKey(id, a.title, day)).filter(k => !known.has(k))
+      for (const k of keys) db.saveAnswer(k, 'see', clock())
+      return keys.length > 0
+    },
+    checkPeople: now => checkPeople(!!now),
     async replyTo(personId, item, words) {
       const p = db.people().find(x => x.id === personId)
-      if (!p || (!p.address && !online.live())) throw new Error('A reply needs the same Wi-Fi, or a linked Google account. Please call instead.')
+      if (!p || (!p.address && !online.live())) throw new Error('I can\'t reach them now. Please call instead.')
       if (!REPLIES.includes(words)) throw new Error('No such reply')
       const said = { item: text(item, 20), words }, far = () => online.ask('POST', `/relay/${addressee(p.code)}/reply`, { data: sealUpdate(said, p.code, 'reply').toString('base64') })
       await (p.address ? sendReply(p.address, p.code, said).catch(e => { if (online.live()) return far(); throw e }) : far()); await checkPeople()
@@ -651,15 +670,12 @@ export async function createBackend(o: Setup) {
   }
   await openRecords()
 
-  /** The only door from the window. Nothing opens before signing in, and each side reaches only its own actions. */
-  const ANYONE = ['account', 'online', 'google', 'cancelGoogle', 'restore', 'signUp', 'signIn', 'resetPassword', 'aiStatus'], FAMILY = ['people', 'addPerson', 'removePerson', 'checkPeople', 'openUpdateFile', 'replyTo'], BOTH = ['signOut', 'autoLock', 'startWithLaptop', 'rename', 'changePassword', 'newRecovery', 'linkGoogle', 'setOnlineFamily', 'unlinkGoogle', 'signOutOthers', 'deleteOnline']
+  /** The only door from the window. Nothing else opens before signing in. */
+  const ANYONE = ['account', 'online', 'google', 'cancelGoogle', 'restore', 'signUp', 'signIn', 'resetPassword', 'aiStatus']
   async function call(name: string, args: unknown[]): Promise<unknown> {
     if (!Object.hasOwn(api, name)) throw new Error('Not allowed')
-    if (!ANYONE.includes(name)) {
-      if (!account.isOpen()) throw new Error('Please sign in')
-      if (!BOTH.includes(name) && FAMILY.includes(name) !== (account.role() === 'family')) throw new Error('Not allowed')
-    }
+    if (!ANYONE.includes(name) && !account.isOpen()) throw new Error('Please sign in')
     try { return await (api[name as keyof Own] as (...a: unknown[]) => unknown)(...args) } finally { db.flush(); online.soon() } // saved on disk before she is told so
   }
-  return { api, call, sync: online.sync, world, tick, account, stayAwake: () => { if (!ready) return false; const s = settings(); return (isPatient() && (s.tablets || s.checkins || s.habits)) || db.reminders().length > 0 || !!stopSharing || db.episodes().some(e => !e.over && !!e.checkAt) || (account.role() === 'family' && db.people().length > 0) }, close: () => { online.close(); void share(false); db.close() }, about: () => `${docs.length} papers, latest ${human(docs.at(-1)?.date ?? '')}, ${doctor(docs)}` }
+  return { api, call, sync: online.sync, world, tick, account, stayAwake: () => { if (!ready) return false; const s = settings(); return s.tablets || s.checkins || s.habits || db.reminders().length > 0 || !!stopSharing || db.episodes().some(e => !e.over && !!e.checkAt) || db.people().length > 0 }, close: () => { closed = true; online.close(); void share(false); db.close() }, about: () => `${docs.length} papers, latest ${human(docs.at(-1)?.date ?? '')}, ${doctor(docs)}` }
 }

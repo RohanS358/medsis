@@ -188,7 +188,7 @@ else {
     sealNetwork()
     if (process.platform !== 'darwin') Menu.setApplicationMenu(null)
     const backend = await createHub({
-      dataDir: app.getPath('userData'), resourcesDir, ai, hidden: () => !win?.isVisible(), today, send, savePdf, notify, speak, listen: existsSync(join(resourcesDir, 'ear', 'encoder.int8.onnx')) ? listen : undefined, port: Number(process.env.MEDSIS_PORT) || undefined,
+      dataDir: app.getPath('userData'), resourcesDir, ai, hidden: () => !win?.isVisible(), today, send, savePdf, notify, speak, listen: existsSync(join(resourcesDir, 'ear', 'encoder.int8.onnx')) ? listen : undefined, port: Number(process.env.MEDSIS_PORT) || undefined, near: process.env.MEDSIS_NEAR ? () => [process.env.MEDSIS_NEAR!] : undefined,
       async saveFile(bytes, name) {
         const pick = await dialog.showSaveDialog(win!, { defaultPath: join(app.getPath('documents'), name), filters: [{ name: 'Medsis update', extensions: ['medsis'] }] })
         if (pick.canceled || !pick.filePath) return false

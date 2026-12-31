@@ -33,14 +33,13 @@ export const SIZES = ['15', '17', '20', '23']
 const Choice = ({ label, value, options, set }: { label: string; value: string; options: [string, string][]; set(v: string): void }) => <fieldset className="choice"><legend>{label}</legend><div className="seg">{options.map(([v, l]) => <button key={v} type="button" aria-pressed={value === v} onClick={() => blend(() => set(v))}>{l}</button>)}</div></fieldset>
 const Switch = ({ on, set, label, icon }: { on: boolean; set(v: boolean): void; label: string; icon: string }) => <button className="switch" role="switch" aria-checked={on} onClick={() => set(!on)}><Icon name={icon} size={26} /><b>{label}</b><i /></button>
 
-/** One page for both sides. `data` is there only for someone who keeps their own health here. */
-export function Settings({ account, look, setLook, ai, data, refresh, say, onOut }: { account: Account; look: Look; setLook(c: Partial<Look>): void; ai: AiStatus | null; data?: Overview; refresh(): Promise<unknown>; say(t: string): void; onOut(): void }) {
+export function Settings({ account, look, setLook, ai, data, refresh, say, onOut }: { account: Account; look: Look; setLook(c: Partial<Look>): void; ai: AiStatus | null; data: Overview; refresh(): Promise<unknown>; say(t: string): void; onOut(): void }) {
   const [open, setOpen] = useState<'' | 'name' | 'password' | 'code' | 'delete' | 'link' | 'stop' | 'others' | 'online'>(''), [a, setA] = useState(''), [b, setB] = useState(''), [c, setC] = useState(''), [code, setCode] = useState(''), [busy, run] = useBusy()
   const show = (x: typeof open) => { setOpen(open === x ? '' : x); setA(x === 'name' ? account.name : ''); setB(''); setC(''); setCode('') }
   const go = (f: () => Promise<unknown>) => run(async () => { try { await f() } catch (e) { say((e as Error).message) } })
   const form = (f: () => Promise<unknown>, body: ReactNode, button: string, danger = false) => <form className="entry-form" ref={grow} onSubmit={(e: FormEvent) => { e.preventDefault(); go(f) }}>{body}<div className="row"><button className={`btn ${danger ? 'danger' : 'primary'}`} disabled={busy}>{button}</button><button type="button" className="btn" onClick={() => show('')}>Cancel</button></div></form>
   const pass = (label: string, v: string, set: (v: string) => void, kind: string) => <label>{label}<input type="password" required autoComplete={kind} value={v} onChange={e => set(e.target.value)} /></label>
-  const out = () => go(async () => { await api.signOut(); onOut() }), r = data?.reminders.settings
+  const out = () => go(async () => { await api.signOut(); onOut() }), r = data.reminders.settings
   const row = (id: typeof open, icon: ReactNode, label: string) => <button className="set-row" aria-expanded={open === id} onClick={() => show(id)}>{icon}<b>{label}</b></button>
   const [online, setOnline] = useState<Online | null>(null), [waiting, setWaiting] = useState(false), see = () => api.online().then(setOnline)
   useEffect(() => { see(); const off = onStream(s => { if (s.type === 'changed') see() }); return off }, [])
@@ -52,7 +51,7 @@ export function Settings({ account, look, setLook, ai, data, refresh, say, onOut
     <section className="who"><span className="avatar">{account.name[0]}</span><h2>{account.name}</h2><button className="btn" onClick={out}><LogOut size={18} />Log out</button></section>
     {online?.can && <section className="set-list" aria-label="Online">
       {online.email && <div className="set-row" role="status">{online.linked && online.state !== 'offline' ? <Cloud size={22} /> : <CloudOff size={22} />}<b>{how[online.state]}<small>{online.email}</small></b></div>}
-      {!online.linked && <button className="set-row" disabled={waiting} onClick={() => go(link)}><GoogleMark /><b>{online.email ? 'Link Google again' : 'Link my Google account'}<small>{data ? 'Keeps a locked copy online, for you and the family you chose' : 'Keeps a locked copy online, only for you'}</small></b></button>}
+      {!online.linked && <button className="set-row" disabled={waiting} onClick={() => go(link)}><GoogleMark /><b>{online.email ? 'Link Google again' : 'Link my Google account'}<small>Keeps a locked copy online, for you and the family you chose</small></b></button>}
       {open === 'link' && (code ? newCode : waiting ? <div className="entry-form" ref={grow}><p>Finish in your browser. Google opened there.</p><button className="btn" onClick={() => api.cancelGoogle()}>Cancel</button></div> : null)}
       {online.linked && row('stop', <CloudOff size={22} />, 'Stop saving online')}
       {open === 'stop' && form(async () => { await api.unlinkGoogle(); await see(); show('') }, <p>This laptop keeps everything. The online copy stays as it is now.</p>, 'Stop')}
@@ -61,19 +60,19 @@ export function Settings({ account, look, setLook, ai, data, refresh, say, onOut
       {online.linked && row('online', <Trash2 size={22} />, 'Delete my online copy')}
       {open === 'online' && form(async () => { await api.deleteOnline(a); await see(); show(''); say('The online copy is gone') }, <><p>This laptop keeps everything. The online copy can't be brought back.</p>{proof()}</>, 'Delete the online copy', true)}
     </section>}
-    {data && r && <section className="switches" aria-label="Looking after you">
+    <section className="switches" aria-label="Looking after you">
       <Switch icon="pill" label="Remind me of my meds" on={r.tablets} set={v => go(async () => { await api.setReminders({ ...r, tablets: v }); await refresh() })} />
       <Switch icon="heart" label="Ask how I am" on={r.checkins} set={v => go(async () => { await api.setReminders({ ...r, checkins: v }); await refresh() })} />
       <Switch icon="leaf" label="One good habit a day" on={r.habits} set={v => go(async () => { await api.setReminders({ ...r, habits: v }); await refresh() })} />
       <Switch icon="people" label="Tell my family on home Wi-Fi" on={data.sharing.on} set={v => go(async () => { await api.setSharing(v); await refresh() })} />
       {online?.linked && <Switch icon="people" label="Tell my family online" on={online.family} set={v => go(async () => { await api.setOnlineFamily(v); await see(); await refresh() })} />}
-    </section>}
-    {data && r && <label className="ambulance"><Icon name="urgent" size={26} /><span>Ambulance number</span><input type="tel" defaultValue={ambulance()} onBlur={e => { setAmbulance(e.target.value); e.target.value = ambulance() }} /></label>}
+    </section>
+    <label className="ambulance"><Icon name="urgent" size={26} /><span>Ambulance number</span><input type="tel" defaultValue={ambulance()} onBlur={e => { setAmbulance(e.target.value); e.target.value = ambulance() }} /></label>
     <section className="choices">
       <Choice label="Language" value={look.lang} set={v => setLook({ lang: v as Language })} options={[['en', 'English'], ['ne', 'नेपाली']]} />
       <Choice label="Letters" value={look.size} set={size => setLook({ size })} options={[['15', 'Small'], ['17', 'Medium'], ['20', 'Large'], ['23', 'Very large']]} />
       <Choice label="Colours" value={look.theme} set={theme => setLook({ theme })} options={[['light', 'Light'], ['dark', 'Dark'], ['system', 'Auto']]} />
-      {data && <Choice label="Show me" value={look.view} set={v => setLook({ view: v as View })} options={[['simple', 'Simple'], ['compact', 'Compact'], ['technical', 'Technical']]} />}
+      <Choice label="Show me" value={look.view} set={v => setLook({ view: v as View })} options={[['simple', 'Simple'], ['compact', 'Compact'], ['technical', 'Technical']]} />
       <Choice label="Lock by itself" value={look.lock} set={lock => setLook({ lock })} options={[['0', 'Never'], ['5', '5 minutes'], ['30', '30 minutes']]} />
     </section>
     <section className="set-list" aria-label="Your account">
@@ -86,6 +85,6 @@ export function Settings({ account, look, setLook, ai, data, refresh, say, onOut
       {row('delete', <Trash2 size={22} />, 'Delete everything of mine')}
       {open === 'delete' && form(async () => { await api.deleteAccount(a); onOut() }, <><p>This removes {account.name}'s papers, notes and account from this laptop. It can't be undone.{online?.email && ' Your online copy stays, unless you delete that first.'}</p>{proof()}</>, 'Delete everything', true)}
     </section>
-    <p className="note">{online?.linked ? 'What goes online is locked, and only you and the people you chose can open it.' : data?.sharing.on ? 'Shared on your home Wi-Fi with the people you chose, and nowhere else.' : 'Everything stays on this laptop, locked.'} {data && `AI: ${ai?.state === 'ready' ? `${ai.model}, on this laptop` : 'not running'}.`}</p>
+    <p className="note">{online?.linked ? 'What goes online is locked, and only you and the people you chose can open it.' : data.sharing.on ? 'Shared on your home Wi-Fi with the people you chose, and nowhere else.' : 'Everything stays on this laptop, locked.'} {`AI: ${ai?.state === 'ready' ? `${ai.model}, on this laptop` : 'not running'}.`}</p>
   </PageFrame>
 }

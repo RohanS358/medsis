@@ -11,7 +11,7 @@ import type { Change, Db, Row } from './db.ts'
 import { lock, unlock } from './vault.ts'
 
 export interface Login { token: string; user: string; wrapped: string | null; email: string; name: string }
-export interface Who { name: string; role: 'maya' | 'patient' | 'family' }
+export interface Who { name: string; role: 'maya' | 'patient' | /** From an older Medsis. */ 'family' }
 export type Link = 'synced' | 'waiting' | 'offline' | 'signed-out' | 'full'
 
 /** Puts the key in a box that only her recovery code opens. */

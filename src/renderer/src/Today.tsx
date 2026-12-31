@@ -16,6 +16,7 @@ const minutes = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5)
 /** Medsis leads with one quiet note at a time, answered with a tap. With nothing to say there is no note. The day's tablets show only when they are the subject, or when all is quiet. */
 export function Today() {
   const { data, name, view, refresh, go, ask, say } = useShell(), [pick, setPick] = useState(''), card = data.cards.find(c => c.key === pick) ?? data.cards[0]
+  const kin = card?.key.startsWith('kin:') // about someone else: the numbers on her own cards are for her
   const [back, setBack] = useState(''), [ticked, setTicked] = useState(false), [aloud, setAloud] = useState(false), [busy, setBusy] = useState(false)
   useEffect(() => { setAloud(false); return hush }, [card?.key])
   useEffect(() => { if (back) { const t = setTimeout(() => setBack(''), Math.max(1600, back.length * 70)); return () => clearTimeout(t) } }, [back])
@@ -31,12 +32,12 @@ export function Today() {
     <h1 className="hello">{greeting()}, {name}</h1>
     {visit && days >= 0 && <button className="visit-on" onClick={() => go('visit')}><Icon name="doctor" size={22} />Your visit: <b>{new Date(visit.date + 'T12:00').toLocaleDateString(language(), { weekday: 'long' })}, {human(visit.date)}</b><span>{days === 0 ? 'today' : days === 1 ? 'tomorrow' : `in ${days} days`}</span></button>}
     {back ? <section key="back" ref={grow} className="card note tone-teal" role="status" onClick={() => setBack('')}>{picture(<Mark size={26} />)}<div className="note-text"><h2>{back}</h2></div></section>
-      : card ? <section key={card.key} ref={grow} className={`card note tone-${card.tone} ${card.level ? 'warns' : ''} ${card.brief ? 'brief' : ''} ${card.brief && data.warming ? 'warming' : ''}`} aria-live="polite">
+      : card ? <section key={card.key} ref={grow} className={`card note tone-${card.tone} ${card.level ? 'warns' : ''} ${card.brief ? 'brief' : ''} ${kin ? 'kin' : ''} ${card.brief && data.warming ? 'warming' : ''}`} aria-live="polite">
         {picture(<Icon name={card.icon} size={26} />)}
         <div className="note-text">{card.level && <Level level={card.level} />}<h2>{card.title}</h2>{card.detail && <p>{card.detail} {card.refs && <Chip refs={card.refs} small />}</p>}{card.brief && <ul>{card.brief.map(b => <li key={b.text}><Icon name={b.icon} size={20} />{b.text}</li>)}</ul>}</div>
         <div className={card.faces ? 'faces' : card.tiles ? 'tiles' : 'answers'}>{card.answers.map(a => <button key={a.id} disabled={busy} className={card.faces || card.tiles ? `tile face-${a.id}` : `big ${a.quiet ? 'quiet' : ''}`} onClick={() => reply(a)}><Icon name={a.icon} size={card.faces ? 34 : card.tiles ? 24 : 20} />{a.label}</button>)}</div>
         {hasVoice() && <button className="listen" aria-label={aloud ? 'Stop talking' : 'Explain this to me aloud'} title={aloud ? 'Stop' : 'Explain it to me'} onClick={read}>{aloud ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>}
-        {card.level === 'urgent' && <Help emergency={card.emergency} />}
+        {card.level === 'urgent' && !kin && <Help emergency={card.emergency} />}
       </section>
       : null}
     {view === 'simple' ? (back ? ticked : !card || /^(dose|late):/.test(card.key)) && <DayStrip />

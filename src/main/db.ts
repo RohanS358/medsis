@@ -28,6 +28,7 @@ export function openDb() {
   const changes = () => (db.prepare('SELECT total_changes() AS n').get() as { n: number }).n
   function flush() {
     clearImmediate(timer as NodeJS.Immediate); clearTimeout(timer as NodeJS.Timeout); timer = undefined
+    if (!db.isOpen) return // closed while something was still arriving
     const n = changes()
     if (!disk || n === written) return
     writeSafely(disk.path, lock(disk.key, Buffer.from(db.serialize()), ABOUT), true); written = n

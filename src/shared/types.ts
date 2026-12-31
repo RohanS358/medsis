@@ -58,7 +58,7 @@ export interface DayLog { day: string; mood: string; taken: string[] }
 export interface OwnReminder { id: number; text: string; date: string; time: string }
 export interface Reminders { settings: ReminderSettings; slots: DoseSlot[]; unclear: string[]; taken: string[]; own: OwnReminder[]; startsWithLaptop: boolean }
 
-export type Place = 'home' | 'medicines' | 'strips' | 'reminders' | 'summary' | /** The summary, at her questions. */ 'questions' | /** My tablets, at the one two papers disagree about. */ 'clash' | 'results' | 'papers' | 'history' | 'visit' | 'family' | 'settings'
+export type Place = 'home' | 'medicines' | 'strips' | 'reminders' | 'summary' | /** The summary, at her questions. */ 'questions' | /** My tablets, at the one two papers disagree about. */ 'clash' | 'results' | 'papers' | 'history' | 'visit' | 'family' | /** What this person shares with her. */ `person:${number}` | 'settings'
 /** One thing Medsis brings up by itself. She answers with a tap. */
 export interface Card {
   key: string; tone: 'teal' | 'coral' | 'amber' | 'red'; /** Set on warnings: how serious it is. */ level?: Alert['level']; emergency?: boolean; icon: string; title: string; detail: string; /** What the voice says: an explanation of its own (saying.ts), not the words on the card. */ say: string[]; refs?: Ref[]; /** The day in a few lines, shown once, the first time she opens Medsis that day. */ brief?: { icon: string; text: string }[]; faces?: boolean; tiles?: boolean
@@ -129,9 +129,11 @@ export interface Overview {
   /** What to offer when she is not well, likeliest first. `note` says when she last had it. */
   feelings: { label: string; icon: string; ask: string; note: string }[]
   allergies: string[]; episodes: CareView[]; notes: Note[]; contacts: Contact[]; sharing: { on: boolean; address: string | null }
+  /** Those who share theirs with her. Kept apart: nothing above, and nothing she shares, is worked out from it. */
+  people: Person[]
 }
-/** maya = the sample patient, with the ten sample papers; patient = anyone else, starting with none; family = looks after someone. */
-export interface Account { state: 'new' | 'locked' | 'open'; id: string; name: string; role: 'maya' | 'patient' | 'family'; /** False for someone who came in with Google and never chose one. */ password: boolean; /** The computer has a keychain, so the password is asked only once. */ keeps: boolean; /** Minutes until it locks by itself; 0 is never. null: not chosen yet. */ lock: number | null }
+/** maya = puts the ten sample papers in place; patient = starts with none. Nothing else depends on it. */
+export interface Account { state: 'new' | 'locked' | 'open'; id: string; name: string; role: 'maya' | 'patient'; /** False for someone who came in with Google and never chose one. */ password: boolean; /** The computer has a keychain, so the password is asked only once. */ keeps: boolean; /** Minutes until it locks by itself; 0 is never. null: not chosen yet. */ lock: number | null }
 /** The online half. `can`: a server is set up. `at`: last time everything matched, or 0. */
 export interface Online { can: boolean; linked: boolean; email: string; state: 'synced' | 'waiting' | 'offline' | 'signed-out' | 'full'; at: number; family: boolean }
 export interface Shares { warnings: boolean; medicines: boolean; reminders: boolean; results: boolean; visits: boolean; history: boolean }
@@ -150,8 +152,17 @@ export interface Update {
   reminders: Omit<OwnReminder, 'id'>[]
   results: { label: string; unit: string; range: string; points: Pick<Point, 'date' | 'value' | 'value2'>[]; doctorSays?: { text: string; date: string } }[]
   upcoming: Omit<Upcoming, 'ref'>[]; questions: string[]; history: { category: Category; data: Record<string, string> }[]
+  /** What the summary shows besides. Missing from an older Medsis. */ about?: About
 }
-/** On the family side: a person whose updates arrive here. */
+/** The same shape as UAbout on the phone (Share.kt). `cutAbout` in family.ts holds back what was not chosen. */
+export interface About {
+  sex: string; mood: string; resting: boolean; done: number; of: number; streak: number; steps: number | null
+  /** The last result of each organ. Today's care for it, 0 to 1, comes only from a phone. */
+  organs: { id: string; label: string; value: string; more: string; mark: 'Inside' | 'Higher' | 'Lower' | null; critical: boolean; number: string; unit: string; done: number; of: number; care: number }[]
+  conditions: { text: string; more: string }[]; said: string[]; saidBy: string
+  /** The names of the papers, never the papers. */ papers: { text: string; more: string }[]; /** How they picture their medicines. */ looks: Record<string, string>
+}
+/** Someone whose updates arrive here. */
 export interface Person { id: number; name: string; address: string; update: Update | null; problem: string }
 
 /** Everything the interface may ask of the backend. */
@@ -236,9 +247,13 @@ export interface Api {
   previewUpdate(id: number): Update
   saveUpdateFile(id: number): Promise<boolean>
   people(): Person[]
-  addPerson(code: string, address: string): Promise<void>
+  /** Looks for them on the home Wi-Fi, or at `address` if one was typed. Returns who it is, or 0 when nothing has arrived yet. */
+  addPerson(code: string, address: string): Promise<number>
   removePerson(id: number): void
-  checkPeople(): Promise<void>
+  /** Their summary is on the screen, so its urgent warnings are read. True if one was new. */
+  openedPerson(id: number): boolean
+  /** `now`: someone is waiting, so the whole home is searched at once. */
+  checkPeople(now?: boolean): Promise<void>
   /** The family's answer to an episode or a note, one of a few fixed ones. */
   replyTo(personId: number, item: string, words: string): Promise<void>
   openUpdateFile(): Promise<string>

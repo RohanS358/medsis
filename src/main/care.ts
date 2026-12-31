@@ -1,7 +1,7 @@
 /** What Medsis brings to Maya by itself, one card at a time, in order of importance. Rules only: the AI has no part in this. */
-import type { Advice, Alert, Card, Contact, DoseSlot, Entry, Episode, Overview, OwnReminder, ReminderSettings } from '../shared/types.ts'
+import type { Advice, Alert, Card, Contact, DoseSlot, Entry, Episode, Overview, OwnReminder, Person, ReminderSettings } from '../shared/types.ts'
 import { clock12, daysBetween, human, sign } from '../shared/dates.ts'
-import { forDoctor } from '../shared/episodes.ts'
+import { alertKey, dangers, forDoctor } from '../shared/episodes.ts'
 import { ago } from '../shared/dates.ts'
 import { fasting, type Habit } from './advice.ts'
 import { symptomsIn } from './history.ts'
@@ -14,7 +14,7 @@ const HABIT_FROM = 16 * 60
 
 export interface Moment {
   now: string; record: Record; settings: ReminderSettings; taken: string[]; own: OwnReminder[]; entries: Entry[]; alerts: Alert[]
-  strips: number; episodes: Episode[]; contacts: Contact[]; canStart: boolean; advice: Advice[]; /** The habit whose turn it is. */ habit: Habit | null
+  strips: number; episodes: Episode[]; contacts: Contact[]; /** Who shares theirs with her. Only an open warning of theirs is brought up. */ people: Person[]; canStart: boolean; advice: Advice[]; /** The habit whose turn it is. */ habit: Habit | null
   /** What she answered before: card key -> answer and when. "later:<time>" hides a card until then. */
   answers: Map<string, { answer: string; at: string }>
 }
@@ -86,6 +86,14 @@ export function cards(m: Moment): Card[] {
   const today = slots(m.record, m.settings).slots.filter(s => !m.taken.includes(s.id)), past = (t: string) => clock - minutes(t)
   if (m.settings.tablets) {
     for (const s of today.filter(s => past(s.time) >= 0 && past(s.time) <= LATE)) add({ key: `dose:${day}:${s.id}`, tone: 'teal', icon: sign(s), title: SLOT_TITLE[s.id], detail: s.medicines.join(' and '), say: SAY.dose(s), answers: [{ id: 'taken', label: 'Taken', icon: 'check' }, LATER] })
+  }
+  // Someone who shares theirs with her needs help. Hers come first; a danger sign stays until they are answered or it is over, an urgent warning until she has read it.
+  for (const p of m.people) {
+    const open = dangers(p.update), e = open[0], see = { id: 'see', label: 'See how they are', icon: 'see', go: `person:${p.id}` as const }
+    if (e) add({ key: `kin:${p.id}:${open.map(x => x.id).join('-')}${open.some(x => x.quiet) ? ':quiet' : ''}`, tone: 'red', level: 'urgent', icon: 'urgent', title: `${p.name} may need help`, detail: `${e.what}, ${human(e.at.slice(0, 10), false)} at ${clock12(e.at.slice(11))}`, say: SAY.kin(p.name, e, day), answers: [see, { ...OK, quiet: true }] })
+    // One card for each person: danger signs first.
+    const a = p.update?.alerts.find(a => a.level === 'urgent' && !hidden(alertKey(p.id, a.title, day)))
+    if (a && !out.some(c => c.key.startsWith(`kin:${p.id}:`))) add({ key: alertKey(p.id, a.title, day), tone: 'red', level: 'urgent', icon: 'urgent', title: `${p.name} may need help`, detail: a.title, say: SAY.kinAlert(p.name, a.title), answers: [see] })
   }
   // The day, once. After what can't wait, before everything that can.
   const brief = briefing(m, today)

@@ -19,7 +19,7 @@ export function Summary({ at }: { /** Opened to see her questions. */ at?: 'ques
   const s = summary(data), sheet = useRef<HTMLElement>(null), [busy, run] = useBusy()
   const print = () => run(async () => { try { if (await api.savePdf(onePage(sheet.current!), `Health summary ${name.replace(/[^\p{L}\p{M}\p{N} ]/gu, '')} ${data.today}.pdf`, true)) say('Saved. You can print it or send it.') } catch { say('I could not save it. Please try again.') } })
   const part = (title: string, body: ReactNode, to?: Page, cls = '') => <section className={cls}><h2>{to ? <button className="to" onClick={() => go(to)}>{title}<ChevronRight size={16} /></button> : <span className="to">{title}</span>}</h2>{body}</section>
-  const list = (facts: Fact[], none = 'None recorded') => facts.length ? <ul>{facts.map((f, i) => <Line key={i} f={f} />)}</ul> : <p className="none">{none}</p>
+  const list = (facts: Fact[], none?: string) => <List facts={facts} none={none} />
   const now = s.medicines.filter(m => !m.past), past = s.medicines.filter(m => m.past), life = [...s.family.map(f => ({ ...f, icon: 'people' })), ...s.habits.map(f => ({ ...f, icon: 'leaf' }))]
   const numbers = [...s.numbers, ...s.fine]
   return (
@@ -44,7 +44,7 @@ export function Summary({ at }: { /** Opened to see her questions. */ at?: 'ques
         {happened.length > 0 && <section className="happened on-screen"><h2>What happened</h2>{happened.map(g => <Fold key={g.what} icon={g.urgent ? 'urgent' : 'heart'} title={<><b>{g.what}</b><small>{g.often}</small></>}>
         {g.episodes.map(e => <div key={e.id} className="moment"><time>{human(e.at.slice(0, 10), false)}, {clock12(e.at.slice(11))}</time><p>{story(e)} <q>{e.said}</q></p><button className="icon small" aria-label={`Remove ${g.what}, ${human(e.at.slice(0, 10), false)}`} onClick={async () => { await api.dropEpisode(e.id); refresh() }}><Trash2 size={16} /></button></div>)}</Fold>)}</section>}
         {(numbers.length > 0 || s.home.length > 0) && <Fold icon="chart" title="Numbers">
-          {numbers.length > 0 && <table><thead><tr><th>Test</th><th>First</th><th aria-label="Trend" /><th>Latest</th><th>Laboratory's range</th><th>Now</th></tr></thead><tbody>{numbers.map(x => <Row key={x.key} s={x} />)}</tbody></table>}
+          {numbers.length > 0 && <Numbers of={numbers} />}
           {s.home.length > 0 && <><h3>Measured at home</h3>{list(s.home.map(f => ({ ...f, icon: 'heart' })))}</>}</Fold>}
         <p className="from">{s.papers && `From ${s.papers}. `}Put together by Medsis from the patient's own papers and notes. Ranges are the laboratory's, not personal targets. Two arrows mean past a general alert limit. Please check against the originals.</p>
       </article>
@@ -52,19 +52,22 @@ export function Summary({ at }: { /** Opened to see her questions. */ at?: 'ques
   )
 }
 
-function Line({ f, cls = '' }: { f: Fact; cls?: string }) {
+/** `children`: what belongs to this line, under it. */
+export function Line({ f, cls = '', children }: { f: Fact; cls?: string; children?: ReactNode }) {
   const { show } = useShell(), body = <>{f.icon && <i className="pic"><Icon name={f.icon} size={20} /></i>}<span><b>{f.text}</b>{f.more && <em> {f.more}</em>}{f.own && <small className="said"> said by patient</small>}</span></>
-  return <li className={cls}>{f.refs.length ? <button className="fact" title="Where this comes from" onClick={() => show(f.refs)}>{body}</button> : <div className="fact">{body}</div>}</li>
+  return <li className={cls}>{f.refs.length ? <button className="fact" title="Where this comes from" onClick={() => show(f.refs)}>{body}</button> : <div className="fact">{body}</div>}{children}</li>
 }
+export const List = ({ facts, none = 'None recorded' }: { facts: Fact[]; none?: string }) => facts.length ? <ul>{facts.map((f, i) => <Line key={i} f={f} />)}</ul> : <p className="none">{none}</p>
+export const Numbers = ({ of }: { of: Series[] }) => <table><thead><tr><th>Test</th><th>First</th><th aria-label="Trend" /><th>Latest</th><th>Laboratory's range</th><th>Now</th></tr></thead><tbody>{of.map(x => <Row key={x.key} s={x} />)}</tbody></table>
 /** One thing a doctor asked for. A job can be ticked; what a later paper already shows as done can't be unticked. */
 function Asked({ f }: { f: ReturnType<typeof summary>['advice'][number] }) {
   const { refresh, say } = useShell()
   if (!f.job) return <Line f={f} cls={`${f.done ? 'is-done' : ''} ${f.hers ? 'on-screen' : ''}`} />
   return <li className={`asked ${f.done ? 'is-done' : ''}`}><ul><Line f={f} /></ul><button className="btn small on-screen" onClick={async () => { try { await api.tickJob(f.job!, !f.done); await refresh() } catch (e) { say((e as Error).message) } }}>{f.done ? 'Not done' : 'Done'}</button></li>
 }
-function Tablet({ m }: { m: Drug }) {
-  const { show } = useShell()
-  return <li><button className="fact" title="Where this comes from" onClick={() => show(m.refs)}><Takes name={m.name} /><span><b>{m.name} {m.dose}</b><em> {m.text.slice(`${m.name} ${m.dose}`.length).replace(/^[, ]+/, '')}</em><small> {m.more}</small></span></button></li>
+export function Tablet({ m }: { m: Drug }) {
+  const { show } = useShell(), body = <><Takes name={m.name} /><span><b>{m.name} {m.dose}</b><em> {m.text.slice(`${m.name} ${m.dose}`.length).replace(/^[, ]+/, '')}</em><small> {m.more}</small></span></>
+  return <li>{m.refs.length ? <button className="fact" title="Where this comes from" onClick={() => show(m.refs)}>{body}</button> : <div className="fact">{body}</div>}</li>
 }
 
 /** One test on one line. Pressing it opens the chart. On paper, what the body picture already shows is left out. */

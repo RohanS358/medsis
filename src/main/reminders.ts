@@ -4,7 +4,7 @@ import { addDays, daysBetween, human } from '../shared/dates.ts'
 import { fasting } from './advice.ts'
 import { dose, type Record } from './record.ts'
 
-export interface Notice { key: string; title: string; body: string; page: 'reminders' | 'visit' | 'home'; /** Another key to count as shown with this one. */ also?: string }
+export interface Notice { key: string; title: string; body: string; page: 'reminders' | 'visit' | 'home' | 'family'; /** Another key to count as shown with this one. */ also?: string }
 /** Her papers say "morning", "at night" and "with meals", never a time. These are only starting points for her to change. */
 export const DEFAULTS: ReminderSettings = { tablets: false, visits: true, checkins: true, habits: true, times: { morning: '08:00', meal1: '08:30', afternoon: '13:00', meal2: '19:00', evening: '18:00', night: '21:00' } }
 /** What she saved, plus any time of day an older Medsis did not have yet. */

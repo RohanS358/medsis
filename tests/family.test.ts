@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { existsSync, ftruncateSync, mkdtempSync, openSync, readFileSync } from 'node:fs'
+import { ftruncateSync, mkdtempSync, openSync, readdirSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, test } from 'node:test'
@@ -14,22 +14,22 @@ import { DEFAULTS, type Notice } from '../src/main/reminders.ts'
 const ai = { model: 'fake', status: async () => ({ state: 'ready', model: 'fake', vision: false, voice: false }), json: async () => ({ tool: 'medicines_now' }) } as unknown as Ai
 const dir = () => mkdtempSync(join(tmpdir(), 'medsis-fam-')), PORT = 47000 + Math.floor(Math.random() * 500)
 let now = '2026-12-28T12:00', file: Buffer | null = null
-const told: Notice[] = [], base = { resourcesDir: 'resources', ai, today: () => now.slice(0, 10), now: () => now, send: () => {}, port: PORT }
+const told: Notice[] = [], base = { resourcesDir: 'resources', ai, today: () => now.slice(0, 10), now: () => now, send: () => {}, port: PORT, near: () => ['127.0.0.1'] }
 const homeDir = dir(), awayDir = dir()
 const maya = await createBackend({ ...base, dataDir: homeDir, saveFile: async b => { file = b; return true } }), asha = await createBackend({ ...base, dataDir: awayDir, notify: n => told.push(n), pickUpdate: async () => file })
 const all = { warnings: true, medicines: true, reminders: true, results: true, visits: true, history: true }, none = { warnings: false, medicines: false, reminders: false, results: false, visits: false, history: false }
 after(() => { maya.close(); asha.close() })
 const contact = (n: string) => maya.api.overview().contacts.find(c => c.name === n)!
 
-test('nothing opens before signing in, and each side reaches only its own actions', async () => {
+test('nothing opens before signing in, and everyone reaches the same actions', async () => {
   for (const f of ['overview', 'messages', 'pdf', 'people', 'previewUpdate']) await assert.rejects(maya.call(f, [1]), /sign in/)
   await assert.rejects(maya.call('constructor', []), /Not allowed/)
   assert.match(await maya.call('signUp', ['Maya', 'tea-shop-2026', 'maya']) as string, /^(\w{4}-){3}\w{4}$/)
   await assert.rejects(maya.call('signUp', ['Thief', 'another-pass', 'maya']), /already an account/)
-  assert.ok(await maya.call('overview', [])); await assert.rejects(maya.call('people', []), /Not allowed/)
+  assert.ok(await maya.call('overview', [])); assert.deepEqual(await maya.call('people', []), [])
   await maya.call('signOut', []); await assert.rejects(maya.call('overview', []), /sign in/); await maya.call('signIn', ['tea-shop-2026'])
-  await asha.call('signUp', ['Asha', 'far-away-daughter', 'family']); await assert.rejects(asha.call('overview', []), /Not allowed/)
-  assert.ok(!existsSync(join(awayDir, 'papers')), 'a family copy never holds the papers')
+  await asha.call('signUp', ['Asha', 'far-away-daughter', 'patient']); assert.ok(await asha.call('overview', [])); await assert.rejects(asha.call('keepPaper', []), /Not allowed/)
+  assert.deepEqual(readdirSync(join(awayDir, 'papers')), [], 'only the sample starts with papers')
 })
 test('passwords: never stored, slow to guess, recoverable', async () => {
   let t = 0

@@ -17,13 +17,17 @@ export const Figure = ({ sex, behind }: { sex: Sex; behind?: ReactNode }) => <>
 </>
 const Part = ({ s: [d, ink, width, both] }: { s: Stroke }) => { const p = <path className={ink === 'soft' && !width ? 'soft area' : ink} strokeWidth={width} d={d} />; return both ? <Both>{p}</Both> : p }
 const ORDER = Object.keys(ORGANS)
-const tone = (x: Spot) => { const m = x.series && mark(x.series); return !m ? 'is-plain' : m.is === 'Inside' ? 'is-good' : 'is-out' }
+const marked = (x: Spot) => x.series ? mark(x.series) : x.mark
+const tone = (x: Spot) => { const m = marked(x); return !m ? 'is-plain' : m.is === 'Inside' ? 'is-good' : 'is-out' }
 
 /** The body, and beside it what is known about each part. Press one to see the paper. */
-export function Body({ spots, sex }: { spots: Spot[]; sex: Sex }) {
+export function Body({ spots: all, sex }: { spots: Spot[]; sex: Sex }) {
+  const spots = all.filter(x => ORGANS[x.id]) // another Medsis may know more parts than this one
   const { show } = useShell(), sides = [0, 1].map(k => spots.filter(x => ORGANS[x.id].side === k).sort((a, b) => ORGANS[a.id].y - ORGANS[b.id].y)), at = (i: number, n: number) => (i + 0.5) * 400 / n
-  const column = (list: Spot[], cls: string) => <ul className={cls}>{list.map(x => <li key={x.id}><button className={`spot ${tone(x)}`} title="Where this comes from" onClick={() => show(x.refs)}>
-    <small>{x.label}</small><b className={x.series ? 'val' : ''}>{x.value}</b><span>{x.series && <Flag s={x.series} />} {x.more}</span></button></li>)}</ul>
+  const column = (list: Spot[], cls: string) => <ul className={cls}>{list.map(x => {
+    const inside = <><small>{x.label}</small><b className={marked(x) !== undefined ? 'val' : ''}>{x.value}</b><span><Flag m={marked(x)} /> {x.more}</span></>
+    return <li key={x.id}>{x.refs.length ? <button className={`spot ${tone(x)}`} title="Where this comes from" onClick={() => show(x.refs)}>{inside}</button> : <div className={`spot ${tone(x)}`}>{inside}</div>}</li>
+  })}</ul>
   const skin = spots.find(x => x.id === 'skin')
   return <div className="body-map">
     {column(sides[0], 'left')}

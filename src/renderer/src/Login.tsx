@@ -3,11 +3,11 @@ import type { Account, Online } from '../../shared/types.ts'
 import { api } from './api.ts'
 import { language, setLanguage } from './nepali/language.ts'
 import { arrive } from './motion.ts'
-import { GoogleMark, Icon, Mark, useBusy } from './ui.tsx'
+import { GoogleMark, Mark, useBusy } from './ui.tsx'
 
 /** Signing in happens on this laptop and works with the internet off. Google is a choice, for someone who wants their record on more than one laptop. */
 export function Login({ account, onIn }: { account: Account; onIn(): void }) {
-  const [role, setRole] = useState<Account['role'] | null>(null), [name, setName] = useState(''), [password, setPassword] = useState(''), [again, setAgain] = useState('')
+  const [sample, setSample] = useState(false), [name, setName] = useState(''), [password, setPassword] = useState(''), [again, setAgain] = useState('')
   const [forgot, setForgot] = useState(false), [code, setCode] = useState(''), [recovery, setRecovery] = useState(''), [kept, setKept] = useState(false), [error, setError] = useState(''), [busy, run] = useBusy(), [, redraw] = useState(0)
   const other = language() === 'ne' ? 'en' as const : 'ne' as const
   const go = (f: () => Promise<unknown>) => (e: FormEvent) => { e.preventDefault(); setError(''); run(async () => { try { await f() } catch (x) { setError((x as Error).message) } }) }
@@ -35,15 +35,12 @@ export function Login({ account, onIn }: { account: Account; onIn(): void }) {
       <button className="btn primary" disabled={busy}>Save new password</button><button type="button" className="link" onClick={() => setForgot(false)}>Back</button></form>)
     : frame(`Hello, ${account.name}`, `${account.password ? 'Type your password.' : 'Type your recovery code.'} ${account.keeps ? 'Medsis stays open for you until you log out.' : 'This computer has no keychain, so I ask each time Medsis starts.'}`, <form onSubmit={go(async () => { const c = await api.signIn(password); if (c) setRecovery(c); else onIn() })}>
       {account.password ? pass('Password', password, setPassword, 'current-password', true) : <label>Recovery code<input autoFocus value={password} onChange={e => setPassword(e.target.value)} autoComplete="off" spellCheck={false} /></label>}<button className="btn primary" disabled={busy || !password}>Sign in</button>{online?.email && withGoogle}{account.password && <button type="button" className="link" onClick={() => { setForgot(true); setPassword(''); setError('') }}>I forgot my password</button>}</form>)
-  if (!role) return frame('Welcome to Medsis', 'Who is it for?', <div className="roles">
-    <button onClick={() => setRole('patient')}><Icon name="heart" size={40} /><b>It is for me</b></button>
-    <button onClick={() => setRole('family')}><Icon name="people" size={40} /><b>I look after someone</b></button>
-{google !== 'new' && withGoogle}
-    {google !== 'new' && <button type="button" className="link" onClick={() => { setRole('maya'); setName('Maya') }}>Just try it, with sample papers</button>}</div>)
-  if (google === 'new') return frame('What is your name?', '', <form onSubmit={go(async () => setRecovery(await api.signUp(name, '', role)))}>
-    <label>Your name<input autoFocus value={name} onChange={e => setName(e.target.value)} autoComplete="name" /></label>
-    <button className="btn primary" disabled={busy || !name.trim()}>Continue</button><button type="button" className="link" onClick={() => setRole(null)}>Back</button></form>)
-  return frame('Choose a password', 'It stays on this laptop.', <form onSubmit={go(async () => { same(); setRecovery(await api.signUp(name, password, role)) })}>
-    <label>Your name<input autoFocus value={name} onChange={e => setName(e.target.value)} autoComplete="name" /></label>{pass('Password, at least 8 letters or numbers', password, setPassword, 'new-password')}{pass('Password again', again, setAgain, 'new-password')}
-    <button className="btn primary" disabled={busy}>Continue</button><button type="button" className="link" onClick={() => { setRole(null); setName('') }}>Back</button></form>)
+  const newAccount = (f: () => Promise<string>) => go(async () => setRecovery(await f())), who = <label>Your name<input autoFocus value={name} onChange={e => setName(e.target.value)} autoComplete="name" /></label>
+  if (google === 'new') return frame('What is your name?', '', <form onSubmit={newAccount(() => api.signUp(name, '', 'patient'))}>
+    {who}<button className="btn primary" disabled={busy || !name.trim()}>Continue</button><button type="button" className="link" onClick={() => setGoogle('')}>Back</button></form>)
+  const form = <form onSubmit={newAccount(() => { same(); return api.signUp(name, password, sample ? 'maya' : 'patient') })}>
+    {who}{pass('Password, at least 8 letters or numbers', password, setPassword, 'new-password')}{pass('Password again', again, setAgain, 'new-password')}
+    <button className="btn primary" disabled={busy}>Continue</button>
+    {sample ? <button type="button" className="link" onClick={() => { setSample(false); setName('') }}>Back</button> : <>{withGoogle}<button type="button" className="link" onClick={() => { setSample(true); setName('Maya') }}>Just try it, with sample papers</button></>}</form>
+  return sample ? frame('Choose a password', 'It stays on this laptop.', form) : frame('Welcome to Medsis', 'Your name and a password. They stay on this laptop.', form)
 }
