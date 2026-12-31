@@ -340,9 +340,9 @@ One laptop test is skipped without the packed AI, and two phone tests without a 
 | `npm run test:start` | Four ways a start can go wrong. The window is never left blank | ✅ |
 | `npm run test:family` | Two copies of the app: Maya's and her daughter's | ✅ |
 | `node tests/e2e-nepali.ts` | Every page in Nepali | ✅ |
-| `npm run test:online` | The online half with a real Postgres and a stand-in for Google: conflicts, a new laptop, the internet going away | ✅ |
+| `node tests/online.ts` | The online half with a real Postgres and a stand-in for Google: conflicts, a new laptop, the internet going away | ✅ |
 | `npm run test:e2e`, `npm run test:senses` | Answers from the real model, a photo, a spoken question, a real notification | needs the AI |
-| `npm run test:streak` | The phone's day in the corner of the laptop | [open](#known-limits) |
+| `npm run test:streak`, `node tests/e2e-online.ts` | The online half in the window | [not yet](#known-limits) |
 | `npm run test:package -- <folder>` | An installed Medsis opens, and its own AI answers | at each release |
 
 ### An audit, and what it found
@@ -403,7 +403,7 @@ The photos were made from the PDFs, not taken with a phone.
 
 ```mermaid
 flowchart LR
-  PR["Pull request"] --> C1["laptop: types, 145 tests,<br/>known advisories"] & C2["core: Rust"] & C3["phone: 109 tests"] & C4["app: the real app,<br/>8 runs on a virtual screen"]
+  PR["Pull request"] --> C1["laptop: types, 145 tests,<br/>known advisories"] & C2["core: Rust"] & C3["phone: 109 tests"] & C4["app: the real app,<br/>7 runs on a virtual screen"]
   C1 & C2 & C3 & C4 --> MAIN["main"]
   MAIN --> TAG["tag v1.2.3"]
   TAG --> DR["Draft release<br/>notes from CHANGELOG"]
@@ -501,7 +501,7 @@ Saved records carry a version number (`VERSION` in `src/main/db.ts`). A release 
 - Layouts from other clinics were tested with four invented papers only. Handwriting, Nepali calendar dates and brand names are not worked out: a brand and its generic count as two medicines.
 - Reminders on the laptop come only while the app is running.
 - The phone app was tested on its real screens in software, not on many real phones.
-- With online switched on, "Connect your phone" can lie over "Call for help" in a narrow window. It has to be repaired before online is ever switched on, so `test:streak` is not among the checks yet.
+- With online switched on, "Connect your phone" can lie over "Call for help" in a narrow window. And the test that drives three online laptops at once has not been seen to finish since the change to one kind of account. Both have to be put right before online is switched on.
 - Online is off, so family far away get news only as a file.
 
 ## Licences
