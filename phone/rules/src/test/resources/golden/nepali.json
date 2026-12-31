@@ -7200,6 +7200,22 @@
   "ne": "फोल्डर इन्स्टलरको छेउमा राख्नुहोस्।"
  },
  {
+  "en": "A newer Medsis is ready",
+  "ne": "नयाँ Medsis आयो"
+ },
+ {
+  "en": "Version Dr. A. Sample. Your papers and settings stay.",
+  "ne": "संस्करण Dr. A. Sample। तपाईंका रिपोर्ट र सेटिङ जस्ताको तस्तै रहन्छन्।"
+ },
+ {
+  "en": "Update now",
+  "ne": "अहिले अपडेट गर्ने"
+ },
+ {
+  "en": "The update did not work. Nothing has changed.",
+  "ne": "अपडेट भएन। पहिले जस्तो थियो त्यस्तै छ।"
+ },
+ {
   "en": "The AI's files are missing. Install Medsis again.",
   "ne": "AI का फाइल छैनन्। Medsis फेरि राख्नुहोस्।"
  },

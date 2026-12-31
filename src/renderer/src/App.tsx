@@ -70,6 +70,9 @@ function AiNotice({ ai: { state, coming } }: { ai: AiStatus }) {
   return <div className="setup" role={coming && !coming.problem ? undefined : 'status'}><Fold icon={coming && !coming.problem ? 'clock' : 'alert'} title={title}>{body}</Fold></div>
 }
 
+/** Everything is fetched already. It is also put in by itself when Medsis closes. */
+const UpdateNotice = ({ version }: { version: string }) => <div className="setup is-new" role="status"><Icon name="good" size={22} /><span><b>A newer Medsis is ready</b><small>{`Version ${version}. Your papers and settings stay.`}</small></span><button className="btn primary" onClick={() => window.medsis.install()}>Update now</button></div>
+
 function Home({ account, onOut, opening, onUrgent }: { account: Account; onOut(): void; /** The opening still plays. */ opening: boolean; onUrgent(is: boolean): void }) {
   const [data, setData] = useState<Overview | null>(null)
   const [page, setPage] = useState<Page>('home')
@@ -77,7 +80,7 @@ function Home({ account, onOut, opening, onUrgent }: { account: Account; onOut()
   const [chatId, setChatId] = useState<number | null>(null)
   const [chats, setChats] = useState<ChatRow[]>([])
   const [refs, setRefs] = useState<Ref[] | null>(null)
-  const [ai, setAi] = useState<AiStatus | null>(null)
+  const [ai, setAi] = useState<AiStatus | null>(null), [newer, setNewer] = useState('')
   const [first, setFirst] = useState<string | null>(null)
   const [pop, setPop] = useState<{ title: string; body: string; page: Page; medicine?: string } | null>(null)
   const [look, setLook] = useLook(account, () => api.signOut().then(onOut)), view = look.view
@@ -89,7 +92,7 @@ function Home({ account, onOut, opening, onUrgent }: { account: Account; onOut()
   const say = useCallback((t: string) => { setToast(t); clearTimeout(timer.current); timer.current = window.setTimeout(() => setToast(''), 5000) }, [])
   useEffect(() => {
     refresh()
-    const check = () => api.aiStatus().then(setAi)
+    const check = () => { api.aiStatus().then(setAi); window.medsis.update().then(setNewer) }
     check()
     const again = setInterval(check, 15000), clock = setInterval(() => { if (!document.hidden) refresh().catch(() => {}) }, 60000) // cards follow the clock
     const fresh = () => { if (!document.hidden) refresh().catch(() => {}) }; addEventListener('focus', fresh) // a new day may have started
@@ -137,6 +140,7 @@ function Home({ account, onOut, opening, onUrgent }: { account: Account; onOut()
         <div className="mid">
           <main>
             {ai && ai.state !== 'ready' && <AiNotice ai={ai} />}
+            {newer && !urgent && !pop && <UpdateNotice version={newer} />}
             {place && place.pages.length > 1 && <div className="subnav" role="tablist">{place.pages.map(([id, label, icon]) => <button key={id} role="tab" aria-selected={page === id} onClick={() => go(id)}><Icon name={icon} size={20} />{label}</button>)}</div>}
             {page === 'home' && <Chat chatId={chatId} visit={visits} first={first} onFirst={() => setFirst(null)} earlier={chats} open={id => { setFirst(null); setChatId(id) }} forget={async id => { await api.deleteChat(id); refresh() }} />}
             {page === 'medicines' && <Medicines at={at} />}

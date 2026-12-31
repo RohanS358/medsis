@@ -8,6 +8,7 @@ import type { Api, Bye, Stream } from '../shared/types.ts'
 import { createAi } from './ai.ts'
 import { createEngine } from './engine.ts'
 import { fetchModel, hasModel } from './model.ts'
+import { keepUpdated } from './update.ts'
 import { translator } from '../shared/nepali.ts'
 import { serverUrl } from './online.ts'
 import type { Setup } from './backend.ts'
@@ -47,7 +48,7 @@ let coming: ReturnType<typeof fetchModel> | null = null
 const ai = { ...local, status: async () => { const c = coming?.state(); return c ? { state: 'no-model' as const, model: local.model, vision: false, coming: c } : local.status() } }
 const send = (s: Stream) => win?.webContents.send('stream', s)
 
-/** Nothing in the window may reach the network. Only the main process connects: once to fetch the AI's model, to its own AI engine on 127.0.0.1, to family on the home network, and to the Medsis server if she linked a Google account. */
+/** Nothing in the window may reach the network. Only the main process connects: once to fetch the AI's model, to GitHub for a newer version, to its own AI engine on 127.0.0.1, to family on the home network, and to the Medsis server if she linked a Google account. */
 function sealNetwork() {
   const dev = process.env.ELECTRON_RENDERER_URL
   session.defaultSession.webRequest.onBeforeRequest((d, done) => {
@@ -236,6 +237,10 @@ else {
       try { return { ok: await backend.call(name, args) } }
       catch (err) { console.error(name, (err as Error).name); return { error: (err as Error).message } }
     })
+    // The new copy may start before this one has gone, so the lock is given up first. Nothing is played, or it would hold up the update.
+    const update = app.isPackaged ? keepUpdated(() => { quitting = parted = true; app.releaseSingleInstanceLock() }, url => void shell.openExternal(url)) : null
+    ipcMain.handle('update', () => update?.ready() ?? '')
+    ipcMain.on('install', e => { if (e.senderFrame === win?.webContents.mainFrame) update?.install() })
     ipcMain.handle('arrival', () => away ? 'wait' : quick ? 'now' : 'open')
     ipcMain.on('gone', e => { if (e.senderFrame === win?.webContents.mainFrame) parting?.() })
     ipcMain.on('language', (e, l) => { if (e.senderFrame === win?.webContents.mainFrame && (l === 'en' || l === 'ne') && l !== language) { language = l; writeSmall(languageFile, l) } })

@@ -80,9 +80,9 @@ jobs:
         name: Add to the draft
         env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ needs.draft.outputs.tag }}' }
         run: |
-          cd dist; rm -rf ./*-unpacked ./mac ./mac-arm64 ./*.blockmap ./*.yml ./*.yaml
+          cd dist; rm -rf ./*-unpacked ./mac ./mac-arm64 ./builder-*.y*ml # latest*.yml and the .blockmap files are for the updates
           sum() { if command -v sha256sum > /dev/null; then sha256sum "$@"; else shasum -a 256 "$@"; fi; }
-          sum Medsis-* | sed 's/ \*/  /' > "SHA256SUMS-${{ matrix.name }}.txt"
+          sum $(ls Medsis-* | grep -v blockmap) | sed 's/ \*/  /' > "SHA256SUMS-${{ matrix.name }}.txt"
           for f in Medsis-*; do if [ "$(wc -c < "$f")" -gt 2000000000 ]; then echo "$f is too big for one file"; exit 1; fi; done
           ls -l; gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber ./*
 

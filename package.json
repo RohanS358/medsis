@@ -40,6 +40,7 @@
     "dist": "npm run build && electron-builder"
   },
   "dependencies": {
+    "electron-updater": "^6.8.11",
     "lucide-react": "^1.96.0",
     "pdfjs-dist": "^6.5.438",
     "qrcode-generator": "2.0.4",

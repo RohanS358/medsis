@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.medsis.phone.Now
+import app.medsis.phone.NewVersion
 import app.medsis.rules.*
 
 /** What the screen can ask for. */
@@ -81,6 +82,7 @@ class Actions(
         Shown(now.tip, { it.id }) { TipCard(it) }
     }
     Shown(note?.takeIf { it.level != "urgent" }, { it.key }) { NoteCard(it) }
+    Shown(NewVersion.ready.takeIf { !busy && note == null }, { it }) { Newer(it) }
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
         if (now.resting) Picture("I feel better", Modifier.weight(1f), go = act.better) { Pic(Icons.unwell, size = 44.dp) } else Picture("Not well", Modifier.weight(1f), go = act.unwell) { Pic(Icons.unwell, colours.coral, size = 44.dp) }
         Picture("Add paper", Modifier.weight(1f), go = act.upload) { Pic(Icons.paper, size = 44.dp) }
@@ -88,6 +90,12 @@ class Actions(
     }
 }
 @Composable private fun Theirs(l: List<app.medsis.rules.Card>?) = Shown(l?.takeIf { it.isNotEmpty() }, { x -> x.map { it.key } }) { for (c in it) NoteCard(c) }
+/** A newer Medsis waits. It comes after everything about her. */
+@Composable private fun Newer(version: String) = Panel {
+    val c = androidx.compose.ui.platform.LocalContext.current
+    Text("A newer Medsis is ready", Modifier.semantics { heading() }, style = Type.strong, color = colours.ink); Small("Version $version. Your papers and settings stay.")
+    Big("Update now", Modifier.fillMaxWidth()) { try { NewVersion.install(c) } catch (_: Exception) {} }
+}
 /** One short note at a time, answered with a tap. */
 @Composable private fun NoteCard(c: app.medsis.rules.Card) {
     val sh = LocalShell.current

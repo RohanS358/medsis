@@ -100,6 +100,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         val lock = medsis?.now?.local?.lock ?: 0
         if (lock > 0 && left > 0 && SystemClock.elapsedRealtime() - left > lock * 60_000L) locked = true
         medsis?.refresh(); listen()
+        kotlin.concurrent.thread { NewVersion.look(applicationContext) }
     }
     override fun onPause() { open = false; left = SystemClock.elapsedRealtime(); sensors.unregisterListener(this); super.onPause() }
     private fun listen() { if (counter != null && counts()) sensors.registerListener(this, counter, SensorManager.SENSOR_DELAY_UI) }

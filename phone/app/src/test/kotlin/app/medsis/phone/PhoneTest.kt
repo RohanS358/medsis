@@ -145,6 +145,12 @@ class PhoneTest {
         repeat(7) { b.time = b.time.plusDays(1); m.steps(10_000); m.steps(14_000) }
         b.time = b.time.plusDays(1); m.refresh(); assertEquals(3000, m.now.stepGoal, "the leaflet's 30 minutes, also when she walks more")
     }
+    @Test fun `a newer Medsis is taken only if it is newer, ours, and can be checked`() {
+        fun said(tag: String, name: String = "Medsis-9.0.0-android.apk", digest: String = "\"sha256:ab\"", url: String = "https://github.com/RohanS358/medsis/releases/download/v9.0.0/a.apk") = """{"tag_name":"$tag","assets":[{"name":"$name","digest":$digest,"browser_download_url":"$url"}]}"""
+        assertEquals("ab", NewVersion.read(said("v1.2.0"), "1.1.9")!!.sum); assertEquals("1.10.0", NewVersion.read(said("v1.10.0"), "1.9.0")!!.version)
+        for (old in listOf("v1.1.9", "v1.1.0", "v0.9.9", "next")) assertNull(NewVersion.read(said(old), "1.1.9"), old)
+        assertNull(NewVersion.read(said("v1.2.0", name = "Medsis-1.2.0-win-x64.exe"), "1.1.0")); assertNull(NewVersion.read(said("v1.2.0", digest = "null"), "1.1.0")); assertNull(NewVersion.read(said("v1.2.0", url = "https://example.com/a.apk"), "1.1.0"))
+    }
     @Test fun `no papers is calm`() { val b = Bench(); val m = b.open(); m.start("Hari", false); assertTrue(m.now.noPapers); b.time = b.time.plusDays(3); m.refresh(); assertEquals(emptyList(), m.now.warnings); assertTrue(m.now.week.none { it.second == End.MISSED }) }
     @Test fun `what the laptop sealed opens here`() {
         val o = Json.parseToJsonElement(resource("golden/seals.json").decodeToString()).let { it as kotlinx.serialization.json.JsonObject }

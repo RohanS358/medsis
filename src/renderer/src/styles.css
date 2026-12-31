@@ -88,6 +88,7 @@ legend, label { font-size: .875rem; font-weight: 500; color: var(--ink-2); }
 .seg { display: flex; background: var(--wash); border-radius: .8rem; padding: 3px; margin-top: .3rem; width: fit-content; } .own .seg { margin: 0; }
 .seg button { padding: .3rem .9rem; border-radius: .65rem; font-size: .9375rem; min-height: 2.5rem; } .seg [aria-pressed='true'] { color: var(--on-main); font-weight: 550; }
 .setup { margin: 0 auto .3rem; width: min(40rem, 100% - 2rem); }
+.setup.is-new { display: flex; align-items: center; gap: .8rem; padding: .6rem .7rem .6rem 1rem; background: var(--raised); border-radius: 1rem; } .setup.is-new span { flex: 1; } .setup.is-new small { display: block; color: var(--ink-2); }
 code { background: var(--wash); padding: .1rem .35rem; border-radius: .3rem; user-select: all; }
 .pop { position: fixed; top: 3rem; right: 1rem; z-index: 15; display: flex; align-items: center; gap: .9rem; max-width: 30rem; padding: .9rem 1rem; border-radius: 1.2rem; background: var(--raised); border: 1px solid var(--line); box-shadow: var(--shadow); } .pop .card-icon { width: 3rem; height: 3rem; } .pop p { color: var(--ink-2); font-size: .9rem; }
 

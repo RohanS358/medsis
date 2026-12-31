@@ -36,6 +36,10 @@ class ScreenTest {
     private fun show(dark: Boolean = false, content: @Composable () -> Unit) = rule.setContent { MedsisTheme(dark) { Box(Modifier.background(colours.page)) { content() } } }
     private fun maya(h: Int = 8, min: Int = 10) = Bench(LocalDateTime.of(2026, 12, 29, h, min)).let { it to it.open().apply { start("Maya", true) } }
 
+    @Test fun `a newer Medsis waits at the end of Today`() {
+        val b = Bench(); val m = b.open(); m.start("Hari", false)
+        try { NewVersion.ready = "9.0.0"; page(m); shot("90-newer"); rule.onNodeWithText("Update now").assertExists() } finally { NewVersion.ready = null }
+    }
     @Test fun `her day by tapping`() {
         val (b, m) = maya(); page(m)
         shot("1-morning")
