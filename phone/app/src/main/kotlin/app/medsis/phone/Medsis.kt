@@ -17,9 +17,11 @@ class Now(
     val at: String, val local: Local, val record: Record, val docs: List<Doc>, val entries: List<Entry>, val episodes: List<Episode>, val advice: List<Advice>, val alerts: List<Alert>, val answers: Map<String, Answer>,
     val goals: List<Goal>, val slots: List<DoseSlot>, val unclear: List<String>, val spots: List<Spot>, val day: Day, val walk: WalkTarget?, val streak: Int, val ends: Map<String, End>, val warnings: List<Warning>, val habits: List<Goal>, val cards: List<Card>,
     val questions: List<Question>, val own: List<Reminder>, val contacts: List<Contact>, val notes: List<Note>, val told: Map<Long, Map<String, String>>, val strips: List<StripResult>, val reminding: Store.Reminding, val taken: Map<String, Int>, val people: List<String>, val damaged: Int, val linked: Boolean, val email: String,
-    /** What to suggest, the most useful first. */ val tips: List<Tip>,
+    /** What to suggest, the most useful first. */ val tips: List<Tip>, /** Danger signs of those who share with her. */ val theirs: List<Card>,
 ) {
     val today get() = at.take(10)
+    /** The code and the last update of someone who shares with her. `who`: Seal.addressee of the code, so the code itself is in no notification. */
+    fun update(who: String) = people.find { Seal.addressee(it) == who }?.let { p -> local.received[p]?.let { p to it.on(today) } }
     val name get() = local.name
     val started get() = local.started
     val noPapers get() = docs.isEmpty()
@@ -45,6 +47,8 @@ class Now(
 
 /** Behind the screens: papers and taps in, a day out. */
 class Medsis(private val app: Context, val store: Store, private val clock: () -> LocalDateTime = LocalDateTime::now) {
+    // Everyone has the same Medsis now. One that was only for looking after others keeps its people, and its own days begin today.
+    init { if (store.kept.local.role == "family") store.local { it.copy(role = "patient", started = today()) } }
     private var docs = store.papers()
     private var record = buildRecord(docs)
     fun at() = clock().toString().take(16)
@@ -54,7 +58,6 @@ class Medsis(private val app: Context, val store: Store, private val clock: () -
     var now by mutableStateOf(look()); private set
     /** Nobody has started yet. */
     val fresh get() = now.started.isEmpty()
-    val family get() = now.local.role == "family"
 
     private fun look(): Now {
         Nepali.on = store.kept.local.lang == "ne" // widgets and alerts ask here too, without a screen
@@ -84,7 +87,7 @@ class Medsis(private val app: Context, val store: Store, private val clock: () -
         return Now(at, store.kept.local, record, docs, entries, episodes, advice, alerts, answers, goals, slots.slots, slots.unclear, spots, day, target, streak(live, today), live,
             warnings(goals, spots, (0..4).map { addDays(today, -it) }.filter { it >= started }.map(::day), today, slots.slots.filter { offer(it, day, at) == Offer.MISSED }.map { it.id }.toSet()), nextHabits(goals, spots, day), cards(record, alerts, episodes, own, advice, answers, closed, reminding.checkins, at, entries),
             questions, own, contacts, store.notes(), contacts.associate { it.id to store.told(it.id) }, store.strips().map { judgeStrip(it, record) }, reminding, answers.keys.filter { it.startsWith("feel:") }.map { it.drop(5) }.plus(today).distinct().associateWith { store.taken(it).size }, store.people(), store.damaged, canSend && store.kept.cloud?.token != null, store.kept.cloud?.email ?: "",
-            if (store.kept.local.role == "family") emptyList() else tips(goals, spots, (0..7).map { addDays(today, -it) }.filter { it >= started }.map(::day), store.kept.local.seen, readings(entries), today, day.answers["feel"] == "bad" || episodes.any { it.over == null }))
+            tips(goals, spots, (0..7).map { addDays(today, -it) }.filter { it >= started }.map(::day), store.kept.local.seen, readings(entries), today, day.answers["feel"] == "bad" || episodes.any { it.over == null }), theirCards(store.people().mapNotNull { p -> store.kept.local.received[p]?.let { Seal.addressee(p) to it } }.toMap(), today) { who, title -> saw(who, today, title) in store.kept.local.said })
     }
     /** A day's answers, with the night before it when that is sure. */
     private fun day(date: String) = store.day(date).let { d -> d.copy(answers = d.answers - "sleep" + (store.kept.local.seen[date]?.sure?.let { mapOf("sleep" to "$it") } ?: emptyMap())) }
@@ -92,7 +95,6 @@ class Medsis(private val app: Context, val store: Store, private val clock: () -
     /** Settles the days that are over, oldest first, and sets today's step goal. */
     private fun close(today: String, goals: List<Goal>, target: WalkTarget?) {
         val started = store.kept.local.started.ifEmpty { return }
-        if (store.kept.local.role == "family") return
         var d = maxOf(started, addDays(today, -60))
         while (d < today) { if (store.answer("day:$d") == null) store.saveAnswer("day:$d", settle(goals, day(d), store.ends()).name.lowercase(), at()); d = addDays(d, 1) }
         if (store.answer("stepgoal:$today") == null) {
@@ -113,7 +115,7 @@ class Medsis(private val app: Context, val store: Store, private val clock: () -
     private fun then(f: () -> Unit) { f(); refresh() }
 
     // ---------- papers ----------
-    fun start(name: String, samples: Boolean, role: String = if (samples) "maya" else "patient") { store.local { it.copy(name = name.trim().take(60), started = today(), role = role) }; if (samples) samples() else reload() }
+    fun start(name: String, samples: Boolean) { store.local { it.copy(name = name.trim().take(60), started = today(), role = if (samples) "maya" else "patient") }; if (samples) samples() else reload() }
     /** Maya's ten papers, to try it with. */
     fun samples() { for (f in app.assets.list("samples").orEmpty().sorted()) keep(f, app.assets.open("samples/$f").use { it.readBytes() }); reload() }
     private fun keep(name: String, bytes: ByteArray): Doc? {
@@ -262,6 +264,11 @@ class Medsis(private val app: Context, val store: Store, private val clock: () -
     fun note(contact: Long, text: String) { if (text.isNotBlank()) then { store.addNote(contact, text.trim().take(500), at()) } }
     /** Their copy of Medsis really has it now. */
     fun arrived(contact: Long, items: List<String>) { val new = items - store.told(contact).keys; for (x in new) store.tell(x, contact, at()); if (new.isNotEmpty()) refresh() }
+    private fun saw(who: String, day: String, title: String) = "family:saw:$who:$day:$title"
+    /** She opened their summary with these alerts in it, so Today is done with them until tomorrow. `who`: Seal.addressee of their code. */
+    fun saw(who: String, u: Update) { val new = u.urgent().map { saw(who, today(), it.title) } - store.kept.local.said; if (new.isNotEmpty()) then { store.local { it.copy(said = new.fold(it.said) { s, k -> s.andSaid(k) }) } } }
+    /** Her answer to someone who shares with her has reached them. */
+    fun answered(code: String, item: String, words: String) = then { store.local { l -> l.received[code]?.let { l.copy(received = l.received + (code to it.answered(mapOf(item to words)))) } ?: l } }
     fun updateFor(c: Contact): Update = buildUpdate(c, now.name, at(), store.told(c.id), record, now.alerts, now.episodes, now.notes, now.entries, now.closed, now.questions.filter { !it.done }.map { it.text }, now.slots, now.reminding.tablets, now.day.taken, now.own).copy(about = about().cut(c.shares))
     private fun about() = now.report.let { r -> UAbout(now.sex, now.day.answers["feel"] ?: "", now.resting, now.done, now.goals.size, now.streak, now.steps, now.organs().map(now::look), r.conditions.map { UFact(it.text, it.more) }, r.said.map { it.text }, r.saidBy, docs.filter { it.personal }.asReversed().map { UFact(it.title, listOf(if (it.date.isEmpty()) "" else human(it.date), it.author.ifEmpty { it.org }).filter { x -> x.isNotEmpty() }.joinToString(", ")) }, now.local.looks) }
     fun look(f: (Local) -> Local) = then { store.local(f) }

@@ -18,7 +18,7 @@ object Screen {
     @Suppress("DEPRECATION") fun may(c: Context) = c.getSystemService(AppOpsManager::class.java).checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), c.packageName) == AppOpsManager.MODE_ALLOWED
 
     suspend fun read(c: Context, m: Medsis) {
-        if (m.fresh || m.family || !may(c)) return
+        if (m.fresh || !may(c)) return
         val now = System.currentTimeMillis()
         val today = LocalDate.now()
         for ((day, s) in withContext(Dispatchers.IO) { days(events(c, at(today.minusDays(DAYS)), now), today, now) }) {

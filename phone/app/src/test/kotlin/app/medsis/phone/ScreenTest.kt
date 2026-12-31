@@ -133,11 +133,44 @@ class ScreenTest {
     }
     @Test fun `day and time in one place`() { var got = "" to ""; show { When("2026-12-29", "10:00", "2026-12-29") { d, t -> got = d to t } }; rule.onNodeWithContentDescription("When", substring = true).performClick(); rule.waitForIdle(); rule.onNodeWithContentDescription("30 December 2026").performClick(); rule.onNodeWithText("Tomorrow, 10:00 am").performClick(); assertEquals("2026-12-30" to "10:00", got) }
     @Test fun `how was today`() { val (b, m) = maya(20, 40); show { CompositionLocalProvider(LocalShell provides shell(m, m.now)) { DaySheet(m.now.today) {} } }; rule.onNodeWithText("How was today?").assertExists(); shot("28-evening") }
-    /** What family sees, from a phone and from a laptop, which sends less. */
-    @Test fun `the other side`() {
-        val (_, m) = maya(20, 0); m.feel("good"); m.tablet(m.now.slots[0], true); m.contact(Contact(0, "Asha", "Daughter", "98", Shares(), "", null)); val u = m.updateFor(m.now.contacts.single()); val a = Bench(LocalDateTime.of(2026, 12, 29, 20, 1)).open(); a.start("Asha", false, "family"); val code = plainCode(m.now.contacts.single().code); a.store.addPerson(code); receive(app, a.store, code, u); a.refresh()
-        page(a); shot("29-family"); rule.onNodeWithText("1 not ticked today").assertExists(); rule.onNodeWithText("Reports").performScrollTo().performClick(); rule.waitForIdle(); shot("29-family-below"); rule.onNodeWithText("‹ Everyone").performScrollTo().performClick(); rule.waitForIdle(); rule.onNodeWithText("Invitation code").assertExists(); shot("29-family-list")
-        rule.runOnUiThread { a.store.local { it.copy(received = mapOf(code to u.copy(at = "2026-12-29T20:05", about = null))) }; a.refresh() }; rule.waitForIdle(); rule.onNodeWithText("Maya").performClick(); rule.waitForIdle(); rule.onNodeWithContentDescription("Blood vessels, nothing to do. LDL cholesterol: 109 mg/dL, higher than the range on the paper").assertExists()
+    private fun asha(m: Medsis, shares: Shares = Shares()): Pair<Medsis, String> { m.contact(Contact(0, "Asha", "Daughter", "98", shares, "", null)); val a = Bench(m.at().let(LocalDateTime::parse).plusMinutes(1)).open(); a.start("Asha", false); val code = plainCode(m.now.contacts.last().code); a.store.addPerson(code); receive(app, a.store, code, m.updateFor(m.now.contacts.last())); a.refresh(); return a to code }
+    /** What someone who shares looks like, from a phone and from a laptop, which used to send less. */
+    @Test fun `how they are`() {
+        val (_, m) = maya(20, 0); m.feel("good"); m.tablet(m.now.slots[0], true); val (a, code) = asha(m); val u = a.now.local.received[code]!!
+        page(a, "family"); shot("29-family-list"); rule.onNodeWithText("1 not ticked today").assertExists(); rule.onNodeWithText("See how they are").performClick(); rule.waitForIdle(); shot("29-family")
+        rule.onNodeWithText("Updated 8:00 pm").assertExists(); rule.onNodeWithText("Allergy: Penicillin (skin rash)").assertExists(); rule.onNodeWithText("Medicines").performScrollTo(); rule.onRoot().performTouchInput { swipeUp(centerY, centerY - 300f) }; rule.waitForIdle(); rule.onNodeWithText("Medicines").performClick(); rule.waitForIdle(); shot("29-family-below")
+        for (x in listOf("Add paper", "Download report", "Not well")) rule.onNodeWithText(x).assertDoesNotExist()
+        rule.onNodeWithText("‹ Back").performScrollTo().performClick(); rule.waitForIdle(); rule.onNodeWithText("Add someone").assertExists()
+        rule.runOnUiThread { a.store.local { it.copy(received = mapOf(code to u.copy(at = "2026-12-29T20:05", about = null))) }; a.refresh() }; rule.waitForIdle(); rule.onNodeWithText("See how they are").performClick(); rule.waitForIdle(); rule.onNodeWithContentDescription("Blood vessels, nothing to do. LDL cholesterol: 109 mg/dL, higher than the range on the paper").assertExists(); shot("29-family-laptop")
+    }
+    @Test fun `their warning, on her own page and in the list, until it is answered`() = warning(false)
+    @Test fun `their warning in the dark`() = warning(true)
+    private fun warning(dark: Boolean) {
+        val x = if (dark) "-dark" else ""; val (_, m) = maya(8, 10); val (_, h) = maya(8, 5); h.rename("Ram"); h.tell("I have chest pain")
+        h.contact(Contact(0, "Maya", "Wife", "98", Shares(), "", null)); val code = plainCode(h.now.contacts.single().code); m.contact(Contact(0, "Asha", "Daughter", "9800000000", Shares(), "", null)); m.store.addPerson(code); m.store.addPerson("C".repeat(32)); receive(app, m.store, code, h.updateFor(h.now.contacts.single())); m.refresh()
+        page(m, dark = dark); val card = { rule.onNodeWithText("Ram has a warning sign").getUnclippedBoundsInRoot().top }
+        assertTrue(card() > rule.onNodeWithContentDescription("I took it").getUnclippedBoundsInRoot().top, "her own tablet comes first"); shot("31-today-due$x"); rule.onNodeWithContentDescription("I took it").performClick(); rule.waitForIdle()
+        assertTrue(card() < rule.onAllNodesWithContentDescription("Done").onFirst().getUnclippedBoundsInRoot().top); shot("31-today$x")
+        rule.runOnUiThread { m.tell("I have chest pain") }; rule.waitForIdle(); assertTrue(card() > rule.onAllNodesWithText("Chest pain", substring = true).onFirst().getUnclippedBoundsInRoot().top, "her own danger comes first"); shot("31-today-own$x"); rule.runOnUiThread { m.mistake(m.now.episodes.single().id) }; rule.waitForIdle()
+        rule.onNodeWithText("See how they are").performScrollTo().performClick(); rule.waitForIdle(); shot("31-warning$x"); rule.onNodeWithText("Chest pain").assertExists(); for (r in REPLIES) rule.onNodeWithText(r).assertExists()
+        rule.onNodeWithText("‹ Back").performClick(); rule.waitForIdle(); rule.onNodeWithText("Has a warning sign").assertExists(); rule.onNodeWithText("Waiting for the first update").assertExists(); rule.onNodeWithText("Call Asha").assertExists(); shot("31-list$x")
+        rule.runOnUiThread { m.answered(code, "e${h.now.episodes.single().id}", REPLIES[0]) }; rule.waitForIdle(); assertEquals(emptyList(), m.now.theirs); rule.onNodeWithText("Has a warning sign").assertDoesNotExist(); rule.onNodeWithText("You answered: I am calling you now").assertExists()
+    }
+    @Test fun `their urgent number is red, and opening it is enough`() {
+        val (_, m) = maya(8, 10); val (_, h) = maya(8, 5); h.rename("Ram"); h.entry(null, "reading", mapOf("kind" to "Blood sugar", "value" to "45", "when" to "2026-12-29")); h.contact(Contact(0, "Maya", "Wife", "98", Shares(), "", null)); val code = plainCode(h.now.contacts.single().code); val u = h.updateFor(h.now.contacts.single()); val title = u.alerts.single { it.level == "urgent" }.title
+        m.store.addPerson(code); receive(app, m.store, code, u); m.refresh(); page(m); assertTrue(rule.onNodeWithText(title).getUnclippedBoundsInRoot().top > rule.onNodeWithContentDescription("I took it").getUnclippedBoundsInRoot().top, "her own tablet comes first"); rule.onNodeWithContentDescription("I took it").performClick(); rule.waitForIdle(); shot("34-today-alert")
+        rule.onNodeWithText("See how they are").performScrollTo().performClick(); rule.waitForIdle(); shot("34-summary-alert"); rule.onNodeWithText("Has a warning sign").assertExists(); rule.onNodeWithText(title).assertExists(); for (r in REPLIES) rule.onNodeWithText(r).assertDoesNotExist(); assertEquals(emptyList(), m.now.theirs)
+        rule.onNodeWithText("‹ Back").performClick(); rule.waitForIdle(); rule.onNodeWithText("Has a warning sign").assertExists(); shot("34-list-alert")
+    }
+    @Test fun `nobody yet, and the two ways to add someone`() {
+        val (_, m) = maya(); page(m, "family"); shot("32-empty"); rule.onNodeWithText("Add someone").performClick(); rule.waitForIdle(); shot("32-two"); rule.onNodeWithText("I see how they are").performClick(); rule.waitForIdle(); shot("32-code")
+        rule.onNode(hasSetTextAction()).performTextInput("a".repeat(32)); rule.onNodeWithText("Connect").performClick(); rule.waitForIdle()
+        assertEquals(listOf("A".repeat(32)), m.now.people); assertEquals(emptyList(), m.now.contacts, "seeing someone shares nothing"); rule.onNodeWithText("Waiting for the first update").assertExists()
+        rule.onNodeWithText("Add someone").performClick(); rule.waitForIdle(); rule.onNodeWithText("They see how I am").performClick(); rule.waitForIdle(); rule.onNodeWithText("What they may see").assertExists(); shot("32-mine")
+    }
+    @Test fun `family in Nepali`() {
+        val (_, h) = maya(8, 5); h.rename("Ram"); h.tell("I have chest pain"); val (a, _) = asha(h); a.contact(Contact(0, "Sita", "Sister", "98", Shares(), "", null))
+        try { a.look { it.copy(lang = "ne") }; var at by mutableStateOf("today"); show { CompositionLocalProvider(LocalShell provides shell(a, a.now) { at = it }) { Frame(at, { at = it }, {}) { Today(a.now, act(a)) } } }; shot("33-today-nepali"); rule.runOnUiThread { at = "family" }; shot("33-list-nepali"); rule.runOnUiThread { at = "family:${Seal.addressee(a.now.people.single())}" }; shot("33-warning-nepali") } finally { Nepali.on = false }
     }
     @Test fun widgets() {
         val (b, m) = maya(8, 10); val p = { _: String, _: Int -> android.app.PendingIntent.getActivity(app, 1, android.content.Intent(), android.app.PendingIntent.FLAG_IMMUTABLE) }; val q = { _: String, _: Int, _: String, _: String -> p("", 0) }
@@ -178,7 +211,7 @@ class ScreenTest {
     @Test fun `an organ with sleep`() { val (_, m) = maya(); nights(m, "watch"); m.tablet(m.now.slots[0], true); show { CompositionLocalProvider(LocalShell provides shell(m, m.now)) { OrganSheet(Organ.SUGAR, m.now, act(m)) } }; shot("20-organ-sleep") }
     @Test fun unwell() { val (_, m) = maya(); show { CompositionLocalProvider(LocalShell provides shell(m, m.now)) { UnwellSheet({}) } }; shot("8-unwell"); rule.onNodeWithText("Pain somewhere").performClick(); shot("8-pain") }
     @Test fun help() { val (_, m) = maya(); m.contact(Contact(0, "Asha", "Daughter", "9800000000", Shares(), "", null)); val e = m.tell("I have chest pain")!!; show { CompositionLocalProvider(LocalShell provides shell(m, m.now)) { HelpSheet(e) } }; shot("9-help") }
-    @Test fun welcome() { show { Welcome(false, {}) { _, _ -> } }; shot("0-welcome") }
+    @Test fun welcome() { var got = "" to true; show { Welcome(false, null, {}) { n, samples -> got = n to samples } }; shot("0-welcome"); rule.onNodeWithText("For me").assertDoesNotExist(); rule.onNodeWithText("I look after someone").assertDoesNotExist(); rule.onNode(hasSetTextAction()).performTextInput("Asha"); rule.onNodeWithText("Start").performClick(); assertEquals("Asha" to false, got) }
     @Test fun list() { val (_, m) = maya(); show { ListSheet(m.now, act(m)) }; shot("11-list") }
     @Test fun `every section opens from the pill`() {
         val (_, m) = maya(); m.strip("Amlodipine 5 mg"); m.contact(Contact(0, "Asha", "Daughter", "9800000000", Shares(), "", null)); page(m)

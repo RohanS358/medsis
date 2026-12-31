@@ -51,6 +51,16 @@ fun cards(r: Record, alerts: List<Alert>, episodes: List<Episode>, own: List<Rem
     }
     return out
 }
+/**
+ * One card for each person who shares with her and has a danger sign that is not answered, or else an urgent alert that she has not opened today. Danger signs first.
+ * Kept apart from her own cards. The names in the map: where on the family page they are. `seen`: person and title of an alert.
+ */
+fun theirCards(updates: Map<String, Update>, today: String, seen: (String, String) -> Boolean): List<Card> {
+    fun card(to: String, u: Update, what: String, detail: String) = Card("theirs:$to:$what", "urgent", "${u.from} has a warning sign", detail, emptyList(), go = "family:$to")
+    val danger = updates.mapNotNull { (to, u) -> u.dangers().filter { it.reply.isEmpty() }.maxByOrNull { it.at }?.let { Triple(to, u, it) } }.sortedByDescending { it.third.at }
+    return danger.map { (to, u, e) -> card(to, u, "${e.id}", e.what + (if (e.at.take(10) == today) "" else ", ${human(e.at.take(10), false)}") + " at ${clock12(e.at.drop(11))}") } +
+        (updates - danger.map { it.first }.toSet()).mapNotNull { (to, u) -> u.urgent().find { !seen(to, it.title) }?.let { card(to, u, it.title, it.title) } }
+}
 class Fast(val hours: Int, val stop: String?, val line: String)
 /** A blood test on an empty stomach. `at` is the time she gave, because the papers never say it. */
 fun fasting(u: Upcoming, at: String?): Fast? {

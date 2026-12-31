@@ -71,32 +71,32 @@ object Alerts {
         val m = Home.get(c)
         m.refresh()
         if (m.fresh) return
-        if (!m.family) {
-            val now = m.now
-            val r = now.reminding
-            // This phone's own list of what it has said: a pop-up on the laptop in another room does not count.
-            val list = due(now.at, now.slots, now.day, now.goals, now.warnings, now.record, now.own, now.episodes, now.answers, r.tablets, r.visits, r.habits) { m.store.kept.local.said.contains(it) }
-            for (n in list) {
-                if ((m.store.kept.local.snooze[n.key.replace("again:", "dose:")] ?: "") > now.at) continue
-                m.store.local { it.copy(said = (it.said + n.key).toList().takeLast(400).toSet()) }
-                when (n.kind) {
-                    // With the card over the app the notification stays quiet: one alert, not two.
-                    "dose" -> { post(c, idOf(n.slot), ask(c, n, now.today, if (Over.can(c)) "progress" else "tablets", "I took it")); Over.show(c, n, now.today) }
-                    "missed" -> post(c, idOf(n.slot), make(c, "notes", n.title, n.body, "today").build())
-                    "own", "evening" -> post(c, n.key.hashCode(), ask(c, n, now.today, "notes", "Done"))
-                    else -> post(c, n.key.hashCode(), make(c, if (n.urgent) "urgent" else "notes", n.title, n.body, if (n.kind == "visit") "calendar" else "today").build())
-                }
+        val now = m.now
+        val r = now.reminding
+        // This phone's own list of what it has said: a pop-up on the laptop in another room does not count.
+        val list = due(now.at, now.slots, now.day, now.goals, now.warnings, now.record, now.own, now.episodes, now.answers, r.tablets, r.visits, r.habits) { m.store.kept.local.said.contains(it) }
+        for (n in list) {
+            if ((m.store.kept.local.snooze[n.key.replace("again:", "dose:")] ?: "") > now.at) continue
+            m.store.local { it.copy(said = it.said.andSaid(n.key)) }
+            when (n.kind) {
+                // With the card over the app the notification stays quiet: one alert, not two.
+                "dose" -> { post(c, idOf(n.slot), ask(c, n, now.today, if (Over.can(c)) "progress" else "tablets", "I took it")); Over.show(c, n, now.today) }
+                "missed" -> post(c, idOf(n.slot), make(c, "notes", n.title, n.body, "today").build())
+                "own", "evening" -> post(c, n.key.hashCode(), ask(c, n, now.today, "notes", "Done"))
+                else -> post(c, n.key.hashCode(), make(c, if (n.urgent) "urgent" else "notes", n.title, n.body, if (n.kind == "visit") "calendar" else "today").build())
             }
-            for (s in now.slots) if (answered(s.id, now.day)) manager(c).cancel(idOf(s.id))
         }
+        for (s in now.slots) if (answered(s.id, now.day)) manager(c).cancel(idOf(s.id))
         schedule(c, m)
     }
     fun schedule(c: Context, m: Medsis) {
         if (m.fresh) return
-        // Someone who looks after another person hears of trouble within a quarter of an hour, while both are at home.
-        if (m.family) { if (m.store.people().isNotEmpty()) at(c, plusMinutes(m.at(), 15)); return }
+        at(c, next(m))
+    }
+    /** Her own next minute, or a quarter of an hour when someone shares with her: so trouble is heard of soon, while both are at home. */
+    internal fun next(m: Medsis): String {
         val snooze = m.store.kept.local.snooze.values.filter { it > m.at() }
-        at(c, listOf(nextLook(m.at(), if (m.now.reminding.tablets) m.now.slots else emptyList(), m.now.own, m.now.episodes), *snooze.toTypedArray()).min())
+        return listOfNotNull(nextLook(m.at(), if (m.now.reminding.tablets) m.now.slots else emptyList(), m.now.own, m.now.episodes), *snooze.toTypedArray(), if (m.store.people().isEmpty()) null else plusMinutes(m.at(), 15)).min()
     }
     private fun at(c: Context, minute: String) {
         val a = c.getSystemService(AlarmManager::class.java)
@@ -119,7 +119,7 @@ object Alerts {
     fun standing(c: Context, m: Medsis): Notification { channels(c); return bar(c, m) ?: make(c, "progress", "Medsis", "Your family can see how you are, on your Wi-Fi", "family").setOngoing(true).setAutoCancel(false).build() }
     private fun bar(c: Context, m: Medsis): Notification? {
         val now = m.now
-        if (m.family || !now.reminding.habits || now.goals.isEmpty()) return null
+        if (!now.reminding.habits || now.goals.isEmpty()) return null
         val done = now.done
         val of = now.goals.size
         val dose = now.open.find { it.second == Offer.TAKE }
@@ -136,9 +136,9 @@ object Alerts {
         return b.build()
     }
 
-    /** On the family side: news of someone they look after. Details stay inside the app. */
+    /** News of someone who shares with her. Details stay inside the app. */
     fun family(c: Context, store: Store, person: String, u: Update) {
-        fun tell(key: String, title: String, body: String, urgent: Boolean = false) { val k = "family:$person:$key"; if (k in store.kept.local.said) return; store.local { it.copy(said = (it.said + k).toList().takeLast(400).toSet()) }; post(c, k.hashCode(), make(c, if (urgent) "urgent" else "notes", title, body, "today").build()) }
+        fun tell(key: String, title: String, body: String, urgent: Boolean = false) { val k = "family:$person:$key"; if (k in store.kept.local.said) return; store.local { it.copy(said = it.said.andSaid(k)) }; post(c, k.hashCode(), make(c, if (urgent) "urgent" else "notes", title, body, "family:${Seal.addressee(person)}").build()) }
         for (e in u.episodes.filter { it.urgent && !it.mistake }) { if (e.over == null) tell("urgent:${e.id}", "${u.from} may need help", "A warning sign was written in Medsis. Please call now.", true) else tell("over:${e.id}", "${u.from} was unwell", "It has passed. Give them a call."); if (e.quiet) tell("quiet:${e.id}", "No answer from ${u.from}", "Medsis asked how they are and got no reply. Please call now.", true) }
         for (e in u.episodes.filter { it.mistake && "family:$person:urgent:${it.id}" in store.kept.local.said }) tell("mistake:${e.id}", "${u.from}: it was a mistake", "The warning was taken back.")
         for (n in u.notes) tell("note:${n.id}", "A message from ${u.from}", "Open Medsis to read it.")
@@ -167,7 +167,9 @@ class Bell : BroadcastReceiver() {
                     "done" -> if (today) { if (slot != null) { if (offer(slot, m.now.day, m.at()) in listOf(Offer.TAKE, Offer.SOON)) m.tablet(slot, true) } else m.now.goals.find { it.id == what }?.let { m.habit(it, true); if (m.now.habits.isNotEmpty()) m.store.local { l -> l.copy(said = l.said - key) } } ?: m.now.cards.find { it.key.startsWith(key.substringBeforeLast(':')) }?.let { m.card(it, "done") }; Alerts.quiet(c, key) }
                     "feel" -> if (today) m.feel(what)
                     "bar" -> {} // Swiped away. The tick below puts it back.
-                    else -> { count(c, m); kotlinx.coroutines.runBlocking { runCatching { Watch.read(c, m) }; runCatching { Screen.read(c, m) }; kotlinx.coroutines.withTimeoutOrNull(9000) { runCatching { Wifi.collect(c, m) } }; kotlinx.coroutines.withTimeoutOrNull(6000) { Home.online?.sync() } } }
+                    else -> { count(c, m); kotlinx.coroutines.runBlocking { runCatching { Watch.read(c, m) }; runCatching { Screen.read(c, m) }; kotlinx.coroutines.withTimeoutOrNull(6000) { Home.online?.sync() } }
+                        // Looking for others on the Wi-Fi can take long, and Android may stop it. Her own tablets come first.
+                        Alerts.tick(c); kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeoutOrNull(9000) { runCatching { Wifi.collect(c, m) } } } }
                 }
                 Alerts.tick(c)
             } catch (e: Exception) { android.util.Log.e("medsis", "bell", e) } finally { done.finish() }

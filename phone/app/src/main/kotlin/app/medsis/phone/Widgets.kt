@@ -45,7 +45,7 @@ object Widgets {
         fun open(to: String, n: Int) = PendingIntent.getActivity(c, n, Intent(c, MainActivity::class.java).putExtra("open", to).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         fun tell(action: String, n: Int, key: String, what: String) = PendingIntent.getBroadcast(c, n, Intent(c, Bell::class.java).setAction(action).putExtra("key", key).putExtra("what", what).putExtra("day", now.today), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         fun ids(k: Class<*>) = w.getAppWidgetIds(ComponentName(c, k))
-        val empty = m.fresh || m.family || now.goals.isEmpty()
+        val empty = m.fresh || now.goals.isEmpty()
         for (k in ALL) ids(k).let { if (it.isNotEmpty()) w.updateAppWidget(it, make(c, k, now, m.fresh, empty, ::open, ::tell)) }
     }
     val ALL = listOf(SmallWidget::class.java, LargeWidget::class.java, DayWidget::class.java, NowWidget::class.java, FeelWidget::class.java, NextWidget::class.java, ListWidget::class.java, HabitsWidget::class.java, BodyWidget::class.java, OrgansWidget::class.java, RingWidget::class.java, StreakWidget::class.java, MonthWidget::class.java, StepsWidget::class.java, NumbersWidget::class.java, VisitWidget::class.java, HelpWidget::class.java)

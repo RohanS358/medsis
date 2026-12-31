@@ -3,6 +3,9 @@ package app.medsis.phone
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import app.medsis.phone.ui.Mine
+import app.medsis.phone.ui.doses
+import app.medsis.phone.ui.look
+import app.medsis.phone.ui.organs
 import app.medsis.rules.*
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 import com.tom_roush.pdfbox.pdmodel.PDDocument
@@ -24,6 +27,7 @@ import kotlin.test.*
 
 internal val app: Context get() = ApplicationProvider.getApplicationContext()
 internal val key = SecretKeySpec(ByteArray(32) { it.toByte() }, "AES")
+private const val CODE = "ABCDEFGHJKMNPQRSTVWXYZ2345678923"
 internal class Bench(var time: LocalDateTime = LocalDateTime.of(2026, 12, 29, 10, 0), val dir: File = Files.createTempDirectory("medsis").toFile()) {
     init { PDFBoxResourceLoader.init(app) }
     fun open() = Medsis(app, Store(Vault(dir, key))) { time }
@@ -191,7 +195,7 @@ class PhoneTest {
     // ---------- family on the home Wi-Fi ----------
     private fun pair(shares: Shares = Shares()): Triple<Medsis, Medsis, String> {
         val m = Bench().open(); m.start("Maya", true); m.contact(Contact(0, "Asha", "Daughter", "98", shares, "", null)); m.tell("I feel dizzy")
-        val a = Bench().open(); a.start("Asha", false, "family"); val code = plainCode(m.now.contacts.single().code); a.store.addPerson(code); return Triple(m, a, code)
+        val a = Bench().open(); a.start("Asha", false); val code = plainCode(m.now.contacts.single().code); a.store.addPerson(code); return Triple(m, a, code)
     }
     @Test fun `family is found on the network, and only with the code`() {
         val (m, _, code) = pair()
@@ -219,10 +223,72 @@ class PhoneTest {
         val (m, _, _) = pair(Shares(false, false, false, false, false, false)); val u = m.updateFor(m.now.contacts.single()); assertEquals(UAbout(), u.about); assertEquals(emptyList(), u.episodes)
         m.contact(m.now.contacts.single().copy(shares = Shares(false, false, false, true, false, false))); val r = m.updateFor(m.now.contacts.single()).about!!; assertTrue(r.organs.isNotEmpty() && r.organs.all { it.of == 0 && it.care == 0f }); assertEquals(emptyList(), r.conditions); assertEquals(emptyList(), r.papers); assertEquals("", r.mood); assertNull(r.steps)
     }
+    /** As it stands on the disk of a phone that was set up for looking after someone. */
+    @Test fun `a phone that was only for looking after others opens as everyone's`() {
+        val b = Bench(); val old = """{"tables":{"people":{"[\"$CODE\"]":{"code":"$CODE","address":""}}},"local":{"name":"Asha","role":"family","started":"2026-11-01","theme":"dark","offered":true,"received":{"$CODE":{"from":"Maya","at":"2026-12-29T09:50","shares":{},"episodes":[{"id":7,"what":"Chest pain","urgent":true,"said":"I have chest pain","at":"2026-12-29T09:45","over":null,"quiet":false,"mistake":false,"story":"","reply":""}]}},"found":{"$CODE":"192.168.1.5"},"said":["family:$CODE:urgent:7"]}}"""
+        Vault(b.dir, key).write("kept", old.toByteArray())
+        for (m in listOf(b.open(), b.open())) {
+            val l = m.now.local; assertFalse(m.fresh); assertEquals(listOf("Asha", "patient", "2026-12-29", "dark"), listOf(l.name, l.role, l.started, l.theme)); assertTrue(l.offered, "nothing is asked again")
+            assertEquals(listOf(CODE), m.now.people); assertEquals("192.168.1.5", l.found[CODE]); assertEquals("Maya", m.now.update(Seal.addressee(CODE))!!.second.from); assertEquals("Maya has a warning sign", m.now.theirs.single().title); assertEquals(setOf("family:$CODE:urgent:7"), l.said)
+            assertTrue(m.now.warnings.isEmpty() && m.now.cards.isEmpty())
+        }
+        val m = b.open(); for (f in app.assets.list("samples")!!) m.addPaper(f, app.assets.open("samples/$f").use { it.readBytes() }); assertEquals(8, m.now.goals.size, "her own papers work"); assertTrue(m.now.warnings.all { it.id.startsWith("missed:") && it.id.endsWith(m.today()) }, "no day before today counts"); assertEquals(listOf(CODE), m.now.people)
+    }
+    /** Everything the screens, widgets, alerts and the doctor's sheet are made from, before and after someone else's update came. */
+    @Test fun `what others share never mixes with her own`() {
+        val b = Bench(LocalDateTime.of(2026, 12, 29, 8, 10)); val m = b.open(); m.start("Maya", true); m.contact(Contact(0, "Asha", "Daughter", "98", Shares(), "", null)); m.steps(100); m.steps(900)
+        fun mine() = m.now.let { n -> listOf(n.goals, n.slots, n.day, n.streak, n.spots, n.organs().map(n::look), n.warnings, n.habits, n.cards, n.tips, n.alerts, n.episodes, n.entries, n.advice, n.questions, n.own, n.record, n.notes, n.told, n.steps, n.stepGoal, sheet(n), Alerts.left(n), Widgets.top(n)::class, n.doses().map { it.names to it.state }, m.updateFor(n.contacts.single()), due(n.at, n.slots, n.day, n.goals, n.warnings, n.record, n.own, n.episodes, n.answers, true, true, true) { false }.map { it.key + it.title }, m.store.kept.tables - "people") }
+        val before = mine(); val r = Bench(LocalDateTime.of(2026, 12, 29, 8, 9)).open(); r.start("Ram", true); r.tell("I have chest pain"); r.entry(null, "reading", mapOf("kind" to "Blood sugar", "value" to "450", "when" to "2026-12-29")); r.entry(null, "allergy", mapOf("what" to "Peanuts")); r.contact(Contact(0, "Maya", "Wife", "", Shares(), "", null))
+        val code = plainCode(r.now.contacts.single().code); m.store.addPerson(code); assertTrue(receive(app, m.store, code, r.updateFor(r.now.contacts.single()))); m.refresh()
+        assertTrue(app.getSystemService(android.app.NotificationManager::class.java).activeNotifications.any { it.notification.channelId == "urgent-felt" }, "and it is felt")
+        assertEquals("Ram has a warning sign", m.now.theirs.single().title); for ((x, y) in before.zip(mine())) assertEquals(x, y)
+        m.answered(code, "e${r.now.episodes.single().id}", REPLIES[0]); assertEquals("Blood sugar", m.now.theirs.single().detail.take(11), "the sugar is still to be seen"); m.saw(Seal.addressee(code), m.now.update(Seal.addressee(code))!!.second); assertEquals(emptyList(), m.now.theirs); for ((x, y) in before.zip(mine())) assertEquals(x, y)
+        // The next update was made before the answer came through: it stays answered. Over: nothing is left either.
+        receive(app, m.store, code, r.updateFor(r.now.contacts.single())); m.refresh(); assertEquals(emptyList(), m.now.theirs)
+        r.mistake(r.now.episodes.single().id); r.tell("I can't breathe"); receive(app, m.store, code, r.updateFor(r.now.contacts.single())); m.refresh(); assertEquals(1, m.now.theirs.size); r.mistake(r.now.episodes.last().id); receive(app, m.store, code, r.updateFor(r.now.contacts.single())); m.refresh(); assertEquals(emptyList(), m.now.theirs)
+        m.store.removePerson(code); m.refresh(); assertEquals(1, m.now.contacts.size, "the other direction stays")
+    }
+    @Test fun `an urgent alert of theirs is a card until it is seen or gone`() {
+        val b = Bench(); val m = b.open(); m.start("Maya", false); val who = Seal.addressee(CODE); val two = "D".repeat(32); m.store.addPerson(CODE); m.store.addPerson(two)
+        fun a(level: String, title: String) = UAlert(level, title, "")
+        fun come(code: String, name: String, vararg l: UAlert, e: List<UEpisode> = emptyList()) { b.time = b.time.plusMinutes(1); assertTrue(receive(app, m.store, code, Update(name, m.at(), Shares(), alerts = l.toList(), episodes = e))); m.refresh() }
+        fun cards() = m.now.theirs.map { it.title to it.detail }
+        val low = a("urgent", "Low one"); val ram = { t: String -> listOf("Ram has a warning sign" to t) }
+        come(CODE, "Ram", a("check", "Some check"), a("note", "Some note")); assertEquals(emptyList(), cards(), "only what is urgent")
+        come(CODE, "Ram", a("check", "Some check"), low); assertEquals(ram("Low one"), cards()); assertEquals(emptyList(), m.now.cards); assertEquals("family:$who", m.now.theirs.single().go); assertEquals(emptyList(), m.now.theirs.single().answers)
+        come(CODE, "Ram"); assertEquals(emptyList(), cards(), "gone from the newer update"); come(CODE, "Ram", low); assertEquals(1, cards().size)
+        fun open() = m.saw(who, m.now.update(who)!!.second)
+        open(); assertEquals(emptyList(), cards()); come(CODE, "Ram", low); assertEquals(emptyList(), cards(), "seen today"); assertEquals(emptyList(), b.open().now.theirs, "also after a restart")
+        come(CODE, "Ram", low, a("urgent", "Another")); assertEquals(ram("Another"), cards()); open(); b.time = b.time.plusDays(1); come(CODE, "Ram", low); assertEquals(ram("Low one"), cards(), "a later day")
+        // One card each, and a danger sign before an alert.
+        val e = UEpisode(5, "Chest pain", true, "", m.at(), null, false, false, "", ""); come(two, "Sita", low, e = listOf(e)); assertEquals(listOf("Sita has a warning sign", "Ram has a warning sign"), cards().map { it.first }); assertTrue(cards()[0].second.startsWith("Chest pain")); m.answered(two, "e5", REPLIES[0]); assertEquals(setOf("Low one"), cards().map { it.second }.toSet())
+    }
+    @Test fun `yesterday's update says nothing about today`() {
+        val m = Bench(LocalDateTime.of(2026, 12, 29, 20, 0)).open(); m.start("Maya", true); m.feel("good"); m.contact(Contact(0, "Asha", "", "", Shares(), "", null)); val u = m.updateFor(m.now.contacts.single())
+        assertEquals(u, u.on("2026-12-29")); val old = u.on("2026-12-30"); assertNull(old.doses); assertEquals("", old.about!!.mood); assertEquals(0, old.about!!.of); assertTrue(old.organs().all { it.of == 0 && it.care == 0f }); assertEquals(u.medicines, old.medicines); assertEquals(u.organs().map { it.value }, old.organs().map { it.value })
+    }
+    @Test fun `news of others is looked for every quarter of an hour, and her own times stand`() {
+        val b = Bench(LocalDateTime.of(2026, 12, 29, 7, 30)); val m = b.open(); m.start("Maya", true); assertEquals("2026-12-29T08:00", Alerts.next(m))
+        m.store.addPerson(CODE); m.refresh(); assertEquals("2026-12-29T07:45", Alerts.next(m)); b.time = b.time.withMinute(50); m.refresh(); assertEquals("2026-12-29T08:00", Alerts.next(m), "her tablet is sooner")
+        b.time = b.time.withHour(8).withMinute(5); m.later("dose:2026-12-29:morning", "2026-12-29T08:12"); assertEquals("2026-12-29T08:12", Alerts.next(m)); m.store.removePerson(CODE); m.refresh(); assertTrue(Alerts.next(m) >= "2026-12-29T08:12")
+        val own = (1..400).fold(setOf<String>()) { s, n -> s.andSaid("dose:$n") }; val all = (1..900).fold(own) { s, n -> s.andSaid("family:x:$n") }; assertTrue(all.containsAll(own), "their news never pushes out what was said about her tablets"); assertEquals(800, all.size)
+    }
+    @Test fun `a phone shares and looks at the same time`() {
+        val x = Bench().open().apply { start("Maya", true) }; val y = Bench().open().apply { start("Ram", true) }
+        x.contact(Contact(0, "Ram", "", "", Shares(), "", null)); y.contact(Contact(0, "Maya", "", "", Shares(), "", null)); x.tell("I have chest pain"); y.tell("I feel dizzy"); val toX = plainCode(x.now.contacts.single().code); val toY = plainCode(y.now.contacts.single().code)
+        x.store.addPerson(toY); y.store.addPerson(toX); x.refresh(); y.refresh(); assertTrue(Sharing.wanted(app, x) && Sharing.wanted(app, y))
+        Wifi.Door(app, x, 0).use { dx -> Wifi.Door(app, y, 0).use { dy ->
+            fun fetch(to: Medsis, code: String, port: Int) { val (host, u) = Wifi.find(code, "127.0.0.1", false, null, port)!!; assertTrue(receive(app, to.store, code, u)); assertTrue(Wifi.seen(host, port, code, u.version!!)) }
+            val t = listOf({ fetch(x, toY, dy.port) }, { fetch(y, toX, dx.port) }).map { f -> java.util.concurrent.CompletableFuture.runAsync(f) }; t.forEach { it.get(30, java.util.concurrent.TimeUnit.SECONDS) }
+        } }
+        x.refresh(); y.refresh(); assertEquals("Ram", x.now.local.received[toY]!!.from); assertEquals("Maya has a warning sign", y.now.theirs.single().title); assertEquals(emptyList(), x.now.theirs, "dizziness is no danger sign"); for (m in listOf(x, y)) assertEquals(1, m.now.told.values.single().size)
+        assertEquals(listOf("Chest pain"), x.now.episodes.map { it.what }); assertEquals(listOf("Dizziness"), y.now.episodes.map { it.what })
+        val only = Bench().open().apply { start("Asha", false); store.addPerson(toX); refresh() }; assertFalse(Sharing.wanted(app, only), "to look at others opens no door")
+    }
     /** The laptop's own code, started by phone/family.ts. Skipped without it. */
     @Test fun `the laptop is found too`() {
         val port = System.getenv("MEDSIS_LAPTOP_PORT")?.toInt(); org.junit.Assume.assumeTrue(port != null)
-        val (_, u) = Wifi.find(System.getenv("MEDSIS_LAPTOP_CODE"), "127.0.0.1", false, null, port!!)!!; assertEquals("Maya", u.from); assertNull(u.about); assertTrue(u.organs().any { it.id == "fats" && it.mark == "Higher" })
+        val (_, u) = Wifi.find(System.getenv("MEDSIS_LAPTOP_CODE"), "127.0.0.1", false, null, port!!)!!; assertEquals("Maya", u.from); assertTrue(u.organs().any { it.id == "fats" && it.mark == "Higher" })
         assertTrue(Wifi.seen("127.0.0.1", port, System.getenv("MEDSIS_LAPTOP_CODE"), u.version!!)); assertFalse(Wifi.seen("127.0.0.1", port, System.getenv("MEDSIS_LAPTOP_CODE"), u.version!!), "only once")
         // The other way round: a laptop in the family's hands opens this phone's update, and confirms it.
         val m = Bench().open(); m.start("Maya", true); m.contact(Contact(0, "Asha", "Daughter", "98", Shares(), System.getenv("MEDSIS_PHONE_CODE"), null)); m.tell("I feel dizzy")

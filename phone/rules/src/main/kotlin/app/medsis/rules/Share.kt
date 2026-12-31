@@ -23,6 +23,15 @@ import kotlinx.serialization.Serializable
 )
 /** What an update carries that she may be told about once it has arrived. */
 fun Update.items() = episodes.map { "e${it.id}" } + notes.map { "n${it.id}" }
+/** Danger signs that are not over yet. */
+fun Update.dangers() = episodes.filter { it.urgent && it.over == null && !it.mistake }
+/** Alerts as serious as a danger sign. Nothing can be answered to them. */
+fun Update.urgent() = alerts.filter { it.level == "urgent" }
+fun Update.replies() = (episodes.map { "e${it.id}" to it.reply } + notes.map { "n${it.id}" to it.reply }).filter { it.second.isNotEmpty() }.toMap()
+/** With what was answered from here, until an update brings it back by itself. */
+fun Update.answered(replies: Map<String, String>) = copy(episodes = episodes.map { if (it.reply.isEmpty()) it.copy(reply = replies["e${it.id}"] ?: "") else it }, notes = notes.map { if (it.reply.isEmpty()) it.copy(reply = replies["n${it.id}"] ?: "") else it })
+/** An update of an earlier day says nothing about today: what was only true for that day is left out. */
+fun Update.on(today: String) = if (at.take(10) == today) this else copy(doses = null, about = about?.run { copy(mood = "", resting = false, done = 0, of = 0, streak = 0, steps = null, organs = organs.map { it.copy(done = 0, of = 0, care = 0f) }) })
 /** An organ as the picture of the body shows it: the last result, and today's care from 0 to 1. */
 @Serializable data class UOrgan(val id: String, val label: String = "", val value: String = "", val more: String = "", val mark: String? = null, val critical: Boolean = false, /** "126/78" and "mmHg", where it is a number. */ val number: String = "", val unit: String = "", val done: Int = 0, val of: Int = 0, val care: Float = 0f) { val odd get() = mark != null && mark != "Inside" }
 @Serializable data class UFact(val text: String, val more: String = "")
@@ -51,6 +60,7 @@ fun buildUpdate(c: Contact, name: String, at: String, replies: Map<String, Strin
     val s = c.shares
     val day = at.take(10)
     val recent = episodes.filter { (if (it.urgent) s.warnings else s.history) && daysBetween(it.at.take(10), day) < 14 }
+    val old = entries.filter { it.category == "reading" && (it.data["when"] ?: "").let { w -> w.isNotEmpty() && w < day } }.map { it.id }.toSet()
     val told = recent.filter { it.urgent }.mapNotNull { it.entryId }.toSet()
     fun <T> on(yes: Boolean, x: () -> List<T>) = if (yes) x() else emptyList()
     return Update(
@@ -58,7 +68,11 @@ fun buildUpdate(c: Contact, name: String, at: String, replies: Map<String, Strin
         episodes = recent.asReversed().map { UEpisode(it.id, it.what, it.urgent, it.said, it.at, it.over, isQuiet(it, at), "mistake" in it.answers, story(it), replies["e${it.id}"] ?: "") },
         notes = notes.filter { it.contactId == c.id && daysBetween(it.at.take(10), day) < 14 }.asReversed().map { UNote(it.id, it.text, it.at, replies["n${it.id}"] ?: "") },
         // A danger sign is told once, as itself, not a second time as something to check.
-        alerts = on(s.warnings) { alerts.filter { a -> a.level != "note" && a.refs.none { it.kind == "you" && it.entryId in told } }.map { UAlert(it.level, aboutHer(it.title, name), aboutHer(it.body, name)) } },
+        alerts = on(s.warnings) { alerts.filter { a -> a.level != "note" && a.refs.none { it.kind == "you" && it.entryId in told } }.map { a ->
+            // A number that was measured is urgent on that day only, the same as on the person's own screen.
+            val past = a.level == "urgent" && a.refs.any { it.kind == "you" && it.entryId in old }
+            UAlert(if (past) "check" else a.level, aboutHer(a.title, name), aboutHer(a.body, name))
+        } },
         disagreements = on(s.medicines) { r.disagreements.filter { it.id !in closed }.map { UClash(it.title, aboutHer(it.settled, name)) } },
         medicines = on(s.medicines) { r.medicines.map { UMed(it.name, it.status, it.mg, it.how, it.purpose, it.since) } },
         allergies = on(s.medicines) { r.allergies.map { it.name + if (it.reaction.isEmpty()) "" else " (${it.reaction})" } },
