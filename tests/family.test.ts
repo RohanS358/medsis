@@ -12,7 +12,7 @@ import { keychain } from './app.ts'
 import { DEFAULTS, type Notice } from '../src/main/reminders.ts'
 
 const ai = { model: 'fake', status: async () => ({ state: 'ready', model: 'fake', vision: false, voice: false }), json: async () => ({ tool: 'medicines_now' }) } as unknown as Ai
-const dir = () => mkdtempSync(join(tmpdir(), 'medsis-fam-')), PORT = 47000 + Math.floor(Math.random() * 500)
+const dir = () => mkdtempSync(join(tmpdir(), 'medsis-fam-')), PORT = 27000 + Math.floor(Math.random() * 500) // under 32768: Linux gives the higher ports to outgoing connections
 let now = '2026-12-28T12:00', file: Buffer | null = null
 const told: Notice[] = [], base = { resourcesDir: 'resources', ai, today: () => now.slice(0, 10), now: () => now, send: () => {}, port: PORT, near: () => ['127.0.0.1'] }
 const homeDir = dir(), awayDir = dir()

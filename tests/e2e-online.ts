@@ -10,7 +10,7 @@ import { cloud, pickAccount } from './cloud.ts'
 
 const shots = process.env.MEDSIS_SHOTS, step = (t: string) => console.log('ok  ' + t), dir = mkdtempSync(join(tmpdir(), 'medsis-e2e-online-')), net = await cloud(), apps: ElectronApplication[] = [], errors: string[] = []
 let server = await net.up()
-const env = (n: number) => ({ MEDSIS_SERVER: `http://127.0.0.1:${server.port}`, MEDSIS_PORT: String(47700 + n + Math.floor(Math.random() * 200)) })
+const env = (n: number) => ({ MEDSIS_SERVER: `http://127.0.0.1:${server.port}`, MEDSIS_PORT: String(27700 + n + Math.floor(Math.random() * 200)) })
 const laptop = async (name: string, n: number) => { const x = await launch(join(dir, name), [], env(n)); apps.push(x.app); x.w.setDefaultTimeout(15000); x.w.on('pageerror', e => errors.push(e.message)); return { ...x, shot: async (f: string) => { await wait(500); if (shots) await x.w.screenshot({ path: join(shots, f + '.png') }) } } }
 /** Stands in for the browser: takes the address Medsis wanted to open, and answers as this person. */
 async function asGoogle(app: ElectronApplication, click: () => Promise<unknown>, who: string) {

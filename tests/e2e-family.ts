@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { enter, go, launch } from './app.ts'
 
-const shots = process.env.MEDSIS_SHOTS, dir = mkdtempSync(join(tmpdir(), 'medsis-family-')), env = { MEDSIS_PORT: String(48000 + Math.floor(Math.random() * 900)), MEDSIS_NEAR: '127.0.0.1' }, step = (t: string) => console.log('ok  ' + t)
+const shots = process.env.MEDSIS_SHOTS, dir = mkdtempSync(join(tmpdir(), 'medsis-family-')), env = { MEDSIS_PORT: String(28000 + Math.floor(Math.random() * 900)), MEDSIS_NEAR: '127.0.0.1' }, step = (t: string) => console.log('ok  ' + t)
 const [m, a] = await Promise.all([launch(join(dir, 'maya'), [], env), launch(join(dir, 'asha'), [], env)])
 const shot = (w: typeof m.w) => async (n: string) => { await w.waitForTimeout(400); if (shots) await w.screenshot({ path: join(shots, n + '.png') }) }
 await Promise.all([enter(m.w, true, 'Maya', shot(m.w)), enter(a.w, false, 'Asha')]); step('both sign in on their own laptop')
