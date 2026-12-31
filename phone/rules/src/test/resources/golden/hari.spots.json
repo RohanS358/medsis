@@ -1,0 +1,180 @@
+[
+ {
+  "id": "heart",
+  "label": "Blood pressure",
+  "mark": null,
+  "more": "was 156/94, 6 months ago",
+  "refs": [
+   {
+    "docId": "42e831349529",
+    "kind": "paper",
+    "lines": [
+     5
+    ],
+    "quote": "BP 138/86 mmHg, weight 74 kg."
+   }
+  ],
+  "series": {
+   "key": "bp",
+   "label": "Blood pressure",
+   "points": [
+    {
+     "date": "2026-03-14",
+     "ref": {
+      "docId": "cc798b0c4693",
+      "kind": "paper",
+      "lines": [
+       5
+      ],
+      "quote": "BP : 156/94 mmHg"
+     },
+     "value": 156,
+     "value2": 94,
+     "where": "OPD PRESCRIPTION"
+    },
+    {
+     "date": "2026-06-15",
+     "ref": {
+      "docId": "42e831349529",
+      "kind": "paper",
+      "lines": [
+       5
+      ],
+      "quote": "BP 138/86 mmHg, weight 74 kg."
+     },
+     "value": 138,
+     "value2": 86,
+     "where": "Follow-up letter"
+    }
+   ],
+   "range": "",
+   "unit": "mmHg"
+  },
+  "value": "138/86 mmHg"
+ },
+ {
+  "id": "sugar",
+  "label": "Blood sugar (HbA1c)",
+  "mark": {
+   "critical": false,
+   "is": "Higher"
+  },
+  "more": "6 months ago",
+  "refs": [
+   {
+    "docId": "35a61ece7924",
+    "kind": "paper",
+    "lines": [
+     6
+    ],
+    "quote": "Glycated Haemoglobin (HbA1c); Value: 7.9 H; Units: %; Biological Ref. Interval: 4.0 - 5.6"
+   }
+  ],
+  "series": {
+   "key": "hba1c",
+   "label": "Blood sugar (HbA1c)",
+   "points": [
+    {
+     "date": "2026-06-12",
+     "flag": "H",
+     "ref": {
+      "docId": "35a61ece7924",
+      "kind": "paper",
+      "lines": [
+       6
+      ],
+      "quote": "Glycated Haemoglobin (HbA1c); Value: 7.9 H; Units: %; Biological Ref. Interval: 4.0 - 5.6"
+     },
+     "value": 7.9,
+     "where": "TEST REPORT"
+    }
+   ],
+   "range": "4.0 - 5.6",
+   "unit": "%"
+  },
+  "value": "7.9 %"
+ },
+ {
+  "id": "fats",
+  "label": "LDL cholesterol",
+  "mark": {
+   "critical": false,
+   "is": "Higher"
+  },
+  "more": "6 months ago",
+  "refs": [
+   {
+    "docId": "35a61ece7924",
+    "kind": "paper",
+    "lines": [
+     9
+    ],
+    "quote": "LDL-Cholesterol; Value: 131 H; Units: mg/dL; Biological Ref. Interval: < 100"
+   }
+  ],
+  "series": {
+   "key": "ldl",
+   "label": "LDL cholesterol",
+   "points": [
+    {
+     "date": "2026-06-12",
+     "flag": "H",
+     "ref": {
+      "docId": "35a61ece7924",
+      "kind": "paper",
+      "lines": [
+       9
+      ],
+      "quote": "LDL-Cholesterol; Value: 131 H; Units: mg/dL; Biological Ref. Interval: < 100"
+     },
+     "value": 131,
+     "where": "TEST REPORT"
+    }
+   ],
+   "range": "below 100",
+   "unit": "mg/dL"
+  },
+  "value": "131 mg/dL"
+ },
+ {
+  "id": "kidneys",
+  "label": "Kidneys, creatinine",
+  "mark": {
+   "critical": false,
+   "is": "Inside"
+  },
+  "more": "6 months ago",
+  "refs": [
+   {
+    "docId": "35a61ece7924",
+    "kind": "paper",
+    "lines": [
+     8
+    ],
+    "quote": "Serum Creatinine; Value: 1.1; Units: mg/dL; Biological Ref. Interval: 0.7 - 1.3"
+   }
+  ],
+  "series": {
+   "key": "creatinine",
+   "label": "Creatinine (kidneys)",
+   "points": [
+    {
+     "date": "2026-06-12",
+     "ref": {
+      "docId": "35a61ece7924",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "Serum Creatinine; Value: 1.1; Units: mg/dL; Biological Ref. Interval: 0.7 - 1.3"
+     },
+     "value": 1.1,
+     "where": "TEST REPORT"
+    }
+   ],
+   "range": "0.7 - 1.3",
+   "unit": "mg/dL"
+  },
+  "value": "1.1 mg/dL"
+ }
+]

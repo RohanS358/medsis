@@ -1,0 +1,87 @@
+[
+ {
+  "found": [
+   {
+    "at": 0,
+    "iso": "2026-03-14",
+    "unsure": false
+   }
+  ],
+  "text": "14/03/2026"
+ },
+ {
+  "found": [
+   {
+    "at": 0,
+    "iso": "2026-03-14",
+    "unsure": false
+   }
+  ],
+  "text": "03/14/2026"
+ },
+ {
+  "found": [
+   {
+    "at": 0,
+    "iso": "2026-03-14",
+    "unsure": false
+   }
+  ],
+  "text": "14 Mar 2026"
+ },
+ {
+  "found": [
+   {
+    "at": 0,
+    "iso": "2026-03-14",
+    "unsure": false
+   }
+  ],
+  "text": "March 14, 2026"
+ },
+ {
+  "found": [
+   {
+    "at": 0,
+    "iso": "2026-03-14",
+    "unsure": false
+   }
+  ],
+  "text": "2026-03-14"
+ },
+ {
+  "found": [],
+  "text": "5/6/26"
+ },
+ {
+  "found": [],
+  "text": "31/02/2026"
+ },
+ {
+  "found": [
+   {
+    "at": 3,
+    "iso": "2026-11-12",
+    "unsure": true
+   },
+   {
+    "at": 18,
+    "iso": "2027-02-01",
+    "unsure": true
+   }
+  ],
+  "text": "on 12.11.2026 and 1-2-2027"
+ },
+ {
+  "found": [],
+  "text": "14th of March 2026"
+ },
+ {
+  "found": [],
+  "text": "BP 142/90"
+ },
+ {
+  "found": [],
+  "text": "12/11"
+ }
+]

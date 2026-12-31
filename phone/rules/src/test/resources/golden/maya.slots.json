@@ -1,0 +1,49 @@
+{
+ "slots": [
+  {
+   "food": [],
+   "id": "morning",
+   "medicines": [
+    "Losartan 50 mg"
+   ],
+   "name": "Morning",
+   "part": "morning",
+   "time": "08:00"
+  },
+  {
+   "food": [
+    "Metformin 1000 mg"
+   ],
+   "id": "meal1",
+   "medicines": [
+    "Metformin 1000 mg"
+   ],
+   "name": "With your first main meal",
+   "part": "morning",
+   "time": "08:30"
+  },
+  {
+   "food": [
+    "Metformin 1000 mg"
+   ],
+   "id": "meal2",
+   "medicines": [
+    "Metformin 1000 mg"
+   ],
+   "name": "With your second main meal",
+   "part": "evening",
+   "time": "19:00"
+  },
+  {
+   "food": [],
+   "id": "night",
+   "medicines": [
+    "Atorvastatin 20 mg"
+   ],
+   "name": "Night",
+   "part": "night",
+   "time": "21:00"
+  }
+ ],
+ "unclear": []
+}

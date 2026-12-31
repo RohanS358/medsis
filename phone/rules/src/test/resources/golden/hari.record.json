@@ -1,0 +1,357 @@
+{
+ "allergies": [
+  {
+   "name": "Sulfa drugs",
+   "reaction": "",
+   "ref": {
+    "docId": "cc798b0c4693",
+    "kind": "paper",
+    "lines": [
+     9
+    ],
+    "quote": "Sulfa drugs"
+   }
+  }
+ ],
+ "disagreements": [],
+ "listed": [],
+ "medicines": [
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. D. Invented",
+     "date": "2026-06-15",
+     "how": "twice daily, morning and night after food, 3 months",
+     "mg": 500,
+     "ref": {
+      "docId": "42e831349529",
+      "kind": "paper",
+      "lines": [
+       9
+      ],
+      "quote": "2; Drug name: Metformin; Strength: 500 mg; Frequency: 1-0-1 after food; Duration: 3 months"
+     }
+    }
+   ],
+   "how": "twice daily, morning and night after food, 3 months",
+   "mg": 500,
+   "name": "Metformin",
+   "oldDoses": [],
+   "purpose": "for blood sugar",
+   "since": "2026-06-15",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. C. Invented",
+     "date": "2026-03-14",
+     "how": "once daily (morning)",
+     "mg": 40,
+     "ref": {
+      "docId": "cc798b0c4693",
+      "kind": "paper",
+      "lines": [
+       11
+      ],
+      "quote": "Tab. Telmisartan 40 mg OD (morning)"
+     }
+    },
+    {
+     "action": "started",
+     "by": "Dr. D. Invented",
+     "date": "2026-06-15",
+     "how": "once daily, morning, 3 months",
+     "mg": 80,
+     "ref": {
+      "docId": "42e831349529",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "1; Drug name: Telmisartan; Strength: 80 mg; Frequency: 1-0-0; Duration: 3 months"
+     }
+    }
+   ],
+   "how": "once daily, morning, 3 months",
+   "mg": 80,
+   "name": "Telmisartan",
+   "oldDoses": [
+    {
+     "mg": 40,
+     "ref": {
+      "docId": "cc798b0c4693",
+      "kind": "paper",
+      "lines": [
+       11
+      ],
+      "quote": "Tab. Telmisartan 40 mg OD (morning)"
+     },
+     "until": "2026-06-15"
+    }
+   ],
+   "purpose": "for blood pressure",
+   "since": "2026-06-15",
+   "status": "current"
+  },
+  {
+   "events": [
+    {
+     "action": "started",
+     "by": "Dr. C. Invented",
+     "date": "2026-03-14",
+     "how": "once daily before breakfast",
+     "mg": 1,
+     "ref": {
+      "docId": "cc798b0c4693",
+      "kind": "paper",
+      "lines": [
+       12
+      ],
+      "quote": "Tab. Glimepiride 1 mg OD before breakfast"
+     }
+    },
+    {
+     "action": "stopped",
+     "by": "Dr. D. Invented",
+     "date": "2026-06-15",
+     "how": "",
+     "mg": null,
+     "ref": {
+      "docId": "42e831349529",
+      "kind": "paper",
+      "lines": [
+       12
+      ],
+      "quote": "Glimepiride discontinued because of low sugars."
+     }
+    }
+   ],
+   "how": "once daily before breakfast",
+   "mg": 1,
+   "name": "Glimepiride",
+   "oldDoses": [],
+   "purpose": "for blood sugar",
+   "since": "2026-06-15",
+   "status": "stopped"
+  },
+  {
+   "events": [
+    {
+     "action": "course",
+     "by": "Dr. D. Invented",
+     "date": "2026-06-15",
+     "how": "once daily, 3 days",
+     "mg": 500,
+     "ref": {
+      "docId": "42e831349529",
+      "kind": "paper",
+      "lines": [
+       10
+      ],
+      "quote": "3; Drug name: Azithromycin; Strength: 500 mg; Frequency: OD; Duration: 3 days"
+     }
+    }
+   ],
+   "how": "once daily, 3 days",
+   "mg": 500,
+   "name": "Azithromycin",
+   "oldDoses": [],
+   "purpose": "an antibiotic",
+   "since": "2026-06-15",
+   "status": "finished"
+  },
+  {
+   "events": [
+    {
+     "action": "course",
+     "by": "Dr. C. Invented",
+     "date": "2026-03-14",
+     "how": "twice daily x 7 days",
+     "mg": 20,
+     "ref": {
+      "docId": "cc798b0c4693",
+      "kind": "paper",
+      "lines": [
+       13
+      ],
+      "quote": "Cap. Omeprazole 20 mg BD x 7 days"
+     }
+    }
+   ],
+   "how": "twice daily x 7 days",
+   "mg": 20,
+   "name": "Omeprazole",
+   "oldDoses": [],
+   "purpose": "for stomach acid",
+   "since": "2026-03-14",
+   "status": "finished"
+  }
+ ],
+ "series": [
+  {
+   "key": "hba1c",
+   "label": "Blood sugar (HbA1c)",
+   "points": [
+    {
+     "date": "2026-06-12",
+     "flag": "H",
+     "ref": {
+      "docId": "35a61ece7924",
+      "kind": "paper",
+      "lines": [
+       6
+      ],
+      "quote": "Glycated Haemoglobin (HbA1c); Value: 7.9 H; Units: %; Biological Ref. Interval: 4.0 - 5.6"
+     },
+     "value": 7.9,
+     "where": "TEST REPORT"
+    }
+   ],
+   "range": "4.0 - 5.6",
+   "unit": "%"
+  },
+  {
+   "key": "bp",
+   "label": "Blood pressure",
+   "points": [
+    {
+     "date": "2026-03-14",
+     "ref": {
+      "docId": "cc798b0c4693",
+      "kind": "paper",
+      "lines": [
+       5
+      ],
+      "quote": "BP : 156/94 mmHg"
+     },
+     "value": 156,
+     "value2": 94,
+     "where": "OPD PRESCRIPTION"
+    },
+    {
+     "date": "2026-06-15",
+     "ref": {
+      "docId": "42e831349529",
+      "kind": "paper",
+      "lines": [
+       5
+      ],
+      "quote": "BP 138/86 mmHg, weight 74 kg."
+     },
+     "value": 138,
+     "value2": 86,
+     "where": "Follow-up letter"
+    }
+   ],
+   "range": "",
+   "unit": "mmHg"
+  },
+  {
+   "key": "ldl",
+   "label": "LDL cholesterol",
+   "points": [
+    {
+     "date": "2026-06-12",
+     "flag": "H",
+     "ref": {
+      "docId": "35a61ece7924",
+      "kind": "paper",
+      "lines": [
+       9
+      ],
+      "quote": "LDL-Cholesterol; Value: 131 H; Units: mg/dL; Biological Ref. Interval: < 100"
+     },
+     "value": 131,
+     "where": "TEST REPORT"
+    }
+   ],
+   "range": "below 100",
+   "unit": "mg/dL"
+  },
+  {
+   "key": "weight",
+   "label": "Weight",
+   "points": [
+    {
+     "date": "2026-06-15",
+     "ref": {
+      "docId": "42e831349529",
+      "kind": "paper",
+      "lines": [
+       5
+      ],
+      "quote": "BP 138/86 mmHg, weight 74 kg."
+     },
+     "value": 74,
+     "where": "Follow-up letter"
+    }
+   ],
+   "range": "",
+   "unit": "kg"
+  },
+  {
+   "key": "glucose",
+   "label": "Fasting glucose",
+   "points": [
+    {
+     "date": "2026-06-12",
+     "flag": "H",
+     "ref": {
+      "docId": "35a61ece7924",
+      "kind": "paper",
+      "lines": [
+       7
+      ],
+      "quote": "Glucose, Fasting; Value: 8.4 H; Units: mmol/L; Biological Ref. Interval: 3.9 - 5.5"
+     },
+     "value": 8.4,
+     "where": "TEST REPORT"
+    }
+   ],
+   "range": "3.9 - 5.5",
+   "unit": "mmol/L"
+  },
+  {
+   "key": "creatinine",
+   "label": "Creatinine (kidneys)",
+   "points": [
+    {
+     "date": "2026-06-12",
+     "ref": {
+      "docId": "35a61ece7924",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "Serum Creatinine; Value: 1.1; Units: mg/dL; Biological Ref. Interval: 0.7 - 1.3"
+     },
+     "value": 1.1,
+     "where": "TEST REPORT"
+    }
+   ],
+   "range": "0.7 - 1.3",
+   "unit": "mg/dL"
+  }
+ ],
+ "upcoming": [
+  {
+   "date": "2026-09-21",
+   "id": "visit",
+   "note": "",
+   "ref": {
+    "docId": "42e831349529",
+    "kind": "paper",
+    "lines": [
+     12
+    ],
+    "quote": "Next appointment: 21 September 2026."
+   },
+   "title": "Visit to Dr. D. Invented",
+   "when": "21 September 2026"
+  }
+ ],
+ "watches": []
+}

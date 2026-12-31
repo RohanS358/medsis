@@ -1,0 +1,1581 @@
+[
+ {
+  "author": "",
+  "date": "",
+  "file": "4_leaflet.pdf",
+  "id": "691c55888b2c",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 17.99999925,
+      "text": "Living with high blood pressure",
+      "w": 272.00389356650396,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 17.99999925,
+    "page": 1,
+    "text": "Living with high blood pressure",
+    "w": 272.00389356650396,
+    "x": 33.74999859375,
+    "y": 32.24999865624997
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Published: March 2026",
+      "w": 112.43532108507192,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Published: March 2026",
+    "w": 112.4353210850719,
+    "x": 33.74999859375,
+    "y": 65.50499742062493
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "Medicines",
+      "w": 58.019528502519535,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "Medicines",
+    "w": 58.01952850251954,
+    "x": 33.74999859375,
+    "y": 89.24999628124993
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Your doctor may give you Amlodipine 5 mg once daily or another tablet.",
+      "w": 346.6621856589169,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Your doctor may give you Amlodipine 5 mg once daily or another tablet.",
+    "w": 346.6621856589169,
+    "x": 33.74999859375,
+    "y": 115.00499535812492
+   }
+  ],
+  "org": "",
+  "pages": [
+   {
+    "h": 792,
+    "w": 612
+   }
+  ],
+  "personal": false,
+  "sections": [
+   {
+    "lines": [
+     1
+    ],
+    "passages": [
+     {
+      "docId": "691c55888b2c",
+      "id": "691c55888b2c:0:0",
+      "lines": [
+       1
+      ],
+      "section": "About this paper",
+      "text": "Published: March 2026"
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     3
+    ],
+    "passages": [
+     {
+      "docId": "691c55888b2c",
+      "id": "691c55888b2c:1:0",
+      "lines": [
+       3
+      ],
+      "section": "Medicines",
+      "text": "Your doctor may give you Amlodipine 5 mg once daily or another tablet."
+     }
+    ],
+    "tables": [],
+    "title": "Medicines"
+   }
+  ],
+  "title": "Living with high blood pressure"
+ },
+ {
+  "author": "Dr. C. Invented",
+  "date": "2026-03-14",
+  "file": "1_prescription.pdf",
+  "id": "cc798b0c4693",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 14.999999375,
+      "text": "HIMAL MODEL CARE PVT. LTD.",
+      "w": 224.17235350948488,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 14.999999375,
+    "page": 1,
+    "text": "HIMAL MODEL CARE PVT. LTD.",
+    "w": 224.17235350948485,
+    "x": 33.74999859375,
+    "y": 32.2499986562499
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Invented clinic, Lalitpur",
+      "w": 101.68448146864577,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Invented clinic, Lalitpur",
+    "w": 101.68448146864577,
+    "x": 33.74999859375,
+    "y": 50.00249799156245
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "OPD PRESCRIPTION",
+      "w": 99.42022555840286,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "OPD PRESCRIPTION",
+    "w": 99.42022555840285,
+    "x": 33.74999859375,
+    "y": 71.0024971165625
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "Patient Name : Hari Example",
+      "w": 154.7285087129785,
+      "x": 35.9999985
+     },
+     {
+      "h": 11.9999995,
+      "text": "Age/Sex : 61 Y / M",
+      "w": 99.61523052436522,
+      "x": 363.35154736035156
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "Patient Name : Hari Example Age/Sex : 61 Y / M",
+    "w": 426.96677938471674,
+    "x": 35.9999985,
+    "y": 94.49999606249997
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "Visit Date : 14/03/2026",
+      "w": 121.19530692519534,
+      "x": 35.9999985
+     },
+     {
+      "h": 11.9999995,
+      "text": "DOB : 02/01/1965",
+      "w": 96.06444871731446,
+      "x": 363.35154736035156
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "Visit Date : 14/03/2026 DOB : 02/01/1965",
+    "w": 423.415997577666,
+    "x": 35.9999985,
+    "y": 110.99999537499997
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "Consultant : Dr. C. Invented",
+      "w": 147.41014980791024,
+      "x": 35.9999985
+     },
+     {
+      "h": 11.9999995,
+      "text": "BP : 156/94 mmHg",
+      "w": 101.162105144912,
+      "x": 363.35154736035156
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "Consultant : Dr. C. Invented BP : 156/94 mmHg",
+    "w": 428.51365400526356,
+    "x": 35.9999985,
+    "y": 127.49999468749996
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "DIAGNOSIS",
+      "w": 56.09721863211635,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "DIAGNOSIS",
+    "w": 56.09721863211636,
+    "x": 33.74999859375,
+    "y": 153.50249367906247
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Hypertension. Type 2 DM.",
+      "w": 115.38010299158316,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Hypertension. Type 2 DM.",
+    "w": 115.38010299158316,
+    "x": 33.74999859375,
+    "y": 174.5024928040624
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "ALLERGY",
+      "w": 47.76062142947462,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "ALLERGY",
+    "w": 47.76062142947462,
+    "x": 33.74999859375,
+    "y": 196.25249189781243
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Sulfa drugs",
+      "w": 50.566924230544736,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Sulfa drugs",
+    "w": 50.566924230544736,
+    "x": 33.74999859375,
+    "y": 217.25249102281248
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Rx",
+      "w": 12.778996894980347,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Rx",
+    "w": 12.778996894980345,
+    "x": 33.74999859375,
+    "y": 238.2524901478124
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "1. Tab. Telmisartan 40 mg OD (morning)",
+      "w": 177.41140726335712,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "1. Tab. Telmisartan 40 mg OD (morning)",
+    "w": 177.41140726335712,
+    "x": 33.74999859375,
+    "y": 260.00248924156244
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "2. Tab. Glimepiride 1 mg OD before breakfast",
+      "w": 200.9423900014876,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "2. Tab. Glimepiride 1 mg OD before breakfast",
+    "w": 200.9423900014876,
+    "x": 33.74999859375,
+    "y": 271.2524887728124
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "3. Cap. Omeprazole 20 mg BD x 7 days",
+      "w": 176.67986110083876,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "3. Cap. Omeprazole 20 mg BD x 7 days",
+    "w": 176.67986110083876,
+    "x": 33.74999859375,
+    "y": 282.5024883040624
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "ADVICE",
+      "w": 37.76940332077539,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "ADVICE",
+    "w": 37.76940332077539,
+    "x": 33.74999859375,
+    "y": 303.50248742906246
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Low salt diet. Check blood pressure weekly.",
+      "w": 193.72359440227086,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Low salt diet. Check blood pressure weekly.",
+    "w": 193.72359440227086,
+    "x": 33.74999859375,
+    "y": 324.50248655406244
+   },
+   {
+    "cells": [
+     {
+      "h": 9.997499508437503,
+      "text": "Follow up on: 15/06/2026",
+      "w": 112.26172769986631,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 9.997499508437503,
+    "page": 1,
+    "text": "Follow up on: 15/06/2026",
+    "w": 112.2617276998663,
+    "x": 33.74999859375,
+    "y": 346.2524856478124
+   }
+  ],
+  "org": "HIMAL MODEL CARE PVT. LTD.",
+  "pages": [
+   {
+    "h": 792,
+    "w": 612
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     3,
+     4,
+     5
+    ],
+    "passages": [
+     {
+      "docId": "cc798b0c4693",
+      "id": "cc798b0c4693:0:0",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Patient Name : Hari Example"
+     },
+     {
+      "docId": "cc798b0c4693",
+      "id": "cc798b0c4693:0:1",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Age/Sex : 61 Y / M"
+     },
+     {
+      "docId": "cc798b0c4693",
+      "id": "cc798b0c4693:0:2",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "Visit Date : 14/03/2026"
+     },
+     {
+      "docId": "cc798b0c4693",
+      "id": "cc798b0c4693:0:3",
+      "lines": [
+       4
+      ],
+      "section": "About this paper",
+      "text": "DOB : 02/01/1965"
+     },
+     {
+      "docId": "cc798b0c4693",
+      "id": "cc798b0c4693:0:4",
+      "lines": [
+       5
+      ],
+      "section": "About this paper",
+      "text": "Consultant : Dr. C. Invented"
+     },
+     {
+      "docId": "cc798b0c4693",
+      "id": "cc798b0c4693:0:5",
+      "lines": [
+       5
+      ],
+      "section": "About this paper",
+      "text": "BP : 156/94 mmHg"
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     7
+    ],
+    "passages": [
+     {
+      "docId": "cc798b0c4693",
+      "id": "cc798b0c4693:1:0",
+      "lines": [
+       7
+      ],
+      "section": "DIAGNOSIS",
+      "text": "Hypertension."
+     },
+     {
+      "docId": "cc798b0c4693",
+      "id": "cc798b0c4693:1:1",
+      "lines": [
+       7
+      ],
+      "section": "DIAGNOSIS",
+      "text": "Type 2 DM."
+     }
+    ],
+    "tables": [],
+    "title": "DIAGNOSIS"
+   },
+   {
+    "lines": [
+     9
+    ],
+    "passages": [
+     {
+      "docId": "cc798b0c4693",
+      "id": "cc798b0c4693:2:0",
+      "lines": [
+       9
+      ],
+      "section": "ALLERGY",
+      "text": "Sulfa drugs"
+     }
+    ],
+    "tables": [],
+    "title": "ALLERGY"
+   },
+   {
+    "lines": [
+     11,
+     12,
+     13
+    ],
+    "passages": [
+     {
+      "docId": "cc798b0c4693",
+      "id": "cc798b0c4693:3:0",
+      "lines": [
+       11
+      ],
+      "section": "Rx",
+      "text": "Tab. Telmisartan 40 mg OD (morning)"
+     },
+     {
+      "docId": "cc798b0c4693",
+      "id": "cc798b0c4693:3:1",
+      "lines": [
+       12
+      ],
+      "section": "Rx",
+      "text": "Tab. Glimepiride 1 mg OD before breakfast"
+     },
+     {
+      "docId": "cc798b0c4693",
+      "id": "cc798b0c4693:3:2",
+      "lines": [
+       13
+      ],
+      "section": "Rx",
+      "text": "Cap. Omeprazole 20 mg BD x 7 days"
+     }
+    ],
+    "tables": [],
+    "title": "Rx"
+   },
+   {
+    "lines": [
+     15,
+     16
+    ],
+    "passages": [
+     {
+      "docId": "cc798b0c4693",
+      "id": "cc798b0c4693:4:0",
+      "lines": [
+       15
+      ],
+      "section": "ADVICE",
+      "text": "Low salt diet."
+     },
+     {
+      "docId": "cc798b0c4693",
+      "id": "cc798b0c4693:4:1",
+      "lines": [
+       15
+      ],
+      "section": "ADVICE",
+      "text": "Check blood pressure weekly."
+     },
+     {
+      "docId": "cc798b0c4693",
+      "id": "cc798b0c4693:4:2",
+      "lines": [
+       16
+      ],
+      "section": "ADVICE",
+      "text": "Follow up on: 15/06/2026"
+     }
+    ],
+    "tables": [],
+    "title": "ADVICE"
+   }
+  ],
+  "title": "OPD PRESCRIPTION"
+ },
+ {
+  "author": "",
+  "date": "2026-06-12",
+  "file": "2_lab.pdf",
+  "id": "35a61ece7924",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 12.997499458437499,
+      "text": "Everest Example Diagnostics",
+      "w": 160.7574435313729,
+      "x": 225.62108809912093
+     }
+    ],
+    "h": 12.997499458437499,
+    "page": 1,
+    "text": "Everest Example Diagnostics",
+    "w": 160.75744353137293,
+    "x": 225.62108809912093,
+    "y": 32.00249866656243
+   },
+   {
+    "cells": [
+     {
+      "h": 8.999999625,
+      "text": "TEST REPORT",
+      "w": 57.55077891205065,
+      "x": 277.21873844921873
+     }
+    ],
+    "h": 8.999999625,
+    "page": 1,
+    "text": "TEST REPORT",
+    "w": 57.550778912050646,
+    "x": 277.21873844921873,
+    "y": 47.99999799999999
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "Name: Hari Example",
+      "w": 101.95898023170894,
+      "x": 35.9999985
+     },
+     {
+      "h": 11.9999995,
+      "text": "Reported on: 12 Jun 2026",
+      "w": 123.99022931374029,
+      "x": 298.20702257470685
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "Name: Hari Example Reported on: 12 Jun 2026",
+    "w": 386.1972533884471,
+    "x": 35.9999985,
+    "y": 60.749997468749996
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "Ref. by: Dr. C. Invented",
+      "w": 115.64647963139647,
+      "x": 35.9999985
+     },
+     {
+      "h": 11.9999995,
+      "text": "Lab no: 4411",
+      "w": 63.54491960229488,
+      "x": 298.20702257470685
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "Ref. by: Dr. C. Invented Lab no: 4411",
+    "w": 325.75194367700175,
+    "x": 35.9999985,
+    "y": 77.24999678124999
+   },
+   {
+    "cells": [
+     {
+      "h": 8.999999625,
+      "text": "BIOCHEMISTRY",
+      "w": 71.69677474263423,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 8.999999625,
+    "page": 1,
+    "text": "BIOCHEMISTRY",
+    "w": 71.69677474263423,
+    "x": 33.74999859375,
+    "y": 105.74999559374997
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "Investigation",
+      "w": 66.67382530192383,
+      "x": 37.4999984375
+     },
+     {
+      "h": 11.9999995,
+      "text": "Value",
+      "w": 28.89843628089843,
+      "x": 278.58983589208964
+     },
+     {
+      "h": 11.9999995,
+      "text": "Units",
+      "w": 27.339842580839846,
+      "x": 330.6913962211912
+     },
+     {
+      "h": 11.9999995,
+      "text": "Biological Ref. Interval",
+      "w": 118.98046388248049,
+      "x": 396.1171709951172
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "Investigation Value Units Biological Ref. Interval",
+    "w": 477.5976364400977,
+    "x": 37.4999984375,
+    "y": 131.9999944999999
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "Glycated Haemoglobin (HbA1c)",
+      "w": 157.28319676653314,
+      "x": 37.4999984375
+     },
+     {
+      "h": 11.9999995,
+      "text": "7.9 H",
+      "w": 26.66601452891603,
+      "x": 278.58983589208964
+     },
+     {
+      "h": 11.9999995,
+      "text": "%",
+      "w": 9.996093303496094,
+      "x": 330.6913962211912
+     },
+     {
+      "h": 11.9999995,
+      "text": "4.0 - 5.6",
+      "w": 39.99609205349607,
+      "x": 396.1171709951172
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "Glycated Haemoglobin (HbA1c) 7.9 H % 4.0 - 5.6",
+    "w": 398.61326461111327,
+    "x": 37.4999984375,
+    "y": 151.49999368749997
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "Glucose, Fasting",
+      "w": 80.66015303916015,
+      "x": 37.4999984375
+     },
+     {
+      "h": 11.9999995,
+      "text": "8.4 H",
+      "w": 26.66601452891603,
+      "x": 278.58983589208964
+     },
+     {
+      "h": 11.9999995,
+      "text": "mmol/L",
+      "w": 38.666013908916014,
+      "x": 330.6913962211912
+     },
+     {
+      "h": 11.9999995,
+      "text": "3.9 - 5.5",
+      "w": 39.99609205349607,
+      "x": 396.1171709951172
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "Glucose, Fasting 8.4 H mmol/L 3.9 - 5.5",
+    "w": 398.61326461111327,
+    "x": 37.4999984375,
+    "y": 170.99999287499992
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "Serum Creatinine",
+      "w": 84.31054340706054,
+      "x": 37.4999984375
+     },
+     {
+      "h": 11.9999995,
+      "text": "1.1",
+      "w": 14.999999375,
+      "x": 278.58983589208964
+     },
+     {
+      "h": 11.9999995,
+      "text": "mg/dL",
+      "w": 31.99804546674805,
+      "x": 330.6913962211912
+     },
+     {
+      "h": 11.9999995,
+      "text": "0.7 - 1.3",
+      "w": 39.99609205349607,
+      "x": 396.1171709951172
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "Serum Creatinine 1.1 mg/dL 0.7 - 1.3",
+    "w": 398.61326461111327,
+    "x": 37.4999984375,
+    "y": 190.49999206249987
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "LDL-Cholesterol",
+      "w": 82.64648091639648,
+      "x": 37.4999984375
+     },
+     {
+      "h": 11.9999995,
+      "text": "131 H",
+      "w": 29.66601440391603,
+      "x": 278.58983589208964
+     },
+     {
+      "h": 11.9999995,
+      "text": "mg/dL",
+      "w": 31.99804546674805,
+      "x": 330.6913962211912
+     },
+     {
+      "h": 11.9999995,
+      "text": "< 100",
+      "w": 27.767576923017597,
+      "x": 396.1171709951172
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "LDL-Cholesterol 131 H mg/dL < 100",
+    "w": 386.3847494806348,
+    "x": 37.4999984375,
+    "y": 209.99999124999994
+   }
+  ],
+  "org": "Everest Example Diagnostics",
+  "pages": [
+   {
+    "h": 792,
+    "w": 612
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2,
+     3
+    ],
+    "passages": [
+     {
+      "docId": "35a61ece7924",
+      "id": "35a61ece7924:0:0",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Name: Hari Example"
+     },
+     {
+      "docId": "35a61ece7924",
+      "id": "35a61ece7924:0:1",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "Reported on: 12 Jun 2026"
+     },
+     {
+      "docId": "35a61ece7924",
+      "id": "35a61ece7924:0:2",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Ref. by: Dr. C. Invented"
+     },
+     {
+      "docId": "35a61ece7924",
+      "id": "35a61ece7924:0:3",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Lab no: 4411"
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "passages": [
+     {
+      "docId": "35a61ece7924",
+      "id": "35a61ece7924:1:0",
+      "lines": [
+       6
+      ],
+      "section": "BIOCHEMISTRY",
+      "text": "Glycated Haemoglobin (HbA1c); Value: 7.9 H; Units: %; Biological Ref. Interval: 4.0 - 5.6"
+     },
+     {
+      "docId": "35a61ece7924",
+      "id": "35a61ece7924:1:1",
+      "lines": [
+       7
+      ],
+      "section": "BIOCHEMISTRY",
+      "text": "Glucose, Fasting; Value: 8.4 H; Units: mmol/L; Biological Ref. Interval: 3.9 - 5.5"
+     },
+     {
+      "docId": "35a61ece7924",
+      "id": "35a61ece7924:1:2",
+      "lines": [
+       8
+      ],
+      "section": "BIOCHEMISTRY",
+      "text": "Serum Creatinine; Value: 1.1; Units: mg/dL; Biological Ref. Interval: 0.7 - 1.3"
+     },
+     {
+      "docId": "35a61ece7924",
+      "id": "35a61ece7924:1:3",
+      "lines": [
+       9
+      ],
+      "section": "BIOCHEMISTRY",
+      "text": "LDL-Cholesterol; Value: 131 H; Units: mg/dL; Biological Ref. Interval: < 100"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       37.4999984375,
+       278.58983589208964,
+       330.6913962211912,
+       396.1171709951172
+      ],
+      "header": [
+       "Investigation",
+       "Value",
+       "Units",
+       "Biological Ref. Interval"
+      ],
+      "mids": [
+       70.8369110884619,
+       293.03905403253884,
+       344.36131751161116,
+       455.60740293635746
+      ],
+      "rows": [
+       {
+        "cells": [
+         "Glycated Haemoglobin (HbA1c)",
+         "7.9 H",
+         "%",
+         "4.0 - 5.6"
+        ],
+        "lines": [
+         6
+        ]
+       },
+       {
+        "cells": [
+         "Glucose, Fasting",
+         "8.4 H",
+         "mmol/L",
+         "3.9 - 5.5"
+        ],
+        "lines": [
+         7
+        ]
+       },
+       {
+        "cells": [
+         "Serum Creatinine",
+         "1.1",
+         "mg/dL",
+         "0.7 - 1.3"
+        ],
+        "lines": [
+         8
+        ]
+       },
+       {
+        "cells": [
+         "LDL-Cholesterol",
+         "131 H",
+         "mg/dL",
+         "< 100"
+        ],
+        "lines": [
+         9
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "BIOCHEMISTRY"
+   }
+  ],
+  "title": "TEST REPORT"
+ },
+ {
+  "author": "Dr. D. Invented",
+  "date": "2026-06-15",
+  "file": "3_letter.pdf",
+  "id": "42e831349529",
+  "lines": [
+   {
+    "cells": [
+     {
+      "h": 17.99999925,
+      "text": "Koshi Pretend Hospital",
+      "w": 169.4091734462841,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 17.99999925,
+    "page": 1,
+    "text": "Koshi Pretend Hospital",
+    "w": 169.4091734462841,
+    "x": 33.74999859375,
+    "y": 32.99999862499996
+   },
+   {
+    "cells": [
+     {
+      "h": 13.994999416875,
+      "text": "Follow-up letter",
+      "w": 92.24134856286028,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 13.994999416875,
+    "page": 1,
+    "text": "Follow-up letter",
+    "w": 92.24134856286028,
+    "x": 33.74999859375,
+    "y": 67.00499720812499
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "June 15, 2026",
+      "w": 61.666091814854,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "June 15, 2026",
+    "w": 61.66609181485399,
+    "x": 33.74999859375,
+    "y": 96.25499613937495
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Patient: Hari Example (MRN 0099)",
+      "w": 152.06108061533794,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Patient: Hari Example (MRN 0099)",
+    "w": 152.06108061533794,
+    "x": 33.74999859375,
+    "y": 120.25499513937496
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "Vitals",
+      "w": 27.74413942399413,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "Vitals",
+    "w": 27.744139423994135,
+    "x": 33.74999859375,
+    "y": 145.49999393749994
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "BP 138/86 mmHg, weight 74 kg.",
+      "w": 143.00647580648035,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "BP 138/86 mmHg, weight 74 kg.",
+    "w": 143.00647580648035,
+    "x": 33.74999859375,
+    "y": 172.0049929831249
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "Current medications",
+      "w": 101.0859336630859,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "Current medications",
+    "w": 101.08593366308588,
+    "x": 33.74999859375,
+    "y": 197.24999178125
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "S.N.",
+      "w": 19.98632724723633,
+      "x": 37.4999984375
+     },
+     {
+      "h": 11.9999995,
+      "text": "Drug name",
+      "w": 54.837888115087914,
+      "x": 68.74218463574218
+     },
+     {
+      "h": 11.9999995,
+      "text": "Strength",
+      "w": 42.64452983314452,
+      "x": 134.84765063134765
+     },
+     {
+      "h": 11.9999995,
+      "text": "Frequency",
+      "w": 51.744138318994146,
+      "x": 196.6054643081053
+     },
+     {
+      "h": 11.9999995,
+      "text": "Duration",
+      "w": 43.73437356773433,
+      "x": 268.5703013095703
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "S.N. Drug name Strength Frequency Duration",
+    "w": 274.80467643980467,
+    "x": 37.4999984375,
+    "y": 227.24999053124992
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "1",
+      "w": 6.08203102658203,
+      "x": 37.4999984375
+     },
+     {
+      "h": 11.9999995,
+      "text": "Telmisartan",
+      "w": 56.396482130146495,
+      "x": 64.24218482324218
+     },
+     {
+      "h": 11.9999995,
+      "text": "80 mg",
+      "w": 30.11132706536132,
+      "x": 134.84765063134765
+     },
+     {
+      "h": 11.9999995,
+      "text": "1-0-0",
+      "w": 25.593748933593748,
+      "x": 184.2421798232422
+     },
+     {
+      "h": 11.9999995,
+      "text": "3 months",
+      "w": 45.91992003666993,
+      "x": 267.48046135498026
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "1 Telmisartan 80 mg 1-0-0 3 months",
+    "w": 275.9003829541502,
+    "x": 37.4999984375,
+    "y": 248.24998965624997
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "2",
+      "w": 6.08203102658203,
+      "x": 37.4999984375
+     },
+     {
+      "h": 11.9999995,
+      "text": "Metformin",
+      "w": 52.41796706091795,
+      "x": 64.24218482324218
+     },
+     {
+      "h": 11.9999995,
+      "text": "500 mg",
+      "w": 36.19335809194335,
+      "x": 134.84765063134765
+     },
+     {
+      "h": 11.9999995,
+      "text": "1-0-1 after food",
+      "w": 76.48241874823242,
+      "x": 184.2421798232422
+     },
+     {
+      "h": 11.9999995,
+      "text": "3 months",
+      "w": 45.91992003666993,
+      "x": 267.48046135498026
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "2 Metformin 500 mg 1-0-1 after food 3 months",
+    "w": 275.9003829541502,
+    "x": 37.4999984375,
+    "y": 269.2499887812499
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "3",
+      "w": 6.08203102658203,
+      "x": 37.4999984375
+     },
+     {
+      "h": 11.9999995,
+      "text": "Azithromycin",
+      "w": 63.85546652435543,
+      "x": 64.24218482324218
+     },
+     {
+      "h": 11.9999995,
+      "text": "500 mg",
+      "w": 36.19335809194335,
+      "x": 134.84765063134765
+     },
+     {
+      "h": 11.9999995,
+      "text": "OD",
+      "w": 15.32812448132812,
+      "x": 184.2421798232422
+     },
+     {
+      "h": 11.9999995,
+      "text": "3 days",
+      "w": 30.63867058338864,
+      "x": 267.48046135498026
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "3 Azithromycin 500 mg OD 3 days",
+    "w": 260.61913350086894,
+    "x": 37.4999984375,
+    "y": 290.24998790624994
+   },
+   {
+    "cells": [
+     {
+      "h": 11.9999995,
+      "text": "Plan",
+      "w": 21.697264615947272,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 11.9999995,
+    "page": 1,
+    "text": "Plan",
+    "w": 21.69726461594727,
+    "x": 33.74999859375,
+    "y": 320.2499866562499
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Glimepiride discontinued because of low sugars. Next appointment: 21 September 2026.",
+      "w": 394.6939722695011,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Glimepiride discontinued because of low sugars. Next appointment: 21 September 2026.",
+    "w": 394.6939722695011,
+    "x": 33.74999859375,
+    "y": 346.75498570187494
+   },
+   {
+    "cells": [
+     {
+      "h": 10.994999391875005,
+      "text": "Dr. D. Invented, Physician",
+      "w": 112.06969890347044,
+      "x": 33.74999859375
+     }
+    ],
+    "h": 10.994999391875005,
+    "page": 1,
+    "text": "Dr. D. Invented, Physician",
+    "w": 112.06969890347042,
+    "x": 33.74999859375,
+    "y": 371.50498467062494
+   }
+  ],
+  "org": "Koshi Pretend Hospital",
+  "pages": [
+   {
+    "h": 792,
+    "w": 612
+   }
+  ],
+  "personal": true,
+  "sections": [
+   {
+    "lines": [
+     2,
+     3
+    ],
+    "passages": [
+     {
+      "docId": "42e831349529",
+      "id": "42e831349529:0:0",
+      "lines": [
+       2
+      ],
+      "section": "About this paper",
+      "text": "June 15, 2026"
+     },
+     {
+      "docId": "42e831349529",
+      "id": "42e831349529:0:1",
+      "lines": [
+       3
+      ],
+      "section": "About this paper",
+      "text": "Patient: Hari Example (MRN 0099)"
+     }
+    ],
+    "tables": [],
+    "title": "About this paper"
+   },
+   {
+    "lines": [
+     5
+    ],
+    "passages": [
+     {
+      "docId": "42e831349529",
+      "id": "42e831349529:1:0",
+      "lines": [
+       5
+      ],
+      "section": "Vitals",
+      "text": "BP 138/86 mmHg, weight 74 kg."
+     }
+    ],
+    "tables": [],
+    "title": "Vitals"
+   },
+   {
+    "lines": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "passages": [
+     {
+      "docId": "42e831349529",
+      "id": "42e831349529:2:0",
+      "lines": [
+       8
+      ],
+      "section": "Current medications",
+      "text": "1; Drug name: Telmisartan; Strength: 80 mg; Frequency: 1-0-0; Duration: 3 months"
+     },
+     {
+      "docId": "42e831349529",
+      "id": "42e831349529:2:1",
+      "lines": [
+       9
+      ],
+      "section": "Current medications",
+      "text": "2; Drug name: Metformin; Strength: 500 mg; Frequency: 1-0-1 after food; Duration: 3 months"
+     },
+     {
+      "docId": "42e831349529",
+      "id": "42e831349529:2:2",
+      "lines": [
+       10
+      ],
+      "section": "Current medications",
+      "text": "3; Drug name: Azithromycin; Strength: 500 mg; Frequency: OD; Duration: 3 days"
+     }
+    ],
+    "tables": [
+     {
+      "cols": [
+       37.4999984375,
+       68.74218463574218,
+       134.84765063134765,
+       196.6054643081053,
+       268.5703013095703
+      ],
+      "header": [
+       "S.N.",
+       "Drug name",
+       "Strength",
+       "Frequency",
+       "Duration"
+      ],
+      "mids": [
+       47.49316206111816,
+       96.16112869328613,
+       156.1699155479199,
+       222.47753346760237,
+       290.4374880934375
+      ],
+      "rows": [
+       {
+        "cells": [
+         "1",
+         "Telmisartan",
+         "80 mg",
+         "1-0-0",
+         "3 months"
+        ],
+        "lines": [
+         8
+        ]
+       },
+       {
+        "cells": [
+         "2",
+         "Metformin",
+         "500 mg",
+         "1-0-1 after food",
+         "3 months"
+        ],
+        "lines": [
+         9
+        ]
+       },
+       {
+        "cells": [
+         "3",
+         "Azithromycin",
+         "500 mg",
+         "OD",
+         "3 days"
+        ],
+        "lines": [
+         10
+        ]
+       }
+      ]
+     }
+    ],
+    "title": "Current medications"
+   },
+   {
+    "lines": [
+     12,
+     13
+    ],
+    "passages": [
+     {
+      "docId": "42e831349529",
+      "id": "42e831349529:3:0",
+      "lines": [
+       12
+      ],
+      "section": "Plan",
+      "text": "Glimepiride discontinued because of low sugars."
+     },
+     {
+      "docId": "42e831349529",
+      "id": "42e831349529:3:1",
+      "lines": [
+       12
+      ],
+      "section": "Plan",
+      "text": "Next appointment: 21 September 2026."
+     },
+     {
+      "docId": "42e831349529",
+      "id": "42e831349529:3:2",
+      "lines": [
+       13
+      ],
+      "section": "Plan",
+      "text": "Dr. D. Invented, Physician"
+     }
+    ],
+    "tables": [],
+    "title": "Plan"
+   }
+  ],
+  "title": "Follow-up letter"
+ }
+]

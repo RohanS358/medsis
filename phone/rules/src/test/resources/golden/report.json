@@ -1,0 +1,1626 @@
+{
+ "about": [
+  "52 years",
+  "Female",
+  "Patient no. SV-0001"
+ ],
+ "advice": [
+  {
+   "done": false,
+   "job": "01bef81c24c2-29-0",
+   "more": "Not done yet",
+   "own": false,
+   "refs": [
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      29
+     ],
+     "quote": "Return old and unused medicine strips to the pharmacy."
+    }
+   ],
+   "text": "Return old and unused medicine strips to the pharmacy",
+   "urgent": false
+  },
+  {
+   "done": false,
+   "job": "",
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      31
+     ],
+     "quote": "Report any muscle pain or weakness that has no clear cause."
+    }
+   ],
+   "text": "Report any muscle pain or weakness that has no clear cause",
+   "urgent": false
+  },
+  {
+   "done": false,
+   "job": "",
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      30
+     ],
+     "quote": "Bring all current medicines to the next visit."
+    }
+   ],
+   "text": "Bring all current medicines to the next visit",
+   "urgent": false
+  },
+  {
+   "done": false,
+   "job": "",
+   "more": "November 2026: \"now takes tea without sugar\"",
+   "own": false,
+   "refs": [
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      32
+     ],
+     "quote": "Cut down sugar in tea and avoid sweet drinks."
+    },
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      8
+     ],
+     "quote": "Walks about 30 minutes most days and now takes tea without sugar."
+    }
+   ],
+   "text": "Cut down sugar in tea and avoid sweet drinks",
+   "urgent": false
+  },
+  {
+   "done": false,
+   "job": "",
+   "more": "November 2026: \"Walks about 30 minutes most days\"",
+   "own": false,
+   "refs": [
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      33
+     ],
+     "quote": "Walk daily, building up slowly."
+    },
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      8
+     ],
+     "quote": "Walks about 30 minutes most days and now takes tea without sugar."
+    }
+   ],
+   "text": "Walk daily, building up slowly",
+   "urgent": false
+  },
+  {
+   "done": false,
+   "job": "",
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      35
+     ],
+     "quote": "Reduce salt, including pickles and packet noodles."
+    }
+   ],
+   "text": "Reduce salt, including pickles and packet noodles",
+   "urgent": false
+  },
+  {
+   "done": true,
+   "job": "",
+   "more": "Done. Paper of 10 November 2026",
+   "own": false,
+   "refs": [
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      35
+     ],
+     "quote": "Ask the clinic about a flu vaccine once fully recovered."
+    },
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      22
+     ],
+     "quote": "Flu vaccine given in September."
+    }
+   ],
+   "text": "Ask the clinic about a flu vaccine once fully recovered",
+   "urgent": false
+  },
+  {
+   "done": true,
+   "job": "",
+   "more": "Done. Paper of 2 August 2026",
+   "own": false,
+   "refs": [
+    {
+     "docId": "9658e8896583",
+     "kind": "paper",
+     "lines": [
+      33
+     ],
+     "quote": "Book the yearly eye screening."
+    },
+    {
+     "docId": "b91eefc1772f",
+     "kind": "paper",
+     "lines": [
+      19
+     ],
+     "quote": "No signs of diabetic eye disease in either eye."
+    }
+   ],
+   "text": "Book the yearly eye screening",
+   "urgent": false
+  }
+ ],
+ "allergies": [
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      16
+     ],
+     "quote": "Penicillin (skin rash)."
+    }
+   ],
+   "text": "Penicillin (skin rash)",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 8,
+     "kind": "you",
+     "quote": "none"
+    }
+   ],
+   "text": "none",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 9,
+     "kind": "you",
+     "quote": "Peanuts (rash)"
+    }
+   ],
+   "text": "Peanuts (rash)",
+   "urgent": false
+  }
+ ],
+ "attention": [
+  {
+   "more": "yesterday. Pressing pain, chest. Started just now. Mild. Came while walking or working. First time. Called for help. Still there at 9:20 am. Gone by 9:40 am.",
+   "own": true,
+   "refs": [
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      37
+     ],
+     "quote": "You have trouble breathing, chest pain, confusion, or a fever that returns."
+    }
+   ],
+   "text": "Chest pain",
+   "urgent": true
+  },
+  {
+   "more": "",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 14,
+     "kind": "you",
+     "quote": "Fainted"
+    }
+   ],
+   "text": "Fainted",
+   "urgent": true
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 1,
+     "kind": "you",
+     "quote": "Amoxicillin"
+    },
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      16
+     ],
+     "quote": "Penicillin (skin rash)."
+    }
+   ],
+   "text": "Amoxicillin and the penicillin allergy",
+   "urgent": true
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 2,
+     "kind": "you",
+     "quote": "Amlodipine"
+    },
+    {
+     "docId": "9658e8896583",
+     "kind": "paper",
+     "lines": [
+      25
+     ],
+     "quote": "Amlodipine; Change: Stopped; New instruction: Do not take"
+    }
+   ],
+   "text": "You wrote that you take amlodipine, but it was stopped",
+   "urgent": true
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 8,
+     "kind": "you",
+     "quote": "none"
+    },
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      16
+     ],
+     "quote": "Penicillin (skin rash)."
+    }
+   ],
+   "text": "Your papers list an allergy to penicillin",
+   "urgent": true
+  },
+  {
+   "more": "3 days ago, 2 times. ",
+   "own": true,
+   "refs": [],
+   "text": "Dizziness",
+   "urgent": false
+  },
+  {
+   "more": "last week, mild",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 11,
+     "kind": "you",
+     "quote": "Muscle ache"
+    },
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      31
+     ],
+     "quote": "Report any muscle pain or weakness that has no clear cause."
+    }
+   ],
+   "text": "Muscle ache",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 12,
+     "kind": "you",
+     "quote": "Itchy nose"
+    }
+   ],
+   "text": "Itchy nose",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 3,
+     "kind": "you",
+     "quote": "Tulsi tea 1 cup, every day"
+    }
+   ],
+   "text": "Tulsi tea is not in the papers",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 4,
+     "kind": "you",
+     "quote": "metfornin 500 mg, twice a day"
+    },
+    {
+     "docId": "9658e8896583",
+     "kind": "paper",
+     "lines": [
+      27
+     ],
+     "quote": "Metformin; Change: Increased; New instruction: 1000 mg twice daily, with meals"
+    },
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      26,
+      27
+     ],
+     "quote": "Continue all other regular medicines at the doses set on 2026-05-12."
+    }
+   ],
+   "text": "Your metformin doesn't match the papers",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 5,
+     "kind": "you",
+     "quote": "Azithromycin"
+    },
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      31
+     ],
+     "quote": "Azithromycin; Dose: 500 mg; How often: Once daily; Notes: For 3 days, then stop"
+    }
+   ],
+   "text": "Azithromycin was a short course",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 6,
+     "kind": "you",
+     "quote": "Losartan, not taking it now"
+    },
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      26,
+      27
+     ],
+     "quote": "Continue all other regular medicines at the doses set on 2026-05-12."
+    }
+   ],
+   "text": "You wrote that you no longer take losartan",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 7,
+     "kind": "you",
+     "quote": "Atorvastatin, twice"
+    },
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      26
+     ],
+     "quote": "Atorvastatin increased to 20 mg once daily, at night."
+    },
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      26
+     ],
+     "quote": "Atorvastatin increased to 20 mg once daily, at night."
+    }
+   ],
+   "text": "Your atorvastatin doesn't match the papers",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 9,
+     "kind": "you",
+     "quote": "Peanuts, Rash"
+    },
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      16
+     ],
+     "quote": "Penicillin (skin rash)."
+    }
+   ],
+   "text": "Your allergy to Peanuts is not in the papers",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 18,
+     "kind": "you",
+     "quote": "Jaundice, 1998"
+    },
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      10
+     ],
+     "quote": "No previous long-term illness."
+    }
+   ],
+   "text": "Jaundice is not in the papers",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "entryId": 22,
+     "kind": "you",
+     "quote": "Blood pressure 172/98, 20 December 2026"
+    },
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      19
+     ],
+     "quote": "Blood pressure; Today: 148/92 mmHg (second reading 146/90)"
+    }
+   ],
+   "text": "172/98 is higher than any reading in the papers",
+   "urgent": false
+  },
+  {
+   "more": "500 mg twice daily or 1000 mg twice daily, with meals?",
+   "own": false,
+   "refs": [
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      27
+     ],
+     "quote": "Metformin 500 mg twice daily, losartan 50 mg once daily, atorvastatin 10 mg at night."
+    },
+    {
+     "docId": "9658e8896583",
+     "kind": "paper",
+     "lines": [
+      27
+     ],
+     "quote": "Metformin; Change: Increased; New instruction: 1000 mg twice daily, with meals"
+    }
+   ],
+   "text": "Two papers disagree about metformin",
+   "urgent": false
+  }
+ ],
+ "checks": [
+  {
+   "more": "not given yet, ask in 6 weeks",
+   "own": false,
+   "refs": [
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      34
+     ],
+     "quote": "Pneumonia vaccine to be discussed at that visit."
+    }
+   ],
+   "text": "Pneumonia vaccine",
+   "urgent": false
+  },
+  {
+   "more": "10 months ago, next in 6 weeks",
+   "own": false,
+   "refs": [
+    {
+     "docId": "529a44efc348",
+     "kind": "paper",
+     "lines": [
+      34
+     ],
+     "quote": "Kidneys (blood and urine); How often for most people: Once a year"
+    }
+   ],
+   "text": "Yearly urine test for kidneys",
+   "urgent": false
+  },
+  {
+   "more": "4 months ago, next in 7 months",
+   "own": false,
+   "refs": [
+    {
+     "docId": "b91eefc1772f",
+     "kind": "paper",
+     "lines": [
+      26
+     ],
+     "quote": "Repeat in 12 months."
+    }
+   ],
+   "text": "Eye screening",
+   "urgent": false
+  },
+  {
+   "more": "3 months ago, next in 8 months",
+   "own": false,
+   "refs": [
+    {
+     "docId": "2a2af00c01d5",
+     "kind": "paper",
+     "lines": [
+      6
+     ],
+     "quote": "Influenza (seasonal); Date given: 2026-09-15; Next due: September 2027"
+    }
+   ],
+   "text": "Flu vaccine",
+   "urgent": false
+  }
+ ],
+ "conditions": [
+  {
+   "more": "found 10 months ago",
+   "own": false,
+   "refs": [
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      26
+     ],
+     "quote": "High blood pressure."
+    }
+   ],
+   "text": "High blood pressure",
+   "urgent": false
+  },
+  {
+   "more": "5 months ago",
+   "own": false,
+   "refs": [
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      6
+     ],
+     "quote": "Chest infection."
+    }
+   ],
+   "text": "Chest infection",
+   "urgent": false
+  },
+  {
+   "more": "1998",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 18,
+     "kind": "you",
+     "quote": "Jaundice"
+    }
+   ],
+   "text": "Jaundice",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 19,
+     "kind": "you",
+     "quote": "Diabetes"
+    }
+   ],
+   "text": "Diabetes",
+   "urgent": false
+  }
+ ],
+ "days": {
+  "2026-02-10": [
+   {
+    "kind": "number",
+    "more": "Blood sugar (HbA1c) 8.1 %, Blood pressure 148/92 mmHg, LDL cholesterol 148 mg/dL, Weight 71 kg, Fasting glucose 162 mg/dL, Total cholesterol 232 mg/dL, HDL cholesterol 44 mg/dL, Triglycerides 200 mg/dL, Creatinine (kidneys) 0.8 mg/dL, eGFR (kidneys) 89 mL/min/1.73 m2, Potassium 4.2 mmol/L, Urine albumin/creatinine (kidneys) 18 mg/g, Haemoglobin 12.6 g/dL, ALT (liver) 31 U/L, TSH (thyroid) 2.1 mIU/L",
+    "refs": [
+     {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       7
+      ],
+      "quote": "HbA1c; Result: 8.1 (H); Unit: %; Reference range: below 5.7"
+     },
+     {
+      "docId": "85f22af6c15d",
+      "kind": "paper",
+      "lines": [
+       19
+      ],
+      "quote": "Blood pressure; Today: 148/92 mmHg (second reading 146/90)"
+     },
+     {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       19
+      ],
+      "quote": "LDL cholesterol; Result: 148 (H); Unit: mg/dL; Reference range: below 100"
+     },
+     {
+      "docId": "85f22af6c15d",
+      "kind": "paper",
+      "lines": [
+       21
+      ],
+      "quote": "Weight and height; Today: 71 kg, 156 cm (BMI 29.2)"
+     },
+     {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "Fasting glucose; Result: 162 (H); Unit: mg/dL; Reference range: 70 - 99"
+     },
+     {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       18
+      ],
+      "quote": "Total cholesterol; Result: 232 (H); Unit: mg/dL; Reference range: below 200"
+     },
+     {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       20
+      ],
+      "quote": "HDL cholesterol; Result: 44 (L); Unit: mg/dL; Reference range: above 50"
+     },
+     {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       21
+      ],
+      "quote": "Triglycerides; Result: 200 (H); Unit: mg/dL; Reference range: below 150"
+     },
+     {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       11
+      ],
+      "quote": "Creatinine; Result: 0.8; Unit: mg/dL; Reference range: 0.6 - 1.1"
+     },
+     {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       12
+      ],
+      "quote": "eGFR; Result: 89; Unit: mL/min/1.73 m2; Reference range: above 60"
+     },
+     {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       13
+      ],
+      "quote": "Potassium; Result: 4.2; Unit: mmol/L; Reference range: 3.5 - 5.1"
+     },
+     {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       14,
+       15
+      ],
+      "quote": "Urine albumin/creatinine ratio; Result: 18; Unit: mg/g; Reference range: below 30"
+     },
+     {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       24
+      ],
+      "quote": "Haemoglobin; Result: 12.6; Unit: g/dL; Reference range: 12.0 - 15.5"
+     },
+     {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       25
+      ],
+      "quote": "ALT (liver); Result: 31; Unit: U/L; Reference range: 7 - 40"
+     },
+     {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       26
+      ],
+      "quote": "TSH (thyroid); Result: 2.1; Unit: mIU/L; Reference range: 0.4 - 4.0"
+     }
+    ],
+    "title": "15 test results"
+   },
+   {
+    "kind": "paper",
+    "more": "Sample Valley Clinic",
+    "refs": [
+     {
+      "docId": "85f22af6c15d",
+      "kind": "paper",
+      "lines": [
+       5
+      ],
+      "quote": "Tiredness and increased thirst for two months."
+     }
+    ],
+    "title": "Outpatient visit note"
+   },
+   {
+    "kind": "paper",
+    "more": "Sample Valley Laboratory",
+    "refs": [
+     {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       4
+      ],
+      "quote": "Sample: blood and urine."
+     }
+    ],
+    "title": "Laboratory report"
+   }
+  ],
+  "2026-02-24": [
+   {
+    "kind": "number",
+    "more": "Blood pressure 142/90 mmHg, Weight 71 kg",
+    "refs": [
+     {
+      "docId": "f9f9a11989d6",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "Blood pressure 142/90 mmHg."
+     },
+     {
+      "docId": "f9f9a11989d6",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "Weight 71 kg."
+     }
+    ],
+    "title": "2 test results"
+   },
+   {
+    "kind": "paper",
+    "more": "Sample Valley Clinic",
+    "refs": [
+     {
+      "docId": "f9f9a11989d6",
+      "kind": "paper",
+      "lines": [
+       5
+      ],
+      "quote": "Two-week review of blood tests."
+     }
+    ],
+    "title": "Prescription"
+   }
+  ],
+  "2026-05-12": [
+   {
+    "kind": "number",
+    "more": "Blood sugar (HbA1c) 7.2 %, Blood pressure 138/86 mmHg, LDL cholesterol 112 mg/dL, Weight 69 kg, Fasting glucose 131 mg/dL, Total cholesterol 190 mg/dL, HDL cholesterol 46 mg/dL, Triglycerides 160 mg/dL, Creatinine (kidneys) 0.8 mg/dL, eGFR (kidneys) 89 mL/min/1.73 m2, Potassium 4.3 mmol/L, ALT (liver) 29 U/L",
+    "refs": [
+     {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "HbA1c; Result: 7.2 (H); Previous (2026-02-10): 8.1 (H); Unit: %; Reference range: below 5.7"
+     },
+     {
+      "docId": "9658e8896583",
+      "kind": "paper",
+      "lines": [
+       14
+      ],
+      "quote": "Blood pressure; Today: 138/86 mmHg; Last visit: 142/90 mmHg"
+     },
+     {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       21
+      ],
+      "quote": "LDL cholesterol; Result: 112 (H); Previous (2026-02-10): 148 (H); Unit: mg/dL; Reference range: below 100"
+     },
+     {
+      "docId": "9658e8896583",
+      "kind": "paper",
+      "lines": [
+       15
+      ],
+      "quote": "Weight; Today: 69 kg; Last visit: 71 kg"
+     },
+     {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       9
+      ],
+      "quote": "Fasting glucose; Result: 131 (H); Previous (2026-02-10): 162 (H); Unit: mg/dL; Reference range: 70 - 99"
+     },
+     {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       20
+      ],
+      "quote": "Total cholesterol; Result: 190; Previous (2026-02-10): 232 (H); Unit: mg/dL; Reference range: below 200"
+     },
+     {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       22
+      ],
+      "quote": "HDL cholesterol; Result: 46 (L); Previous (2026-02-10): 44 (L); Unit: mg/dL; Reference range: above 50"
+     },
+     {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       23
+      ],
+      "quote": "Triglycerides; Result: 160 (H); Previous (2026-02-10): 200 (H); Unit: mg/dL; Reference range: below 150"
+     },
+     {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       13
+      ],
+      "quote": "Creatinine; Result: 0.8; Previous (2026-02-10): 0.8; Unit: mg/dL; Reference range: 0.6 - 1.1"
+     },
+     {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       14,
+       15
+      ],
+      "quote": "eGFR; Result: 89; Previous (2026-02-10): 89; Unit: mL/min/ 1.73 m2; Reference range: above 60"
+     },
+     {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       16
+      ],
+      "quote": "Potassium; Result: 4.3; Previous (2026-02-10): 4.2; Unit: mmol/L; Reference range: 3.5 - 5.1"
+     },
+     {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       27
+      ],
+      "quote": "ALT; Result: 29; Previous (2026-02-10): 31; Unit: U/L; Reference range: 7 - 40"
+     }
+    ],
+    "title": "12 test results"
+   },
+   {
+    "kind": "paper",
+    "more": "Sample Valley Clinic",
+    "refs": [
+     {
+      "docId": "9658e8896583",
+      "kind": "paper",
+      "lines": [
+       5
+      ],
+      "quote": "Planned review."
+     }
+    ],
+    "title": "Outpatient visit note"
+   },
+   {
+    "kind": "paper",
+    "more": "Sample Valley Laboratory",
+    "refs": [
+     {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       4
+      ],
+      "quote": "Sample: blood."
+     }
+    ],
+    "title": "Laboratory report"
+   }
+  ],
+  "2026-07-19": [
+   {
+    "kind": "number",
+    "more": "Blood pressure 128/80 mmHg, Creatinine (kidneys) 0.8 mg/dL, Potassium 4.3 mmol/L",
+    "refs": [
+     {
+      "docId": "887cc83af300",
+      "kind": "paper",
+      "lines": [
+       21
+      ],
+      "quote": "Blood pressure; On admission: 118/74 mmHg; At discharge: 128/80 mmHg"
+     },
+     {
+      "docId": "887cc83af300",
+      "kind": "paper",
+      "lines": [
+       24
+      ],
+      "quote": "Creatinine; On admission: 0.9 mg/dL; At discharge: 0.8 mg/dL"
+     },
+     {
+      "docId": "887cc83af300",
+      "kind": "paper",
+      "lines": [
+       25
+      ],
+      "quote": "Potassium; On admission: 4.4 mmol/L; At discharge: 4.3 mmol/L"
+     }
+    ],
+    "title": "3 test results"
+   },
+   {
+    "kind": "paper",
+    "more": "Sample Valley Hospital",
+    "refs": [
+     {
+      "docId": "887cc83af300",
+      "kind": "paper",
+      "lines": [
+       4
+      ],
+      "quote": "Admitted 2026-07-17."
+     }
+    ],
+    "title": "Discharge summary"
+   }
+  ],
+  "2026-08-02": [
+   {
+    "kind": "paper",
+    "more": "Sample Valley Eye Unit",
+    "refs": [
+     {
+      "docId": "b91eefc1772f",
+      "kind": "paper",
+      "lines": [
+       5
+      ],
+      "quote": "First yearly eye screening after a diagnosis of type 2 diabetes in February 2026."
+     }
+    ],
+    "title": "Diabetic eye screening result"
+   }
+  ],
+  "2026-09-15": [
+   {
+    "kind": "paper",
+    "more": "Sample Valley Clinic",
+    "refs": [
+     {
+      "docId": "2a2af00c01d5",
+      "kind": "paper",
+      "lines": [
+       6
+      ],
+      "quote": "Influenza (seasonal); Date given: 2026-09-15; Next due: September 2027"
+     }
+    ],
+    "title": "Vaccination record"
+   }
+  ],
+  "2026-11-10": [
+   {
+    "kind": "number",
+    "more": "Blood sugar (HbA1c) 6.8 %, Blood pressure 126/78 mmHg, LDL cholesterol 109 mg/dL, Weight 67 kg, Creatinine (kidneys) 0.8 mg/dL, Potassium 4.4 mmol/L",
+    "refs": [
+     {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       16
+      ],
+      "quote": "HbA1c; Today: 6.8 %; May 2026: 7.2 %"
+     },
+     {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       14
+      ],
+      "quote": "Blood pressure; Today: 126/78 mmHg; May 2026: 138/86 mmHg"
+     },
+     {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       17
+      ],
+      "quote": "LDL cholesterol; Today: 109 mg/dL; May 2026: 112 mg/dL"
+     },
+     {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       15
+      ],
+      "quote": "Weight; Today: 67 kg; May 2026: 69 kg"
+     },
+     {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       18
+      ],
+      "quote": "Creatinine; Today: 0.8 mg/dL; May 2026: 0.8 mg/dL"
+     },
+     {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       19
+      ],
+      "quote": "Potassium; Today: 4.4 mmol/L; May 2026: 4.3 mmol/L"
+     }
+    ],
+    "title": "6 test results"
+   },
+   {
+    "kind": "paper",
+    "more": "Sample Valley Clinic",
+    "refs": [
+     {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       5
+      ],
+      "quote": "Planned review."
+     }
+    ],
+    "title": "Outpatient visit note"
+   }
+  ],
+  "2026-12-20": [
+   {
+    "kind": "number",
+    "more": "Measured at home",
+    "refs": [
+     {
+      "entryId": 22,
+      "kind": "you",
+      "quote": "Blood pressure 172/98"
+     }
+    ],
+    "title": "Blood pressure 172/98"
+   }
+  ],
+  "2026-12-21": [
+   {
+    "kind": "number",
+    "more": "Measured at home",
+    "refs": [
+     {
+      "entryId": 24,
+      "kind": "you",
+      "quote": "Weight 66.5"
+     }
+    ],
+    "title": "Weight 66.5"
+   }
+  ],
+  "2026-12-22": [
+   {
+    "kind": "number",
+    "more": "Measured at home. after a walk",
+    "refs": [
+     {
+      "entryId": 23,
+      "kind": "you",
+      "quote": "Blood pressure 120/76"
+     }
+    ],
+    "title": "Blood pressure 120/76"
+   }
+  ],
+  "2026-12-24": [
+   {
+    "kind": "felt",
+    "more": "6:00 pm, you said \"I feel dizzy\"",
+    "refs": [],
+    "title": "Dizziness"
+   }
+  ],
+  "2026-12-26": [
+   {
+    "kind": "felt",
+    "more": "8:00 am, you said \"I feel dizzy\"",
+    "refs": [],
+    "title": "Dizziness"
+   }
+  ],
+  "2026-12-28": [
+   {
+    "kind": "urgent",
+    "more": "9:10 am, you said \"I have a pressing pain in my chest\"",
+    "refs": [],
+    "title": "Chest pain"
+   }
+  ],
+  "2027-01-05": [
+   {
+    "kind": "own",
+    "more": "10:00 am",
+    "refs": [],
+    "title": "Call the clinic"
+   }
+  ],
+  "2027-02-09": [
+   {
+    "kind": "visit",
+    "more": "",
+    "refs": [
+     {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       33
+      ],
+      "quote": "Next visit 2027-02-09, with a fasting blood test."
+     }
+    ],
+    "title": "Visit to Dr. A. Sample"
+   }
+  ]
+ },
+ "family": [
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      10,
+      11
+     ],
+     "quote": "Father had high blood pressure."
+    }
+   ],
+   "text": "Father: high blood pressure",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 20,
+     "kind": "you",
+     "quote": "Brother: Stroke"
+    }
+   ],
+   "text": "Brother: Stroke",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 21,
+     "kind": "you",
+     "quote": "Mother: Type 2 diabetes"
+    }
+   ],
+   "text": "Mother: Type 2 diabetes",
+   "urgent": false
+  }
+ ],
+ "habits": [
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "docId": "85f22af6c15d",
+     "kind": "paper",
+     "lines": [
+      14
+     ],
+     "quote": "Does not smoke or drink alcohol."
+    }
+   ],
+   "text": "Does not smoke or drink alcohol.",
+   "urgent": false
+  },
+  {
+   "more": "two a day",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 15,
+     "kind": "you",
+     "quote": "Smoking"
+    }
+   ],
+   "text": "Smoking",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 16,
+     "kind": "you",
+     "quote": "Tea with sugar"
+    }
+   ],
+   "text": "Tea with sugar",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 17,
+     "kind": "you",
+     "quote": "Stopped smoking"
+    }
+   ],
+   "text": "Stopped smoking",
+   "urgent": false
+  }
+ ],
+ "home": [
+  {
+   "more": "7 days ago, after a walk",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 23,
+     "kind": "you",
+     "quote": "Blood pressure 120/76"
+    }
+   ],
+   "text": "Blood pressure 120/76",
+   "urgent": false
+  },
+  {
+   "more": "8 days ago",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 24,
+     "kind": "you",
+     "quote": "Weight 66.5"
+    }
+   ],
+   "text": "Weight 66.5",
+   "urgent": false
+  }
+ ],
+ "papers": "9 papers, 10 February 2026 to 10 November 2026",
+ "past": [
+  {
+   "more": "stopped 7 months ago. \"Ankle swelling is likely a side effect of amlodipine.\"",
+   "own": false,
+   "refs": [
+    {
+     "docId": "9658e8896583",
+     "kind": "paper",
+     "lines": [
+      25
+     ],
+     "quote": "Amlodipine; Change: Stopped; New instruction: Do not take"
+    },
+    {
+     "docId": "9658e8896583",
+     "kind": "paper",
+     "lines": [
+      21
+     ],
+     "quote": "Ankle swelling is likely a side effect of amlodipine."
+    }
+   ],
+   "text": "Amlodipine 5 mg",
+   "urgent": false
+  },
+  {
+   "more": "finished 5 months ago",
+   "own": false,
+   "refs": [
+    {
+     "docId": "887cc83af300",
+     "kind": "paper",
+     "lines": [
+      31
+     ],
+     "quote": "Azithromycin; Dose: 500 mg; How often: Once daily; Notes: For 3 days, then stop"
+    }
+   ],
+   "text": "Azithromycin 500 mg",
+   "urgent": false
+  }
+ ],
+ "remedies": [
+  {
+   "more": "",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 1,
+     "kind": "you",
+     "quote": "Amoxicillin"
+    }
+   ],
+   "text": "Amoxicillin",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 2,
+     "kind": "you",
+     "quote": "Amlodipine"
+    }
+   ],
+   "text": "Amlodipine",
+   "urgent": false
+  },
+  {
+   "more": "Every day",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 3,
+     "kind": "you",
+     "quote": "Tulsi tea 1 cup"
+    }
+   ],
+   "text": "Tulsi tea 1 cup",
+   "urgent": false
+  },
+  {
+   "more": "Twice a day",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 4,
+     "kind": "you",
+     "quote": "metfornin 500 mg"
+    }
+   ],
+   "text": "metfornin 500 mg",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 5,
+     "kind": "you",
+     "quote": "Azithromycin"
+    }
+   ],
+   "text": "Azithromycin",
+   "urgent": false
+  },
+  {
+   "more": "not taking it now",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 6,
+     "kind": "you",
+     "quote": "Losartan"
+    }
+   ],
+   "text": "Losartan",
+   "urgent": false
+  },
+  {
+   "more": "twice",
+   "own": true,
+   "refs": [
+    {
+     "entryId": 7,
+     "kind": "you",
+     "quote": "Atorvastatin"
+    }
+   ],
+   "text": "Atorvastatin",
+   "urgent": false
+  }
+ ],
+ "said": [
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      24
+     ],
+     "quote": "Blood sugar and blood pressure are well controlled."
+    }
+   ],
+   "text": "Blood sugar and blood pressure are well controlled.",
+   "urgent": false
+  },
+  {
+   "more": "",
+   "own": false,
+   "refs": [
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      24
+     ],
+     "quote": "LDL cholesterol is still above target."
+    }
+   ],
+   "text": "LDL cholesterol is still above target.",
+   "urgent": false
+  }
+ ],
+ "saidBy": "Dr. A. Sample, 7 weeks ago",
+ "takes": [
+  {
+   "more": "raised from 10 mg 7 weeks ago",
+   "own": false,
+   "refs": [
+    {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      26
+     ],
+     "quote": "Atorvastatin increased to 20 mg once daily, at night."
+    }
+   ],
+   "text": "Atorvastatin 20 mg, once daily, at night",
+   "urgent": false
+  },
+  {
+   "more": "started 7 months ago",
+   "own": false,
+   "refs": [
+    {
+     "docId": "9658e8896583",
+     "kind": "paper",
+     "lines": [
+      26
+     ],
+     "quote": "Losartan; Change: Started; New instruction: 50 mg once daily, morning"
+    }
+   ],
+   "text": "Losartan 50 mg, once daily, morning",
+   "urgent": false
+  },
+  {
+   "more": "raised from 500 mg 7 months ago",
+   "own": false,
+   "refs": [
+    {
+     "docId": "9658e8896583",
+     "kind": "paper",
+     "lines": [
+      27
+     ],
+     "quote": "Metformin; Change: Increased; New instruction: 1000 mg twice daily, with meals"
+    }
+   ],
+   "text": "Metformin 1000 mg, twice daily, with meals",
+   "urgent": false
+  }
+ ]
+}

@@ -1,0 +1,414 @@
+[
+ {
+  "id": "eyes",
+  "label": "Eyes",
+  "mark": null,
+  "more": "4 months ago",
+  "refs": [
+   {
+    "docId": "b91eefc1772f",
+    "kind": "paper",
+    "lines": [
+     19
+    ],
+    "quote": "No signs of diabetic eye disease in either eye."
+   }
+  ],
+  "value": "No signs of diabetic eye disease in either eye"
+ },
+ {
+  "id": "lungs",
+  "label": "Lungs",
+  "mark": null,
+  "more": "5 months ago",
+  "refs": [
+   {
+    "docId": "887cc83af300",
+    "kind": "paper",
+    "lines": [
+     6
+    ],
+    "quote": "Chest infection."
+   }
+  ],
+  "value": "Chest infection"
+ },
+ {
+  "id": "heart",
+  "label": "Blood pressure",
+  "mark": null,
+  "more": "was 148/92, 7 weeks ago",
+  "refs": [
+   {
+    "docId": "01bef81c24c2",
+    "kind": "paper",
+    "lines": [
+     14
+    ],
+    "quote": "Blood pressure; Today: 126/78 mmHg; May 2026: 138/86 mmHg"
+   }
+  ],
+  "series": {
+   "doctorSays": {
+    "date": "2026-11-10",
+    "ref": {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      24
+     ],
+     "quote": "Blood sugar and blood pressure are well controlled."
+    },
+    "text": "Blood sugar and blood pressure are well controlled."
+   },
+   "key": "bp",
+   "label": "Blood pressure",
+   "points": [
+    {
+     "date": "2026-02-10",
+     "ref": {
+      "docId": "85f22af6c15d",
+      "kind": "paper",
+      "lines": [
+       19
+      ],
+      "quote": "Blood pressure; Today: 148/92 mmHg (second reading 146/90)"
+     },
+     "value": 148,
+     "value2": 92,
+     "where": "Outpatient visit note"
+    },
+    {
+     "date": "2026-02-24",
+     "ref": {
+      "docId": "f9f9a11989d6",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "Blood pressure 142/90 mmHg."
+     },
+     "value": 142,
+     "value2": 90,
+     "where": "Prescription"
+    },
+    {
+     "date": "2026-05-12",
+     "ref": {
+      "docId": "9658e8896583",
+      "kind": "paper",
+      "lines": [
+       14
+      ],
+      "quote": "Blood pressure; Today: 138/86 mmHg; Last visit: 142/90 mmHg"
+     },
+     "value": 138,
+     "value2": 86,
+     "where": "Outpatient visit note"
+    },
+    {
+     "date": "2026-07-19",
+     "ref": {
+      "docId": "887cc83af300",
+      "kind": "paper",
+      "lines": [
+       21
+      ],
+      "quote": "Blood pressure; On admission: 118/74 mmHg; At discharge: 128/80 mmHg"
+     },
+     "value": 128,
+     "value2": 80,
+     "where": "Discharge summary"
+    },
+    {
+     "date": "2026-11-10",
+     "ref": {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       14
+      ],
+      "quote": "Blood pressure; Today: 126/78 mmHg; May 2026: 138/86 mmHg"
+     },
+     "value": 126,
+     "value2": 78,
+     "where": "Outpatient visit note"
+    }
+   ],
+   "range": "",
+   "unit": "mmHg"
+  },
+  "value": "126/78 mmHg"
+ },
+ {
+  "id": "sugar",
+  "label": "Blood sugar (HbA1c)",
+  "mark": {
+   "critical": false,
+   "is": "Higher"
+  },
+  "more": "was 8.1, 7 weeks ago",
+  "refs": [
+   {
+    "docId": "01bef81c24c2",
+    "kind": "paper",
+    "lines": [
+     16
+    ],
+    "quote": "HbA1c; Today: 6.8 %; May 2026: 7.2 %"
+   }
+  ],
+  "series": {
+   "doctorSays": {
+    "date": "2026-11-10",
+    "ref": {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      24
+     ],
+     "quote": "Blood sugar and blood pressure are well controlled."
+    },
+    "text": "Blood sugar and blood pressure are well controlled."
+   },
+   "key": "hba1c",
+   "label": "Blood sugar (HbA1c)",
+   "points": [
+    {
+     "date": "2026-02-10",
+     "flag": "H",
+     "ref": {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       7
+      ],
+      "quote": "HbA1c; Result: 8.1 (H); Unit: %; Reference range: below 5.7"
+     },
+     "value": 8.1,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-05-12",
+     "flag": "H",
+     "ref": {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       8
+      ],
+      "quote": "HbA1c; Result: 7.2 (H); Previous (2026-02-10): 8.1 (H); Unit: %; Reference range: below 5.7"
+     },
+     "value": 7.2,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-11-10",
+     "ref": {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       16
+      ],
+      "quote": "HbA1c; Today: 6.8 %; May 2026: 7.2 %"
+     },
+     "value": 6.8,
+     "where": "Outpatient visit note"
+    }
+   ],
+   "range": "below 5.7",
+   "unit": "%"
+  },
+  "value": "6.8 %"
+ },
+ {
+  "id": "fats",
+  "label": "LDL cholesterol",
+  "mark": {
+   "critical": false,
+   "is": "Higher"
+  },
+  "more": "was 148, 7 weeks ago",
+  "refs": [
+   {
+    "docId": "01bef81c24c2",
+    "kind": "paper",
+    "lines": [
+     17
+    ],
+    "quote": "LDL cholesterol; Today: 109 mg/dL; May 2026: 112 mg/dL"
+   }
+  ],
+  "series": {
+   "doctorSays": {
+    "date": "2026-11-10",
+    "ref": {
+     "docId": "01bef81c24c2",
+     "kind": "paper",
+     "lines": [
+      24
+     ],
+     "quote": "LDL cholesterol is still above target."
+    },
+    "text": "LDL cholesterol is still above target."
+   },
+   "key": "ldl",
+   "label": "LDL cholesterol",
+   "points": [
+    {
+     "date": "2026-02-10",
+     "flag": "H",
+     "ref": {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       19
+      ],
+      "quote": "LDL cholesterol; Result: 148 (H); Unit: mg/dL; Reference range: below 100"
+     },
+     "value": 148,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-05-12",
+     "flag": "H",
+     "ref": {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       21
+      ],
+      "quote": "LDL cholesterol; Result: 112 (H); Previous (2026-02-10): 148 (H); Unit: mg/dL; Reference range: below 100"
+     },
+     "value": 112,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-11-10",
+     "ref": {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       17
+      ],
+      "quote": "LDL cholesterol; Today: 109 mg/dL; May 2026: 112 mg/dL"
+     },
+     "value": 109,
+     "where": "Outpatient visit note"
+    }
+   ],
+   "range": "below 100",
+   "unit": "mg/dL"
+  },
+  "value": "109 mg/dL"
+ },
+ {
+  "id": "kidneys",
+  "label": "Kidneys, creatinine",
+  "mark": {
+   "critical": false,
+   "is": "Inside"
+  },
+  "more": "7 weeks ago",
+  "refs": [
+   {
+    "docId": "01bef81c24c2",
+    "kind": "paper",
+    "lines": [
+     18
+    ],
+    "quote": "Creatinine; Today: 0.8 mg/dL; May 2026: 0.8 mg/dL"
+   }
+  ],
+  "series": {
+   "doctorSays": {
+    "date": "2026-05-12",
+    "ref": {
+     "docId": "9658e8896583",
+     "kind": "paper",
+     "lines": [
+      19
+     ],
+     "quote": "Kidney function normal."
+    },
+    "text": "Kidney function normal."
+   },
+   "key": "creatinine",
+   "label": "Creatinine (kidneys)",
+   "points": [
+    {
+     "date": "2026-02-10",
+     "ref": {
+      "docId": "5978c8cd0ec6",
+      "kind": "paper",
+      "lines": [
+       11
+      ],
+      "quote": "Creatinine; Result: 0.8; Unit: mg/dL; Reference range: 0.6 - 1.1"
+     },
+     "value": 0.8,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-05-12",
+     "ref": {
+      "docId": "813a8d96fa29",
+      "kind": "paper",
+      "lines": [
+       13
+      ],
+      "quote": "Creatinine; Result: 0.8; Previous (2026-02-10): 0.8; Unit: mg/dL; Reference range: 0.6 - 1.1"
+     },
+     "value": 0.8,
+     "where": "Laboratory report"
+    },
+    {
+     "date": "2026-07-19",
+     "ref": {
+      "docId": "887cc83af300",
+      "kind": "paper",
+      "lines": [
+       24
+      ],
+      "quote": "Creatinine; On admission: 0.9 mg/dL; At discharge: 0.8 mg/dL"
+     },
+     "value": 0.8,
+     "where": "Discharge summary"
+    },
+    {
+     "date": "2026-11-10",
+     "ref": {
+      "docId": "01bef81c24c2",
+      "kind": "paper",
+      "lines": [
+       18
+      ],
+      "quote": "Creatinine; Today: 0.8 mg/dL; May 2026: 0.8 mg/dL"
+     },
+     "value": 0.8,
+     "where": "Outpatient visit note"
+    }
+   ],
+   "range": "0.6 - 1.1",
+   "unit": "mg/dL"
+  },
+  "value": "0.8 mg/dL"
+ },
+ {
+  "id": "feet",
+  "label": "Feet",
+  "mark": null,
+  "more": "7 weeks ago",
+  "refs": [
+   {
+    "docId": "01bef81c24c2",
+    "kind": "paper",
+    "lines": [
+     20
+    ],
+    "quote": "Feet; Today: Skin intact, sensation normal; May 2026: Not recorded"
+   }
+  ],
+  "value": "Skin intact, sensation normal"
+ }
+]
