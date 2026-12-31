@@ -2,7 +2,9 @@
 
 The newest first. Versions follow [semantic versioning](https://semver.org).
 
-## Unreleased
+## 1.1.0
+
+The first version on GitHub.
 
 ### Safety
 - Too many tablets, a dose taken again, and a whole strip bring up help, and are never ticked. If the words can mean two things, Medsis asks.
@@ -27,6 +29,8 @@ The newest first. Versions follow [semantic versioning](https://semver.org).
 - A damaged window file no longer stops the app from opening.
 - The build tools have no known advisories. Every push is checked on the laptop, the core and the phone.
 - Added a licence, a security contact and this list.
+- The real app is clicked through on every push, and every installer is opened and asked a question before it is published.
+- The Windows installer puts the AI together from two files, and checks it.
 
 ## 1.0.0
 
