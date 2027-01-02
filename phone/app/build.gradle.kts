@@ -43,7 +43,7 @@ dependencies {
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
     // QR codes of invitations: ZXing makes and reads them, CameraX shows what the camera sees.
-    implementation("com.google.zxing:core:3.5.4")
+    implementation("com.google.zxing:core:3.6.0")
     for (part in listOf("camera2", "lifecycle", "view")) implementation("androidx.camera:camera-$part:1.7.0")
     // The same engine for this computer, so that the tests read real photos.
     testImplementation("com.microsoft.onnxruntime:onnxruntime:1.32.0")
