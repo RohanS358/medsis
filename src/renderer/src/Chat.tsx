@@ -68,12 +68,20 @@ export function Chat({ chatId, visit, first, onFirst, earlier, open, forget }: {
     <div className="chat">
       <div className="scroll"><div className="thread" key={talk} aria-live="polite">
         {messages.map((m, i) => m.role === 'you' ? <div key={i} className="bubble">{m.text}</div> : <Answer key={i} m={m} last={i === messages.length - 1 && !waiting} send={send} reload={() => api.messages(chatId!).then(setMessages)} />)}
-        {waiting && <div className="waiting"><Mark size={30} /><span>{waiting}</span><Bars thinks /></div>}
+        {waiting && <Thinking key={waiting} first={waiting} />}
         <div ref={end} />
       </div></div>
       <div className="dock">{composer}<p className="fine">I look after you and explain your papers. I'm not a doctor.</p></div>
     </div>
   )
+}
+
+const THOUGHTS = ['Thinking', 'Reading closely', 'Connecting the dots', 'Turning it over in my mind', 'Checking it twice', 'Putting it together', 'Looking for simple words', 'Taking a good look', 'Making sense of it', 'Choosing my words']
+/** What it is busy with, in words that keep changing. Only the first is read out by a screen reader. */
+function Thinking({ first }: { first: string }) {
+  const [words, setWords] = useState(first)
+  useEffect(() => { const t = setInterval(() => setWords(w => { const other = THOUGHTS.filter(x => x !== w); return other[Math.floor(Math.random() * other.length)] }), 2400); return () => clearInterval(t) }, [])
+  return <div className="waiting"><Mark size={30} /><span className="sr">{first}</span><span key={words} className="thought" aria-hidden="true">{words}…</span></div>
 }
 
 /** Something the assistant offers to store or change. Rules carry it out, and only after she says yes. */
@@ -110,7 +118,7 @@ function Answer({ m, last, send, reload }: { m: Message; last: boolean; send(q: 
       {m.action && <ActionCard m={m} reload={reload} />}
       {m.page && <div><button className="btn" onClick={() => go(m.page!)}>{{ reminders: 'Open Reminders', settings: 'Open Settings', family: 'Open Family' }[m.page as string] ?? 'Open'}</button></div>}
       <div className="answer-row">
-        {hasVoice() && <button className="icon" aria-label={aloud ? 'Stop reading' : 'Read this aloud'} title={aloud ? 'Stop' : 'Read aloud'} onClick={read}>{aloud ? <VolumeX size={22} /> : <Volume2 size={22} />}</button>}{aloud && <Bars />}
+        {hasVoice() && <button className="icon" aria-label={aloud ? 'Stop reading' : 'Read this aloud'} title={aloud ? 'Stop' : 'Read aloud'} onClick={read}>{aloud ? <VolumeX size={22} /> : <Volume2 size={22} />}</button>}
         {m.ask && <button className="btn" disabled={!!listed} onClick={async () => { await api.addQuestion(m.ask!, 'You asked this in Medsis'); await refresh(); say('Added to your questions for the visit') }}><CalendarPlus size={15} />{listed ? 'On your list for the doctor' : 'Ask the doctor this'}</button>}
         {listed && <button className="link" onClick={() => go('questions')}>See the list</button>}
         {!!m.lines?.length && <button className="icon small" aria-label="Copy this answer" title="Copy" onClick={copy}><Copy size={18} /></button>}
