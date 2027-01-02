@@ -22,6 +22,22 @@ object Buzz {
     const val SHORT = 15_000L
 
     private fun motor(c: Context): Vibrator? = (if (Build.VERSION.SDK_INT >= 31) c.getSystemService(VibratorManager::class.java)?.defaultVibrator else @Suppress("DEPRECATION") c.getSystemService(Vibrator::class.java))?.takeIf { it.hasVibrator() }
+    // ---------- under the finger ----------
+    // Many phones know none of Android's ready-made touch effects and stay still when asked for one (a Galaxy A24 does), so the motor is run directly. The phone's own "touch vibration" setting still decides.
+    private var touched = 0L
+    private fun touch(c: Context, e: VibrationEffect) { val v = motor(c) ?: return; touched = android.os.SystemClock.uptimeMillis()
+        if (Build.VERSION.SDK_INT >= 33) v.vibrate(e, VibrationAttributes.createForUsage(VibrationAttributes.USAGE_TOUCH)) else @Suppress("DEPRECATION") v.vibrate(e, AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION).build()) }
+    /** A press. Nothing when the same press was already felt in another way. */
+    fun tap(c: Context) { if (android.os.SystemClock.uptimeMillis() - touched > 80) touch(c, VibrationEffect.createOneShot(TAP, VibrationEffect.DEFAULT_AMPLITUDE)) }
+    /** It is done: two short ones. */
+    fun yes(c: Context) = touch(c, VibrationEffect.createWaveform(longArrayOf(0, TAP, 70, 40), -1))
+    /** It may not be: one longer. */
+    fun no(c: Context) = touch(c, VibrationEffect.createOneShot(70, VibrationEffect.DEFAULT_AMPLITUDE))
+    /** A wheel turns by one. */
+    fun notch(c: Context) = touch(c, VibrationEffect.createOneShot(12, VibrationEffect.DEFAULT_AMPLITUDE))
+    /** Milliseconds. Shorter is hardly felt on a simple motor. */
+    const val TAP = 25L
+
     private fun play(c: Context, e: VibrationEffect) { val v = motor(c) ?: return
         if (Build.VERSION.SDK_INT >= 33) v.vibrate(e, VibrationAttributes.createForUsage(VibrationAttributes.USAGE_NOTIFICATION)) else @Suppress("DEPRECATION") v.vibrate(e, AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build()) }
     /** Lub-dub, lub-dub, until `still`. */

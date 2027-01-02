@@ -1,5 +1,6 @@
 package app.medsis.phone.ui
 
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -71,6 +72,15 @@ import app.medsis.rules.tr
         Small("Letters"); Choice(listOf(.9f to "Small", 1f to "Medium", 1.2f to "Large", 1.4f to "Very large"), l.size) { v -> sh.m.look { it.copy(size = v) } }
         Small("Colours"); Choice(listOf("light" to "Light", "dark" to "Dark", "system" to "Auto"), l.theme) { v -> sh.m.look { it.copy(theme = v) } }
         Small("Lock Medsis with the phone's own lock"); Choice(listOf(0 to "Never", 5 to "After 5 min", 30 to "After 30 min"), l.lock) { v -> sh.m.look { it.copy(lock = v) } }
+    }
+    val here = androidx.compose.ui.platform.LocalContext.current
+    if (app.medsis.phone.Chatting.fits(here) || app.medsis.phone.Chatting.here) Panel {
+        val chat = app.medsis.phone.Chatting; val scope = androidx.compose.runtime.rememberCoroutineScope()
+        Head("Free talk")
+        if (chat.here) { Small("Medsis can chat with you about anything. It runs on this phone, and nothing you say leaves it. Your medicines and results still come only from your papers."); Sure("Remove it", "This frees 0.8 GB. Medsis still answers, in fixed sentences.", "Remove") { chat.remove(here) } }
+        else { Small("A small AI lets Medsis chat with you about anything. It is fetched once from huggingface.co, 0.8 GB, and then works without the internet.")
+            if (chat.coming >= 0) { Bar(chat.coming / 100f); Quiet("Stop, ${chat.coming} percent is here") { chat.stop() } }
+            else Big("Get it, 0.8 GB", Modifier.fillMaxWidth(), Icons.download) { scope.launch { val wrong = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { chat.fetch(here) }; if (wrong.isNotEmpty()) sh.say(wrong) } } }
     }
     Panel { RowLine("Show me what you can do", icon = Icons.leaf) { sh.m.look { it.copy(tour = true) } } }
     Panel { Head("Everything of mine"); Sure("Delete everything", "This removes your papers and notes from this phone. It can't be undone.${if (now.email.isNotEmpty()) " Your online copy stays, unless you delete that first." else ""}", "Delete everything") { sh.m.wipe() } }

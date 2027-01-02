@@ -93,7 +93,7 @@ class ScreenTest {
             m.look { it.copy(lang = "ne") }
             page(m)
             for (label in listOf("आज", "औषधि", "स्वास्थ्य", "पात्रो", "परिवार")) {
-                rule.onAllNodes(hasText(label) and hasClickAction()).onLast().performClick(); rule.waitForIdle(); shot("41-${listOf("आज", "औषधि", "स्वास्थ्य", "पात्रो", "परिवार").indexOf(label)}"); left.append("## ").append(label).append("\n")
+                rule.onAllNodes((hasText(label) or hasContentDescription(label)) and hasClickAction()).onLast().performClick(); rule.waitForIdle(); shot("41-${listOf("आज", "औषधि", "स्वास्थ्य", "पात्रो", "परिवार").indexOf(label)}"); left.append("## ").append(label).append("\n")
                 fun walk(n: androidx.compose.ui.semantics.SemanticsNode) {
                     val said = (n.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.Text) { null }?.map { it.text } ?: emptyList()) + (n.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription) { null } ?: emptyList())
                     said.filter { Regex("[A-Za-z]{3}").containsMatchIn(it) }.forEach { left.append(it).append("\n") }; n.children.forEach(::walk)
@@ -264,7 +264,7 @@ class ScreenTest {
     @Test fun list() { val (_, m) = maya(); show { ListSheet(m.now, act(m)) }; shot("11-list") }
     @Test fun `every section opens from the pill`() {
         val (_, m) = maya(); m.strip("Amlodipine 5 mg"); m.contact(Contact(0, "Asha", "Daughter", "9800000000", Shares(), "", null)); page(m)
-        for ((label, sees) in listOf("Meds" to "Losartan", "Health" to "Download report", "Calendar" to "December 2026", "Family" to "Call Asha")) { rule.onAllNodes(hasText(label) and hasClickAction()).onLast().performClick(); rule.waitForIdle(); rule.onAllNodesWithText(sees, substring = true).onFirst().assertExists(); shot("12-$label") }
+        for ((label, sees) in listOf("Meds" to "Losartan", "Health" to "Download report", "Calendar" to "December 2026", "Family" to "Call Asha")) { rule.onAllNodes((hasText(label) or hasContentDescription(label)) and hasClickAction()).onLast().performClick(); rule.waitForIdle(); rule.onAllNodesWithText(sees, substring = true).onFirst().assertExists(); shot("12-$label") }
         rule.onNodeWithContentDescription("Maya, settings").performClick(); rule.waitForIdle(); rule.onNodeWithText("Delete everything").assertExists(); shot("13-settings")
     }
     @Test fun `the wheels set a time`() { var t = "21:00"; show { Time(t) { t = it } }; rule.onNodeWithText("9:00 pm").performClick(); rule.waitForIdle(); rule.onNodeWithContentDescription("Hour").performTouchInput { swipeUp(centerY + 48.dp.toPx(), centerY - 48.dp.toPx(), 400) }; rule.waitForIdle(); rule.onNode(hasContentDescription("Set ", substring = true)).performClick(); assertNotEquals("21:00", t); assertTrue(t.endsWith(":00") && t > "21:00" || t < "13:00", t) }

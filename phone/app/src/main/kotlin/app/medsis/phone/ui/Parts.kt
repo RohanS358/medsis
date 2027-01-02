@@ -92,6 +92,7 @@ object Icons {
     val lock = icon("M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-7a2 2 0 0 1 2 -2z", "M7 11V7a5 5 0 0 1 10 0v4")
     val cloud = icon("M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9")
     val person = icon("M7 8a5 5 0 1 0 10 0a5 5 0 1 0 -10 0", "M20 21a8 8 0 0 0-16 0")
+    val voice = icon("M3 10.5v3", "M7.500 7.500v9", "M12 3.500v17", "M16.500 7.500v9", "M21 10.500v3")
     val speak = icon("M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z", "M16 9a5 5 0 0 1 0 6", "M19.364 18.364a9 9 0 0 0 0-12.728")
     val doctor = icon("M11 2v2", "M5 2v2", "M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1", "M8 15a6 6 0 0 0 12 0v-3", "M18 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0")
     val leaf = icon("M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20", "M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13")
@@ -192,7 +193,7 @@ val LocalScroll = staticCompositionLocalOf<ScrollState?> { null }
     keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = if (phone || number) androidx.compose.ui.text.input.KeyboardType.Phone else androidx.compose.ui.text.input.KeyboardType.Text))
 /** Something written that can be changed where it stands. */
 @Composable fun Inline(value: String, label: String, modifier: Modifier = Modifier, style: androidx.compose.ui.text.TextStyle = Type.strong, phone: Boolean = false, set: (String) -> Unit) = androidx.compose.foundation.text.BasicTextField(value, set, modifier.background(colours.main.copy(alpha = .11f), RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 10.dp).semantics { contentDescription = tr(label) }, textStyle = style.copy(color = colours.ink, textAlign = if (phone) TextAlign.End else TextAlign.Start), singleLine = true, cursorBrush = SolidColor(colours.main), keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = if (phone) androidx.compose.ui.text.input.KeyboardType.Phone else androidx.compose.ui.text.input.KeyboardType.Text))
-@Composable fun Press(icon: ImageVector, label: String, tint: Color = colours.ink2, onClick: () -> Unit) = Box(Modifier.size(48.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = tr(label) }, Alignment.Center) { Icon(icon, null, Modifier.size(20.dp), tint = tint) }
+@Composable fun Press(icon: ImageVector, label: String, tint: Color = colours.ink2, size: Dp = 20.dp, onClick: () -> Unit) = Box(Modifier.size(48.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = tr(label) }, Alignment.Center) { Icon(icon, null, Modifier.size(size), tint = tint) }
 /** Asks once more before something is taken away. */
 @Composable fun Sure(label: String, question: String, yes: String, icon: ImageVector? = Icons.bin, onYes: () -> Unit) {
     var sure by rememberSaveable(label) { mutableStateOf(false) }
