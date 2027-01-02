@@ -1,6 +1,6 @@
 # Medsis
 
-**A companion that helps people understand their medical papers, with the internet off. A small AI on the laptop picks a tool, tested rules do the rest, and every line shows the paper it came from.**
+**A companion that helps people understand their medical papers, with the internet off. A small AI on the laptop sorts what she says. It may chat freely, but anything about her health record comes from tested rules, and every such line shows the paper it came from.**
 
 [![check](https://github.com/RohanS358/medsis/actions/workflows/check.yml/badge.svg)](https://github.com/RohanS358/medsis/actions/workflows/check.yml)
 [![release](https://github.com/RohanS358/medsis/actions/workflows/release.yml/badge.svg)](https://github.com/RohanS358/medsis/actions/workflows/release.yml)
@@ -29,11 +29,22 @@ So the first question Medsis answers is not "what does this say?" but **"which p
 
 ## The idea
 
-The obvious design is to give the papers to a language model and let it answer. I tried that. A model small enough for an ordinary laptop said she could eat before a fasting test, and that her cholesterol had "gone up" when it fell. Those sentences sound just as calm as the right ones.
+The obvious design is to give the papers to a language model and let it answer. When I tried that, a model small enough for an ordinary laptop (Qwen3.5) said she could eat before a fasting test, and that her cholesterol had "gone up" when it fell. Those sentences sound just as calm as the right ones.
 
 Medsis is built on the opposite rule:
 
-> **The model picks a tool. Rules do the rest. Nothing the model writes is shown as an answer.**
+> **The model sorts the message. The kind decides who answers. Of her medicines, results and safety, nothing the model writes is ever shown.**
+
+| What she says | Who answers |
+|---|---|
+| A greeting, a joke, what to cook, a long day at the shop | The AI, in its own words |
+| How health works in general, such as sleep or stress | The leaflets among her papers. If they say nothing, the AI, and it says "That is general, not from your papers" |
+| How her illnesses work, such as what insulin does | The leaflets, or an honest "your papers don't say" |
+| Her medicines, doses, results, visits, allergies | Rules, copied from the papers |
+| "Should I stop it?" | Her doctor. Medsis says so, and shows what the papers say |
+| Danger | Rules, before the AI is asked anything |
+
+The AI can sort wrongly too. So a question that names a medicine or her body is never given to it to answer, whatever it picked, and what it writes is read by rules before she sees it. A dose, a medicine, "your sugar is fine" or "I have called your daughter" is thrown away ([`free.ts`](src/main/free.ts)). While I tested this, the model said that the pancreas "helps make sugar for your blood". That is why her illnesses are left to the leaflets.
 
 Everything else follows from that:
 

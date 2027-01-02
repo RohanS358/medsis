@@ -2,6 +2,19 @@
 
 The newest first. Versions follow [semantic versioning](https://semver.org).
 
+## Not released yet
+
+- **Emergencies called by their name bring help at once, on the laptop and the phone.** "I am having a heart attack" was not known to the rules for danger, which only knew how one feels. The same for a stroke, choking, a seizure, poison, a snake bite and others, in English and partly in Nepali.
+- The laptop's AI may talk. It sorts each message, and the kind decides who answers: small talk, everyday questions and general health in its own words, everything about her medicines, results and safety still only from the papers, by rules. What it writes is checked before it is shown, and without the AI the old sentences stand.
+- The phone answers questions asked aloud. The round button in the middle of the bar listens, shows the words while they are said, and answers in writing and aloud. The answers come from the papers by rule: danger comes first, and what the papers do not say can go on the list for the doctor.
+- The phone can have an AI for talking too (Qwen3.5 0.8B, 0.8 GB, fetched once when the person agrees in Settings, for phones with 6 GB of memory or more). It sorts what the rules do not know, chats about everyday things in two to four seconds, and hands everything about the record back to the rules. Without it the fixed sentences stand.
+- It also talks, as on the laptop: it answers a greeting, asks how she is and listens again, ticks the tablets she says she took, keeps the numbers she measured, sets reminders, and sends a message to family. What changes her record can be undone, and messages and reminders ask first.
+- Only the phone's own speech recognition and voices are used, so nothing said leaves the phone. Where it has none, the question can be typed.
+- The laptop's chat shows bars while the AI is at work: they follow the microphone while it listens and its own voice while it reads aloud, and a wave runs through them while it thinks.
+- The phone has Medsis's own voice, the same as on the laptop (Piper), instead of the flat one built into Android. It is made on the phone, and numbers and dates are said as on the laptop. Nepali still uses the phone's own voice, where there is one.
+- Every press on the phone is felt as a short vibration. Ticks and switches asked for one before, but many phones, such as the Galaxy A24, do not know those effects and stayed still.
+- On the phone, Family has moved from the bar to the top, beside the person's picture, with a button to add a paper next to it.
+
 ## 1.2.2
 
 - **A result marked "5.6 H", without brackets, was called "inside the laboratory's usual range" on the page of its paper.** So was one whose paper gives no range. Now that is only said when the paper gives a range and the number lies in it. The charts, the summary and the warnings were right all along.
