@@ -2,15 +2,14 @@ import { useEffect, useRef } from 'react'
 import { still } from './motion.ts'
 import { loudness } from './voice.ts'
 
-/** The AI at work, as bars, like on the phone (ui/Voice.kt). They follow the real sound: her voice while it listens, and its own while it reads aloud. While it `thinks` a wave runs through them. */
+/** Her voice while it listens, as bars that follow the real sound. */
 const HEIGHTS = [.3, .42, .34, .5, .4, .58, .46, .4, .62, .5, .44, .7, .56, 1, .56, .7, .44, .5, .62, .4, .46, .58, .4, .5, .34, .42, .3]
-export function Bars({ thinks }: { thinks?: boolean }) {
+export function Bars() {
   const box = useRef<HTMLSpanElement>(null)
   useEffect(() => {
     const bars = [...box.current!.children] as HTMLElement[], calm = still()
     let level = 0, frame = 0
     const draw = (t: number) => {
-      if (thinks) { bars.forEach((b, i) => { b.style.scale = `1 ${(calm ? .35 : .16 + .5 * (.5 + .5 * Math.sin(t / 260 - i * .45))).toFixed(3)}` }); frame = requestAnimationFrame(draw); return }
       const now = loudness()
       level += (now - level) * (now > level ? .45 : .12) // up at once, down gently
       // Without movement they only grow and shrink together.
@@ -19,6 +18,6 @@ export function Bars({ thinks }: { thinks?: boolean }) {
     }
     frame = requestAnimationFrame(draw)
     return () => cancelAnimationFrame(frame)
-  }, [thinks])
+  }, [])
   return <span className="bars" ref={box} aria-hidden="true">{HEIGHTS.map((_, i) => <i key={i} />)}</span>
 }

@@ -2,6 +2,11 @@
 
 The newest first. Versions follow [semantic versioning](https://semver.org).
 
+## 1.3.1
+
+- The laptop can be switched between English and Nepali at the top of the window, beside its own buttons.
+- While the chat thinks, its words keep changing. The moving bars are gone there and while it reads aloud; they still follow the microphone.
+
 ## 1.3.0
 
 - **One command installs Medsis** on Linux (bash) and Windows (PowerShell). Both are in the README and on the web page.

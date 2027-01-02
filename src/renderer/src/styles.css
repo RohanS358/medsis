@@ -62,6 +62,8 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 /* frame: a page and four places, at the bottom like a phone when the window is narrow, at the side when there is room (below) */
 .app { display: flex; flex-direction: column; height: 100%; }
 .top { height: 40px; flex: none; display: flex; align-items: center; gap: .5rem; padding: 0 1rem; font-weight: 600; } .darwin .top { padding-left: 84px; }
+/* beside the window's own buttons, wherever this system puts them */
+.seg.top-lang { position: fixed; top: 4px; right: calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw) + .5rem); z-index: 6; margin: 0; padding: 2px; -webkit-app-region: no-drag; } .seg.top-lang button { text-align: center; min-width: 2.4rem; min-height: 28px; padding: 0 .5rem; font-size: 13px; line-height: 1; }
 .mid { flex: 1; min-height: 0; display: flex; position: relative; overflow: clip; }
 main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
 .scroll { flex: 1; overflow: hidden auto; min-height: 0; scrollbar-gutter: stable both-edges; }
@@ -161,7 +163,7 @@ textarea:focus-visible { outline: none; }
 .line.quote { padding-left: .9rem; border-left: 2px solid var(--line-2); }
 .answer.urgent { background: var(--red-wash); border-radius: .9rem; padding: 1rem 1.15rem; } .answer.urgent h2 { color: var(--red); font-size: 1.6rem; } .answer.urgent h2 svg { width: 2.2rem; height: 2.2rem; }
 .answer-row { display: flex; align-items: center; gap: .6rem; font-family: var(--sans); }
-.waiting { display: flex; align-items: center; gap: .7rem; color: var(--ink-3); font: 400 1.03rem var(--sans); } .waiting .mark { animation: breathe 1.6s ease-in-out infinite; } @keyframes breathe { 50% { opacity: .4; transform: translateY(-2px); } }
+.waiting { display: flex; align-items: center; gap: .7rem; color: var(--ink-3); font: 400 1.03rem var(--sans); } .waiting .mark { animation: breathe 1.6s ease-in-out infinite; } .thought { animation: rise .32s var(--ease) backwards; } @keyframes breathe { 50% { opacity: .4; transform: translateY(-2px); } }
 .dock { width: min(46rem, 100% - 2rem); margin: 0 auto; padding-bottom: .5rem; flex: none; } .fine { text-align: center; font-size: .78rem; color: var(--ink-3); padding-top: .45rem; }
 
 .offer-card { border: 1px solid var(--line-2); border-radius: .9rem; background: var(--raised); padding: .9rem 1.1rem; display: grid; gap: .5rem; font: 400 1rem/1.5 var(--sans); } .offer-card b { font-weight: 550; } .offer-card .old { color: var(--ink-3); text-decoration: line-through; } .offer-card .link { min-height: 0; font-size: inherit; }

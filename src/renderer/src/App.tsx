@@ -10,7 +10,7 @@ import { History } from './History.tsx'
 import { Intro, type Scene } from './Intro.tsx'
 import { Login } from './Login.tsx'
 import { Medicines, Strips } from './Medicines.tsx'
-import { fromAbove, fromBelow, grow, settle } from './motion.ts'
+import { blend, fromAbove, fromBelow, grow, settle } from './motion.ts'
 import { Papers } from './Papers.tsx'
 import { Reminders } from './Reminders.tsx'
 import { Results } from './Results.tsx'
@@ -137,6 +137,7 @@ function Home({ account, onOut, opening, onUrgent }: { account: Account; onOut()
     <ShellContext.Provider value={{ data, name: account.name, view, refresh, show: setRefs, go, ask, say }}>
       <div className={`app ${platform}`} ref={settle}>
         <div className="top drag"><Mark size={24} />Medsis</div>
+        <div className="seg top-lang" role="group" aria-label="Language">{([['en', 'EN', 'English'], ['ne', 'ने', 'नेपाली']] as const).map(([v, short, long]) => <button key={v} type="button" lang={v} aria-label={long} aria-pressed={look.lang === v} onClick={() => blend(() => setLook({ lang: v }))}>{short}</button>)}</div>
         <div className="mid">
           <main>
             {ai && ai.state !== 'ready' && <AiNotice ai={ai} />}
