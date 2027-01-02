@@ -71,7 +71,9 @@ if (!only || only === 'remind') {
   assert.ok(seen.some(x => /^Time for your tablets \| Morning/.test(x)), seen.join()); assert.doesNotMatch(seen.join(), /losartan/i); step('a real notification appears at her time, without naming medicines')
   await nav('Today'); await w.click('.card >> text=Taken'); await w.waitForSelector('.slot.is-done'); await shot('19-today'); step('she ticks the dose off')
   await ask('remind me to call the clinic tomorrow at 10'); await w.click('text=Yes, remind me'); await nav('Reminders'); await w.waitForSelector('.entry >> text=Call the clinic'); step('sets her own reminder by chat')
-  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].close()); await new Promise(r => setTimeout(r, 800))
-  assert.deepEqual(await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().map(x => x.isVisible())), [false]); step('closing the window keeps reminders running')
+  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].close())
+  // It says goodbye first, which takes a moment.
+  let open = [true]; for (let i = 0; i < 20 && open[0]; i++) { await new Promise(r => setTimeout(r, 300)); open = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().map(x => x.isVisible())) }
+  assert.deepEqual(open, [false]); step('closing the window keeps reminders running')
 }
 assert.deepEqual(errors, []); await app.close(); console.log('all good')
