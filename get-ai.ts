@@ -52,4 +52,7 @@ else {
   if (existsSync(lib)) for (const d of readdirSync(lib, { withFileTypes: true })) if (d.isDirectory()) rmSync(join(lib, d.name), { recursive: true }) // one folder for each kind of card
   renameSync(dir, done); rmSync(archive)
 }
+// The engine's own file for Intel's server processors with AMX crashes on every one of them (3 of 3 tried, and 0 of 5 others). Without it, it takes the next best.
+const libs = join(done, 'lib', 'ollama')
+if (existsSync(libs)) for (const f of readdirSync(libs)) if (f.includes('cpu-sapphirerapids')) rmSync(join(libs, f))
 console.log('The AI is in resources/ai')

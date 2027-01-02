@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { existsSync, mkdtempSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { cpus, freemem, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createAi } from '../src/main/ai.ts'
 import { createEngine } from '../src/main/engine.ts'
@@ -26,6 +26,8 @@ for (const end = Date.now() + 40 * 60000; !hasModel(join(data, 'ai', 'models'));
 console.log('ok  it fetched its AI by itself')
 app.kill(); await new Promise(r => setTimeout(r, 3000))
 
+// The engine has a file for each kind of processor, and one of them crashed (get-ai.ts). So this says which was tried.
+console.log(`    ${cpus().length} x ${cpus()[0]?.model}, ${(freemem() / 1e9).toFixed(1)} GB of memory free`)
 const engine = createEngine(join(resources, 'ai'), join(data, 'ai'))
 assert.ok(engine, 'the AI engine is inside')
 const ai = createAi('qwen3.5:2b', 300000, undefined, engine)
