@@ -1,7 +1,7 @@
 {
   "name": "medsis",
   "productName": "Medsis",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "A companion that works offline and helps you understand your medical papers",
   "author": "Medsis",
   "license": "MIT",
