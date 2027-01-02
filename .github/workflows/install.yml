@@ -24,6 +24,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
+      - name: The very command in the README, with what the web page serves now
+        shell: powershell
+        run: irm https://rohans358.github.io/medsis/install.ps1 | iex
       # The one that is a part of Windows, and then the newer one, over it.
       - shell: powershell
         run: Get-Content -Raw site/install.ps1 | Invoke-Expression
