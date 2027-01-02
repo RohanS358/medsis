@@ -17,19 +17,21 @@ android {
     }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     buildFeatures { compose = true; buildConfig = true }
-    packaging { jniLibs.useLegacyPackaging = true } // the reading engine packed small: less than half to download
+    packaging { jniLibs.excludes += "lib/x86/**"; jniLibs.useLegacyPackaging = true } // the reading engine packed small: less than half to download
     packaging { resources.excludes += listOf("META-INF/versions/9/OSGI-INF/MANIFEST.MF", "META-INF/LICENSE*", "META-INF/NOTICE*") }
     // The Nepali font, named in font.json there. The laptop uses the same files.
     sourceSets["main"].assets.directories += "../../resources/nepali"
     // The AI that reads photos: npm run eye.
     sourceSets["main"].assets.directories += "../../resources/eye"
+    // Medsis's own voice, the same files as on the laptop.
+    sourceSets["main"].assets.directories += "../../resources/voice"
     androidResources { noCompress += "onnx" }
     // The tests read the laptop's results and the invented papers of other clinics.
     sourceSets["test"].resources.directories += listOf("../rules/src/test/resources", "../../tests/papers")
     testOptions { unitTests { isIncludeAndroidResources = true; all { it.maxHeapSize = "2g"; it.maxParallelForks = 2; it.systemProperty("robolectric.graphicsMode", "NATIVE"); it.systemProperty("shots", rootDir.resolve("build/shots").path) } } }
 }
 // Without the models the app would build and then not read a single photo.
-tasks.named("preBuild") { doFirst { require(rootDir.resolve("../resources/eye/nepali.yml").exists()) { "The AI that reads photos is missing. In the project folder, while online: npm run eye" } } }
+tasks.named("preBuild") { doFirst { require(rootDir.resolve("../resources/eye/nepali.yml").exists()) { "The AI that reads photos is missing. In the project folder, while online: npm run eye" }; require(file("libs/voice-engine.aar").exists()) { "The engine of the voice is missing. In the project folder, while online: npm run eye" } } }
 configurations.matching { it.name.endsWith("UnitTestRuntimeClasspath") }.configureEach { exclude("com.microsoft.onnxruntime", "onnxruntime-android") }
 dependencies {
     implementation(project(":rules"))
@@ -45,6 +47,10 @@ dependencies {
     for (part in listOf("camera2", "lifecycle", "view")) implementation("androidx.camera:camera-$part:1.7.0")
     // The same engine for this computer, so that the tests read real photos.
     testImplementation("com.microsoft.onnxruntime:onnxruntime:1.32.0")
+    // The voice: sherpa-onnx with its own ONNX Runtime inside, so it does not meet the one that reads photos.
+    implementation(files("libs/voice-engine.aar"))
+    // The AI that talks (Brain.kt). The model itself is fetched once, when the person agrees.
+    implementation("com.google.ai.edge.litertlm:litertlm-android:0.21.0")
     testImplementation(kotlin("test-junit"))
     testImplementation("org.robolectric:robolectric:4.18.1")
     testImplementation("androidx.compose.ui:ui-test-junit4")

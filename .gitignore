@@ -9,6 +9,7 @@ server/google.json
 resources/ear/*.onnx
 resources/ear/*.part
 resources/eye/
+phone/app/libs/
 resources/ai/
 # No licence is known for this font, so it stays on this computer.
 resources/nepali/ARAP*

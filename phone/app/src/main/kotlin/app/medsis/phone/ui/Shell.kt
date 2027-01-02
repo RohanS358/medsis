@@ -56,11 +56,14 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.medsis.phone.R
+import app.medsis.phone.Talk
+import app.medsis.phone.Voice
 import app.medsis.rules.Doc
 import app.medsis.rules.Ref
 import app.medsis.rules.human
@@ -68,46 +71,61 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 
-val PLACES_TO_GO = listOf(Triple("today", "Today", Icons.home), Triple("meds", "Meds", Icons.meds), Triple("health", "Health", Icons.health), Triple("calendar", "Calendar", Icons.calendar), Triple("family", "Family", Icons.people))
+val PLACES_TO_GO = listOf(Triple("today", "Today", Icons.home), Triple("meds", "Meds", Icons.meds), Triple("health", "Health", Icons.health), Triple("calendar", "Calendar", Icons.calendar))
+/** The round button for asking aloud stands in the middle of them. */
+private const val MIDDLE = 2
 
 /** Her own picture, or the first letter. */
 @Composable fun Avatar(name: String, size: Dp = 40.dp, face: androidx.compose.ui.graphics.ImageBitmap? = Mine.face) = Box(Modifier.size(size).clip(CircleShape).background(warmMain(), CircleShape), Alignment.Center) { androidx.compose.animation.Crossfade(face, label = "face") { f -> Box(Modifier.fillMaxSize(), Alignment.Center) { if (f != null) Image(f, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) else Text(name.trim().take(1).uppercase().ifEmpty { "?" }, style = if (size > 44.dp) Type.title else Type.strong, color = colours.onMain) } } }
 
 /** Who made this and whose it is, always in the same two corners. */
-@Composable private fun Top(name: String, go: (String) -> Unit) = Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 4.dp, bottom = 4.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+@Composable private fun Top(name: String, at: String, go: (String) -> Unit) = Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 4.dp, bottom = 4.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
     Row(Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClickLabel = "Go to Today") { go("today") }.padding(vertical = 6.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Icon(painterResource(R.drawable.mark), null, Modifier.size(30.dp).logoPlace(), tint = Color.Unspecified); Text("Medsis", style = Type.title, color = colours.ink) }
-    Box(Modifier.clip(CircleShape).clickable(role = Role.Button) { go("settings") }.semantics { contentDescription = tr("$name, settings") }.padding(6.dp)) { Avatar(name) }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        val on = at == "family"
+        val back by animateColorAsState(colours.teal.copy(alpha = if (on) .2f else 0f), label = "family"); val ink by animateColorAsState(if (on) colours.main else colours.ink2, label = "tint")
+        val add = LocalShell.current.upload
+        Press(Icons.paper, "Add a paper", size = 23.dp, onClick = add)
+        Box(Modifier.size(48.dp).clip(CircleShape).background(back).clickable(role = Role.Button) { go("family") }.semantics { contentDescription = tr("Family"); selected = on }, Alignment.Center) { Icon(Icons.people, null, Modifier.size(23.dp), tint = ink) }
+        Box(Modifier.clip(CircleShape).clickable(role = Role.Button) { go("settings") }.semantics { contentDescription = tr("$name, settings") }.padding(6.dp)) { Avatar(name) }
+    }
 }
 
 /** A floating pill. The chosen place grows and shows its name; the marker slides to it. */
-@Composable private fun Pill(at: String, dot: Boolean, go: (String) -> Unit, modifier: Modifier) {
+@Composable private fun Pill(at: String, dot: Boolean, voice: Voice?, ask: () -> Unit, go: (String) -> Unit, modifier: Modifier) {
     val touch = LocalHapticFeedback.current
     val c = LocalContext.current
-    Surface(modifier.padding(horizontal = 14.dp, vertical = 10.dp).widthIn(max = 520.dp).fillMaxWidth().soft(CircleShape, 16.dp), CircleShape, colours.teal.copy(alpha = .1f).compositeOver(colours.raised), colours.ink2) {
+    Box(modifier.padding(horizontal = 14.dp, vertical = 10.dp).widthIn(max = 520.dp).fillMaxWidth(), Alignment.Center) {
+    Surface(Modifier.fillMaxWidth().soft(CircleShape, 16.dp), CircleShape, colours.teal.copy(alpha = .1f).compositeOver(colours.raised), colours.ink2) {
         BoxWithConstraints(Modifier.padding(6.dp)) {
-            val one = maxWidth / PLACES_TO_GO.size
+            val one = maxWidth / (PLACES_TO_GO.size + 1)
             val i = PLACES_TO_GO.indexOfFirst { it.first == at }
-            val x by animateDpAsState(one * i.coerceAtLeast(0), spring(Spring.DampingRatioLowBouncy, Spring.StiffnessMediumLow), label = "marker")
+            val x by animateDpAsState(one * (if (i >= MIDDLE) i + 1 else i.coerceAtLeast(0)), spring(Spring.DampingRatioLowBouncy, Spring.StiffnessMediumLow), label = "marker")
             if (i >= 0) Box(Modifier.offset(x = x).size(one, 56.dp).background(colours.teal.copy(alpha = .2f), CircleShape))
-            Row(Modifier.selectableGroup()) { for ((id, label, icon) in PLACES_TO_GO) {
+            Row(Modifier.selectableGroup()) { for ((n, place) in PLACES_TO_GO.withIndex()) {
+                val (id, label, icon) = place
+                if (n == MIDDLE) Spacer(Modifier.weight(1f))
                 val on = id == at
                 val tint by animateColorAsState(if (on) colours.main else colours.ink2, label = "tint")
                 val size by animateFloatAsState(if (on) 1.08f else 1f, spring(Spring.DampingRatioMediumBouncy), label = "size")
-                Column(Modifier.weight(1f).height(56.dp).clip(CircleShape).selectable(on, remember { MutableInteractionSource() }, null, role = Role.Tab) { if (!on) touch.performHapticFeedback(HapticFeedbackType.SegmentTick); app.medsis.phone.Sounds.click(c); go(id) }, Arrangement.Center, Alignment.CenterHorizontally) {
+                Column(Modifier.weight(1f).height(56.dp).clip(CircleShape).selectable(on, remember { MutableInteractionSource() }, null, role = Role.Tab) { if (!on) touch.performHapticFeedback(HapticFeedbackType.SegmentTick); pressed(c); go(id) }, Arrangement.Center, Alignment.CenterHorizontally) {
                     Box { Icon(icon, null, Modifier.size(23.dp).scale(size), tint = tint); if (dot && id == "today" && !on) Box(Modifier.align(Alignment.TopEnd).size(8.dp).background(colours.coral, CircleShape)) }
                     Text(label, style = Type.small.copy(fontSize = androidx.compose.ui.unit.TextUnit(11.5f, androidx.compose.ui.unit.TextUnitType.Sp), lineHeight = androidx.compose.ui.unit.TextUnit(14f, androidx.compose.ui.unit.TextUnitType.Sp)), color = tint, maxLines = 1, overflow = TextOverflow.Clip)
                 }
             } }
         }
     }
+    // Outside the pill, which would cut it off when it rises.
+    Orb(voice, ask, Modifier)
+    }
 }
 
-@Composable fun Frame(at: String, go: (String) -> Unit, allow: @Composable () -> Unit = {}, today: @Composable () -> Unit) {
+@Composable fun Frame(at: String, go: (String) -> Unit, allow: @Composable () -> Unit = {}, voice: Voice? = null, ask: () -> Unit = {}, today: @Composable () -> Unit) {
     val sh = LocalShell.current
     Box(Modifier.fillMaxSize().background(colours.page).arrive()) {
-        Column(Modifier.fillMaxSize().statusBarsPadding()) {
-            Top(sh.now.name, go)
-            AnimatedContent(at, Modifier.weight(1f), transitionSpec = { val page = { p: String -> PLACES_TO_GO.indexOfFirst { it.first == p.substringBefore(':') } * 2 + (if (':' in p) 1 else 0) }; val d = if (page(targetState) >= page(initialState)) 1 else -1; (fadeIn() + slideInHorizontally(spring(stiffness = Spring.StiffnessMediumLow)) { it / 10 * d }) togetherWith fadeOut(androidx.compose.animation.core.tween(70)) }, label = "place") { place ->
+        Column(Modifier.fillMaxSize().mist(voice != null && voice.state != Talk.OFF).statusBarsPadding()) {
+            Top(sh.now.name, at.substringBefore(':'), go)
+            AnimatedContent(at, Modifier.weight(1f), transitionSpec = { val page = { p: String -> PLACES_TO_GO.indexOfFirst { it.first == p.substringBefore(':') }.let { if (it < 0) PLACES_TO_GO.size else it } * 2 + (if (':' in p) 1 else 0) }; val d = if (page(targetState) >= page(initialState)) 1 else -1; (fadeIn() + slideInHorizontally(spring(stiffness = Spring.StiffnessMediumLow)) { it / 10 * d }) togetherWith fadeOut(androidx.compose.animation.core.tween(70)) }, label = "place") { place ->
                 val scroll = rememberScrollState()
                 CompositionLocalProvider(LocalScroll provides scroll) { Column(Modifier.fillMaxSize().verticalScroll(scroll).imePadding().padding(horizontal = 16.dp).padding(top = 6.dp).navigationBarsPadding().padding(bottom = 104.dp), Arrangement.spacedBy(14.dp)) {
                     when (place.substringBefore(':')) { "meds" -> Meds(place.substringAfter(':', "meds")); "health" -> Health(place.substringAfter(':', "me")); "calendar" -> Calendar(); "family" -> Family(place.substringAfter(':', "")); "settings" -> Settings(allow); else -> today() }
@@ -116,7 +134,8 @@ val PLACES_TO_GO = listOf(Triple("today", "Today", Icons.home), Triple("meds", "
         }
         // The page fades out behind the pill, so the two never run together.
         Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(150.dp).background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(colours.page.copy(alpha = 0f), colours.page.copy(alpha = .92f), colours.page))))
-        Pill(at.substringBefore(':'), sh.now.theirs.isNotEmpty() || sh.now.cards.any { it.level == "urgent" }, go, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
+        if (voice != null) Veil(voice)
+        Pill(at.substringBefore(':'), sh.now.theirs.isNotEmpty() || sh.now.cards.any { it.level == "urgent" }, voice, ask, go, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
     }
 }
 

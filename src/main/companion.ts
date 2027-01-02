@@ -18,7 +18,7 @@ export interface Felt { what: string; urgent: boolean; said: string; since: stri
 export type Act =
   | { do: 'tick'; slot: DoseSlot['id']; taken: boolean } | { do: 'reading'; kind: string; value: string; note?: string } | { do: 'mood'; mood: 'good' | 'okay' | 'bad'; quiet?: boolean }
   | { do: 'tablets'; on: boolean } | { do: 'look'; size?: 'up' | 'down'; theme?: 'light' | 'dark' } | { do: 'over'; id: number }
-export type Plan = Omit<Message, 'id' | 'role' | 'care' | 'done'> & { feel?: Felt[]; acts?: Act[]; open?: Message['page'] }
+export type Plan = Omit<Message, 'id' | 'role' | 'care' | 'done'> & { feel?: Felt[]; acts?: Act[]; open?: Message['page']; /** The AI may say this in its own words. What it has to do is in here; the text stands if it can't. */ free?: string }
 export type { Undo }
 
 const rule = (text: string, more: Partial<Plan> = {}): Plan => ({ kind: 'rule', text, ...more })
@@ -32,6 +32,7 @@ export function sinceIn(q: string): string {
   if (m) return m[1].toLowerCase().replace('right now', 'just now')
   return q.match(/\bsince ((?:last |this |early )?\w+(?: (?:morning|night|evening|week))?)/i)?.[1] ?? q.match(/\bfor ((?:\d+|one|two|three|four|five|six|a few|some|a couple of|an?) (?:minutes?|hours?|days?|weeks?))\b/i)?.[1]?.replace(/$/, ' ago') ?? ''
 }
+const ASK = 'They greet you. Greet them back, and end by asking how they feel today.', GREET = 'They greet you again today. Greet them back in a few words, and do not ask how they are.'
 const feelingTiles = () => FEELINGS.map(f => ({ label: f.label, icon: f.icon, ask: f.ask }))
 const FACES = [{ label: 'Good', icon: 'good', ask: 'I feel good' }, { label: 'So-so', icon: 'okay', ask: 'I feel so-so' }, { label: 'Not well', icon: 'bad', ask: "I don't feel well" }]
 const passagesOf = (w: World) => w.docs.flatMap(d => d.sections.flatMap(s => s.passages))
@@ -55,7 +56,7 @@ export function danger(w: World, q: string): Plan | null {
   const signs = symptomsIn(q, w.record.watches, passagesOf(w)).filter(x => x.name !== TOO_MANY), found = many ? [{ name: TOO_MANY, urgent: true }, ...signs] : signs, urgent = found.filter(x => x.urgent)
   if (!urgent.length) return null
   // "The chest pain is gone" closes what is open. If nothing is open it is still a danger sign: "my sight is gone".
-  const open = GONE.test(q) && urgent[0].name !== 'Loss of sight' && w.me.episodes.find(e => !e.over && e.what === urgent[0].name)
+  const open = GONE.test(q) && urgent[0].name !== 'Loss of sight' && !/heart (has |is |just )?stop/i.test(q) && w.me.episodes.find(e => !e.over && e.what === urgent[0].name)
   if (open) return rule('I am glad it has stopped. Please still tell a doctor today. It is all on your doctor\'s page.', { acts: [{ do: 'over', id: open.id }] })
   const lines = urgent.flatMap(paper), hers = !isQuestion(q) && !SOMEONE_ELSE.test(q)
   const why = lines.length ? 'This is a warning sign in your papers.' : 'This can be serious. That is general safety advice, not from your papers.'
@@ -153,10 +154,10 @@ export function understand(w: World, said: string): Plan | null {
   const hello = hour < 5 ? 'Hello' : hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
 
   // ---- being a friend
-  if (/^(hi+|hello|hey+|hiya|namaste|namaskar|good (morning|afternoon|evening))( (there|medsis|again|friend))?[!., ]*$/i.test(q)) return me.mood ? rule(`${hello}, ${me.name}. ${ahead(w)}`) : rule(`${hello}, ${me.name}. How are you feeling today?`, { quick: FACES })
-  if (/^((hi|hello|hey|and)[, ]+)?how are you( doing| today)*[?!. ]*$/i.test(q)) return rule(`I am here and well, thank you. How are you, ${me.name}?`, { quick: FACES })
-  if (/^(ok(ay)?[, ]+)?(thanks?( you)?|dhanyabad|dhanyabaad)( (so|very) much| a lot| medsis)*[!. ]*$/i.test(q)) return rule('Always. I am here if you need me.')
-  if (/^(bye|good ?bye|good ?night|see you)( medsis)?[!. ]*$/i.test(q)) return rule(`Rest well, ${me.name}. ${ahead(w)}`)
+  if (/^(hi+|hello|hey+|hiya|namaste|namaskar|good (morning|afternoon|evening))( (there|medsis|again|friend))?[!., ]*$/i.test(q)) return me.mood ? rule(`${hello}, ${me.name}. ${ahead(w)}`, { free: GREET }) : rule(`${hello}, ${me.name}. How are you feeling today?`, { quick: FACES, free: ASK })
+  if (/^((hi|hello|hey|and)[, ]+)?how are you( doing| today)*[?!. ]*$/i.test(q)) return rule(`I am here and well, thank you. How are you, ${me.name}?`, { quick: FACES, free: ASK })
+  if (/^(ok(ay)?[, ]+)?(thanks?( you)?|dhanyabad|dhanyabaad)( (so|very) much| a lot| medsis)*[!. ]*$/i.test(q)) return rule('Always. I am here if you need me.', { free: 'They thank you. Answer warmly.' })
+  if (/^(bye|good ?bye|good ?night|see you)( medsis)?[!. ]*$/i.test(q)) return rule(`Rest well, ${me.name}. ${ahead(w)}`, { free: 'They say goodbye. Say goodbye warmly, and ask nothing.' })
   if (/^(ok(ay)?|yes|no|fine|alright|sure)[!. ]*$/i.test(q)) return rule('All right. Tell me anything, whenever you like.')
   if (/^(help|who are you|what (can|do) you do|what can i (say|ask|do)( here)?|how does this work)[?!. ]*$/i.test(q)) return rule('Just talk to me. For example:', { quick: [{ label: 'I feel dizzy', icon: 'dizzy', ask: 'I feel dizzy' }, { label: 'I took my tablets', icon: 'pill', ask: 'I took my tablets' }, { label: 'What is next today?', icon: 'calendar', ask: 'What is next today?' }, { label: 'Is my sugar better?', icon: 'chart', ask: 'Is my sugar getting better?' }] })
 

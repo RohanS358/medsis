@@ -5,6 +5,7 @@ import { human } from '../shared/dates.ts'
 import { placeIn, placeName } from '../shared/places.ts'
 import type { Core } from './core.ts'
 import { tooMany } from './harm.ts'
+import { EMERGENCIES } from './emergency.ts'
 import { dose, ref, type Record } from './record.ts'
 
 /** Antibiotics in the penicillin family. General knowledge, included because she is allergic. */
@@ -17,6 +18,7 @@ export const penicillinIn = (text: string) => text.match(PENICILLINS)?.[0] ?? nu
  */
 export interface Symptom { name: string; said: { test(q: string): boolean }; advice?: RegExp; always?: boolean; /** Known from the picture of the body, so the AI need not look for it. */ tapped?: boolean }
 const SYMPTOMS: Symptom[] = [
+  ...EMERGENCIES,
   { name: 'Chest pain', always: true, said: /छाती.{0,12}दुख|numbness in my chest|chh?ati.{0,12}dukh|\b(stone|weight|squeez\w*|crush\w*|heavy|pressing) .{0,20}\b(on|in|over|under|behind) my (chest|heart|ribs?|breastbone)|(chest|heart)\b.{0,25}(pain|tight|pressure|hurt|ach|heavy|squeez)|(pain|tight\w*|pressure|ache|aching|squeezing) .{0,15}(chest|heart)\b(?! medicine)/i, advice: /chest pain/i },
   { name: 'Trouble breathing', always: true, said: /सास.{0,12}(गाह्रो|फेर्न)|sas.{0,8}ferna|suffocat|(\bno|not get|can'?t get|cannot get)( any| enough)? air\b|\bair (does not|doesn'?t|won'?t|will not) (come|go) in|(trouble|difficult\w*|hard|struggl\w*|can'?t|cannot|can not|unable|not able)( \w+){0,3} breath|breathless|short(ness)? of breath|out of breath|gasping/i, advice: /Come back.*trouble breathing/i },
   { name: 'Confusion', said: /confus(ed|ion)(?! about)/i, advice: /Come back.*confusion/i },

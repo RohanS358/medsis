@@ -8,11 +8,12 @@ import { unwell } from './companion.ts'
 import { chooseLines, type Ai, type AiMessage } from './ai.ts'
 import { doctor, EXAMPLES, findCandidates, leansOnLast, readOwnWords, SYSTEM, type Reply, type World } from './answer.ts'
 import type { Fact } from './facts.ts'
+import { critical, freely, healthy, isGeneral, serious, type Subject } from './free.ts'
 import { DANGERS, findMedicine, judgeStrip, summary } from './history.ts'
 import { parseReminder } from './reminders.ts'
 
 export interface Call { tool: string; item?: string }
-interface Context { w: World; ai: Ai; question: string; previous: string; signal: AbortSignal; draft?: (text: string) => void }
+interface Context { w: World; ai: Ai; question: string; previous: string; signal: AbortSignal; draft?: (text: string) => void; before?: Message[]; /** Her own language is not English: the AI's words would be. */ free?: boolean }
 interface Tool {
   /** Shown to the model: when to pick this. */
   when: string
@@ -36,6 +37,10 @@ const show = (f: Fact, more: (l: Statement) => boolean = () => false) => f.lines
 const MAY_I = /\b(can|may|could) i (take|use|have)\b/i, RECALL = /\b(did i|i have|i've|i) (tell|told|write|wrote|written|say|said|save|saved)\b|\bmy (history|notes?)\b/i, PET = /\bmy (cat|dog|cow|goat|hen|chicken|buffalo|parrot)\b/i
 const isQuestion = (q: string) => /\?\s*$/.test(q) || /^(what|when|why|who|which|where|how|is|are|am|do|does|did|can|could|should|will|was|were|have i|has)\b/i.test(q.trim())
 
+/** What the AI may answer in its own words, and the fixed sentence when it can't. */
+const own = async (c: Context, subject: Subject, or: Reply): Promise<Reply> => { const text = c.free === false ? null : await freely(c.w, c.ai, c.question, c.before ?? [], subject, c.signal); return text ? { kind: 'free', text } : or }
+/** Her papers say nothing. If it was no question about herself, the AI may explain it. */
+const notInPapers = (c: Context) => isGeneral(c.question) && !serious(c.question) ? own(c, healthy(c.question) ? 'health' : 'life', notSaid(c)) : notSaid(c)
 export const notSaid = (c: Pick<Context, 'w' | 'question'>): Reply => ({ kind: 'unknown', ask: c.question, text: `Your papers don't say, and neither does your history, so I won't guess. ${doctor(c.w.docs)} may be able to answer.` })
 const waiting = (text: string, action: Omit<Action, 'state'>): Reply => ({ kind: 'action', text, action: { ...action, state: 'waiting' } as Action })
 
@@ -84,10 +89,12 @@ export const TOOLS: { [name: string]: Tool } = {
     when: 'any other question about their health, a relative\'s illness, food, exercise, feet, eyes, the hospital stay, their doctors, or what a word means',
     async run(c) {
       const { list, coverage, sure, meaning } = findCandidates(c.w, c.question, c.previous)
-      if (!list.length || coverage < 0.34) return notSaid(c)
+      if (!list.length || coverage < 0.34) return notInPapers(c)
       let picks = meaning ? [1] : await chooseLines(c.ai, [{ role: 'system', content: SYSTEM }, ...EXAMPLES, { role: 'user', content: `Lines:\n${list.map((x, i) => `${i + 1}. ${named(c.w, x.line)}${x.line.text}`).join('\n')}\n\n${c.previous && leansOnLast(c.question) ? `(Before this she asked: ${c.previous})\n` : ''}Question: ${c.question}` }], list.length, 3, c.signal)
-      if (!picks.length) return notSaid(c)
-      if (sure) picks = [list.findIndex(x => x.fact === sure) + 1, ...picks]
+      // "How can I sleep better" is answered by a leaflet, not by a line a doctor once wrote about her.
+      if (isGeneral(c.question)) picks = picks.filter(n => c.w.docs.some(d => { const r = list[n - 1]?.line.refs[0]; return !d.personal && r?.kind === 'paper' && d.id === r.docId }))
+      if (!picks.length) return notInPapers(c)
+      if (sure && !isGeneral(c.question)) picks = [list.findIndex(x => x.fact === sure) + 1, ...picks]
       const lines: Statement[] = []
       for (const n of picks.slice(0, 3)) for (const l of [...show(list[n - 1].fact), list[n - 1].line]) if (!lines.some(x => x.text === l.text)) lines.push(l)
       return say(lines)
@@ -147,9 +154,10 @@ export const TOOLS: { [name: string]: Tool } = {
     },
   },
   not_health: {
-    when: 'nothing to do with their health or papers: cooking, shopping, business, news, small talk',
+    when: 'nothing to do with their health or papers: cooking, shopping, business, news, small talk, jokes, feelings about life',
     fits: q => !RECALL.test(q) && !/\b(can|may|should) i (eat|drink|have|take)\b/i.test(q),
-    run: () => ({ kind: 'unknown', text: 'That one is outside what I know. I am good with your health, your papers, your tablets and your family.' }),
+    // Sorted wrongly: what touches her health is looked up in her papers after all.
+    run: c => critical(c.question, c.w) ? TOOLS.search_papers.run(c, '') : own(c, 'life', { kind: 'unknown', text: 'That one is outside what I know. I am good with your health, your papers, your tablets and your family.' }),
   },
 }
 
@@ -240,6 +248,7 @@ export function quickTool(w: World, q: string): Call | null {
   const has = (tool: string, item?: string): Call | null => { const t = available(w, q).find(t => t.name === tool); return t && (!item || t.items?.includes(item)) ? { tool, item } : null }
   if (!/\?\s*$/.test(q) && !/^(what|when|which|who|why|how|is|am|do|does|did|can|will|show)\b/i.test(q.trim())) {
     if (new RegExp(`^${PET.source} (has|had|is|was|needs|does)\\b`, 'i').test(q.trim())) return has('not_health') // "my cat has a cough" is not hers
+    if (/^my (?:[a-z]+ )?[a-z]+ (?:was born|got married|is getting married|is (?:coming|visiting)|came|called|visited|passed (?:his|her|the) exams?|won)\b/i.test(q.trim()) && !/\b(hospital|doctor|died|sick|ill)\b/i.test(q)) return has('not_health') // good news, and no history of an illness
     // "I drink ginger tea every night", said for the first time. If she wrote about it before, it may be a change, and the AI looks.
     const known = w.entries.some(e => (e.data.what ?? '').toLowerCase().split(/\W+/).some(x => x.length > 3 && q.toLowerCase().includes(x)))
     return !known && /^(i (drink|eat|smoke|walk|started (taking|drinking|eating|using))\b|i am allergic to\b|my (mother|father|brother|sister|grandmother|grandfather|aunt|uncle|son|daughter) (has|had)\b)/i.test(q.trim()) && !/\b(no longer|any ?more|now|instead|actually)\b/i.test(q) ? has('save_to_history') : null
@@ -297,4 +306,4 @@ export async function pickTool(w: World, ai: Ai, question: string, previous: str
   return call
 }
 
-export const runTool = (call: Call, c: Context & { before?: Message[] }) => call.tool === 'not_said' ? notSaid(c) : call.tool === 'fact' ? say(show(fact(c.w, call.item!)!)) : TOOLS[call.tool].run(c, call.item ?? '')
+export const runTool = (call: Call, c: Context & { before?: Message[] }) => call.tool === 'not_said' ? notInPapers(c) : call.tool === 'fact' ? say(show(fact(c.w, call.item!)!)) : TOOLS[call.tool].run(c, call.item ?? '')

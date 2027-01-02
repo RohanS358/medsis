@@ -1,0 +1,35 @@
+# The two commands that install Medsis (site/install.sh, site/install.ps1), run as a person would, with the newest published release.
+name: install
+on:
+  pull_request:
+    paths: [site/install.*, .github/workflows/install.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: shellcheck site/install.sh
+      - run: bash < site/install.sh && command -v medsis && test -x /opt/Medsis/medsis
+      - name: Where there is no apt, the AppImage
+        run: |
+          docker run --rm -v "$PWD/site:/site:ro" fedora:43 bash -c 'bash < /site/install.sh && test -x ~/.local/bin/Medsis.AppImage && cat ~/.local/share/applications/medsis.desktop'
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      # The one that is a part of Windows, and then the newer one, over it.
+      - shell: powershell
+        run: Get-Content -Raw site/install.ps1 | Invoke-Expression
+      - shell: pwsh
+        run: Get-Content -Raw site/install.ps1 | Invoke-Expression
+      - shell: pwsh
+        run: |
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs", $env:ProgramFiles -Filter Medsis.exe -Recurse -Depth 2 -ErrorAction SilentlyContinue
+          if (-not $exe) { throw 'Medsis.exe is not there' }; $exe.FullName

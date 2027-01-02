@@ -257,6 +257,18 @@ class Medsis(private val app: Context, val store: Store, private val clock: () -
         if (store.episodes().none { it.at.take(10) == today() && "mistake" !in it.answers }) store.saveAnswer("feel:${today()}", null, at())
     }
 
+    /** The answer to something asked aloud. Nothing is written down here. */
+    fun hear(said: String) = reply(said, known())
+    fun known() = Known(record, docs, now.spots, now.report, now.slots, now.goals, now.day, at(), now.name, now.day.answers["feel"] ?: "", now.contacts)
+    /** What she said is done at once. Returns how to take it back, or null when there was nothing to do. */
+    fun did(r: Reply): (() -> Unit)? { val p = r.what.split('|'); return when (r.act) {
+        Act.MOOD -> { val was = now.day.answers["feel"]; feel(r.what); { feel(was) } }
+        Act.TICK -> { val s = now.slots.filter { it.id in p && it.id !in now.day.taken }; for (x in s) tablet(x, true); { for (x in s) tablet(x, null) } }
+        Act.READING -> { val had = store.entries().map { it.id }.toSet(); if (entry(null, "reading", mapOf("kind" to p[0], "value" to p[1], "when" to today(), "note" to p[2])).isNotEmpty()) null else ({ store.entries().filter { it.id !in had && it.category == "reading" }.forEach { deleteEntry(it.id) } }) }
+        Act.LOOK -> { val l = now.local; val sizes = listOf(.9f, 1f, 1.2f, 1.4f); val i = sizes.indexOfLast { it <= l.size + .01f }.coerceAtLeast(0); look { when (r.what) { "up" -> it.copy(size = sizes[(i + 1).coerceAtMost(3)]); "down" -> it.copy(size = sizes[(i - 1).coerceAtLeast(0)]); else -> it.copy(theme = r.what) } }; { look { it.copy(size = l.size, theme = l.theme) } } }
+        else -> null
+    } }
+
     // ---------- the other sections ----------
     fun strip(typed: String) { val t = typed.trim().take(120); if (t.isNotEmpty()) then { store.addStrip(t) } }
     fun removeStrip(typed: String) = then { store.removeStrip(typed) }

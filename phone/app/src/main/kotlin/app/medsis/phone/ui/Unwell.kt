@@ -21,8 +21,8 @@ import app.medsis.rules.*
 
 /** The same feelings as on the laptop. The two that can't wait stay on top, in red. */
 private val FEELINGS = listOf(Triple("chest", "Chest pain", "I have chest pain"), Triple("breath", "Hard to breathe", "I have trouble breathing"), Triple("dizzy", "Dizzy", "I feel dizzy"), Triple("tired", "Very tired", "I feel very tired"), Triple("fever", "Fever", "I have a fever"), Triple("stomach", "Upset stomach", "I have an upset stomach"), Triple("feet", "Swollen feet", "My feet are swollen"))
-@Composable fun UnwellSheet(tell: (String) -> Unit) {
-    var pain by rememberSaveable { mutableStateOf(false) }
+@Composable fun UnwellSheet(tell: (String) -> Unit, /** She said already that something hurts. */ where: Boolean = false) {
+    var pain by rememberSaveable { mutableStateOf(where) }
     Pages(pain, { it }) { p -> if (p) Sheet("Where does it hurt?") { PainMap(tell); Quiet("‹ Back") { pain = false } }
     else Sheet("What is wrong?") {
         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), Arrangement.spacedBy(8.dp)) { for ((id, label, say) in FEELINGS.take(2)) Picture(label, Modifier.weight(1f), ink = colours.red, go = { tell(say) }) { Feeling(id, 84.dp) } }

@@ -13,6 +13,8 @@ const Switch = ({ on, set, label, icon }: { on: boolean; set(v: boolean): void; 
 export function Reminders() {
   const { data, refresh, say } = useShell(), r = data.reminders, s = r.settings
   const [text, setText] = useState(''), [date, setDate] = useState(data.today), [time, setTime] = useState('10:00'), [daily, setDaily] = useState(false)
+  // The rows stay where they are while she changes a time: one that moves would close the clock between the hour and the minutes.
+  const [order] = useState(() => r.slots.map(x => x.id))
   const run = async (f: () => Promise<unknown>) => { try { await f(); await refresh(); return true } catch (e) { say((e as Error).message); return false } }
   return (
     <PageFrame plain title="Reminders">
@@ -24,7 +26,7 @@ export function Reminders() {
         <Switch icon="medsis" on={r.startsWithLaptop} set={v => run(() => api.startWithLaptop(v))} label="Wake up with the laptop" />
       </section>
       <section><h2>When do you take them?</h2>
-        <div className="times">{r.slots.map(x => <div key={x.id} className="time-row"><Icon name={sign(x)} size={30} /><span>{x.name}<small>{x.medicines.join(', ')}</small></span><TimePick label={x.name} value={x.time} set={t => run(() => api.setReminders({ ...s, times: { ...s.times, [x.id]: t } }))} /></div>)}</div>
+        <div className="times">{[...r.slots].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)).map(x => <div key={x.id} className="time-row"><Icon name={sign(x)} size={30} /><span>{x.name}<small>{x.medicines.join(', ')}</small></span><TimePick label={x.name} value={x.time} set={t => run(() => api.setReminders({ ...s, times: { ...s.times, [x.id]: t } }))} /></div>)}</div>
         {r.unclear.length > 0 && <p className="note">Your papers don't say when to take: {r.unclear.join('; ')}. Ask the clinic, then add it below.</p>}
       </section>
       <section><h2>Remind me to...</h2>

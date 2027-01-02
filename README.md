@@ -1,10 +1,10 @@
 # Medsis
 
-**A companion that helps people understand their medical papers, with the internet off. A small AI on the laptop picks a tool, tested rules do the rest, and every line shows the paper it came from.**
+**A companion that helps people understand their medical papers, with the internet off. A small AI on the laptop sorts what she says. It may chat freely, but anything about her health record comes from tested rules, and every such line shows the paper it came from.**
 
 [![check](https://github.com/RohanS358/medsis/actions/workflows/check.yml/badge.svg)](https://github.com/RohanS358/medsis/actions/workflows/check.yml)
 [![release](https://github.com/RohanS358/medsis/actions/workflows/release.yml/badge.svg)](https://github.com/RohanS358/medsis/actions/workflows/release.yml)
-![tests](https://img.shields.io/badge/tests-152%20laptop%20·%20133%20phone%20·%202%20core-brightgreen)
+![tests](https://img.shields.io/badge/tests-169%20laptop%20·%20170%20phone%20·%202%20core-brightgreen)
 ![questions](https://img.shields.io/badge/health%20questions-66%2F66-brightgreen)
 ![internet](https://img.shields.io/badge/internet-not%20needed-195a5f)
 ![licence](https://img.shields.io/badge/code-MIT-lightgrey)
@@ -29,11 +29,22 @@ So the first question Medsis answers is not "what does this say?" but **"which p
 
 ## The idea
 
-The obvious design is to give the papers to a language model and let it answer. I tried that. A model small enough for an ordinary laptop said she could eat before a fasting test, and that her cholesterol had "gone up" when it fell. Those sentences sound just as calm as the right ones.
+The obvious design is to give the papers to a language model and let it answer. When I tried that, a model small enough for an ordinary laptop (Qwen3.5) said she could eat before a fasting test, and that her cholesterol had "gone up" when it fell. Those sentences sound just as calm as the right ones.
 
 Medsis is built on the opposite rule:
 
-> **The model picks a tool. Rules do the rest. Nothing the model writes is shown as an answer.**
+> **The model sorts the message. The kind decides who answers. Of her medicines, results and safety, nothing the model writes is ever shown.**
+
+| What she says | Who answers |
+|---|---|
+| A greeting, a joke, what to cook, a long day at the shop | The AI, in its own words |
+| How health works in general, such as sleep or stress | The leaflets among her papers. If they say nothing, the AI, and it says "That is general, not from your papers" |
+| How her illnesses work, such as what insulin does | The leaflets, or an honest "your papers don't say" |
+| Her medicines, doses, results, visits, allergies | Rules, copied from the papers |
+| "Should I stop it?" | Her doctor. Medsis says so, and shows what the papers say |
+| Danger | Rules, before the AI is asked anything |
+
+The AI can sort wrongly too. So a question that names a medicine or her body is never given to it to answer, whatever it picked, and what it writes is read by rules before she sees it. A dose, a medicine, "your sugar is fine" or "I have called your daughter" is thrown away ([`free.ts`](src/main/free.ts)). While I tested this, the model said that the pancreas "helps make sugar for your blood". That is why her illnesses are left to the leaflets.
 
 Everything else follows from that:
 
@@ -53,14 +64,32 @@ A few things are general knowledge and not from her papers: what a medicine is u
 
 ## Download
 
-Everything is on the [releases page](https://github.com/RohanS358/medsis/releases/latest). **One file for each system, about 650 MB. No Ollama and no account.** A laptop with 8 GB of memory and no graphics card is enough, with about 6 GB of free space.
+Everything is on the [releases page](https://github.com/RohanS358/medsis/releases/latest). **One file for each system, with everything in it but the laptop's AI, which Medsis fetches by itself. No Ollama, no account, nothing else to install.** A laptop with 8 GB of memory and no graphics card is enough, with about 6 GB of free space.
 
 | For | Download | Then |
 |---|---|---|
-| **Windows** 10 or newer | `Medsis-…-win-x64.exe` | Open it |
-| **Linux** | `….AppImage` or `….deb` | Make the AppImage executable and open it, or install the `.deb` |
-| **macOS** | `….dmg`, `arm64` for Apple chips or `x64` for Intel | Open it and drag Medsis to Applications |
+| **Windows** 10 or newer | `Medsis-…-win-x64.exe`, 650 MB | Open it |
+| **Linux** | `….AppImage` or `….deb`, 690 MB | Make the AppImage executable and open it, or install the `.deb` |
+| **macOS** | `….dmg`, 820 MB, `arm64` for Apple chips or `x64` for Intel | Open it and drag Medsis to Applications |
 | **Android** 9 or newer | `Medsis-…-android.apk` | Open it on the phone, and allow installing from this source |
+
+### Or with one command
+
+Linux, in a terminal:
+
+```bash
+curl -fsSL https://rohans358.github.io/medsis/install.sh | bash
+```
+
+Windows, in PowerShell:
+
+```powershell
+irm https://rohans358.github.io/medsis/install.ps1 | iex
+```
+
+Each finds the newest release, downloads it from this repository, compares it with its published checksum and installs it. On Debian, Ubuntu and the like that is the `.deb`, which asks for your password. On other Linux systems it is the AppImage, in `~/.local/bin`, with an entry among your apps. You can read them first: [`install.sh`](site/install.sh), [`install.ps1`](site/install.ps1). To remove Medsis again, use the Windows settings, `sudo apt remove medsis`, or delete `~/.local/bin/Medsis.AppImage` and `~/.local/share/applications/medsis.desktop`.
+
+### What happens then
 
 **The first time it opens, the laptop app downloads its AI by itself:** 2.7 GB, once. Everything that needs no AI works in the meantime. After a lost connection, or if Medsis is closed, it goes on where it stopped, and it checks that the file is exactly the one tested here. After that, no internet is needed.
 
@@ -98,6 +127,15 @@ All desktop films below are recorded from the real app by [`docs/record.ts`](doc
 
 <img src="docs/gifs/tour.gif" alt="Medicines, the health summary, numbers, papers, calendar and family" width="800">
 
+### New in 1.3
+
+- **Emergencies called by their name** bring help at once. "I am having a heart attack" was not known before, only how one feels.
+- **The phone listens and answers aloud.** The round button in the middle of the bar writes down what she says, answers from her papers by rule, and reads it out in Medsis's own voice. Nothing said leaves the phone.
+- **The AI may chat** about everyday things. Her medicines, results and safety still come only from the papers.
+- **The phone can have an AI for talking too,** 0.8 GB, fetched once if she agrees, on phones with 6 GB of memory or more.
+- **Family and adding a paper** are at the top of the phone, beside her picture.
+- **One command** installs Medsis on Linux and Windows.
+
 ### New in 1.2
 
 - **One file to install,** and it keeps itself up to date.
@@ -112,13 +150,15 @@ The whole list is in [CHANGELOG.md](CHANGELOG.md).
 
 <table>
 <tr>
-<td width="25%"><img src="docs/gifs/phone-day.gif" alt="Organs on the body turn green as the day's goals are done"></td>
-<td width="25%"><img src="docs/gifs/phone-pages.gif" alt="Medicines, health, calendar, family and widgets"></td>
-<td width="25%"><img src="docs/gifs/phone-help.gif" alt="Not feeling well, where it hurts, who to call, and what the family sees"></td>
-<td width="25%"><img src="docs/gifs/phone-nepali.gif" alt="The phone app in Nepali"></td>
+<td width="20%"><img src="docs/gifs/phone-day.gif" alt="Organs on the body turn green as the day's goals are done"></td>
+<td width="20%"><img src="docs/gifs/phone-voice.gif" alt="Asked aloud what her condition is, the phone answers from her papers. Told that she took her tablets, it ticks them, with Undo"></td>
+<td width="20%"><img src="docs/gifs/phone-pages.gif" alt="Medicines, health, calendar, family and widgets"></td>
+<td width="20%"><img src="docs/gifs/phone-help.gif" alt="Not feeling well, where it hurts, who to call, and what the family sees"></td>
+<td width="20%"><img src="docs/gifs/phone-nepali.gif" alt="The phone app in Nepali"></td>
 </tr>
 <tr>
 <td><sub><b>The day.</b> Each organ turns green as its goals are done.</sub></td>
+<td><sub><b>Asked aloud.</b> It answers from her papers, and ticks what she says she took.</sub></td>
 <td><sub><b>The pages,</b> and home-screen widgets.</sub></td>
 <td><sub><b>Unwell.</b> Where it hurts, who to call, what family sees.</sub></td>
 <td><sub><b>In Nepali.</b></sub></td>
@@ -199,13 +239,13 @@ Settings has three views: **Simple** (one thing at a time, the default), **Compa
 
 Warnings have three levels, each with its own colour and word: red for urgent, amber for take care, blue for good to know.
 
-Voice is optional and offline. Medsis can read answers aloud, and explains cards in its own words instead of reading out the screen. Spoken questions appear as she says them, and it stops when she goes quiet. Voice and microphone know only English for now.
+Voice is optional and offline. Medsis can read answers aloud, and explains cards in its own words instead of reading out the screen. Spoken questions appear as she says them, and it stops when she goes quiet. The phone does the same, with the same voice; its speech recognition is the phone's own and works only on the phone (Android 12 or newer, otherwise she types). On the laptop, voice and microphone know only English for now.
 
 ## How it works
 
 ### The whole system
 
-<img src="docs/architecture.svg" alt="Architecture: on the laptop, the window asks the backend, rules read one record made from her papers, and the AI only picks a tool. The phone runs the same rules, and its only AI copies photos of papers. Family get a sealed, read-only summary over the home Wi-Fi. The online half is switched off" width="100%">
+<img src="docs/architecture.svg" alt="Architecture: on the laptop, the window asks the backend, rules read one record made from her papers, and the AI picks a tool or makes small talk. The phone runs the same rules, and has small AIs of its own to read photos and to talk. Family get a sealed, read-only summary over the home Wi-Fi. The online half is switched off" width="100%">
 
 *Teal is ordinary tested code, coral is the AI, dark is encrypted, green is* [<img src="docs/online.svg" alt="Online*" height="17" align="absmiddle">](#online-built-for-later) *(press it to see what that is).*  
 *The drawing is a file of its own: [open it large](docs/architecture.svg).*
@@ -239,7 +279,7 @@ flowchart TD
   D -->|no| P{{"2 · Something the rules know for certain?"}}:::rule
   P -->|"I took my tablets, 172/98"| DO["Done at once,<br/>with Undo"]:::out
   P -->|"a dose, a result, a visit"| T["4 · The tool runs"]:::rule
-  P -->|no| MODEL["3 · The AI picks one of 17 tools,<br/>only from those that fit"]:::ai
+  P -->|no| MODEL["3 · The AI sorts it: one of 17 tools<br/>that fit, or small talk"]:::ai
   MODEL --> T
   MODEL -.->|"it sounds like a danger"| Q["Asks about that danger, one of ten.<br/>Nothing is urgent until she says yes"]:::red
   T --> OUT["Lines with their sources,<br/>or a change that waits for Yes"]:::out
@@ -277,7 +317,7 @@ sequenceDiagram
 
 ### Laptop and phone never disagree
 
-The phone's only AI copies photos of papers. Its rules are written again in Kotlin. Two versions of the same rules are a risk: they could name different doses. So the laptop writes down its results for all fourteen papers and more than 500 sentences ([`phone/golden.ts`](phone/golden.ts)), and the phone's tests must produce exactly the same. Change a rule on one side and the other side's tests fail until it matches.
+The phone has small AIs of its own: one copies photos of papers, and one, if she wants it, makes small talk. Neither decides anything about her health. Its rules are written again in Kotlin. Two versions of the same rules are a risk: they could name different doses. So the laptop writes down its results for all fourteen papers and more than 500 sentences ([`phone/golden.ts`](phone/golden.ts)), and the phone's tests must produce exactly the same. Change a rule on one side and the other side's tests fail until it matches.
 
 On the phone the day is a loop: goals come from what her doctors wrote, each organ turns green as its goals are done, and a cared-for day adds to a streak. The rules are strict where a game could do harm:
 
@@ -363,8 +403,8 @@ How it would be set up is in [server/README.md](server/README.md).
 
 | What | How many | Command |
 |---|---:|---|
-| **Laptop** (1 skipped): rules, storage, danger signs, every citation, other clinics' papers, attacks on the stored files and on sharing | 152 | `npm test` |
-| **Phone** (2 skipped): the rules against the laptop's results, storage, alerts, widgets, and every screen drawn | 133 | `./gradlew :rules:test :app:testDebugUnitTest` in `phone/` |
+| **Laptop** (1 skipped): rules, storage, danger signs, every citation, other clinics' papers, attacks on the stored files and on sharing | 169 | `npm test` |
+| **Phone** (2 skipped): the rules against the laptop's results, storage, alerts, widgets, and every screen drawn | 170 | `./gradlew :rules:test :app:testDebugUnitTest` in `phone/` |
 | **Core**: search and misspelt medicine names | 2 | `cargo test --manifest-path core/Cargo.toml` |
 
 One laptop test is skipped without the packed AI, and two phone tests without a laptop or server beside them. None of them need the AI.
@@ -442,7 +482,7 @@ At choosing tools the two are about the same. The photos were made from the PDFs
 
 ```mermaid
 flowchart LR
-  PR["Pull request"]:::plain --> C["Checks:<br/>types and 152 laptop tests<br/>133 phone tests, Rust core<br/>known advisories<br/>the real app, 8 runs"]:::rule --> MAIN["main"]:::out --> TAG["tag v1.2.3"]:::plain
+  PR["Pull request"]:::plain --> C["Checks:<br/>types and 169 laptop tests<br/>170 phone tests, Rust core<br/>known advisories<br/>the real app, 8 runs"]:::rule --> MAIN["main"]:::out --> TAG["tag v1.2.3"]:::plain
   TAG --> B["Built on<br/>Linux, Windows,<br/>macOS, Android"]:::rule --> TRY["Installed, opened,<br/>and its own AI<br/>asked a question"]:::ai --> PUB["Published"]:::out
   classDef rule fill:#dff3f1,stroke:#12b8b0,color:#102e30
   classDef ai fill:#fdeee9,stroke:#d97f6c,color:#102e30
@@ -454,7 +494,8 @@ flowchart LR
 - [`check.yml`](.github/workflows/check.yml) runs on every pull request and on `main`.
 - [`release.yml`](.github/workflows/release.yml) runs for a version tag. It publishes only if every app could be built, installed and opened, and answered a question. How to make one: [`docs/RELEASING.md`](docs/RELEASING.md).
 - [`codeql.yml`](.github/workflows/codeql.yml) looks for security mistakes, once the repository is public.
-- [`gifs.yml`](.github/workflows/gifs.yml) records the films on this page again.
+- [`install.yml`](.github/workflows/install.yml) runs the two install commands on Linux and Windows when they change.
+- [`gifs.yml`](.github/workflows/gifs.yml) records the films on this page again. Those of the phone: [`docs/phone-films.sh`](docs/phone-films.sh) and [`docs/phone-alerts.ts`](docs/phone-alerts.ts). Those of the web page: `node docs/record.ts site`.
 - Dependabot proposes updates once a month. Actions are pinned to exact commits, and each job may do only what it needs.
 
 ## Build it from the code
@@ -502,7 +543,7 @@ Choose नेपाली on the first screen or in Settings, on the laptop and 
 - **What stays as printed:** medicine names, doses, and quotes from papers.
 - **Questions** in Nepali are matched by rules (`src/main/asked.ts`), danger signs first. What they don't know is said to be not understood.
 - **The font** is named in `resources/nepali/font.json`. Now it is Mukta. To try another, put its files in that folder and change the names. `larger` sets the size of Nepali letters. The ARAP 001 font we also tried is not in this repository, as we know no licence for it; git ignores it if it is in the folder. An old font that types Nepali on English keys must be converted first: see `tools/nepali-font.py`, which also sets size, thickness and letter spacing.
-- **Not yet:** the voice and the microphone know only English, so they are hidden in Nepali. No Nepali speaker has checked the wording.
+- **Not yet:** on the laptop, the voice and the microphone know only English, so they are hidden in Nepali. The phone uses its own Nepali voice, where it has one. No Nepali speaker has checked the wording.
 
 ## What is in this repository
 

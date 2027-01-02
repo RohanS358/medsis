@@ -7,6 +7,7 @@ import { Care, ToldLine } from './Care.tsx'
 import { Help } from './Help.tsx'
 import { MicButton, micWords, type MicState } from './Mic.tsx'
 import { hasVoice } from './nepali/language.ts'
+import { Bars } from './Bars.tsx'
 import { arrive, blend, grow } from './motion.ts'
 import { PhotoCheck } from './Photo.tsx'
 import { QuickBar, QuickPanel, type Panel } from './Quick.tsx'
@@ -43,6 +44,7 @@ export function Chat({ chatId, visit, first, onFirst, earlier, open, forget }: {
   const composer = (
     <form className="composer" onSubmit={e => { e.preventDefault(); if (mic === 'off') send(text) }}>
       <Grow value={text} onChange={setText} onEnter={() => { if (mic === 'off') send(text) }} readOnly={mic !== 'off'} placeholder={micWords(mic, 'Talk to me')} aria-label="Talk to me" />
+      {mic !== 'off' && <Bars />}
       {!waiting && hasVoice() && <MicButton text={text} setText={setText} mic={mic} setMic={setMic} />}
       {waiting ? <button type="button" className="send" aria-label="Stop" onClick={() => api.stop()}><Square size={16} fill="currentColor" /></button>
         : mic === 'off' && !!text.trim() && <button className="send" aria-label="Ask"><ArrowUp size={24} /></button>}
@@ -66,7 +68,7 @@ export function Chat({ chatId, visit, first, onFirst, earlier, open, forget }: {
     <div className="chat">
       <div className="scroll"><div className="thread" key={talk} aria-live="polite">
         {messages.map((m, i) => m.role === 'you' ? <div key={i} className="bubble">{m.text}</div> : <Answer key={i} m={m} last={i === messages.length - 1 && !waiting} send={send} reload={() => api.messages(chatId!).then(setMessages)} />)}
-        {waiting && <div className="waiting"><Mark size={30} /><span>{waiting}</span></div>}
+        {waiting && <div className="waiting"><Mark size={30} /><span>{waiting}</span><Bars thinks /></div>}
         <div ref={end} />
       </div></div>
       <div className="dock">{composer}<p className="fine">I look after you and explain your papers. I'm not a doctor.</p></div>
@@ -108,7 +110,7 @@ function Answer({ m, last, send, reload }: { m: Message; last: boolean; send(q: 
       {m.action && <ActionCard m={m} reload={reload} />}
       {m.page && <div><button className="btn" onClick={() => go(m.page!)}>{{ reminders: 'Open Reminders', settings: 'Open Settings', family: 'Open Family' }[m.page as string] ?? 'Open'}</button></div>}
       <div className="answer-row">
-        {hasVoice() && <button className="icon" aria-label={aloud ? 'Stop reading' : 'Read this aloud'} title={aloud ? 'Stop' : 'Read aloud'} onClick={read}>{aloud ? <VolumeX size={22} /> : <Volume2 size={22} />}</button>}
+        {hasVoice() && <button className="icon" aria-label={aloud ? 'Stop reading' : 'Read this aloud'} title={aloud ? 'Stop' : 'Read aloud'} onClick={read}>{aloud ? <VolumeX size={22} /> : <Volume2 size={22} />}</button>}{aloud && <Bars />}
         {m.ask && <button className="btn" disabled={!!listed} onClick={async () => { await api.addQuestion(m.ask!, 'You asked this in Medsis'); await refresh(); say('Added to your questions for the visit') }}><CalendarPlus size={15} />{listed ? 'On your list for the doctor' : 'Ask the doctor this'}</button>}
         {listed && <button className="link" onClick={() => go('questions')}>See the list</button>}
         {!!m.lines?.length && <button className="icon small" aria-label="Copy this answer" title="Copy" onClick={copy}><Copy size={18} /></button>}

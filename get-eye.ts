@@ -1,4 +1,5 @@
-/** Fetches the small AI with which the phone reads photos of papers, into resources/eye: where the print is, English letters, Nepali letters.
+/** Fetches what the phone app is built with: the small AI that reads photos of papers, into resources/eye (where the print is, English letters, Nepali letters),
+ *  and the engine for its voice, into phone/app/libs: the same version as the laptop's sherpa-onnx-node.
  *  Too big to keep with the code. Run once, while online, before building the phone app: npm run eye */
 import { join } from 'node:path'
 import { get } from './get.ts'
@@ -13,3 +14,4 @@ for (const [name, where, model, letters] of MODELS) {
   await get(`${FROM}${where}/inference.onnx`, join(to, name + '.onnx'), model)
   if (letters) await get(`${FROM}${where}/inference.yml`, join(to, name + '.yml'), letters)
 }
+await get('https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-static-link-onnxruntime-1.13.8.aar', join(import.meta.dirname, 'phone', 'app', 'libs', 'voice-engine.aar'), 'b22c3fc1b6a45666d28892bb2f7694beeb77a8362d7ebd77c1a5431ec9435471')

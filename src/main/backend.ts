@@ -11,7 +11,7 @@ import { answer, doctor, explainPaper, readOwnWords, type Reply, type World } fr
 import { suspect, toBeSure } from './tools.ts'
 import { inEnglish, isNepali } from './asked.ts'
 import type { Ai } from './ai.ts'
-import { DARK_WORDS, type Act, type Felt } from './companion.ts'
+import { danger, DARK_WORDS, type Act, type Felt } from './companion.ts'
 import { loadCore } from './core.ts'
 import { openDb } from './db.ts'
 import { dark } from './harm.ts'
@@ -374,8 +374,11 @@ export async function createBackend(o: Setup) {
   /** Nepali goes through as the English sentence the rules know. What she wrote stays as she wrote it. */
   async function heard(w: World, question: string, before: Message[], signal: AbortSignal): Promise<Reply> {
     if (!isNepali(question)) return answer(w, o.ai, question, before, signal)
+    // The rules for danger know Nepali words too, also in a sentence that is not in the list of phrases.
+    const now = danger(w, question)
+    if (now) return now
     const known = inEnglish(question, w.record.medicines.map(m => m.name))
-    if (known) { const r = await answer(w, o.ai, known, before, signal); return { ...r, feel: r.feel?.map(f => ({ ...f, said: question })), ...(r.ask === known ? { ask: question } : {}) } }
+    if (known) { const r = await answer(w, o.ai, known, before, signal, false); return { ...r, feel: r.feel?.map(f => ({ ...f, said: question })), ...(r.ask === known ? { ask: question } : {}) } }
     const like = (await suspect(o.ai, question, signal).catch(e => { if (signal.aborted) throw e; return null }))
     if (like) return { kind: 'rule', ...toBeSure(like) }
     return { kind: 'unknown', text: 'I couldn\'t understand that. Nothing was written down. Try shorter words, or tap one of these. If it is urgent, press Call for help.', quick: [{ label: 'Call for help', icon: 'urgent', ask: 'I need help' }, { label: 'Not feeling well?', icon: 'bad', ask: 'I don\'t feel well' }, { label: 'My meds', icon: 'pill', ask: 'what medicines do I take now?' }, { label: 'What is next today?', icon: 'calendar', ask: 'What is next today?' }] }

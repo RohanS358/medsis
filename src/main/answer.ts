@@ -3,7 +3,8 @@
  * A small model that worded answers itself told Maya she could eat before a fasting test, so now:
  *   1. Danger signs and the penicillin family are matched first, by rules. No AI, no waiting.
  *   2. What rules understand for certain (companion.ts) is done at once: greetings, tablets taken, symptoms, numbers, messages to family.
- *   3. For the rest, the model picks one tool from a fixed list (src/main/tools.ts), and nothing it types reaches her.
+ *   3. For the rest, the model sorts the message: it picks one tool from a fixed list (src/main/tools.ts).
+ *      Small talk, everyday things and general health it may answer itself (src/main/free.ts). Of anything in her record, nothing it types reaches her.
  *   4. The tool looks up settled lines with their sources, or offers to store or change something and waits for her yes.
  */
 import type { Advice, Doc, Entry, Message, Passage, Statement } from '../shared/types.ts'
@@ -11,6 +12,7 @@ import { humanise } from '../shared/dates.ts'
 import { chooseLines, type Ai, type AiMessage } from './ai.ts'
 import type { Core } from './core.ts'
 import type { Fact } from './facts.ts'
+import { freely } from './free.ts'
 import { danger, isQuestion, understand, type Me, type Plan } from './companion.ts'
 import { findMedicine, penicillinIn } from './history.ts'
 import { plainRange, ref, type Record } from './record.ts'
@@ -63,7 +65,7 @@ export function findCandidates(w: World, question: string, previous = ''): { lis
   return { list, coverage: hits[0]?.coverage ?? 0, sure, meaning: meaning && !!best && /\. What is /.test(best.topic) }
 }
 
-export async function answer(w: World, ai: Ai, question: string, before: Message[], signal: AbortSignal): Promise<Reply> {
+export async function answer(w: World, ai: Ai, question: string, before: Message[], signal: AbortSignal, /** False when she does not write English: the AI's words would be. */ free = true): Promise<Reply> {
 
   // 1. Danger signs, and the penicillin family.
   const now = danger(w, question)
@@ -75,37 +77,40 @@ export async function answer(w: World, ai: Ai, question: string, before: Message
     ask: `Is ${family.toLowerCase()} safe for me with my penicillin allergy?`,
   }
 
+  /** A greeting is known by rule, and the AI answers it in its own words. */
+  const spoken = async ({ free: hint, ...plan }: Plan): Promise<Reply> => { const text = hint && free ? await freely(w, ai, question, before, 'life', signal, hint, !!plan.quick) : null; return text ? { ...plan, kind: 'free', text } : plan }
+
   // 2. What rules are sure of, one thing at a time: "I took my tablets but my head hurts" is two. Whatever is left over still reaches the AI.
   const clean = question.replace(/^(hi+|hello|hey+|namaste)[ ,!.]+(?!there|medsis|again|friend|how are)(?=\w)/i, ''), parts = isQuestion(clean) || clean.includes('?') ? [clean] : pieces(clean)
   // What she took is judged from everything she said, and then nothing in it is ticked piece by piece.
   const odd = parts.length > 1 ? oddDose(w, clean) : null
   if (odd) return merge([odd, ...parts.map(p => oddDose(w, p) ? null : understand(w, p)).filter(p => p !== null && !p.acts?.some(a => a.do === 'tick')) as Plan[]])
   const plans = parts.map(p => understand(w, p)), whole = understand(w, clean)
-  if (parts.length < 2 || !plans.some(Boolean)) { if (whole) return whole }
+  if (parts.length < 2 || !plans.some(Boolean)) { if (whole) return spoken(whole) }
   else {
     const rest = parts.filter((_, i) => !plans[i]).join('. ')
-    return merge([...plans.filter(p => p !== null), ...(rest ? [await think(w, ai, rest, before, signal)] : [])])
+    return merge([...plans.filter(p => p !== null), ...(rest ? [await think(w, ai, rest, before, signal, free)] : [])])
   }
-  return think(w, ai, clean, before, signal)
+  return think(w, ai, clean, before, signal, free)
 }
 
 /** Several things said at once become one reply. Only one may ask her something. */
 function merge(all: Plan[]): Plan {
-  const first = all[0], one = <K extends keyof Plan>(k: K) => all.find(p => p[k] !== undefined)?.[k]
+  const { free: _, ...first } = all[0], one = <K extends keyof Plan>(k: K) => all.find(p => p[k] !== undefined)?.[k]
   return { ...first, kind: all.find(p => p.action)?.kind ?? first.kind, text: [...new Set(all.map(p => p.text).filter(Boolean))].join(' '), lines: all.flatMap(p => p.lines ?? []), feel: all.flatMap(p => p.feel ?? []), acts: all.flatMap(p => p.acts ?? []), action: one('action'), quick: one('quick'), call: one('call'), page: one('page'), ask: one('ask'), open: undefined }
 }
 
 /** 3. The model picks a tool; the tool's rules do the rest. */
-async function think(w: World, ai: Ai, question: string, before: Message[], signal: AbortSignal): Promise<Reply> {
+async function think(w: World, ai: Ai, question: string, before: Message[], signal: AbortSignal, free: boolean): Promise<Reply> {
   const dr = doctor(w.docs)
   const previous = before.filter(m => m.role === 'you').at(-1)?.text ?? '', decision = DECISION.test(question.trim())
   let reply: Reply
   try {
     const call = quickTool(w, question) ?? await pickTool(w, ai, question, previous, signal)
-    reply = await runTool(call, { w, ai, question, previous, signal })
+    reply = await runTool(call, { w, ai, question, previous, signal, before, free })
     if (!isQuestion(question) && !SOMEONE_ELSE.test(question) && !/^(please )?(remind|add|delete|remove|change|ask|tell)\b/i.test(question)) {
       const like = (await suspect(ai, question, signal).catch(e => { if (signal.aborted) throw e; return null }))
-      if (like) { const beside = reply.kind === 'unknown' || reply.kind === 'chosen'; return { ...reply, kind: beside ? 'rule' : reply.kind, lines: beside ? undefined : reply.lines, ask: undefined, ...toBeSure(like, beside ? '' : reply.text) } }
+      if (like) { const beside = reply.kind === 'unknown' || reply.kind === 'free' || reply.kind === 'chosen'; return { ...reply, kind: beside ? 'rule' : reply.kind, lines: beside ? undefined : reply.lines, ask: undefined, ...toBeSure(like, beside ? '' : reply.text) } }
     }
   } catch (e) {
     if (signal.aborted) throw e

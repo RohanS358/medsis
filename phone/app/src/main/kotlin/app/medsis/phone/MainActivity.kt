@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.health.connect.client.PermissionController
 import app.medsis.phone.ui.*
+import app.medsis.rules.Act
 import app.medsis.phone.ui.Settings as SettingsPage
 import app.medsis.rules.Organ
 import app.medsis.rules.Ref
@@ -76,7 +77,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         try { medsis = Home.get(this) } catch (e: Exception) { problem = e.message ?: "Your records could not be opened" }
-        Sounds.ready(this)
+        Sounds.ready(this); Chatting.look(this)
         if (savedInstanceState == null) opening()
         if (savedInstanceState == null) intent?.let(::from)
         locked = (medsis?.now?.local?.lock ?: 0) > 0
@@ -102,7 +103,10 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         medsis?.refresh(); listen()
         kotlin.concurrent.thread { NewVersion.look(applicationContext) }
     }
-    override fun onPause() { open = false; left = SystemClock.elapsedRealtime(); sensors.unregisterListener(this); super.onPause() }
+    override fun onPause() { open = false; left = SystemClock.elapsedRealtime(); sensors.unregisterListener(this); voice.stop(); Chatting.rest(); android.os.Handler(mainLooper).postDelayed({ if (!open) voice.rest() }, 90_000); super.onPause() }
+    override fun onDestroy() { voice.close(); super.onDestroy() }
+    /** Asking aloud. The microphone is only open between a press and the end of the sentence. */
+    private val voice by lazy { Voice(this) { medsis!!.hear(it) }.also { v -> v.better = { said, first, then -> medsis!!.let { Chatting.better(this, it.now.name, said, first, it.known(), then) } } } }
     private fun listen() { if (counter != null && counts()) sensors.registerListener(this, counter, SensorManager.SENSOR_DELAY_UI) }
     override fun onSensorChanged(e: SensorEvent) { medsis?.takeIf { !it.fresh }?.steps(e.values[0].toLong()) }
     override fun onAccuracyChanged(s: Sensor?, n: Int) {}
@@ -153,7 +157,9 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         LaunchedEffect(m) { var n = 0; while (true) { if (!busy) { m.refresh(); runCatching { Watch.read(this@MainActivity, m) }; if (n % 2 == 0) runCatching { Wifi.collect(this@MainActivity, m) }; if (n % 10 == 0) runCatching { Screen.read(this@MainActivity, m) }; if (n++ % 2 == 0) runCatching { Home.online?.sync() } }; delay(30_000) } }
 
         LaunchedEffect(wanted) { if (wanted.isNotEmpty()) { sheet = wanted; wanted = "" } }
-        val go: (String) -> Unit = { place = it }
+        val go: (String) -> Unit = { voice.stop(); place = it }
+        val mic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) voice.start() else voice.type(Voice.NO_MIC) }
+        val speak = { when (voice.state) { Talk.OFF, Talk.DONE, Talk.SPEAKS -> if (has(Manifest.permission.RECORD_AUDIO)) { Chatting.wake(this, m.now.name); voice.start() } else mic.launch(Manifest.permission.RECORD_AUDIO); Talk.HEARS -> voice.finish(); else -> voice.stop() } }
         val shell = Shell(m, m.now, ::say, { refs = it; sheet = "source" }, go, { sheet = it }, upload, ::dial, { print(m) }, Home.online, run, null, { face.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) })
         // Talking to family at home has to be allowed once, from Android 17 on. It is asked when there is someone to talk to.
         var wifi by rememberSaveable { mutableStateOf(false) }
@@ -165,8 +171,10 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         val tell: (String) -> Unit = { s -> if (s.isEmpty()) { m.feel("bad"); sheet = ""; say("Rest today. Your streak is safe.") } else { val e = m.tell(s); sheet = if (e == null) "" else if (e.urgent) "help:${e.id}" else "trouble:${e.id}" } }
         val act = Actions(m::tablet, m::habit, { sheet = "organ:${it.name}" }, { sheet = "list" }, { sheet = "unwell" }, upload, { sheet = "help:${m.help()}" }, { m.feel(null) },
             samples = { if (!busy) scope.launch { busy = true; try { withContext(Dispatchers.IO) { m.samples() } } finally { busy = false } } }, busy = busy)
+        // What she said aloud counts as if she had pressed it.
+        SideEffect { voice.then = { q, r -> when (r.act) { Act.TELL -> tell(q); Act.HELP -> sheet = "help:${m.help()}"; Act.LISTEN -> sheet = "talk"; Act.WHERE -> sheet = "pain"; else -> {} }; m.did(r) } }
         CompositionLocalProvider(LocalShell provides shell) {
-            Frame(place, go, { AllowPanel(may, one) }) { Today(m.now, act) }
+            Frame(place, go, { AllowPanel(may, one) }, voice, speak) { Today(m.now, act) }
             val slide = rememberModalBottomSheetState(skipPartiallyExpanded = true)
             var kept by remember { mutableStateOf("") } // still drawn while it slides away
             var about by remember { mutableStateOf<app.medsis.rules.Episode?>(null) }
@@ -176,7 +184,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                 when {
                     sheet_.startsWith("organ:") -> OrganSheet(Organ.valueOf(sheet_.drop(6)), m.now, act)
                     sheet_ == "list" -> ListSheet(m.now, act)
-                    sheet_ == "unwell" -> UnwellSheet(tell)
+                    sheet_ == "unwell" || sheet_ == "pain" -> UnwellSheet(tell, sheet_ == "pain")
                     sheet_.startsWith("look:") -> LookSheet(sheet_.drop(5), { m.looks(sheet_.drop(5), it) }) { sheet = "" }
                     sheet_.startsWith("day:") -> DaySheet(sheet_.drop(4)) { sheet = "" }
                     sheet_.startsWith("theirs:") -> sheet_.split(':').let { (_, p, o) -> m.now.update(p)?.let { TheirSheet(it.second, Organ.valueOf(o)) } }
