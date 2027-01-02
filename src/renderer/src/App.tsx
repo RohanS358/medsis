@@ -96,7 +96,7 @@ function Home({ account, onOut, opening, onUrgent }: { account: Account; onOut()
     check()
     const again = setInterval(check, 15000), clock = setInterval(() => { if (!document.hidden) refresh().catch(() => {}) }, 60000) // cards follow the clock
     const fresh = () => { if (!document.hidden) refresh().catch(() => {}) }; addEventListener('focus', fresh) // a new day may have started
-    const off = onStream(s => { if (s.type === 'open') { refresh(); setPop(null); if (s.page === 'home') home(); else go(s.page) } if (s.type === 'changed') refresh(); if (s.type === 'look') setLook({ ...(s.theme ? { theme: s.theme } : {}), ...(s.size ? { size: SIZES[Math.max(0, Math.min(SIZES.length - 1, SIZES.indexOf(now.current.size) + (s.size === 'up' ? 1 : -1)))] } : {}) }); if (s.type === 'nudge') { refresh(); setTour(false); setPop(s) } if (s.type === 'chat') { setChatId(s.chatId); api.chats().then(setChats) } })
+    const off = onStream(s => { if (s.type === 'open') { refresh(); setPop(null); if (s.page === 'home') home(); else go(s.page) } if (s.type === 'changed') refresh(); if (s.type === 'look') setLook({ ...(s.theme ? { theme: s.theme } : {}), ...(s.size ? { size: SIZES[Math.max(0, Math.min(SIZES.length - 1, SIZES.indexOf(now.current.size) + (s.size === 'up' ? 1 : -1)))] } : {}) }); if (s.type === 'nudge') { refresh(); if (s.medicine) setTour(false); setPop(s) } if (s.type === 'chat') { setChatId(s.chatId); api.chats().then(setChats) } })
     return () => { clearInterval(again); clearInterval(clock); off(); removeEventListener('focus', fresh) }
   }, [refresh])
   useEffect(() => {

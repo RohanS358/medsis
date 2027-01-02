@@ -23,10 +23,14 @@ await w.reload(); await w.waitForSelector('.intro.is-open'); await shot('80-open
 await w.waitForSelector('.intro', { state: 'detached' }); step('opens by itself')
 await w.reload(); await w.waitForSelector('.intro.is-open'); const t = Date.now(); await w.mouse.click(300, 300); await w.waitForSelector('.intro', { state: 'detached' }); assert.ok(Date.now() - t < 900); step('a press ends the opening')
 
-await watch(); await enter(w, true, 'Maya', async n => { if (n !== '21-tour') return; for (let i = 0; i < 6; i++) { await shot(`81-tour-${i + 1}`, 700); if (i < 5) await w.click('.tour >> text=Next') } for (let i = 0; i < 5; i++) await w.click('.tour >> text=Back') })
+// The app's own small questions come at certain hours of the day. Here only the ones this test sends should come, at any hour.
+const quiet = () => w.evaluate(async () => { const r = ((await window.medsis.call('overview', [])).ok as any).reminders; await window.medsis.call('setReminders', [{ ...r.settings, checkins: false, visits: false, habits: false }]) })
+const stays = async () => { for (const page of ['home', 'visit']) { await nudge({ page }); await w.waitForTimeout(300); assert.equal(await w.locator('.tour').count(), 1, 'a small question does not close the tour') } await heard() }
+await watch(); await enter(w, true, 'Maya', async n => { if (n !== '21-tour') return; await quiet(); await stays(); for (let i = 0; i < 6; i++) { await shot(`81-tour-${i + 1}`, 700); if (i < 5) await w.click('.tour >> text=Next') } for (let i = 0; i < 5; i++) await w.click('.tour >> text=Back') })
 assert.equal(await w.evaluate(() => localStorage.getItem('tour')), null); assert.deepEqual(await heard(), []); await w.reload(); await w.waitForSelector('.hello'); await w.waitForSelector('.intro', { state: 'detached' }); await w.waitForTimeout(400); assert.equal(await w.locator('.tour').count(), 0); step('a new person is shown around, once')
 await watch(); await w.click('footer .me'); await shot('82-settings'); await w.click('text=Show me what you can do'); await w.waitForSelector('.tour'); await w.keyboard.press('Escape'); await w.waitForSelector('.tour', { state: 'detached' }); step('it can be seen again, and Escape ends it')
 assert.deepEqual(await w.evaluate(() => (globalThis as any).log), ['click_sound', 'click_sound']); step('a press clicks')
+await w.click('text=Show me what you can do'); await w.waitForSelector('.tour'); await nudge({ medicine: 'morning' }); await w.waitForSelector('.tour', { state: 'detached' }); await w.click('.pop [aria-label=Close]'); step('only a medicine that rings ends it')
 
 await heard(); await nudge({}); await w.waitForSelector('.pop'); assert.deepEqual(await heard(), ['popup_screen_notification']); await w.click('.pop [aria-label=Close]')
 await go(w, 'Today'); await nudge({}); await w.waitForTimeout(300); assert.deepEqual(await heard(), ['notification']); step('one sound for each reminder')
