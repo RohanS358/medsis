@@ -2,7 +2,7 @@ package app.medsis.rules
 
 /** Words for a symptom -> its short name, and the advice in the papers that mentions it. Made from SYMPTOMS in src/main/history.ts. */
 internal class Symptom(val name: String, said: String, advice: String?, /** Gets help at once even when the papers say nothing. */ val always: Boolean = false, val tapped: Boolean = false, /** Where one pattern is not enough. */ private val told: ((String) -> Boolean)? = null) { private val said = Regex(said, I); fun saidIn(q: String) = told?.invoke(q) ?: said.containsMatchIn(q); val advice = advice?.let { Regex(it, I) } }
-internal val SYMPTOMS = listOf(
+internal val SYMPTOMS = EMERGENCIES + listOf(
     Symptom("Chest pain", """छाती.{0,12}दुख|numbness in my chest|chh?ati.{0,12}dukh|\b(stone|weight|squeez\w*|crush\w*|heavy|pressing) .{0,20}\b(on|in|over|under|behind) my (chest|heart|ribs?|breastbone)|(chest|heart)\b.{0,25}(pain|tight|pressure|hurt|ach|heavy|squeez)|(pain|tight\w*|pressure|ache|aching|squeezing) .{0,15}(chest|heart)\b(?! medicine)""", """chest pain""", always = true),
     Symptom("Trouble breathing", """सास.{0,12}(गाह्रो|फेर्न)|sas.{0,8}ferna|suffocat|(\bno|not get|can'?t get|cannot get)( any| enough)? air\b|\bair (does not|doesn'?t|won'?t|will not) (come|go) in|(trouble|difficult\w*|hard|struggl\w*|can'?t|cannot|can not|unable|not able)( \w+){0,3} breath|breathless|short(ness)? of breath|out of breath|gasping""", """Come back.*trouble breathing""", always = true),
     Symptom("Confusion", """confus(ed|ion)(?! about)""", """Come back.*confusion"""),

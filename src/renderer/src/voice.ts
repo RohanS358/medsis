@@ -28,18 +28,24 @@ async function hear(heard: (text: string) => void, gone: AbortSignal): Promise<s
 }
 export const stopListening = () => void api.listen(false).catch(() => {})
 
+/** How loud it is right now, 0 to 1: her voice while it listens, or Medsis's own. For the bars, and for nothing else. */
+let heardNow = 0, meter: AnalyserNode | null = null
+const strength = (part: Float32Array) => { let sum = 0; for (const x of part) sum += x * x; return Math.min(1, Math.sqrt(sum / (part.length || 1)) * 6) }
+export function loudness() { if (!meter) return heardNow; const part = new Float32Array(meter.fftSize); meter.getFloatTimeDomainData(part); return strength(part) }
+
 /** A tenth of a second at a time. */
 async function pour(sound: ReadableStream<AudioData>) {
   const reader = sound.getReader()
   let some: Float32Array[] = [], n = 0
   for (let r = await reader.read(); !r.done; r = await reader.read()) {
     const a = r.value, part = new Float32Array(a.numberOfFrames), rate = a.sampleRate
-    a.copyTo(part, { planeIndex: 0, format: 'f32-planar' }); a.close(); some.push(part); n += part.length
+    a.copyTo(part, { planeIndex: 0, format: 'f32-planar' }); a.close(); some.push(part); n += part.length; heardNow = Math.max(strength(part), heardNow * .8)
     if (n < rate / 10) continue
     const piece = new Float32Array(n); let at = 0
     for (const p of some) { piece.set(p, at); at += p.length }
     window.medsis.sound(piece, rate); some = []; n = 0
   }
+  heardNow = 0
 }
 
 let player: AudioContext | null = null, onDone: (() => void) | null = null, at = 0
@@ -47,18 +53,19 @@ let player: AudioContext | null = null, onDone: (() => void) | null = null, at =
 export function speak(lines: string[], done: (failed: boolean) => void) {
   onDone?.() // these lines replace the ones being said; a separate stop would come back late and end the new ones
   const ctx = player = new AudioContext()
+  const loud = meter = new AnalyserNode(ctx, { fftSize: 1024 }); loud.connect(ctx.destination)
   quietFor(ctx, true)
   at = 0
   const off = onStream(s => {
     if (s.type !== 'speech' || player !== ctx) return
     if (s.samples && s.rate) {
       const sound = ctx.createBuffer(1, s.samples.length, s.rate), node = ctx.createBufferSource()
-      sound.copyToChannel(new Float32Array(s.samples), 0); node.buffer = sound; node.connect(ctx.destination)
+      sound.copyToChannel(new Float32Array(s.samples), 0); node.buffer = sound; node.connect(loud)
       at = Math.max(at, ctx.currentTime + 0.05); node.start(at); at += sound.duration + 0.35 // a breath between sentences
     }
     if (s.done) setTimeout(() => { if (player === ctx) { finish(); done(!!s.failed) } }, Math.max(0, at - ctx.currentTime) * 1000)
   })
-  const finish = () => { off(); void ctx.close(); quietFor(ctx, false); if (player === ctx) { player = null; onDone = null } }
+  const finish = () => { off(); void ctx.close(); quietFor(ctx, false); if (meter === loud) meter = null; if (player === ctx) { player = null; onDone = null } }
   onDone = finish
   api.speak(lines).catch(() => { finish(); done(true) })
 }

@@ -37,9 +37,9 @@ export function createAi(model = process.env.MEDSIS_MODEL || 'qwen3.5:2b', patie
    * Ollama's chat endpoint silently ignores schemas for qwen3.5 when thinking is off, so for Qwen the prompt is
    * written out in the model's own format (ChatML), where the schema is enforced.
    */
-  async function json<T>(messages: AiMessage[], schema: object, signal: AbortSignal): Promise<T> {
+  async function json<T>(messages: AiMessage[], schema: object, signal: AbortSignal, /** 0: always the same. More: livelier words, for talking. */ temperature = 0): Promise<T> {
     used(1)
-    const base = { model, stream: false, format: schema, keep_alive: '10m', options } // memory is freed after ten quiet minutes
+    const base = { model, stream: false, format: schema, keep_alive: '10m', options: { ...options, temperature } } // memory is freed after ten quiet minutes
     const raw = /qwen/i.test(model)
     const prompt = () => messages.map(m => `<|im_start|>${m.role}\n${m.content.replaceAll('<|', '< |')}<|im_end|>\n`).join('') + '<|im_start|>assistant\n<think>\n\n</think>\n\n'
     const res = await call((raw ? '/api/generate' : '/api/chat'), { method: 'POST', signal: AbortSignal.any([signal, AbortSignal.timeout(patience)]), body: JSON.stringify(raw ? { ...base, prompt: prompt(), raw: true } : { ...base, messages, think: false }) })

@@ -15,7 +15,7 @@ const step = (t: string) => console.log('ok  ' + t), nav = (t: Parameters<typeof
 const ask = async (q: string) => { const n = await w.locator('.answer').count(); await w.fill('.composer textarea', q); await w.keyboard.press('Enter'); await w.waitForFunction(k => document.querySelectorAll('.answer').length > k, n, { timeout: 120000 }); return w.locator('.answer').last().innerText() }
 
 if (!only || only === 'chat') {
-  await ask('Which tablets should I take now?'); assert.match(await ask('tell me how to cut onions'), /outside what I know/); step('onions, after a question about tablets, are declined')
+  await ask('Which tablets should I take now?'); assert.doesNotMatch(await ask('tell me how to cut onions'), /metformin|losartan|atorvastatin|\d ?mg/i); step('onions, after a question about tablets, get no medicine')
   assert.match(await ask('I drink tulsi tea every evening'), /Tulsi tea/i); await shot('13-save-by-chat'); await w.click('text=Yes, save it'); await w.waitForSelector('.offer-card >> text=Saved')
   await ask('I no longer drink tulsi tea'); await w.click('text=Yes, change it'); await w.waitForFunction(() => document.querySelectorAll('.offer-card .btn.primary').length === 0); await shot('14-change-by-chat')
   await nav('About me'); await w.click('.kinds >> text=Other remedies'); await w.waitForSelector('text=Not taking it now'); step('stores and changes by chat, after a yes')
@@ -33,7 +33,9 @@ if (!only || only === 'voice') {
   const box = () => w.inputValue('.composer textarea'), ears = () => app.evaluate(({ app: x }) => x.getAppMetrics().filter(m => m.name === 'Medsis listening').map(m => Math.round(m.memory.workingSetSize / 1024)))
   await nav('Today'); const mic = w.locator('.mic'); await mic.waitFor(); await w.evaluate(() => { const g = window as unknown as { live: { text: string; at: number; done: boolean; failed: boolean }[] }; g.live = []; window.medsis.onStream(s => { if (s.type === 'heard') g.live.push({ text: s.text, at: performance.now(), done: s.done, failed: !!s.failed }) }) })
   const t = await w.evaluate(() => performance.now()); await mic.click()
-  await w.waitForFunction(() => document.querySelector<HTMLTextAreaElement>('.composer textarea')!.value.length > 3, null, { timeout: 20000 }); assert.equal(await mic.getAttribute('aria-pressed'), 'true', 'still listening while the first words are on screen'); assert.equal(await w.locator('.send').count(), 0); await shot('17-voice-live')
+  // The bars follow the real sound.
+  const loudest = w.evaluate(() => new Promise<number>(ok => { let most = 0; const t = performance.now(), look = () => { for (const b of document.querySelectorAll<HTMLElement>('.composer .bars i')) most = Math.max(most, Number(b.style.scale.split(' ')[1])); performance.now() - t < 4000 ? requestAnimationFrame(look) : ok(most) }; look() }))
+  await w.waitForFunction(() => document.querySelector<HTMLTextAreaElement>('.composer textarea')!.value.length > 3, null, { timeout: 20000 }); assert.equal(await mic.getAttribute('aria-pressed'), 'true', 'still listening while the first words are on screen'); assert.equal(await w.locator('.send').count(), 0); await shot('17-voice-live'); assert.ok(await loudest > .3, 'the bars move with her voice')
   await w.waitForSelector('.mic[aria-pressed=false]', { timeout: 20000 }) // nobody pressed stop
   const heard = await box(), live = await w.evaluate(() => (window as unknown as { live: { text: string; at: number; done: boolean }[] }).live), s = (x: number) => ((x - t) / 1000).toFixed(1)
   assert.match(heard, /next .*check/i); assert.equal(await w.locator('.answer').count(), 0, 'never sent by itself'); assert.ok(live.filter(x => x.text && !x.done).length > 0); await shot('17-voice')

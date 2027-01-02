@@ -87,8 +87,8 @@ export interface Done { icon: string; text: string; undo?: Undo; undone?: boolea
 export interface Action { do: 'add' | 'change' | 'remove' | 'question' | 'reminder' | 'note' | 'contact'; note?: { to: number; text: string }; contact?: { name: string; relation: string; phone: string }; reminder?: Omit<OwnReminder, 'id'>; state: 'waiting' | 'done' | 'no'; id?: number; category?: Category; entries: { category: Category; data: Record<string, string> }[]; before: string; after: string[] }
 export interface Message {
   id: number; role: 'you' | 'medsis'; text: string
-  /** chosen = the AI picked the lines; matched = AI unavailable, best search result; the rest are rules. */
-  kind?: 'chosen' | 'matched' | 'unknown' | 'urgent' | 'rule' | 'action'
+  /** chosen = the AI picked the lines; matched = AI unavailable, best search result; free = the AI's own words, about nothing in her record; the rest are rules. */
+  kind?: 'chosen' | 'free' | 'matched' | 'unknown' | 'urgent' | 'rule' | 'action'
   lines?: Statement[]; ask?: string
   /** Something the assistant offers to store or change. Nothing happens until she says yes. */
   action?: Action
