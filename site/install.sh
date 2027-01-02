@@ -4,7 +4,7 @@
 set -euo pipefail
 
 main() {
-  local releases=https://github.com/RohanS358/medsis/releases tag version file dir
+  local releases=https://github.com/RohanS358/medsis/releases tag version file
   [ "$(uname -s)" = Linux ] || { echo "This is for Linux. For Windows, macOS and Android: $releases/latest" >&2; exit 1; }
   [ "$(uname -m)" = x86_64 ] || { echo "Medsis needs a 64-bit Intel or AMD computer. This one is $(uname -m)." >&2; exit 1; }
   tag=$(curl -fsSLo /dev/null -w '%{url_effective}' "$releases/latest"); tag=${tag##*/}; version=${tag#v}
@@ -12,7 +12,7 @@ main() {
   if command -v apt-get > /dev/null; then file=Medsis-$version-linux-amd64.deb; else file=Medsis-$version-linux-x86_64.AppImage; fi
 
   # Not in /tmp, which is often kept in memory: the file is about 700 MB.
-  mkdir -p "$HOME/.cache"; dir=$(mktemp -d "$HOME/.cache/medsis-install.XXXXXX"); trap "rm -rf '$dir'" EXIT
+  mkdir -p "$HOME/.cache"; dir=$(mktemp -d "$HOME/.cache/medsis-install.XXXXXX"); trap 'rm -rf "$dir"' EXIT
   echo "Downloading Medsis $version, about 700 MB"
   curl -fL --retry 3 --progress-bar -o "$dir/$file" "$releases/download/$tag/$file"
   curl -fsSL "$releases/download/$tag/SHA256SUMS-linux.txt" | grep -F "  $file" > "$dir/sum"
