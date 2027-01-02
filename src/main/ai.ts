@@ -8,6 +8,9 @@ const HOST = 'http://127.0.0.1:11434'
 export interface AiMessage { role: 'system' | 'user' | 'assistant'; content: string }
 
 /** `patience`: on a very busy laptop the AI can stall. After this she gets the closest match from her papers instead. */
+/** The engine's own words go to the log: "500" alone does not say whether memory, the disk or the model was the trouble. The message stays short, because a photo that can't be read shows it. */
+const refusal = async (res: Response) => { console.error('ai engine:', res.status, (await res.text().catch(() => '')).slice(0, 300)); return new Error(`The local AI replied ${res.status}`) }
+
 export function createAi(model = process.env.MEDSIS_MODEL || 'qwen3.5:2b', patience = 90000, pause = 20000, engine: Engine | null = null) {
   const call = async (path: string, init?: RequestInit) => fetch((engine ? await engine.up() : HOST) + path, init)
   // Ollama can also route names ending in "cloud" to a remote server. Health data must never go there.
@@ -43,13 +46,13 @@ export function createAi(model = process.env.MEDSIS_MODEL || 'qwen3.5:2b', patie
     const raw = /qwen/i.test(model)
     const prompt = () => messages.map(m => `<|im_start|>${m.role}\n${m.content.replaceAll('<|', '< |')}<|im_end|>\n`).join('') + '<|im_start|>assistant\n<think>\n\n</think>\n\n'
     const res = await call((raw ? '/api/generate' : '/api/chat'), { method: 'POST', signal: AbortSignal.any([signal, AbortSignal.timeout(patience)]), body: JSON.stringify(raw ? { ...base, prompt: prompt(), raw: true } : { ...base, messages, think: false }) })
-    if (!res.ok) throw new Error(`The local AI replied ${res.status}`)
+    if (!res.ok) throw await refusal(res)
     const r = await res.json() as { response?: string; message?: { content: string } }
     return JSON.parse(r.response ?? r.message!.content)
   }
   async function media(name: string, prompt: string, bytes: Uint8Array, extra: object, keep: string, signal: AbortSignal): Promise<string> {
     const res = await call('/api/chat', { method: 'POST', signal, body: JSON.stringify({ model: name, stream: false, think: false, keep_alive: keep, options: { ...options, repeat_penalty: 1, ...extra }, messages: [{ role: 'user', content: prompt, images: [Buffer.from(bytes).toString('base64')] }] }) })
-    if (!res.ok) throw new Error(`The local AI replied ${res.status}`)
+    if (!res.ok) throw await refusal(res)
     return (await res.json() as { message: { content: string } }).message.content
   }
   /** Copy the print in a photo of a paper. */
@@ -59,7 +62,7 @@ export function createAi(model = process.env.MEDSIS_MODEL || 'qwen3.5:2b', patie
     if (!/qwen/i.test(model)) return media(model, prompt, jpeg, more, '10m', signal)
     // Left to choose, it sometimes answers with a whole web page. Starting the reply with "# " holds it to the plain layout.
     const res = await call('/api/generate', { method: 'POST', signal, body: JSON.stringify({ model, raw: true, stream: false, keep_alive: '10m', images: [Buffer.from(jpeg).toString('base64')], options: { ...options, repeat_penalty: 1, ...more }, prompt: `<|im_start|>user\n[img-0]${prompt}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n# ` }) })
-    if (!res.ok) throw new Error(`The local AI replied ${res.status}`)
+    if (!res.ok) throw await refusal(res)
     return '# ' + (await res.json() as { response: string }).response.trim()
   }
   /** Loading the model is the slowest part, so it begins when she opens the app, not when she asks. */
