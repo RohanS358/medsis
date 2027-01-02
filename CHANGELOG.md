@@ -2,8 +2,9 @@
 
 The newest first. Versions follow [semantic versioning](https://semver.org).
 
-## Not released yet
+## 1.3.0
 
+- **One command installs Medsis** on Linux (bash) and Windows (PowerShell). Both are in the README and on the web page.
 - **Emergencies called by their name bring help at once, on the laptop and the phone.** "I am having a heart attack" was not known to the rules for danger, which only knew how one feels. The same for a stroke, choking, a seizure, poison, a snake bite and others, in English and partly in Nepali.
 - The laptop's AI may talk. It sorts each message, and the kind decides who answers: small talk, everyday questions and general health in its own words, everything about her medicines, results and safety still only from the papers, by rules. What it writes is checked before it is shown, and without the AI the old sentences stand.
 - The phone answers questions asked aloud. The round button in the middle of the bar listens, shows the words while they are said, and answers in writing and aloud. The answers come from the papers by rule: danger comes first, and what the papers do not say can go on the list for the doctor.
