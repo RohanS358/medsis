@@ -29,7 +29,7 @@ test('her own record is never in its words', async () => {
 test('general health is explained, and says that it is general', async () => {
   const m = await say('why do people snore', { tool: 'search_papers' }, { say: 'Snoring happens when air makes the soft parts of the throat shake.' }); assert.equal(m.kind, 'free'); assert.match(m.text, /throat shake\. That is general, not from your papers\.$/)
   for (const q of ['how can I sleep better', 'why is walking good', 'what is cholesterol', 'tell me about sleep']) assert.ok(isGeneral(q), q)
-  for (const q of ['do I need an operation', 'is it safe to get pregnant', 'do I have cancer', 'what will happen to me', 'why am I tired', 'can I stop metformin', 'what dose of losartan is normal', 'why does my mother cough']) assert.ok(!isGeneral(q), q)
+  for (const q of ['do I need an operation', 'is it safe to get pregnant', 'do I have cancer', 'what will happen to me', 'why am I tired', 'can I stop metformin', 'what dose of losartan is normal', 'why does my mother cough', 'what did the nurse say about pneumonia', 'what did the doctor write about walking', 'what does the hospital paper say about sleep']) assert.ok(!isGeneral(q), q)
 })
 test('what a small model gets wrong about her illness is left to the leaflets', async () => { for (const q of ['what does the pancreas do', 'why is high blood pressure bad', 'what is insulin']) { const m = await say(q, { tool: 'search_papers' }, { say: 'It makes sugar.' }); assert.notEqual(m.kind, 'free', q) } })
 test('a greeting always asks back', async () => { assert.match((await say('hello', { say: 'Hello Maya, lovely to see you.' })).text, /How are you feeling today\?$/) })

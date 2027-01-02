@@ -33,8 +33,8 @@ export function unfit(said: string, w: World): string | null {
   return NEVER.find(([, re]) => re.test(said))?.[0] ?? null
 }
 
-/** A question about how things are, not about her: "why is walking good", "how can I sleep better". "Do I need an operation" and "is it safe" are about her. */
-export const isGeneral = (q: string) => !SOMEONE_ELSE.test(q) && !MEDICINES.test(q) && !/\b(tablets?|pills?|medicines?|medications?|dose|safe|safely|should|need|allowed|cancer|die|dying|pregnan\w*|operation|surgery|stop|skip)\b/i.test(q)
+/** A question about how things are, not about her: "why is walking good", "how can I sleep better". "Do I need an operation", "is it safe" and "what did the nurse say" are about her. */
+export const isGeneral = (q: string) => !SOMEONE_ELSE.test(q) && !MEDICINES.test(q) && !/\b(tablets?|pills?|medicines?|medications?|dose|safe|safely|should|need|allowed|cancer|die|dying|pregnan\w*|operation|surgery|stop|skip|nurse|doctor'?s?|dr|pharmac\w+|clinic|hospital|papers?|reports?|results?)\b/i.test(q)
   && (/^(how (can|do|could|to)|what (can|could)) (i|you|we|one|people|someone)\b.{0,40}\b(sleep|relax|calm|stress|walk\w*|exercise|cook|active|healthy|healthier|energy|water|sit|stretch\w*|breathe|rest)\b/i.test(q) || (/^(what|why|how|when|which|who|explain|tell me (about|why|how|what))\b/i.test(q) && !/\b(i|me|my|mine|myself)\b/i.test(q.replace(/^(explain|tell) (to )?me\b/i, ''))))
 
 /** Her medicines, her body or a decision about them: never for the AI's own words, however it sorted the message. */
